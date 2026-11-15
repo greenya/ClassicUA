@@ -4,7 +4,6 @@ local dev_log      = addon_table.use("dev_log") ---@class dev_log_class
 local entries      = addon_table.use("entries") ---@class entries_class
 local options      = addon_table.use("options") ---@class options_class
 local tooltip_core = addon_table.use("tooltip_core") ---@class tooltip_core_class
-local tooltips     = addon_table.use("tooltips") ---@class tooltips_class
 local utils        = addon_table.use("utils") ---@class utils_class
 
 local C_Spell               = _G.C_Spell
@@ -23,12 +22,12 @@ local UnitName              = _G.UnitName
 
 local HOME_CODE = "{домівка}"
 
-tooltips.styles = {
+tooltip_core.styles = {
     { key = "replacement", label = "Заміна" },
     { key = "addition",    label = "Доповнення" },
 }
 
-tooltips.original_keys = {
+tooltip_core.original_keys = {
     { key = "ALT",      label = "Alt" },
     { key = "CTRL",     label = "Ctrl" },
     { key = "SHIFT",    label = "Shift" },
@@ -36,13 +35,13 @@ tooltips.original_keys = {
 
 local is_original_key_down = { ALT = IsAltKeyDown, CTRL = IsControlKeyDown, SHIFT = IsShiftKeyDown }
 
-local item_effects = {
+tooltip_core.item_effects = {
     { field = "equip",  prefix = _G.ITEM_SPELL_TRIGGER_ONEQUIP .. " ",  template = "При спорядженні: TEXT" },
     { field = "hit",    prefix = _G.ITEM_SPELL_TRIGGER_ONPROC .. " ",   template = "Шанс при влучанні: TEXT" },
     { field = "use",    prefix = _G.ITEM_SPELL_TRIGGER_ONUSE .. " ",    template = "Використання: TEXT" },
 }
 
-local known_tooltips = {}
+tooltip_core.known_tooltips = {}
 
 local function resolve_hearthstone_location(text)
     if not text:find(HOME_CODE, 1, true) then
@@ -53,7 +52,7 @@ local function resolve_hearthstone_location(text)
     return (text:gsub(HOME_CODE, entries.get_glossary_text(home, home, "zone")))
 end
 
-local function get_entry_texts(tooltip, content, content_can_be_spell_id, parent_item_id)
+tooltip_core.get_entry_texts = function (tooltip, content, content_can_be_spell_id, parent_item_id)
     local texts = {}
     if not content then
         return texts
@@ -89,25 +88,25 @@ local function get_entry_texts(tooltip, content, content_can_be_spell_id, parent
     return texts
 end
 
-local function fill_template(template, text)
+tooltip_core.fill_template = function (template, text)
     return (template:gsub("TEXT", text:gsub("%%", "%%%%"), 1))
 end
 
 -- a spell's description as its tooltip shows it, plural codes chosen, nil when it is secret
-local function get_spell_description(spell_id)
+tooltip_core.get_spell_description = function (spell_id)
     local description = C_Spell.GetSpellDescription(spell_id)
     return type(description) == "string" and not utils.is_secret(description) and utils.render_plurals(description) or nil
 end
 
-local function add_line_to_tooltip(tooltip, content, template, r, g, b, content_can_be_spell_id, parent_item_id)
-    for _, text in ipairs(get_entry_texts(tooltip, content, content_can_be_spell_id, parent_item_id)) do
+tooltip_core.add_line_to_tooltip = function (tooltip, content, template, r, g, b, content_can_be_spell_id, parent_item_id)
+    for _, text in ipairs(tooltip_core.get_entry_texts(tooltip, content, content_can_be_spell_id, parent_item_id)) do
         if text then
-            tooltip:AddLine(fill_template(template, text), r, g, b, true)
+            tooltip:AddLine(tooltip_core.fill_template(template, text), r, g, b, true)
         end
     end
 end
 
-local function get_item_heading(source, entry, item_id, name_en)
+tooltip_core.get_item_heading = function (source, entry, item_id, name_en)
     local heading = entries.make_entry_text(entry[1], source)
     local suffix_uk = heading and name_en and entries.get_item_suffix(item_id, name_en)
     if suffix_uk then
@@ -124,20 +123,20 @@ end
 -- Each line we change is kept in tooltip.classicua.lines as { game's text, our text }, so the modifier key can show original text
 -- The world under the cursor (an object, a corpse, the minimap's points) goes by the style of the rest of the tooltips.
 local style_options = { item = "tooltip_style_item", spell = "tooltip_style_spell", npc = "tooltip_style_npc", world = "tooltip_style_other" }
-local style_kinds = { item = "item", spell = "spell", sod_engraving = "spell", npc = "npc" }
+tooltip_core.style_kinds = { item = "item", spell = "spell", sod_engraving = "spell", npc = "npc" }
 local line_sides = { "TextLeft", "TextRight" }
 
-local function is_replacement_style(kind)
+tooltip_core.is_replacement_style = function (kind)
     return options.account[style_options[kind]] == "replacement"
 end
 
 -- whether any kind of tooltip uses the replace style, so the modifier key has lines to switch
-local function is_any_replacement_style()
-    return is_replacement_style("item") or is_replacement_style("spell")
-    or is_replacement_style("npc") or is_replacement_style("world")
+tooltip_core.is_any_replacement_style = function ()
+    return tooltip_core.is_replacement_style("item") or tooltip_core.is_replacement_style("spell")
+    or tooltip_core.is_replacement_style("npc") or tooltip_core.is_replacement_style("world")
 end
 
-local function is_original_shown()
+tooltip_core.is_original_shown = function ()
     local is_down = is_original_key_down[options.account.tooltip_original_key]
     return is_down and is_down() or false
 end
@@ -154,14 +153,14 @@ local function is_line_replaced(tooltip, font_string)
     end
 
     local text = font_string:GetText()
-    if text == texts[2] or text == texts[1] and is_original_shown() then
+    if text == texts[2] or text == texts[1] and tooltip_core.is_original_shown() then
         return true
     end
     tooltip.classicua.lines[font_string] = nil
     return false
 end
 
-local function replace_line(tooltip, font_string, text_uk)
+tooltip_core.replace_line = function (tooltip, font_string, text_uk)
     local text_en = font_string and font_string:GetText()
     -- a translation with a value left unfilled ("{1}": none in the game's line) leaves the game's line as it is
     if not text_uk or text_uk:find("{%d+}") or not text_en or text_en == text_uk or is_line_replaced(tooltip, font_string) then
@@ -169,18 +168,18 @@ local function replace_line(tooltip, font_string, text_uk)
     end
 
     tooltip.classicua.lines[font_string] = { text_en, text_uk }
-    if not is_original_shown() then
+    if not tooltip_core.is_original_shown() then
         font_string:SetText(text_uk)
     end
     return true
 end
 
-local function get_title_line_index(lines_en)
+tooltip_core.get_title_line_index = function (lines_en)
     return #lines_en > 1 and lines_en[1] == _G.CURRENTLY_EQUIPPED and 2 or 1
 end
 
 -- the game's text of every line: a line we replaced keeps it in tooltip.classicua.lines, for a pass over lines the game added later
-local function get_lines_en(tooltip)
+tooltip_core.get_lines_en = function (tooltip)
     local lines = {}
     local name = tooltip:GetName()
     local replaced = tooltip.classicua.lines
@@ -193,11 +192,11 @@ local function get_lines_en(tooltip)
     return lines
 end
 
-local function replace_lines(tooltip, texts)
+tooltip_core.replace_lines = function (tooltip, texts)
     local name = tooltip:GetName()
     local is_replaced = false
     for i, text_uk in pairs(texts) do
-        is_replaced = replace_line(tooltip, _G[name .. "TextLeft" .. i], text_uk) or is_replaced
+        is_replaced = tooltip_core.replace_line(tooltip, _G[name .. "TextLeft" .. i], text_uk) or is_replaced
     end
     return is_replaced
 end
@@ -222,10 +221,10 @@ end
 -- an item's effect that is one of the game's phrases; an effect from the item's entry is translated already (add_effect_texts)
 -- "Equip: Improves hit rating by 10." (tbc) -> "При спорядженні: Збільшує показник влучності на 10."
 local function translate_effect_line(text)
-    for _, effect in ipairs(item_effects) do
+    for _, effect in ipairs(tooltip_core.item_effects) do
         if text:sub(1, #effect.prefix) == effect.prefix then
             local text_uk = entries.translate_string_text(text:sub(#effect.prefix + 1))
-            return text_uk and fill_template(effect.template, utils.cap(text_uk))
+            return text_uk and tooltip_core.fill_template(effect.template, utils.cap(text_uk))
         end
     end
 end
@@ -236,10 +235,10 @@ end
 -- A color around the whole line stays around the translation too; the line is tried with it first, as a phrase may have its own ("|cff00ff00<Made by %s>|r").
 -- tbc colors a socketed gem's line: "|cffffffff+5 Agility and +7 Stamina|r"; a tag of SoD items has a space for a zero in its color: "|cFFFFAC 0Core Forged|r"
 -- With is_female, a race or a class in the line takes a woman's form (a player's level line).
-local function translate_line(text, is_female)
+tooltip_core.translate_line = function (text, is_female)
     local space, rest = text:match("^(%s+)(.+)$")
     if space then
-        local rest_uk = translate_line(rest, is_female)
+        local rest_uk = tooltip_core.translate_line(rest, is_female)
         return rest_uk and space .. rest_uk
     end
 
@@ -252,7 +251,7 @@ local function translate_line(text, is_female)
     -- the spaces it ends with, once the whole line found nothing: a phrase may end with a space of its own
     local core, trailing = text:match("^(.-%S)(%s+)$")
     if core then
-        local core_uk = translate_line(core, is_female)
+        local core_uk = tooltip_core.translate_line(core, is_female)
         return core_uk and core_uk .. trailing
     end
 
@@ -263,14 +262,14 @@ local function translate_line(text, is_female)
         first, others = text:match("^([^\n]+)\n(.+)$")
     end
     if first then
-        local first_uk, others_uk = translate_line(first, is_female), translate_line(others, is_female)
+        local first_uk, others_uk = tooltip_core.translate_line(first, is_female), tooltip_core.translate_line(others, is_female)
         return (first_uk or others_uk) and (first_uk or first) .. "\n" .. (others_uk or others) or nil
     end
 
     -- the last "|r" closes the first color only with no other color inside; a nested spell description may write "|C" and "|R"
     local color, colored, close = text:match("^(|[cC][%x ][%x ][%x ][%x ][%x ][%x ][%x ][%x ])(.+)(|[rR])$")
     if color and not colored:find("|[cCrR]") then
-        local colored_uk = translate_line(colored, is_female)
+        local colored_uk = tooltip_core.translate_line(colored, is_female)
         return colored_uk and color .. colored_uk .. close
     end
 
@@ -280,12 +279,12 @@ local function translate_line(text, is_female)
         head, tail = text:match("^(.+) %(([^()]+)%)$")
     end
     local tail_uk = head and entries.translate_string_text(tail)
-    local head_uk = tail_uk and translate_line(head, is_female)
+    local head_uk = tail_uk and tooltip_core.translate_line(head, is_female)
     return head_uk and head_uk .. " (" .. tail_uk .. ")" or nil
 end
 
-local function replace_string_lines(tooltip, first_line, last_line, translate)
-    translate = translate or translate_line
+tooltip_core.replace_string_lines = function (tooltip, first_line, last_line, translate)
+    translate = translate or tooltip_core.translate_line
     local name = tooltip:GetName()
     local is_replaced = false
     for i = first_line, last_line or tooltip:NumLines() do
@@ -293,7 +292,7 @@ local function replace_string_lines(tooltip, first_line, last_line, translate)
             local font_string = _G[name .. side .. i]
             local text = font_string and font_string:GetText()
             if text and text ~= "" and not is_line_replaced(tooltip, font_string) then
-                is_replaced = replace_line(tooltip, font_string, translate(text)) or is_replaced
+                is_replaced = tooltip_core.replace_line(tooltip, font_string, translate(text)) or is_replaced
             end
         end
     end
@@ -318,7 +317,7 @@ end
 
 -- the widest left text, and whether a line has a right text
 -- nil when the lines can't tell: a secret line, or a wrapped line (its string width is the unwrapped one)
-local function get_lines_width(tooltip)
+tooltip_core.get_lines_width = function (tooltip)
     if utils.tooltip_has_secret(tooltip) then
         return nil
     end
@@ -350,10 +349,10 @@ local function get_text_room(tooltip)
     return tooltip:GetWidth() - 2 * (text_left - box_left)
 end
 
-local function fit_width(tooltip, width_before)
+tooltip_core.fit_width = function (tooltip, width_before)
     local width, has_right_text
     if width_before then
-        width, has_right_text = get_lines_width(tooltip)
+        width, has_right_text = tooltip_core.get_lines_width(tooltip)
     end
     if not width or width == width_before then
         return
@@ -369,11 +368,11 @@ local function fit_width(tooltip, width_before)
     end
 end
 
-local function lay_out(tooltip, width_before)
+tooltip_core.lay_out = function (tooltip, width_before)
     if can_show(tooltip) then
         tooltip:Show()
     else
-        fit_width(tooltip, width_before)
+        tooltip_core.fit_width(tooltip, width_before)
     end
 end
 
@@ -391,7 +390,7 @@ local function is_unit_named(unit, name)
 end
 
 -- whether a name is of a character in the player's group, whose point on the minimap keeps the player's name
-local function is_group_name(name)
+tooltip_core.is_group_name = function (name)
     if is_unit_named("player", name) or is_unit_named("pet", name) then
         return true
     end
@@ -408,7 +407,7 @@ local function is_group_name(name)
 end
 
 -- a group member's name, or the name of the member a list shows: the guild roster's (owner's memberInfo), a chat channel's (owner's memberName)
-local function is_player_text(tooltip, text)
+tooltip_core.is_player_text = function (tooltip, text)
     local bare = utils.bare_text(text)
     local owner = tooltip:GetOwner()
     if owner and not utils.is_secret(owner) and not owner:IsForbidden() then
@@ -417,7 +416,7 @@ local function is_player_text(tooltip, text)
             return true
         end
     end
-    return is_group_name(bare)
+    return tooltip_core.is_group_name(bare)
 end
 
 -- -----------------------------------
@@ -433,7 +432,7 @@ local function is_fading(tooltip)
     return tooltip:GetAlpha() < 1 or unit ~= nil and not UnitExists(unit)
 end
 
-local function switch_lines(tooltip, is_original)
+tooltip_core.switch_lines = function (tooltip, is_original)
     for font_string, texts in pairs(tooltip.classicua.lines) do
         local text = font_string:GetText()
         if utils.is_forever or text == texts[1] or text == texts[2] then
@@ -444,18 +443,18 @@ local function switch_lines(tooltip, is_original)
     end
 end
 
-local function on_modifier_state_changed(key)
-    if not is_any_replacement_style() or not key:find(options.account.tooltip_original_key, 1, true) then
+tooltip_core.on_modifier_state_changed = function (key)
+    if not tooltip_core.is_any_replacement_style() or not key:find(options.account.tooltip_original_key, 1, true) then
         return
     end
 
-    local is_original = is_original_shown()
-    for _, tooltip in ipairs(known_tooltips) do
+    local is_original = tooltip_core.is_original_shown()
+    for _, tooltip in ipairs(tooltip_core.known_tooltips) do
         -- a fading tooltip is left alone only where lay_out() would Show() it: a world tooltip is just resized
         if tooltip:IsShown() and next(tooltip.classicua.lines) and not (can_show(tooltip) and is_fading(tooltip)) then
-            local width = get_lines_width(tooltip)
-            switch_lines(tooltip, is_original)
-            lay_out(tooltip, width)
+            local width = tooltip_core.get_lines_width(tooltip)
+            tooltip_core.switch_lines(tooltip, is_original)
+            tooltip_core.lay_out(tooltip, width)
         end
     end
 end
@@ -465,21 +464,21 @@ end
 -- ------------------------------------------------
 
 -- the line types the game adds in their post-call (sell price, socket icon): they are translated once added (replace_added_line)
-local kept_line_types = {}
+tooltip_core.kept_line_types = {}
 -- the line types whose post-call adds an icon to them (a quest objective's): the game adds the line, and the planned text goes into it (replace_added_line)
-local filled_line_types = {}
+tooltip_core.filled_line_types = {}
 -- the kinds of data planned, by the options that translate them
-local kind_options = {
+tooltip_core.kind_options = {
     item = { "translate_item" },
     spell = { "translate_spell" },
     npc = { "translate_npc", "translate_npc_tooltip" },
     world = { "translate_other_tooltips" },
 }
 
-local function plan_line(plan, line, left_uk, right_uk)
+tooltip_core.plan_line = function (plan, line, left_uk, right_uk)
     -- a translation with a value left unfilled ("{1}": none in the game's line) leaves the game's line as it is
     left_uk = left_uk and not left_uk:find("{%d+}") and left_uk or nil
-    if not line or not (left_uk or right_uk) or kept_line_types[line.type] then
+    if not line or not (left_uk or right_uk) or tooltip_core.kept_line_types[line.type] then
         return
     end
 
@@ -489,13 +488,13 @@ local function plan_line(plan, line, left_uk, right_uk)
     plan[line] = planned
 end
 
-local function plan_texts(plan, lines, texts)
+tooltip_core.plan_texts = function (plan, lines, texts)
     for i, text_uk in pairs(texts) do
-        plan_line(plan, lines[i], text_uk)
+        tooltip_core.plan_line(plan, lines[i], text_uk)
     end
 end
 
-local function find_line(lines, line_type, first, last)
+tooltip_core.find_line = function (lines, line_type, first, last)
     for i = first or 1, last or #lines do
         if lines[i].type == line_type then
             return i
@@ -503,15 +502,15 @@ local function find_line(lines, line_type, first, last)
     end
 end
 
-local function is_quest_line(line)
+tooltip_core.is_quest_line = function (line)
     local line_types = Enum.TooltipDataLineType
     return line.type == line_types.QuestTitle or line.type == line_types.QuestObjective or line.type == line_types.QuestPlayer
 end
 
 -- the lines of a unit or an object before the quests its tooltip lists
-local function count_own_lines(lines)
+tooltip_core.count_own_lines = function (lines)
     for i, line in ipairs(lines) do
-        if is_quest_line(line) then
+        if tooltip_core.is_quest_line(line) then
             return i - 1
         end
     end
@@ -519,7 +518,7 @@ local function count_own_lines(lines)
 end
 
 -- the quests an npc's or an object's tooltip lists
-local function plan_quest_lines(plan, lines, lines_en)
+tooltip_core.plan_quest_lines = function (plan, lines, lines_en)
     if not options.can_translate("translate_quest") then
         return
     end
@@ -530,43 +529,9 @@ local function plan_quest_lines(plan, lines, lines_en)
     for i, line in ipairs(lines) do
         if line.type == line_types.QuestTitle then
             quest_id = not utils.is_secret(line.id) and tonumber(line.id)
-            plan_line(plan, line, quest_id and entries.get_quest_title(quest_id) or entries.get_glossary_text(lines_en[i]))
+            tooltip_core.plan_line(plan, line, quest_id and entries.get_quest_title(quest_id) or entries.get_glossary_text(lines_en[i]))
         elseif line.type == line_types.QuestObjective then
-            plan_line(plan, line, entries.translate_quest_objective(lines_en[i], quest_id))
+            tooltip_core.plan_line(plan, line, entries.translate_quest_objective(lines_en[i], quest_id))
         end
     end
 end
-
-tooltip_core.item_effects              = item_effects
-tooltip_core.known_tooltips            = known_tooltips
-tooltip_core.get_entry_texts           = get_entry_texts
-tooltip_core.fill_template             = fill_template
-tooltip_core.get_spell_description     = get_spell_description
-tooltip_core.add_line_to_tooltip       = add_line_to_tooltip
-tooltip_core.get_item_heading          = get_item_heading
-tooltip_core.style_kinds               = style_kinds
-tooltip_core.is_replacement_style      = is_replacement_style
-tooltip_core.is_any_replacement_style  = is_any_replacement_style
-tooltip_core.is_original_shown         = is_original_shown
-tooltip_core.replace_line              = replace_line
-tooltip_core.get_title_line_index      = get_title_line_index
-tooltip_core.get_lines_en              = get_lines_en
-tooltip_core.replace_lines             = replace_lines
-tooltip_core.translate_line            = translate_line
-tooltip_core.replace_string_lines      = replace_string_lines
-tooltip_core.get_lines_width           = get_lines_width
-tooltip_core.fit_width                 = fit_width
-tooltip_core.lay_out                   = lay_out
-tooltip_core.is_group_name             = is_group_name
-tooltip_core.is_player_text            = is_player_text
-tooltip_core.switch_lines              = switch_lines
-tooltip_core.on_modifier_state_changed = on_modifier_state_changed
-tooltip_core.kept_line_types           = kept_line_types
-tooltip_core.filled_line_types         = filled_line_types
-tooltip_core.kind_options              = kind_options
-tooltip_core.plan_line                 = plan_line
-tooltip_core.plan_texts                = plan_texts
-tooltip_core.find_line                 = find_line
-tooltip_core.is_quest_line             = is_quest_line
-tooltip_core.count_own_lines           = count_own_lines
-tooltip_core.plan_quest_lines          = plan_quest_lines

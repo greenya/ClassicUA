@@ -12,25 +12,11 @@ local C_Item               = _G.C_Item
 local C_Spell              = _G.C_Spell
 local RETRIEVING_ITEM_INFO = _G.RETRIEVING_ITEM_INFO
 
-local item_effects          = tooltip_core.item_effects
-local get_entry_texts       = tooltip_core.get_entry_texts
-local fill_template         = tooltip_core.fill_template
-local get_spell_description = tooltip_core.get_spell_description
-local add_line_to_tooltip   = tooltip_core.add_line_to_tooltip
-local get_item_heading      = tooltip_core.get_item_heading
-local get_title_line_index  = tooltip_core.get_title_line_index
-local get_lines_en          = tooltip_core.get_lines_en
-local replace_lines         = tooltip_core.replace_lines
-local translate_line        = tooltip_core.translate_line
-local replace_string_lines  = tooltip_core.replace_string_lines
-local get_lines_width       = tooltip_core.get_lines_width
-local lay_out               = tooltip_core.lay_out
-
 -- -----------------------------
 -- [ the addition style: items ]
 -- -----------------------------
 
-local function add_item_entry_to_tooltip(tooltip, entry, entry_id, sub_item_depth)
+tooltip_items.add_item_entry_to_tooltip = function (tooltip, entry, entry_id, sub_item_depth)
     sub_item_depth = sub_item_depth or 1
     if sub_item_depth > 4 then
         if options.account.dev_mode then
@@ -43,11 +29,11 @@ local function add_item_entry_to_tooltip(tooltip, entry, entry_id, sub_item_dept
 
     local prefix = sub_item_depth == 1 and assets.icon_ua_inline .. " " or ""
     local name_en = sub_item_depth == 1 and utils.tooltip_title_line(tooltip)
-    tooltip:AddLine(prefix .. get_item_heading(tooltip, entry, entry_id, name_en), 1, 1, 1)
+    tooltip:AddLine(prefix .. tooltip_core.get_item_heading(tooltip, entry, entry_id, name_en), 1, 1, 1)
 
-    add_line_to_tooltip(tooltip, entry.desc, "TEXT", 1, 1, 1)
-    for _, effect in ipairs(item_effects) do
-        add_line_to_tooltip(tooltip, entry[effect.field], effect.template, 0, 1, 0, true, entry_id)
+    tooltip_core.add_line_to_tooltip(tooltip, entry.desc, "TEXT", 1, 1, 1)
+    for _, effect in ipairs(tooltip_core.item_effects) do
+        tooltip_core.add_line_to_tooltip(tooltip, entry[effect.field], effect.template, 0, 1, 0, true, entry_id)
     end
 
     if entry.recipe_result_item then
@@ -55,7 +41,7 @@ local function add_item_entry_to_tooltip(tooltip, entry, entry_id, sub_item_dept
             local rr_item = entries.get_entry("item", entry.recipe_result_item)
             if rr_item then
                 tooltip:AddLine(" ")
-                add_item_entry_to_tooltip(tooltip, rr_item, entry.recipe_result_item, sub_item_depth + 1)
+                tooltip_items.add_item_entry_to_tooltip(tooltip, rr_item, entry.recipe_result_item, sub_item_depth + 1)
             elseif options.account.dev_mode then
                 dev_log.issue_entry("item", entry_id, "невірне значення recipe_result_item " .. tostring(entry.recipe_result_item))
                 tooltip:AddLine("recipe_result_item#" .. tostring(entry.recipe_result_item), 1, 1, 1)
@@ -68,7 +54,7 @@ local function add_item_entry_to_tooltip(tooltip, entry, entry_id, sub_item_dept
         end
     end
 
-    add_line_to_tooltip(tooltip, entry.flavor, "\"TEXT\"", 1, 0.82, 0)
+    tooltip_core.add_line_to_tooltip(tooltip, entry.flavor, "\"TEXT\"", 1, 0.82, 0)
 end
 
 -- --------------------------------
@@ -102,7 +88,7 @@ local function find_set_bonus(item_set, used, pieces, bonus_en)
     if is_tied then
         local shape = get_bonus_shape(bonus_en)
         for i, bonus in ipairs(item_set.bonuses) do
-            local description = not used[i] and bonus[1] == pieces and get_spell_description(bonus[2])
+            local description = not used[i] and bonus[1] == pieces and tooltip_core.get_spell_description(bonus[2])
             if description and get_bonus_shape(description) == shape then
                 return i
             end
@@ -149,7 +135,7 @@ local function add_item_set_texts(texts, item_set, lines_en, first, last)
                         used[index] = true
                     end
                     local spell = bonus and entries.get_entry("spell", bonus[2])
-                    local text_uk = spell and get_entry_texts({ text }, spell[2])[1]
+                    local text_uk = spell and tooltip_core.get_entry_texts({ text }, spell[2])[1]
                     local format_uk = addon_table.string_tooltip[set_bonus_keys[kind]]
                     if text_uk and format_uk then
                         texts[i] = pieces and format_uk:format(pieces, text_uk) or format_uk:format(text_uk)
@@ -186,10 +172,10 @@ end
 -- Returns entry's effects with count of texts taken.
 local function add_effect_texts(texts, entry, entry_id, lines_en, first, last, fallback_effects)
     local effects = {}
-    for _, effect in ipairs(item_effects) do
-        effects[effect] = { texts = get_entry_texts(lines_en, entry[effect.field], true, entry_id), count = 0 }
+    for _, effect in ipairs(tooltip_core.item_effects) do
+        effects[effect] = { texts = tooltip_core.get_entry_texts(lines_en, entry[effect.field], true, entry_id), count = 0 }
     end
-    local flavor = get_entry_texts(lines_en, entry.flavor)[1]
+    local flavor = tooltip_core.get_entry_texts(lines_en, entry.flavor)[1]
     local toy_effect
 
     for i = first, last do
@@ -198,7 +184,7 @@ local function add_effect_texts(texts, entry, entry_id, lines_en, first, last, f
             toy_effect = get_toy_effect(entry_id)
         else
             local is_toy_effect = toy_effect and text:sub(1, #toy_effect) == toy_effect
-            for _, effect in ipairs(item_effects) do
+            for _, effect in ipairs(tooltip_core.item_effects) do
                 local is_toy_use = is_toy_effect and effect.field == "use"
                 if is_toy_use or text:sub(1, #effect.prefix) == effect.prefix then
                     local found = effects[effect]
@@ -208,7 +194,7 @@ local function add_effect_texts(texts, entry, entry_id, lines_en, first, last, f
                     found.count = found.count + 1
                     local text_uk = found.texts[found.count]
                     local template = is_toy_use and "TEXT" or effect.template
-                    texts[i] = text_uk and fill_template(template, text_uk) .. get_cooldown_text(text)
+                    texts[i] = text_uk and tooltip_core.fill_template(template, text_uk) .. get_cooldown_text(text)
                 end
             end
         end
@@ -240,18 +226,18 @@ local function add_item_texts(texts, entry, entry_id, lines_en, first, last, fal
 end
 
 -- our texts by line index, made from the english lines: our texts take their numbers from them
-local function get_item_texts(entry, entry_id, lines_en, title_index)
+tooltip_items.get_item_texts = function (entry, entry_id, lines_en, title_index)
     local texts = {}
     local first_line = (title_index or 0) + 1
 
     -- not cached yet: the game builds the tooltip anew once it has the item
     if title_index and lines_en[title_index] == RETRIEVING_ITEM_INFO then
-        texts[title_index] = translate_line(RETRIEVING_ITEM_INFO)
+        texts[title_index] = tooltip_core.translate_line(RETRIEVING_ITEM_INFO)
         return texts
     end
 
     if entry and title_index then
-        texts[title_index] = get_item_heading(lines_en, entry, entry_id, lines_en[title_index])
+        texts[title_index] = tooltip_core.get_item_heading(lines_en, entry, entry_id, lines_en[title_index])
     end
 
     local result_id = entry and entry.recipe_result_item
@@ -271,43 +257,37 @@ local function get_item_texts(entry, entry_id, lines_en, title_index)
     local last_own_line = result_line and result_line - 1 or #lines_en
     local own_effects = add_item_texts(texts, entry, entry_id, lines_en, first_line, last_own_line)
     if result_line then
-        local name_uk = get_item_heading(lines_en, result)
+        local name_uk = tooltip_core.get_item_heading(lines_en, result)
         texts[result_line] = name_uk and before_name .. name_uk .. after_name
         add_item_texts(texts, result, result_id, lines_en, result_line + 1, #lines_en, utils.is_forever and own_effects)
     end
     return texts
 end
 
-local function replace_item_lines(tooltip, entry, entry_id, first_phrase_line)
-    local lines_en = get_lines_en(tooltip)
-    local title_index = get_title_line_index(lines_en)
-    local is_replaced = replace_lines(tooltip, get_item_texts(entry, entry_id, lines_en, title_index))
-    return replace_string_lines(tooltip, first_phrase_line or title_index + 1) or is_replaced
+tooltip_items.replace_item_lines = function (tooltip, entry, entry_id, first_phrase_line)
+    local lines_en = tooltip_core.get_lines_en(tooltip)
+    local title_index = tooltip_core.get_title_line_index(lines_en)
+    local is_replaced = tooltip_core.replace_lines(tooltip, tooltip_items.get_item_texts(entry, entry_id, lines_en, title_index))
+    return tooltip_core.replace_string_lines(tooltip, first_phrase_line or title_index + 1) or is_replaced
 end
 
 -- the classic clients: the lines the game adds after we translated an item's tooltip:
 -- stat changes under comparison, recipe reagents, set bonuses whose spells hadn't loaded yet, get the item's texts and our phrases, as the first lines did
-local function replace_late_lines(tooltip)
+tooltip_items.replace_late_lines = function (tooltip)
     local claim = tooltip.classicua
     local replaced_lines = claim.replaced_lines
     if replaced_lines and tooltip:NumLines() > replaced_lines then
         claim.replaced_lines = tooltip:NumLines()
         -- the width before translating: lay_out() fits the box by the change where it can't call Show()
-        local width = get_lines_width(tooltip)
+        local width = tooltip_core.get_lines_width(tooltip)
         local id = claim.entry_id
         -- the game's phrases only in the new lines, as the lines before them have been tried
-        if replace_item_lines(tooltip, entries.get_entry("item", id), id, replaced_lines + 1) and tooltip:IsShown() then
-            lay_out(tooltip, width)
+        if tooltip_items.replace_item_lines(tooltip, entries.get_entry("item", id), id, replaced_lines + 1) and tooltip:IsShown() then
+            tooltip_core.lay_out(tooltip, width)
         end
     end
 end
 
-local function translate_item_line(text)
-    return translate_line(text) or entries.translate_names(text)
+tooltip_items.translate_item_line = function (text)
+    return tooltip_core.translate_line(text) or entries.translate_names(text)
 end
-
-tooltip_items.add_item_entry_to_tooltip = add_item_entry_to_tooltip
-tooltip_items.get_item_texts            = get_item_texts
-tooltip_items.replace_item_lines        = replace_item_lines
-tooltip_items.replace_late_lines        = replace_late_lines
-tooltip_items.translate_item_line       = translate_item_line

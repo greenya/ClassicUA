@@ -13,17 +13,6 @@ local UnitIsPlayer      = _G.UnitIsPlayer
 local UnitSex           = _G.UnitSex
 local UnitTokenFromGUID = _G.UnitTokenFromGUID
 
-local add_line_to_tooltip = tooltip_core.add_line_to_tooltip
-local is_original_shown   = tooltip_core.is_original_shown
-local get_lines_en        = tooltip_core.get_lines_en
-local replace_lines       = tooltip_core.replace_lines
-local translate_line      = tooltip_core.translate_line
-local plan_line           = tooltip_core.plan_line
-local plan_texts          = tooltip_core.plan_texts
-local is_quest_line       = tooltip_core.is_quest_line
-local count_own_lines     = tooltip_core.count_own_lines
-local plan_quest_lines    = tooltip_core.plan_quest_lines
-
 -- -----------------------------
 -- [ the addition style: units ]
 -- -----------------------------
@@ -55,12 +44,12 @@ local function add_unit_quest_lines_to_tooltip(tooltip)
     end
 end
 
-local function add_npc_entry_to_tooltip(tooltip, entry, unit)
+tooltip_units.add_npc_entry_to_tooltip = function (tooltip, entry, unit)
     local name, tag = entries.get_npc_name_and_tag(entry, unit)
     local heading = entries.make_entry_text(name, tooltip)
     tooltip:AddLine(assets.icon_ua_inline .. " " .. utils.cap(heading), 1, 1, 1)
 
-    add_line_to_tooltip(tooltip, tag, "TEXT", 1, 1, 1)
+    tooltip_core.add_line_to_tooltip(tooltip, tag, "TEXT", 1, 1, 1)
 
     if utils.is_forever then
         add_unit_quest_lines_to_tooltip(tooltip)
@@ -117,14 +106,14 @@ local function get_unit_texts(entry, unit, lines_en, last, is_player)
             local title_uk = utils.cap(entries.make_entry_text(tag_uk, lines_en))
             texts[2] = title:find("^<.+>$") and "<" .. title_uk .. ">" or title_uk
         else
-            texts[2] = translate_line(title)
+            texts[2] = tooltip_core.translate_line(title)
         end
     end
 
     -- the level line, a player's race and class
     local sex = is_player and unit and UnitSex(unit)
     local is_female = not utils.is_secret(sex) and sex == 3
-    texts[level_index] = translate_line(lines_en[level_index], is_female)
+    texts[level_index] = tooltip_core.translate_line(lines_en[level_index], is_female)
 
     -- under the level line: game's own lines ("Skinnable"), player's class or faction
     local faction_index = level_index + 1
@@ -132,10 +121,10 @@ local function get_unit_texts(entry, unit, lines_en, last, is_player)
         local text = lines_en[i]
         local class_uk = is_player and i == level_index + 1 and entries.get_class_or_race_text(text, is_female)
         if unit_line_texts[text] then
-            texts[i] = translate_line(text)
+            texts[i] = tooltip_core.translate_line(text)
         elseif utils.is_forever and addon_table.string_tooltip_text[text] then
             -- WoW: Forever puts a creature's type ("Humanoid") or "Corpse" on a line of its own, before the faction
-            texts[i] = translate_line(text)
+            texts[i] = tooltip_core.translate_line(text)
             if i == faction_index then
                 faction_index = i + 1
             end
@@ -177,10 +166,10 @@ local function replace_rewritten_line(tooltip, font_string, text)
     if not new_texts then
         local _, unit = tooltip:GetUnit()
         local is_female = unit ~= nil and UnitIsPlayer(unit) and UnitSex(unit) == 3
-        local text_uk = translate_line(text, is_female)
+        local text_uk = tooltip_core.translate_line(text, is_female)
 
         if not text_uk then
-            text_uk = translate_line(utils.strip_color_codes(text):match("^%s*(.-)%s*$"), is_female)
+            text_uk = tooltip_core.translate_line(utils.strip_color_codes(text):match("^%s*(.-)%s*$"), is_female)
             local color, number = text:match("(|c%x%x%x%x%x%x%x%x)[^|]-(%d+)")
             local from, to
             if number and text_uk then
@@ -197,7 +186,7 @@ local function replace_rewritten_line(tooltip, font_string, text)
     end
 
     claim.lines[font_string] = new_texts
-    local shown = new_texts[is_original_shown() and 1 or 2]
+    local shown = new_texts[tooltip_core.is_original_shown() and 1 or 2]
     if shown ~= text then
         font_string:SetText(shown)
     end
@@ -207,10 +196,10 @@ end
 local followed_lines = {}
 
 -- the classic clients: a unit's lines rewritten in place
-local function replace_unit_lines(tooltip, entry, unit)
-    local lines_en = get_lines_en(tooltip)
+tooltip_units.replace_unit_lines = function (tooltip, entry, unit)
+    local lines_en = tooltip_core.get_lines_en(tooltip)
     local is_player = unit ~= nil and UnitIsPlayer(unit)
-    local is_replaced = replace_lines(tooltip, get_unit_texts(entry, unit, lines_en, #lines_en, is_player))
+    local is_replaced = tooltip_core.replace_lines(tooltip, get_unit_texts(entry, unit, lines_en, #lines_en, is_player))
 
     -- some addon may write a translated line anew after us
     for font_string in pairs(tooltip.classicua.lines) do
@@ -225,21 +214,17 @@ local function replace_unit_lines(tooltip, entry, unit)
 end
 
 -- unit lines up to quests, then quests, then game lines under them
-local function plan_unit_lines(plan, lines, lines_en, guid)
+tooltip_units.plan_unit_lines = function (plan, lines, lines_en, guid)
     local npc_id = utils.npc_id_from_guid(guid)
     local entry = npc_id and entries.get_entry("npc", npc_id)
-    local last = count_own_lines(lines)
-    plan_texts(plan, lines, get_unit_texts(entry, UnitTokenFromGUID(guid), lines_en, last, guid:find("^Player%-") ~= nil))
-    plan_quest_lines(plan, lines, lines_en)
+    local last = tooltip_core.count_own_lines(lines)
+    tooltip_core.plan_texts(plan, lines, get_unit_texts(entry, UnitTokenFromGUID(guid), lines_en, last, guid:find("^Player%-") ~= nil))
+    tooltip_core.plan_quest_lines(plan, lines, lines_en)
 
     -- a corpse's looter under its quests
     for i = last + 1, #lines do
-        if not is_quest_line(lines[i]) then
-            plan_line(plan, lines[i], translate_line(lines_en[i]))
+        if not tooltip_core.is_quest_line(lines[i]) then
+            tooltip_core.plan_line(plan, lines[i], tooltip_core.translate_line(lines_en[i]))
         end
     end
 end
-
-tooltip_units.add_npc_entry_to_tooltip = add_npc_entry_to_tooltip
-tooltip_units.replace_unit_lines       = replace_unit_lines
-tooltip_units.plan_unit_lines          = plan_unit_lines
