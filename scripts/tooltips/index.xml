@@ -1,0 +1,13 @@
+<Ui xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
+    <!-- common core functionality -->
+    <Script file="core.lua"/>
+
+    <!-- per tooltip type logic on top of the core -->
+    <Script file="items.lua"/>
+    <Script file="spells.lua"/>
+    <Script file="units.lua"/>
+    <Script file="world.lua"/>
+
+    <!-- hooks into the game's tooltips -->
+    <Script file="hooks.lua"/>
+</Ui>

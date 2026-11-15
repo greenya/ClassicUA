@@ -15,7 +15,7 @@
     <Script file="options.lua"/>
     <Script file="strings.lua"/>
     <Script file="subtitles.lua"/>
-    <Script file="tooltips.lua"/>
+    <Include file="tooltips\index.xml"/>
     <Script file="utils.lua"/>
 
     <!-- the *_ui views depend on models-->
