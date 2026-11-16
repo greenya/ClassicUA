@@ -2,9 +2,11 @@ local _, addon_table = ...
 
 local utils = addon_table.use("utils") ---@class utils_class
 
+local math_ceil             = _G.math.ceil
 local math_floor            = _G.math.floor
 local math_fmod             = _G.math.fmod
 local string_byte           = _G.string.byte
+local string_char           = _G.string.char
 local string_find           = _G.string.find
 local string_gmatch         = _G.string.gmatch
 local string_gsub           = _G.string.gsub
@@ -143,6 +145,20 @@ end
 
 utils.lower = function (str)
     return (str:lower():gsub("Ї", "ї"):gsub("Є", "є"):gsub("І", "і"):gsub("Ґ", "ґ"))
+end
+
+-- sort keys in alphabet's order, capital and small letters alike: by bytes "Є", "І", "Ї" come before "А", "Ґ" after "я"
+local uk_letter_keys = {}
+do
+    local rank = 0
+    for letter in ("АаБбВвГгҐґДдЕеЄєЖжЗзИиІіЇїЙйКкЛлМмНнОоПпРрСсТтУуФфХхЦцЧчШшЩщЬьЮюЯя"):gmatch("[\192-\255][\128-\191]*") do
+        rank = rank + 1
+        uk_letter_keys[letter] = string_char(128 + math_ceil(rank / 2))
+    end
+end
+
+utils.uk_sort_key = function (text)
+    return (text:gsub("[\192-\255][\128-\191]*", uk_letter_keys))
 end
 
 utils.esc = function (x) -- https://stackoverflow.com/questions/9790688/escaping-strings-for-gsub

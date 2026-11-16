@@ -141,7 +141,7 @@ tooltip_core.is_original_shown = function ()
     return is_down and is_down() or false
 end
 
-local function is_line_replaced(tooltip, font_string)
+tooltip_core.is_line_replaced = function (tooltip, font_string)
     local texts = tooltip.classicua.lines[font_string]
     if not texts then
         return false
@@ -163,7 +163,7 @@ end
 tooltip_core.replace_line = function (tooltip, font_string, text_uk)
     local text_en = font_string and font_string:GetText()
     -- a translation with a value left unfilled ("{1}": none in the game's line) leaves the game's line as it is
-    if not text_uk or text_uk:find("{%d+}") or not text_en or text_en == text_uk or is_line_replaced(tooltip, font_string) then
+    if not text_uk or text_uk:find("{%d+}") or not text_en or text_en == text_uk or tooltip_core.is_line_replaced(tooltip, font_string) then
         return false
     end
 
@@ -291,7 +291,7 @@ tooltip_core.replace_string_lines = function (tooltip, first_line, last_line, tr
         for _, side in ipairs(line_sides) do
             local font_string = _G[name .. side .. i]
             local text = font_string and font_string:GetText()
-            if text and text ~= "" and not is_line_replaced(tooltip, font_string) then
+            if text and text ~= "" and not tooltip_core.is_line_replaced(tooltip, font_string) then
                 is_replaced = tooltip_core.replace_line(tooltip, font_string, translate(text)) or is_replaced
             end
         end
