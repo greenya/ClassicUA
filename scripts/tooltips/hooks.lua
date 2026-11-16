@@ -627,6 +627,7 @@ local function tooltip_cleared(self)
     self.classicua.is_adding = nil
     self.classicua.style_kind = nil
     self.classicua.first_added_line = nil
+    self.classicua.quest_id = nil
     wipe(self.classicua.lines)
 end
 
@@ -776,10 +777,22 @@ local function hook_world_tooltips()
     end
 end
 
--- classic clients: a line the interface's Lua has just added to a place tooltip (WoW: Forever's go by replace_added_line()).
+-- classic clients: tooltip built by the interface's Lua, with no item, spell or unit in it, and not world's
+local function is_lua_built_tooltip(tooltip)
+    if tooltip_core.style_kinds[tooltip.classicua.entry_type] or tooltip == GameTooltip and tooltip:GetOwner() == UIParent then
+        return false
+    end
+    return not (tooltip:GetItem() or tooltip:GetSpell() or tooltip:GetUnit())
+end
+
+-- classic clients: a line the interface's Lua has just added to a place or quest tooltip (WoW: Forever's go by replace_added_line()).
 -- SetText() lays the tooltip out by itself, with no Show() after it, so a line set that way is laid out anew.
 local function replace_interface_line(tooltip, side, text, is_set_text)
-    if type(text) ~= "string" or text == "" or not tooltip_world.is_place_tooltip(tooltip) then
+    if type(text) ~= "string" or text == "" then
+        return
+    end
+    local is_place = tooltip_world.is_place_tooltip(tooltip)
+    if not is_place and not is_lua_built_tooltip(tooltip) then
         return
     end
     local index = tooltip:NumLines()
@@ -788,8 +801,14 @@ local function replace_interface_line(tooltip, side, text, is_set_text)
         return
     end
 
+    local text_uk
+    if is_place then
+        text_uk = tooltip_world.translate_place_line(tooltip, index, text)
+    elseif side == "TextLeft" then
+        text_uk = tooltip_world.translate_quest_line(tooltip, index, text)
+    end
     local width = is_set_text and tooltip_core.get_lines_width(tooltip)
-    local is_replaced = tooltip_core.replace_line(tooltip, font_string, tooltip_world.translate_place_line(tooltip, index, text))
+    local is_replaced = tooltip_core.replace_line(tooltip, font_string, text_uk)
     if is_replaced and is_set_text and tooltip:IsShown() then
         tooltip_core.lay_out(tooltip, width)
     end
