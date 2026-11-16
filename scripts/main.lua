@@ -5,6 +5,7 @@ local chats         = addon_table.use("chats") ---@class chats_class
 local dev_log       = addon_table.use("dev_log") ---@class dev_log_class
 local entries       = addon_table.use("entries") ---@class entries_class
 local fonts         = addon_table.use("fonts") ---@class fonts_class
+local frame_gossip  = addon_table.use("frame_gossip") ---@class frame_gossip_class
 local frame_hooks   = addon_table.use("frame_hooks") ---@class frame_hooks_class
 local options       = addon_table.use("options") ---@class options_class
 local options_ext_ui = addon_table.use("options_ext_ui") ---@class options_ext_ui_class
@@ -230,12 +231,12 @@ event_frame:SetScript("OnEvent", function (self, event, ...)
         on_item_text_ready()
 
     elseif event == "GOSSIP_SHOW" then
-        frame_hooks.update_gossip_npc_name()
+        frame_gossip.update_gossip_npc_name()
 
     elseif event == "QUEST_LOG_UPDATE" then
         -- gossip window redraws itself on this event if it has active quests, putting original npc name back into header
         if GossipFrame:IsShown() and GossipFrame.hasActiveQuests then
-            frame_hooks.update_gossip_npc_name()
+            frame_gossip.update_gossip_npc_name()
         end
     end
 end)
