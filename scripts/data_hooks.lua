@@ -24,21 +24,6 @@ data_hooks.original = {
     GetGreetingText                 = _G.GetGreetingText,
     GetAvailableTitle               = _G.GetAvailableTitle,
     GetActiveTitle                  = _G.GetActiveTitle,
-    -- gossips
-    C_GossipInfo_GetPoiInfo         = _G.C_GossipInfo.GetPoiInfo,
-    -- zones
-    C_Map_GetMapInfo                = _G.C_Map.GetMapInfo,
-    C_Map_GetMapChildrenInfo        = _G.C_Map.GetMapChildrenInfo,
-    C_Map_GetAreaInfo               = _G.C_Map.GetAreaInfo,
-    C_Map_GetMapInfoAtPosition      = _G.C_Map.GetMapInfoAtPosition,
-    C_PvP_GetZonePVPInfo            = _G.C_PvP.GetZonePVPInfo,
-    GetInstanceInfo                 = _G.GetInstanceInfo,
-    GetZoneText                     = _G.GetZoneText,
-    GetRealZoneText                 = _G.GetRealZoneText,
-    GetSubZoneText                  = _G.GetSubZoneText,
-    GetAreaText                     = _G.GetAreaText,
-    GetMinimapZoneText              = _G.GetMinimapZoneText,
-    TaxiNodeName                    = _G.TaxiNodeName,
 }
 
 local translations_cache = {}
@@ -266,134 +251,24 @@ local function prepare_data_hooks_for_quest_greetings()
     end
 end
 
-local function prepare_data_hooks_for_gossip()
-    _G.C_GossipInfo.GetPoiInfo = function (...)
-        local info = data_hooks.original.C_GossipInfo_GetPoiInfo(...)
-        if info and info.name and options.can_translate("translate_gossip") then
-            info.name = entries.get_glossary_text(info.name, info.name)
-        end
-        return info
-    end
-end
-
--- wrapper, that handles zone translations, so dev mode keeps recording missing zones with disabled translation
-local function translate_zone_text(text)
+-- zone name in shown language; dev mode logs missing names even with translation off,
+-- but not with is_unlogged: a map marker's name (town, gossip point), another addon's text
+data_hooks.translate_zone_text = function (text, is_unlogged)
     if not options.can_lookup("translate_zone") then
         return text
     end
 
-    local text_uk = entries.get_glossary_text(text, text, "zone")
+    local text_uk = entries.get_glossary_text(text, text, not is_unlogged and "zone" or nil)
     return options.can_translate("translate_zone") and text_uk or text
 end
 
-data_hooks.translate_zone_text = translate_zone_text
-
-local function prepare_data_hooks_for_zones()
-    _G.C_Map.GetMapInfo = function (...)
-        local info = data_hooks.original.C_Map_GetMapInfo(...)
-        if info and info.name then
-            info.name = translate_zone_text(info.name)
-        end
-        return info
-    end
-
-    _G.C_Map.GetMapChildrenInfo = function (...)
-        local infos = data_hooks.original.C_Map_GetMapChildrenInfo(...)
-        if infos then
-            for _, info in ipairs(infos) do
-                if info and info.name then
-                    info.name = translate_zone_text(info.name)
-                end
-            end
-        end
-        return infos
-    end
-
-    _G.C_Map.GetAreaInfo = function (...)
-        local info = data_hooks.original.C_Map_GetAreaInfo(...)
-        if type(info) == "string" then
-            info = translate_zone_text(info)
-        end
-        return info
-    end
-
-    _G.C_Map.GetMapInfoAtPosition = function (...)
-        local info = data_hooks.original.C_Map_GetMapInfoAtPosition(...)
-        if info and info.name then
-            info.name = translate_zone_text(info.name)
-        end
-        return info
-    end
-
-    _G.C_PvP.GetZonePVPInfo = function (...)
-        local info = { data_hooks.original.C_PvP_GetZonePVPInfo(...) }
-        if info and info[3] then
-            info[3] = translate_zone_text(info[3])
-        end
-        return unpack(info)
-    end
-
-    _G.GetInstanceInfo = function (...)
-        local info = { data_hooks.original.GetInstanceInfo(...) }
-        if info and info[1] then
-            info[1] = translate_zone_text(info[1])
-        end
-        return unpack(info)
-    end
-
-    _G.GetZoneText = function (...)
-        local text = data_hooks.original.GetZoneText(...)
-        if type(text) == "string" then
-            text = translate_zone_text(text)
-        end
-        return text
-    end
-
-    _G.GetRealZoneText = function (...)
-        local text = data_hooks.original.GetRealZoneText(...)
-        if type(text) == "string" then
-            text = translate_zone_text(text)
-        end
-        return text
-    end
-
-    _G.GetSubZoneText = function (...)
-        local text = data_hooks.original.GetSubZoneText(...)
-        if type(text) == "string" then
-            text = translate_zone_text(text)
-        end
-        return text
-    end
-
-    _G.GetAreaText = function (...)
-        local text = data_hooks.original.GetAreaText(...)
-        if type(text) == "string" then
-            text = translate_zone_text(text)
-        end
-        return text
-    end
-
-    _G.GetMinimapZoneText = function (...)
-        local text = data_hooks.original.GetMinimapZoneText(...)
-        if type(text) == "string" then
-            text = translate_zone_text(text)
-        end
-        return text
-    end
-
-    _G.TaxiNodeName = function (...)
-        local name = data_hooks.original.TaxiNodeName(...)
-        if type(name) == "string" and options.can_lookup("translate_zone") then
-            local name_uk = entries.translate_taxi_node_name(name)
-            if options.can_translate("translate_zone") then
-                name = name_uk
-            end
-        end
-        return name
-    end
-
-    -- force minimap update, otherwise it will show original zone name until player changes zone
-    Minimap_Update()
+-- classic clients: territory line, built of translated FACTION_CONTROLLED_TERRITORY, gets its faction translated too:
+-- "(Контроль території: Horde)" -> "(Контроль території: Орда)"; nil for other texts
+data_hooks.translate_territory_text = function (text)
+    local head, tail = FACTION_CONTROLLED_TERRITORY:match("^(.-)%%s(.*)$")
+    local faction = head and text:match("^" .. utils.esc(head) .. "(.+)" .. utils.esc(tail) .. "$")
+    local faction_uk = faction and options.can_translate("translate_zone") and entries.get_faction_text(faction)
+    return faction_uk and head .. faction_uk .. tail
 end
 
 data_hooks.prepare = function ()
@@ -405,6 +280,4 @@ data_hooks.prepare = function ()
 
     prepare_data_hooks_for_quests()
     prepare_data_hooks_for_quest_greetings()
-    prepare_data_hooks_for_gossip()
-    prepare_data_hooks_for_zones()
 end

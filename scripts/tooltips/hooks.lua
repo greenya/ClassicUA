@@ -173,7 +173,8 @@ local function replace_added_line(tooltip, side, text)
         return
     end
     local talent = not claim.plan and tooltip_core.is_replacement_style("spell") and options.can_translate("translate_spell") and get_talent_owner(tooltip)
-    if not (claim.plan or talent) then
+    local is_place = not (claim.plan or talent) and tooltip_world.is_place_tooltip(tooltip)
+    if not (claim.plan or talent or is_place) then
         return
     end
     -- a data line our pre-call left to the game (add_planned_line): the plan already tried it, and gave its text if it had one
@@ -201,6 +202,8 @@ local function replace_added_line(tooltip, side, text)
         local spell_id = talent.definitionInfo and talent.definitionInfo.spellID
         local entry = spell_id and entries.get_entry("spell", spell_id)
         text_uk = entry and entry[1] and utils.cap(entries.make_entry_text(entry[1], { text }))
+    elseif is_place then
+        text_uk = tooltip_world.translate_place_line(tooltip, index, text)
     elseif not text_uk then
         text_uk = tooltip_core.translate_line(text)
     end
@@ -209,7 +212,10 @@ local function replace_added_line(tooltip, side, text)
         -- forever's GetText() has no color codes: the line's color goes inline, so either text keeps it on Alt
         local code = color_code(font_string:GetTextColor())
         claim.lines[font_string] = { code .. text .. "|r", code .. text_uk .. "|r" }
-        font_string:SetText(code .. text_uk .. "|r")
+        -- a place's tooltip keeps the game's text while the modifier key is held, as it gets no Show() to switch it
+        if not (is_place and tooltip_core.is_original_shown()) then
+            font_string:SetText(code .. text_uk .. "|r")
+        end
     end
 end
 
@@ -590,8 +596,10 @@ local function tooltip_updated(self)
         return
     end
 
-    local text = _G[self:GetName() .. "TextLeft1"]:GetText()
-    if text == self.classicua.entry_id then
+    -- a name looked up already, or a line 1 translated as the interface added it (replace_interface_line, replace_added_line)
+    local first_line = _G[self:GetName() .. "TextLeft1"]
+    local text = first_line:GetText()
+    if text == self.classicua.entry_id or tooltip_core.is_line_replaced(self, first_line) then
         return
     end
 
@@ -768,6 +776,44 @@ local function hook_world_tooltips()
     end
 end
 
+-- classic clients: a line the interface's Lua has just added to a place tooltip (WoW: Forever's go by replace_added_line()).
+-- SetText() lays the tooltip out by itself, with no Show() after it, so a line set that way is laid out anew.
+local function replace_interface_line(tooltip, side, text, is_set_text)
+    if type(text) ~= "string" or text == "" or not tooltip_world.is_place_tooltip(tooltip) then
+        return
+    end
+    local index = tooltip:NumLines()
+    local font_string = _G[tooltip:GetName() .. side .. index]
+    if not font_string or font_string:GetText() ~= text then
+        return
+    end
+
+    local width = is_set_text and tooltip_core.get_lines_width(tooltip)
+    local is_replaced = tooltip_core.replace_line(tooltip, font_string, tooltip_world.translate_place_line(tooltip, index, text))
+    if is_replaced and is_set_text and tooltip:IsShown() then
+        tooltip_core.lay_out(tooltip, width)
+    end
+end
+
+local function hook_interface_tooltips()
+    if utils.is_forever then
+        return
+    end
+
+    for _, tt in ipairs(tooltip_core.known_tooltips) do
+        hooksecurefunc(tt, "SetText", function (self, text)
+            replace_interface_line(self, "TextLeft", text, true)
+        end)
+        hooksecurefunc(tt, "AddLine", function (self, text)
+            replace_interface_line(self, "TextLeft", text)
+        end)
+        hooksecurefunc(tt, "AddDoubleLine", function (self, text_left, text_right)
+            replace_interface_line(self, "TextLeft", text_left)
+            replace_interface_line(self, "TextRight", text_right)
+        end)
+    end
+end
+
 local function hook_other_tooltips()
     for _, tt in ipairs(tooltip_core.known_tooltips) do
         -- the classic clients' ItemRefTooltip (a link clicked in chat) resets its OnUpdate script on enter, leave and hide (ItemRef.xml), dropping our hook.
@@ -849,6 +895,7 @@ tooltips.prepare = function ()
     hook_engraving_tooltips()
     hook_unit_tooltips()
     hook_world_tooltips()
+    hook_interface_tooltips()
     hook_other_tooltips()
     hook_replace_style()
 end

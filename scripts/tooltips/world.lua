@@ -1,14 +1,19 @@
 local _, addon_table = ...
 
+local data_hooks    = addon_table.use("data_hooks") ---@class data_hooks_class
 local entries       = addon_table.use("entries") ---@class entries_class
 local options       = addon_table.use("options") ---@class options_class
 local tooltip_core  = addon_table.use("tooltip_core") ---@class tooltip_core_class
 local tooltip_world = addon_table.use("tooltip_world") ---@class tooltip_world_class
 local utils         = addon_table.use("utils") ---@class utils_class
 
-local C_QuestLog   = _G.C_QuestLog
-local QUEST_DASH   = _G.QUEST_DASH
-local table_concat = _G.table.concat
+local C_QuestLog            = _G.C_QuestLog
+local GetSubZoneText        = _G.GetSubZoneText
+local MinimapCluster        = _G.MinimapCluster
+local MinimapZoneTextButton = _G.MinimapZoneTextButton
+local QUEST_DASH            = _G.QUEST_DASH
+local string_find           = _G.string.find
+local table_concat          = _G.table.concat
 
 -- -------------------------------------------------
 -- [ the replace style: the world under the cursor ]
@@ -98,4 +103,46 @@ tooltip_world.plan_world_lines = function (plan, lines, lines_en)
         tooltip_core.plan_line(plan, lines[i], translate_world_line(lines_en[i]))
     end
     tooltip_core.plan_quest_lines(plan, lines, lines_en)
+end
+
+-- ---------------------------------------------------------
+-- [ the replace style: places in the interface's tooltips ]
+-- ---------------------------------------------------------
+
+-- The tooltips that name places: the minimap's zone button, a flight point on the flight master's map.
+-- Their lines are translated as the zone texts are (the zones' option).
+
+-- flight point's button, named "TaxiButton<n>" on every client
+local function is_taxi_node(owner)
+    return not owner:IsForbidden() and string_find(owner:GetName() or "", "^TaxiButton%d+$") ~= nil
+end
+
+tooltip_world.is_place_tooltip = function (tooltip)
+    local owner = tooltip:GetOwner()
+    if utils.is_secret(owner) or type(owner) ~= "table" then
+        return false
+    end
+    local zone_button = utils.is_forever and MinimapCluster.ZoneTextButton or MinimapZoneTextButton
+    return owner == zone_button or is_taxi_node(owner)
+end
+
+-- translation of such tooltip's line, or nil.
+-- A flight point: its name in line 1, "Crossroads, The Barrens" -> "Перехрестя, Степи".
+-- The minimap's zone button: the zone in line 1; line 2 is the subzone on WoW: Forever (empty in the zone itself),
+-- and on classic clients line 2 is the territory type: "Horde Territory", "Contested Territory", "Sanctuary".
+tooltip_world.translate_place_line = function (tooltip, index, text)
+    if is_taxi_node(tooltip:GetOwner()) then
+        if index ~= 1 or not options.can_lookup("translate_zone") then
+            return nil
+        end
+        local text_uk = entries.translate_taxi_node_name(text)
+        return options.can_translate("translate_zone") and text_uk ~= text and text_uk or nil
+    end
+    if index == 2 and not utils.is_forever then
+        return data_hooks.translate_territory_text(text)
+    end
+
+    local is_zone = index == 1 or index == 2 and text == GetSubZoneText()
+    local text_uk = is_zone and data_hooks.translate_zone_text(text)
+    return text_uk ~= text and text_uk or nil
 end

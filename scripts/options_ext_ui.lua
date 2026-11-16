@@ -120,9 +120,8 @@ local option_rows = {
         option_key  = "translate_zone",
         name        = "Назви локацій",
         -- the minimap keeps the old name until the player changes zone, so nudge it
-        on_changed  = function () Minimap_Update() end,
+        on_changed  = function () MinimapZoneText:SetText(GetMinimapZoneText()) end,
         tooltip     = "Назви локацій на мапі, мінімапі, підказках, точках польоту."
-            .. "\n\nПереклад може підхоплюватись іншими аддонами."
     },
 
     { group = "Сюжетні тексти" },
