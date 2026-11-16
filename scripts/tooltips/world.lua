@@ -1,6 +1,5 @@
 local _, addon_table = ...
 
-local data_hooks    = addon_table.use("data_hooks") ---@class data_hooks_class
 local entries       = addon_table.use("entries") ---@class entries_class
 local options       = addon_table.use("options") ---@class options_class
 local tooltip_core  = addon_table.use("tooltip_core") ---@class tooltip_core_class
@@ -149,11 +148,11 @@ tooltip_world.translate_place_line = function (tooltip, index, text)
         return options.can_translate("translate_zone") and text_uk ~= text and text_uk or nil
     end
     if index == 2 and not utils.is_forever then
-        return data_hooks.translate_territory_text(text)
+        return entries.translate_territory_text(text)
     end
 
     local is_zone = index == 1 or index == 2 and text == GetSubZoneText()
-    local text_uk = is_zone and data_hooks.translate_zone_text(text)
+    local text_uk = is_zone and entries.translate_zone_text(text)
     return text_uk ~= text and text_uk or nil
 end
 

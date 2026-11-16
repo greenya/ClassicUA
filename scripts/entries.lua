@@ -893,6 +893,26 @@ entries.translate_quest_objective = function (text, quest_id, is_count_first)
     return translate_objective_line(text, quest_id, is_count_first)
 end
 
+-- zone name in shown language
+-- with is_unlogged we skip logging for map markers (town, gossip point) and another addon texts
+entries.translate_zone_text = function (text, is_unlogged)
+    if not options.can_lookup("translate_zone") then
+        return text
+    end
+
+    local text_uk = entries.get_glossary_text(text, text, not is_unlogged and "zone" or nil)
+    return options.can_translate("translate_zone") and text_uk or text
+end
+
+-- classic clients: territory line, built of translated FACTION_CONTROLLED_TERRITORY, gets its faction translated too:
+-- "(Контроль території: Horde)" -> "(Контроль території: Орда)"; nil for other texts
+entries.translate_territory_text = function (text)
+    local head, tail = FACTION_CONTROLLED_TERRITORY:match("^(.-)%%s(.*)$")
+    local faction = head and text:match("^" .. utils.esc(head) .. "(.+)" .. utils.esc(tail) .. "$")
+    local faction_uk = faction and options.can_translate("translate_zone") and entries.get_faction_text(faction)
+    return faction_uk and head .. faction_uk .. tail
+end
+
 entries.translate_taxi_node_name = function (text)
     -- try parse: "NAME1, NAME2"
     local key1, key2 = string_gmatch(text, "(.*), (.*)")()

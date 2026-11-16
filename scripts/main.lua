@@ -2,7 +2,6 @@ local addon_name, addon_table = ...
 
 local assets        = addon_table.use("assets") ---@class assets_class
 local chats         = addon_table.use("chats") ---@class chats_class
-local data_hooks    = addon_table.use("data_hooks") ---@class data_hooks_class
 local dev_log       = addon_table.use("dev_log") ---@class dev_log_class
 local entries       = addon_table.use("entries") ---@class entries_class
 local fonts         = addon_table.use("fonts") ---@class fonts_class
@@ -12,6 +11,7 @@ local options_ext_ui = addon_table.use("options_ext_ui") ---@class options_ext_u
 local options_ui    = addon_table.use("options_ui") ---@class options_ui_class
 local strings       = addon_table.use("strings") ---@class strings_class
 local subtitles     = addon_table.use("subtitles") ---@class subtitles_class
+local switcher      = addon_table.use("switcher") ---@class switcher_class
 local tooltips      = addon_table.use("tooltips") ---@class tooltips_class
 local utils         = addon_table.use("utils") ---@class utils_class
 
@@ -80,7 +80,7 @@ local function on_item_text_ready()
         if item_entry then
             local en = ItemTextGetItem()
             local uk = utils.cap(item_entry[1])
-            set_item_text_title(data_hooks.set_translation("item_text", item_id, en, uk))
+            set_item_text_title(switcher.set_translation("item_text", item_id, en, uk))
         end
 
         local item_text_entry = entries.get_entry("item_text", item_id)
@@ -89,7 +89,7 @@ local function on_item_text_ready()
             if item_text_entry[page_num] then
                 local en = ItemTextGetText()
                 local uk = item_text_entry[page_num]
-                set_item_text_page(data_hooks.set_translation("item_text", item_id, en, uk))
+                set_item_text_page(switcher.set_translation("item_text", item_id, en, uk))
             end
         end
 
@@ -100,7 +100,7 @@ local function on_item_text_ready()
 
             local name_uk = entries.get_object_text(name_en) or entries.get_glossary_text(name_en, nil, "object")
             if name_uk then
-                set_item_text_title(data_hooks.set_translation("item_text", name_en, name_en, utils.cap(name_uk)))
+                set_item_text_title(switcher.set_translation("item_text", name_en, name_en, utils.cap(name_uk)))
             end
 
             -- the pages are found once per reading: namesakes are told apart by the first page
@@ -111,7 +111,7 @@ local function on_item_text_ready()
             end
 
             if meta.pages and meta.pages[page_num] then
-                set_item_text_page(data_hooks.set_translation("item_text", name_en, en, meta.pages[page_num]))
+                set_item_text_page(switcher.set_translation("item_text", name_en, en, meta.pages[page_num]))
             elseif not meta.pages and options.account.dev_mode then
                 dev_log.missing_object_text(name_en, page_num, en)
             end

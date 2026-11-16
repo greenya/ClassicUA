@@ -5,7 +5,6 @@
     <!-- these scripts can go in any order and alphabetical order is cute -->
     <Script file="assets.lua"/>
     <Script file="chats.lua"/>
-    <Script file="data_hooks.lua"/>
     <Script file="dev_log.lua"/>
     <Script file="entries.lua"/>
     <Script file="fonts.lua"/>
@@ -15,6 +14,7 @@
     <Script file="options.lua"/>
     <Script file="strings.lua"/>
     <Script file="subtitles.lua"/>
+    <Script file="switcher.lua"/>
     <Include file="tooltips\index.xml"/>
     <Script file="utils.lua"/>
 

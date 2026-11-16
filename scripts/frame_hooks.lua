@@ -1,12 +1,12 @@
 local _, addon_table = ...
 
 local assets        = addon_table.use("assets") ---@class assets_class
-local data_hooks    = addon_table.use("data_hooks") ---@class data_hooks_class
 local dev_log       = addon_table.use("dev_log") ---@class dev_log_class
 local entries       = addon_table.use("entries") ---@class entries_class
 local frame_hooks   = addon_table.use("frame_hooks") ---@class frame_hooks_class
 local frames        = addon_table.use("frames") ---@class frames_class
 local options       = addon_table.use("options") ---@class options_class
+local switcher      = addon_table.use("switcher") ---@class switcher_class
 local tooltip_core  = addon_table.use("tooltip_core") ---@class tooltip_core_class
 local utils         = addon_table.use("utils") ---@class utils_class
 
@@ -54,7 +54,7 @@ local function npc_name_in_preferred_lang(unit_id)
     end
 
     local name = entries.get_npc_name_and_tag(entry, unit_id)
-    return data_hooks.preferred_lang == "uk" and utils.cap(name) or UnitName(unit_id)
+    return switcher.preferred_lang == "uk" and utils.cap(name) or UnitName(unit_id)
 end
 
 local function update_gossip_npc_name()  -- todo: move from frame_hooks?
@@ -84,7 +84,7 @@ local function set_quest_item_name(font_string, item_link)
         return
     end
 
-    local name = data_hooks.preferred_lang == "uk"
+    local name = switcher.preferred_lang == "uk"
         and utils.cap(item_entry[1])
         or item_link:match("%[(.-)%]") -- the link carries the original name
 
@@ -164,7 +164,7 @@ local function get_gossip_quest_title(_, info)
 end
 
 local function set_gossip_row_text(row, text_en, text_uk)
-    row:SetText(data_hooks.preferred_lang == "uk" and text_uk or text_en)
+    row:SetText(switcher.preferred_lang == "uk" and text_uk or text_en)
     row:Resize()
 end
 
@@ -205,7 +205,7 @@ end
 local function on_gossip_npc_talk_setup(row, text)
     local text_uk = gossip_translation(entries.get_gossip_text_for_npc_talk, text)
     if text_uk then
-        row.GreetingText:SetText(data_hooks.preferred_lang == "uk" and text_uk or text)
+        row.GreetingText:SetText(switcher.preferred_lang == "uk" and text_uk or text)
         row:SetHeight(row.GreetingText:GetHeight())
     end
 end
@@ -216,7 +216,7 @@ local function on_gossip_get_text()
         local font_string = child.GreetingText
         if font_string then
             font_string:SetHeight(0) -- back to fitting its text
-            local text_uk = data_hooks.preferred_lang == "uk"
+            local text_uk = switcher.preferred_lang == "uk"
                 and gossip_translation(entries.get_gossip_text_for_npc_talk, C_GossipInfo_GetText())
             if text_uk then
                 font_string:SetText(text_uk)
@@ -282,7 +282,7 @@ local function update_quest_greeting_titles()
     end
 
     for button in quest_greeting_title_buttons() do
-        local found = data_hooks.get_translation("gossip", npc_id, button:GetText())
+        local found = switcher.get_translation("gossip", npc_id, button:GetText())
         if found then
             set_quest_greeting_title(button, found)
         end
@@ -351,7 +351,7 @@ local function on_hooked_label_set_text(self, text)
     self.classicua.en = at.string_back[text] or text
     self.classicua.uk = entries.get_glossary_text(text, text)
 
-    local new_text = data_hooks.preferred_lang == "uk" and self.classicua.uk or self.classicua.en
+    local new_text = switcher.preferred_lang == "uk" and self.classicua.uk or self.classicua.en
     if new_text then
         is_set_text_hook_allowed = false
         self:SetText(new_text)
@@ -399,7 +399,7 @@ local function translate_hooked_data_text(data_type, data_key, text)
     end
 
     for _, t in ipairs(lookup_texts) do
-        local found = data_hooks.get_translation(data_type, data_key, t)
+        local found = switcher.get_translation(data_type, data_key, t)
         if found then
             if post_formatting[t] then
                 found = string_format(post_formatting[t], found)
@@ -419,7 +419,7 @@ local function update_lang_switcher_translation_for_frame(self, hd_type, hd_key,
         return
     end
 
-    local is_lang_uk = data_hooks.preferred_lang == "uk"
+    local is_lang_uk = switcher.preferred_lang == "uk"
 
     for _, region in ipairs({ self:GetRegions() }) do
         if region.GetText and region.SetText then
@@ -445,7 +445,7 @@ local function update_lang_switcher_translation_for_frame(self, hd_type, hd_key,
 end
 
 local function update_lang_switcher_tooltip(frame)
-    frame.tooltip_text = data_hooks.preferred_lang == "uk" and "Показати оригінал" or "Показати переклад"
+    frame.tooltip_text = switcher.preferred_lang == "uk" and "Показати оригінал" or "Показати переклад"
 
     if GameTooltip:IsShown() and GameTooltip:GetOwner() == frame then
         GameTooltip:SetText(frame.tooltip_text, nil, nil, nil, nil, true)
@@ -457,7 +457,7 @@ local function update_lang_switchers()
 
     for _, s in ipairs(lang_switchers) do
         if s.frame then
-            s.frame:SetChecked(data_hooks.preferred_lang == "en")
+            s.frame:SetChecked(switcher.preferred_lang == "en")
             update_lang_switcher_tooltip(s.frame)
 
             local hd_key
@@ -518,7 +518,7 @@ local function switch_forever_quest_tracker_text(font_string)
     local height = font_string:GetHeight()
     -- like the game, the height is cleared before the text, or GetHeight() may report the previous one
     font_string:SetHeight(0)
-    font_string:SetText(data_hooks.preferred_lang == "uk" and texts.uk or texts.en)
+    font_string:SetText(switcher.preferred_lang == "uk" and texts.uk or texts.en)
     texts.shown = font_string:GetText()
 
     return font_string:GetHeight() - height
@@ -625,7 +625,7 @@ local function create_lang_switcher_frame(parent, relative_to, point, x, y)
     update_lang_switcher_tooltip(root)
 
     root:SetScript("OnClick", function (self)
-        data_hooks.preferred_lang = self:GetChecked() and "en" or "uk"
+        switcher.preferred_lang = self:GetChecked() and "en" or "uk"
         update_lang_switchers()
         update_hooked_labels()
         update_known_game_ui_places()
@@ -706,7 +706,7 @@ local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
                     text_uk = "|H" .. QUEST_AI_LINK .. "|h" .. assets.icon_ai_inline .. "|h " .. text_uk
                 end
             end
-            local text_new = data_hooks.set_translation("quest", quest_id, text, text_uk)
+            local text_new = switcher.set_translation("quest", quest_id, text, text_uk)
 
             is_set_text_hook_allowed = false
             self:SetText(text_new)
@@ -748,7 +748,7 @@ local function hook_quest_log_row(button)
         local text_uk = translate_quest_log_row(text, numbered_row_quest_index(self))
         last_quest_log_row_en, last_quest_log_row_uk = text, text_uk
         self.classicua = text_uk and { en = text, uk = text_uk } or nil
-        if text_uk and options.can_translate("translate_quest") and data_hooks.preferred_lang == "uk" then
+        if text_uk and options.can_translate("translate_quest") and switcher.preferred_lang == "uk" then
             is_set_text_hook_allowed = false
             self:SetText(text_uk)
             is_set_text_hook_allowed = true
@@ -758,7 +758,7 @@ end
 
 local function on_quest_log_dummy_text(self, text)
     if is_set_text_hook_allowed and last_quest_log_row_uk and text == last_quest_log_row_en
-            and options.can_translate("translate_quest") and data_hooks.preferred_lang == "uk" then
+            and options.can_translate("translate_quest") and switcher.preferred_lang == "uk" then
         is_set_text_hook_allowed = false
         self:SetText(last_quest_log_row_uk)
         is_set_text_hook_allowed = true
@@ -820,7 +820,7 @@ local function on_quest_watch_line_text(line, text)
     is_set_text_hook_allowed = false
     line:SetText(text_uk)
     local width_uk = line:GetWidth()
-    if data_hooks.preferred_lang ~= "uk" then
+    if switcher.preferred_lang ~= "uk" then
         line:SetText(text)
     end
     is_set_text_hook_allowed = true
@@ -858,7 +858,7 @@ local function on_watch_frame_set_line(line, _, _, is_header, text, _, _, full_h
     end
 
     watch_frame_lines[line] = true
-    if data_hooks.preferred_lang == "uk" then
+    if switcher.preferred_lang == "uk" then
         line.text:SetHeight(0)
         line.text:SetText(text_uk)
         size_watch_frame_line(line, full_height)
@@ -879,7 +879,7 @@ local function switch_quest_text(widget, texts)
     end
 
     is_set_text_hook_allowed = false
-    widget:SetText(data_hooks.preferred_lang == "uk" and texts.uk or texts.en)
+    widget:SetText(switcher.preferred_lang == "uk" and texts.uk or texts.en)
     is_set_text_hook_allowed = true
     return true
 end
@@ -936,7 +936,7 @@ local function update_quest_log_row(button)
     local text_uk = text and options.can_lookup("translate_quest") and translate_quest_log_row(text, button:GetID())
     normal_text.classicua = text_uk and { en = text, uk = text_uk } or nil
 
-    if text_uk and options.can_translate("translate_quest") and data_hooks.preferred_lang == "uk" then
+    if text_uk and options.can_translate("translate_quest") and switcher.preferred_lang == "uk" then
         normal_text:SetWidth(0) -- text measures itself
         normal_text:SetText(text_uk)
         fit_quest_log_row(button)
@@ -1010,7 +1010,7 @@ end
 
 -- Wrath+: quest names in popups above the tracker (quests to accept or complete)
 local function update_auto_quest_popups()
-    if not options.can_translate("translate_quest") or data_hooks.preferred_lang ~= "uk" then
+    if not options.can_translate("translate_quest") or switcher.preferred_lang ~= "uk" then
         return
     end
 
@@ -1036,7 +1036,7 @@ end
 -- quest list on the map (Forever and Wrath+): the game sizes every quest button by its title right after setting it,
 -- so each title is swapped and its button resized before the game lays the list out
 local function update_quest_log_list()
-    if data_hooks.preferred_lang ~= "uk" or not options.can_translate("translate_quest") then
+    if switcher.preferred_lang ~= "uk" or not options.can_translate("translate_quest") then
         return
     end
 
@@ -1091,7 +1091,7 @@ local function update_quest_info_objectives()
         local text = objective:GetText()
         local text_uk = objective:IsShown() and text and entries.translate_quest_objective(text, quest_id)
         if text_uk then
-            objective:SetText(data_hooks.set_translation("quest", quest_id, text, text_uk))
+            objective:SetText(switcher.set_translation("quest", quest_id, text, text_uk))
         end
     end
 end
@@ -1110,7 +1110,7 @@ local function update_quest_greeting()
         local text = GreetingText:GetText()
         local text_uk = entries.get_gossip_text_for_npc_talk(npc_id, text)
         if text_uk then
-            GreetingText:SetText(data_hooks.set_translation("gossip", npc_id, text, text_uk))
+            GreetingText:SetText(switcher.set_translation("gossip", npc_id, text, text_uk))
         end
     end
 
@@ -1132,7 +1132,7 @@ local function update_quest_greeting()
         end
 
         if title_uk then
-            set_quest_greeting_title(button, data_hooks.set_translation("gossip", npc_id or 0, text, title_uk))
+            set_quest_greeting_title(button, switcher.set_translation("gossip", npc_id or 0, text, title_uk))
         end
     end
 end
@@ -1156,7 +1156,7 @@ local function hook_zone_text(font_string, kind)
         local zone = kind == "label" and self:GetParent().labelInfoByType[MAP_AREA_LABEL_TYPE.AREA_NAME]
         local is_unlogged = kind == "label" and not (zone and zone.name == text) or kind == "title"
             or kind == "minimap" and text ~= GetMinimapZoneText()
-        local name_uk = data_hooks.translate_zone_text(name, is_unlogged)
+        local name_uk = entries.translate_zone_text(name, is_unlogged)
         if name_uk ~= name then
             is_set_text_hook_allowed = false
             self:SetText(name_uk .. (levels or ""))
@@ -1171,7 +1171,7 @@ local function update_forever_world_map_nav_bar(nav_bar)
     for i = 2, #nav_bar.navList do
         local button = nav_bar.navList[i]
         local text = button:GetText()
-        local text_uk = data_hooks.translate_zone_text(text)
+        local text_uk = entries.translate_zone_text(text)
         if text_uk ~= text then
             local width = button.text:GetStringWidth()
             button:SetText(text_uk)
@@ -1182,7 +1182,7 @@ end
 
 -- classic clients: zone faction, under its name on entering it
 local function update_zone_territory_text(font_string)
-    local text_uk = data_hooks.translate_territory_text(font_string:GetText() or "")
+    local text_uk = entries.translate_territory_text(font_string:GetText() or "")
     if text_uk then
         font_string:SetText(text_uk)
     end
@@ -1191,7 +1191,7 @@ end
 -- classic clients: the zone you can leave while queued (Wintergrasp), the title and "Leave %s" of the queue's menu
 local function modify_queue_status_menu(_, root_description)
     local zone = GetRealZoneText()
-    local zone_uk = zone and data_hooks.translate_zone_text(zone)
+    local zone_uk = zone and entries.translate_zone_text(zone)
     if not zone_uk or zone_uk == zone then
         return
     end
@@ -1214,7 +1214,7 @@ end
 -- classic clients: the dungeon named in the popup about being saved to it; the game sets that text every frame of its countdown
 local function update_instance_lock_text(dialog)
     local name = dialog.which == "INSTANCE_LOCK" and dialog.name
-    local name_uk = type(name) == "string" and name ~= "" and data_hooks.translate_zone_text(name)
+    local name_uk = type(name) == "string" and name ~= "" and entries.translate_zone_text(name)
     local text = dialog.Text:GetText()
     if name_uk and name_uk ~= name and text then
         dialog.Text:SetText((text:gsub(utils.esc(name), (name_uk:gsub("%%", "%%%%")))))
@@ -1229,7 +1229,7 @@ local function update_guild_news_boss_zone(button)
     end
 
     local zone = GetRealZoneText(info.data[1])
-    local zone_uk = data_hooks.translate_zone_text(zone)
+    local zone_uk = entries.translate_zone_text(zone)
     if zone_uk == zone then
         return
     end
@@ -1264,7 +1264,7 @@ local function modify_world_map_zone_menu(_, root_description)
     for _, element in root_description:EnumerateElementDescriptions() do
         local info = element:GetData()
         if type(info) == "table" and info.name and info.mapID then
-            local text = data_hooks.translate_zone_text(info.name)
+            local text = entries.translate_zone_text(info.name)
             items[#items + 1] = { element = element, info = info, text = text, key = utils.uk_sort_key(text) }
             order[#items] = items[#items]
         end
@@ -1284,7 +1284,7 @@ end
 local function modify_world_map_continent_menu(_, root_description)
     for _, element in root_description:EnumerateElementDescriptions() do
         local info = element:GetData()
-        local text = type(info) == "table" and info.name and data_hooks.translate_zone_text(info.name)
+        local text = type(info) == "table" and info.name and entries.translate_zone_text(info.name)
         if text and text ~= info.name then
             MenuUtil.SetElementText(element, text)
             element:AddInitializer(function (button)
@@ -1327,7 +1327,7 @@ local function prepare_zone_texts()
             -- a button shows the text its initializer got, so one more initializer shows the translation
             for _, element in root_description:EnumerateElementDescriptions() do
                 local text = MenuUtil.GetElementText(element)
-                local text_uk = data_hooks.translate_zone_text(text)
+                local text_uk = entries.translate_zone_text(text)
                 if text_uk ~= text then
                     element:AddInitializer(function (button)
                         button.fontString:SetTextToFit(text_uk)
