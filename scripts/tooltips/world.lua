@@ -21,8 +21,18 @@ local table_concat          = _G.table.concat
 
 -- A world tooltip names an object, a corpse or the minimap's points
 
--- Forever's minimap names a quest without id: its id is found in player's quest log by english title
+-- a quest from a log by its english title for Forever's minimap names and classic quest tooltips
 local function find_logged_quest_id(title)
+    if not utils.is_forever then
+        for i = 1, GetNumQuestLogEntries() do
+            local title_i, _, _, is_header, _, _, _, quest_id = GetQuestLogTitle(i)
+            if not is_header and title_i == title then
+                return quest_id
+            end
+        end
+        return nil
+    end
+
     for i = 1, C_QuestLog.GetNumQuestLogEntries() do
         local info = C_QuestLog.GetInfo(i)
         if info and not info.isHeader and info.title == title then
@@ -145,4 +155,65 @@ tooltip_world.translate_place_line = function (tooltip, index, text)
     local is_zone = index == 1 or index == 2 and text == GetSubZoneText()
     local text_uk = is_zone and data_hooks.translate_zone_text(text)
     return text_uk ~= text and text_uk or nil
+end
+
+-- ---------------------------------------------------------
+-- [ the replace style: quests in the interface's tooltips ]
+-- ---------------------------------------------------------
+
+-- Classic clients' tooltips about a logged quest:
+-- quest log's party tooltip (title in line 1), Wrath+ map pins (title, then objectives after a dash),
+-- rows of its map's quest list (objective text, then objectives) and quest areas (objectives alone).
+-- The quest is the logged one whose title is in line 1, else the owner's (questID), else the one whose objective a line is.
+
+-- quest area on Wrath+ map names no quest, only its objectives do
+local function find_logged_quest_id_by_objective(text)
+    for i = 1, GetNumQuestLogEntries() do
+        local _, _, _, is_header, _, _, _, quest_id = GetQuestLogTitle(i)
+        if not is_header then
+            for j = 1, GetNumQuestLeaderBoards(i) do
+                if GetQuestLogLeaderBoard(j, i) == text then
+                    return quest_id
+                end
+            end
+        end
+    end
+end
+
+-- objective text of a logged quest, also given for a finished one as its completion text
+local function translate_quest_objective_text(quest_id, text)
+    local _, objective_en = GetQuestLogQuestText(GetQuestLogIndexByID(quest_id))
+    return text == objective_en and entries.get_quest_objective(quest_id) or nil
+end
+
+-- translation of such tooltip's line, or nil.
+-- "Drive Them Out" -> "Вигнати їх", "- Kobold Vermin slain: 3/8" -> "- Кобольд-шкідник: 3/8 вбито"
+tooltip_world.translate_quest_line = function (tooltip, index, text)
+    if not options.can_translate("translate_quest") then
+        return nil
+    end
+
+    local claim = tooltip.classicua
+    local is_objective = text:sub(1, #QUEST_DASH) == QUEST_DASH
+    if index == 1 then
+        local owner = tooltip:GetOwner()
+        local owner_quest_id = not utils.is_secret(owner) and type(owner) == "table" and tonumber(owner.questID) or nil
+        if owner_quest_id == 0 then
+            owner_quest_id = nil -- quest area's pin
+        end
+        local title_quest_id = not is_objective and find_logged_quest_id(text) or nil
+        claim.quest_id = title_quest_id or owner_quest_id
+        if title_quest_id then
+            return entries.get_quest_title(title_quest_id)
+        end
+    end
+
+    if is_objective then
+        local objective = text:sub(#QUEST_DASH + 1)
+        -- quest found by one objective serves the lines after it
+        claim.quest_id = claim.quest_id or find_logged_quest_id_by_objective(objective)
+        local objective_uk = claim.quest_id and entries.translate_quest_objective(objective, claim.quest_id)
+        return objective_uk and QUEST_DASH .. objective_uk or nil
+    end
+    return claim.quest_id and translate_quest_objective_text(claim.quest_id, text) or nil
 end

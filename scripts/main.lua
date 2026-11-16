@@ -194,7 +194,6 @@ event_frame:SetScript("OnEvent", function (self, event, ...)
 
     elseif event == "PLAYER_LOGIN" then
         entries.prepare()
-        data_hooks.prepare()
         options_ext_ui.prepare()
         options_ui.prepare()
 

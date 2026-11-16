@@ -885,8 +885,12 @@ local function translate_objective_line(text, quest_id, is_count_first)
     return text_uk and text_uk .. complete_uk
 end
 
-entries.translate_quest_objective = function (text, quest_id)
-    return translate_objective_line(text, quest_id, utils.is_forever)
+-- count goes first on Forever and in Wrath+ tracker, where we pass is_count_first
+entries.translate_quest_objective = function (text, quest_id, is_count_first)
+    if is_count_first == nil then
+        is_count_first = utils.is_forever
+    end
+    return translate_objective_line(text, quest_id, is_count_first)
 end
 
 entries.translate_taxi_node_name = function (text)

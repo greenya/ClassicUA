@@ -10,14 +10,17 @@ local options       = addon_table.use("options") ---@class options_class
 local tooltip_core  = addon_table.use("tooltip_core") ---@class tooltip_core_class
 local utils         = addon_table.use("utils") ---@class utils_class
 
-local math_max             = _G.math.max
-local string_format        = _G.string.format
-local string_gmatch        = _G.string.gmatch
-local C_GossipInfo_GetText = _G.C_GossipInfo.GetText -- pinned before our post-hook wraps it
-local C_QuestLog           = _G.C_QuestLog
-local GetQuestID           = _G.GetQuestID
-local GetQuestLogQuestText = _G.GetQuestLogQuestText
-local UnitName             = _G.UnitName
+local math_max              = _G.math.max
+local math_min              = _G.math.min
+local string_format         = _G.string.format
+local string_gmatch         = _G.string.gmatch
+local string_trim           = _G.string.trim
+local C_GossipInfo_GetText  = _G.C_GossipInfo.GetText -- pinned before our post-hook wraps it
+local C_QuestLog            = _G.C_QuestLog
+local GetQuestID            = _G.GetQuestID
+local GetQuestLogQuestText  = _G.GetQuestLogQuestText
+local GetQuestLogSelectedID = _G.GetQuestLogSelectedID
+local UnitName              = _G.UnitName
 
 local is_set_text_hook_allowed = true
 
@@ -251,24 +254,37 @@ local function update_gossip_scroll_box()
     end
 end
 
--- WoW: Forever, a quest title of the quest greeting, sized as the game sizes it
-local function set_forever_quest_greeting_title(button, text)
+-- quest title in quest greeting, sized as the game does it
+local function set_quest_greeting_title(button, text)
     button:SetText(text)
-    button:SetHeight(math_max(button:GetTextHeight() + 2, button.Icon:GetHeight()))
+    local height = button:GetTextHeight() + 2
+    button:SetHeight(utils.is_forever and math_max(height, button.Icon:GetHeight()) or height)
 end
 
--- WoW: Forever, the quest titles of the quest greeting are pooled buttons of its panel, out of the scroll frame the
--- language switcher walks
-local function update_forever_quest_greeting_titles()
+-- quest title buttons in a greeting (gossip) window
+local function quest_greeting_title_buttons()
+    if utils.is_forever then
+        return QuestFrameGreetingPanel.titleButtonPool:EnumerateActive()
+    end
+
+    local i, count = 0, GetNumActiveQuests() + GetNumAvailableQuests()
+    return function ()
+        i = i + 1
+        return i <= count and _G["QuestTitleButton" .. i] or nil
+    end
+end
+
+-- quest titles after language switch
+local function update_quest_greeting_titles()
     local npc_id = utils.npc_id_from_unit_id("npc")
     if not npc_id then
         return
     end
 
-    for button in QuestFrameGreetingPanel.titleButtonPool:EnumerateActive() do
+    for button in quest_greeting_title_buttons() do
         local found = data_hooks.get_translation("gossip", npc_id, button:GetText())
         if found then
-            set_forever_quest_greeting_title(button, found)
+            set_quest_greeting_title(button, found)
         end
     end
 end
@@ -319,9 +335,7 @@ local lang_switchers = {
     { hd_type="gossip", parent={ frame=QuestGreetingScrollFrame, point="TOPRIGHT", x=-6, y=-10 },
       post_update=function ()
           update_quest_npc_name()
-          if utils.is_forever then
-              update_forever_quest_greeting_titles()
-          end
+          update_quest_greeting_titles()
       end },
 }
 
@@ -482,9 +496,9 @@ local function splice_quest_title(text, title_en, title_uk)
     return from and text:sub(1, from - 1) .. title_uk .. text:sub(to + 1)
 end
 
--- WoW: Forever shows a finished quest with its objective text, given by the game as the quest's completion text
-local function translate_forever_finished_quest_text(quest_id, text)
-    local _, objective_en = GetQuestLogQuestText(C_QuestLog.GetLogIndexForQuestID(quest_id))
+local function translate_finished_quest_text(quest_id, text)
+    local log_index = utils.is_forever and C_QuestLog.GetLogIndexForQuestID(quest_id) or GetQuestLogIndexByID(quest_id)
+    local _, objective_en = GetQuestLogQuestText(log_index)
     return text == objective_en and entries.get_quest_objective(quest_id)
 end
 
@@ -549,7 +563,7 @@ local function update_forever_quest_tracker()
             for key, line in pairs(block.usedLines) do
                 local text_en = line.Text:GetText()
                 local text_uk = type(key) == "number" and entries.translate_quest_objective(text_en, quest_id)
-                    or key == "QuestComplete" and translate_forever_finished_quest_text(quest_id, text_en)
+                    or key == "QuestComplete" and translate_finished_quest_text(quest_id, text_en)
                 if text_uk then
                     line.Text.classicua = { en=text_en, uk=text_uk, shown=text_en }
                 end
@@ -578,36 +592,18 @@ local function switch_forever_quest_tracker()
     QuestObjectiveTracker:SetHeight(QuestObjectiveTracker:GetHeight() + forever_quest_tracker_added_height - added_height)
 end
 
+-- classic clients' quest log rows and trackers swap their texts in place (below, by hooks)
+local switch_quest_log_rows, switch_quest_tracker_lines
+
+-- texts that language switch changes outside switcher windows: without calling game's own refresh (would add @taint) and reorder of tracked quests
 local function update_known_game_ui_places()
-    -- WoW: Forever, the tracker texts are switched in place (see switch_forever_quest_tracker), as the classic quest
-    -- log and tracker functions refreshed below don't exist there
     if utils.is_forever then
         switch_forever_quest_tracker()
         return
     end
 
-    if QuestLogFrameTrackButton and QuestLogFrameTrackButton.Click then
-        -- this will effectively update all places, it is short but ugly,
-        -- as we are actually clicking track/untrack for particular quest
-        -- notes/issues:
-        -- - the addons (which are tracking such state change) might do extra work
-        -- - the quest track list order gets changed (obviously)
-        --   (visible in default ui; Questie seems to be sorting quests and the state change is unnoticeable)
-        -- - wrath+ has WatchFrame_Update(), works -- updates side tracker; but consistent way
-        --   to update world map quest list is yet to be found (for now we do short and ugly below)
-
-        QuestLogFrameTrackButton:Click() -- change state
-        QuestLogFrameTrackButton:Click() -- revert state back
-    else
-        QuestLog_SetSelection(GetQuestLogSelection()) -- quest log, objective task list
-        QuestLog_Update() -- quest log, quest list with headers
-        if QuestWatch_Update then QuestWatch_Update() end -- classic quest tracker
-        if WatchFrame_Update then WatchFrame_Update() end -- wrath+ quest tracker
-
-        -- TODO: find a way to update wrath+ world map quest list:
-        -- QuestMapFrame_UpdateAll is a candidate, but it seems doesn't refresh quest list
-        -- if a way is found, use "else" branch for all clients, remove ugly "if" branch
-    end
+    switch_quest_log_rows()
+    switch_quest_tracker_lines()
 end
 
 local function create_lang_switcher_frame(parent, relative_to, point, x, y)
@@ -687,8 +683,13 @@ local function on_quest_info_hyperlink_enter(owner, link)
     end
 end
 
--- WoW: Forever runs the retail ui, where the quest texts can not be translated by data_hooks (see data_hooks.prepare)
--- So now we set text as its widget gets it; it goes through data_hooks.set_translation(), so the language switcher serves it as on the other clients
+local function get_quest_title_en(quest_id)
+    if utils.is_forever then
+        return C_QuestLog.GetTitleForQuestID(quest_id)
+    end
+    return C_QuestLog.GetQuestInfo(quest_id)
+end
+
 local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
     hooksecurefunc(widget, "SetText", function (self, text)
         if not is_set_text_hook_allowed or type(text) ~= "string" or not options.can_lookup("translate_quest") then
@@ -696,10 +697,10 @@ local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
         end
 
         local quest_id = quest_id_getter()
-        local text_uk = text_uk_getter(quest_id)
+        local text_uk = text_uk_getter(quest_id, text)
         if text_uk then
             if text_uk_getter == entries.get_quest_title then
-                local title_en = C_QuestLog.GetTitleForQuestID(quest_id) or GetTitleText()
+                local title_en = get_quest_title_en(quest_id) or GetTitleText()
                 text_uk = splice_quest_title(text, title_en, text_uk) or text_uk
                 if entries.is_quest_ai(quest_id) then
                     text_uk = "|H" .. QUEST_AI_LINK .. "|h" .. assets.icon_ai_inline .. "|h " .. text_uk
@@ -714,14 +715,327 @@ local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
     end)
 end
 
--- the quest window shows either the quest log's selected quest or the one an npc offers
-local function quest_info_quest_id()
-    return QuestInfoFrame.questLog and C_QuestLog.GetSelectedQuest() or GetQuestID()
+-- objective line of classic quest log: "Kobold Vermin slain: 0/8"
+local function get_quest_log_objective(quest_id, text)
+    return entries.translate_quest_objective(text, quest_id)
 end
 
--- WoW: Forever, the quest list on the map: the game sizes every quest button by its title right after setting it, so
--- each title is swapped and its button resized before the game lays the list out
-local function update_forever_quest_log_list()
+-- row of classic quest log: header (zone) or quest title after the game's indent
+local function translate_quest_log_row(text, quest_index)
+    local title, _, _, is_header, _, _, _, quest_id = GetQuestLogTitle(quest_index)
+    if not title then
+        return nil
+    end
+    local title_uk = not is_header and entries.get_quest_title(quest_id) or entries.get_glossary_text(title)
+    return title_uk and splice_quest_title(text, title, title_uk)
+end
+
+-- Era and TBC number rows from the top of the list
+local function numbered_row_quest_index(button)
+    return button:GetID() + FauxScrollFrame_GetOffset(QuestLogListScrollFrame)
+end
+
+-- quest log's dummy text measures the row just set, to place its check mark, so it gets the same translation
+local last_quest_log_row_en, last_quest_log_row_uk
+
+-- Era and TBC: quest log row's title as the game sets it
+local function hook_quest_log_row(button)
+    hooksecurefunc(button, "SetText", function (self, text)
+        if not is_set_text_hook_allowed or type(text) ~= "string" or text == "" or not options.can_lookup("translate_quest") then
+            return
+        end
+
+        local text_uk = translate_quest_log_row(text, numbered_row_quest_index(self))
+        last_quest_log_row_en, last_quest_log_row_uk = text, text_uk
+        self.classicua = text_uk and { en = text, uk = text_uk } or nil
+        if text_uk and options.can_translate("translate_quest") and data_hooks.preferred_lang == "uk" then
+            is_set_text_hook_allowed = false
+            self:SetText(text_uk)
+            is_set_text_hook_allowed = true
+        end
+    end)
+end
+
+local function on_quest_log_dummy_text(self, text)
+    if is_set_text_hook_allowed and last_quest_log_row_uk and text == last_quest_log_row_en
+            and options.can_translate("translate_quest") and data_hooks.preferred_lang == "uk" then
+        is_set_text_hook_allowed = false
+        self:SetText(last_quest_log_row_uk)
+        is_set_text_hook_allowed = true
+    end
+end
+
+-- watched quest a tracker line names
+local function find_watched_quest(text)
+    local line_title = text:match("^%d+ %- (.+)$") or text
+    for i = 1, GetNumQuestWatches() do
+        -- watch with no quest in the log for a moment, which the game's tracker skips too
+        local log_index = GetQuestIndexForWatch(i)
+        if log_index then
+            local title, _, _, _, _, _, _, quest_id = GetQuestLogTitle(log_index)
+            if title == line_title then
+                return quest_id, title
+            end
+        end
+    end
+end
+
+-- line of classic clients' quest tracker: watched quest's title, then its objectives
+local tracker_quest_id
+
+local function translate_tracker_line(text, is_title, is_count_first)
+    if is_title then
+        local title
+        tracker_quest_id, title = find_watched_quest(text)
+        local title_uk = tracker_quest_id and entries.get_quest_title(tracker_quest_id)
+        return title_uk and splice_quest_title(text, title, title_uk)
+    end
+    return tracker_quest_id and entries.translate_quest_objective(text, tracker_quest_id, is_count_first)
+end
+
+-- Era and TBC: QuestWatchLineN, " - " before an objective, with resize on widest text
+local function on_quest_watch_line_text(line, text)
+    if not is_set_text_hook_allowed or type(text) ~= "string" then
+        return
+    end
+    line:SetWidth(0) -- back to fitting its text
+    if text == "" or not options.can_lookup("translate_quest") then
+        return
+    end
+
+    local objective = text:match("^ %- (.+)$")
+    local text_uk
+    if objective then
+        local objective_uk = translate_tracker_line(objective, false)
+        text_uk = objective_uk and " - " .. objective_uk
+    else
+        text_uk = translate_tracker_line(text, true)
+    end
+    line.classicua = text_uk and { en = text, uk = text_uk } or nil
+    if not text_uk or not options.can_translate("translate_quest") then
+        return
+    end
+
+    local width = line:GetWidth()
+    is_set_text_hook_allowed = false
+    line:SetText(text_uk)
+    local width_uk = line:GetWidth()
+    if data_hooks.preferred_lang ~= "uk" then
+        line:SetText(text)
+    end
+    is_set_text_hook_allowed = true
+    line:SetWidth(math_max(width, width_uk))
+end
+
+-- Wrath+: tracker line
+local function size_watch_frame_line(line, full_height)
+    if line.text:GetHeight() > WATCHFRAME_LINEHEIGHT then
+        if full_height then
+            line:SetHeight(line.text:GetHeight() + 4)
+        else
+            line:SetHeight(WATCHFRAME_MULTIPLE_LINEHEIGHT)
+            line.text:SetHeight(WATCHFRAME_MULTIPLE_LINEHEIGHT)
+        end
+    else
+        line:SetHeight(WATCHFRAME_LINEHEIGHT)
+    end
+end
+
+-- Wrath+ tracker lines with translations (game keeps its own list private) for language switch
+local watch_frame_lines = {}
+
+-- Wrath+: WatchFrame_SetLine() sets a line's text and sizes it; objective comes count first ("0/8 Kobold Vermin slain")
+-- Translation is sized again the same way; the game's count of lines stays as was made in english
+local function on_watch_frame_set_line(line, _, _, is_header, text, _, _, full_height)
+    if not is_set_text_hook_allowed or type(text) ~= "string" or text == "" or not options.can_lookup("translate_quest") then
+        return
+    end
+
+    local text_uk = translate_tracker_line(text, is_header, true)
+    line.text.classicua = text_uk and { en = text, uk = text_uk, full_height = full_height } or nil
+    if not text_uk or not options.can_translate("translate_quest") then
+        return
+    end
+
+    watch_frame_lines[line] = true
+    if data_hooks.preferred_lang == "uk" then
+        line.text:SetHeight(0)
+        line.text:SetText(text_uk)
+        size_watch_frame_line(line, full_height)
+    end
+end
+
+-- text its hook keeps in both languages, in the language shown now; one the game has set anew since is left alone
+-- Returns whether it switched
+local function switch_quest_text(widget, texts)
+    local text = widget:GetText()
+    if not texts or type(text) ~= "string" then
+        return false
+    end
+
+    text = string_trim(text) -- Quest log titles may have spaces from other addons (Spoken play button case)
+    if text ~= string_trim(texts.en) and text ~= string_trim(texts.uk) then
+        return false
+    end
+
+    is_set_text_hook_allowed = false
+    widget:SetText(data_hooks.preferred_lang == "uk" and texts.uk or texts.en)
+    is_set_text_hook_allowed = true
+    return true
+end
+
+-- Era and TBC: quest row's check mark goes after its title, measured on QuestLogDummyText (QuestLog_Update's arithmetic)
+local function place_quest_log_check(row, quest_index)
+    local name = row:GetName()
+    local tag, check, normal_text = _G[name .. "Tag"], _G[name .. "Check"], _G[name .. "NormalText"]
+    is_set_text_hook_allowed = false
+    QuestLogDummyText:SetText(row:GetText())
+    is_set_text_hook_allowed = true
+
+    local is_watched = IsQuestWatched(quest_index)
+    local tag_text = tag:GetText()
+    if tag_text and tag_text ~= "" then
+        local max_width = 275 - 15 - tag:GetWidth()
+        normal_text:SetWidth(max_width)
+        if is_watched then
+            local text_width = math_min(QuestLogDummyText:GetWidth(), max_width)
+            check:SetPoint("LEFT", row, "LEFT", text_width + (normal_text:GetWidth() + 24 < 275 and 24 or 10), 0)
+        end
+    else
+        if normal_text:GetWidth() > 275 then
+            normal_text:SetWidth(260)
+        end
+        if is_watched then
+            if normal_text:GetWidth() + 24 < 275 then
+                check:SetPoint("LEFT", row, "LEFT", QuestLogDummyText:GetWidth() + 24, 0)
+            else
+                check:SetPoint("LEFT", normal_text, "LEFT", normal_text:GetWidth(), 0)
+            end
+        end
+    end
+end
+
+-- Wrath+: row's title is cut to end before its tag and check mark (QuestLogTitleButton_Resize's arithmetic)
+local function fit_quest_log_row(button)
+    local normal_text = button.normalText
+    local right_edge = button:GetLeft() + button:GetWidth()
+    if button.tag:IsShown() then
+        right_edge = right_edge - button.tag:GetWidth() - 4
+    end
+    if button.check:IsShown() then
+        right_edge = right_edge - button.check:GetWidth() - 2
+    end
+    normal_text:SetWidth(normal_text:GetWidth() - math_max(normal_text:GetRight() - right_edge, 0))
+end
+
+-- Mists: quest log row's title, after the game's last call for the row.
+-- Leatrix Plus' hook on the same call runs before and writes the level into the text: "  [61] Through the Dark Portal"
+local function update_quest_log_row(button)
+    local normal_text = button.normalText
+    local text = normal_text:GetText()
+    local text_uk = text and options.can_lookup("translate_quest") and translate_quest_log_row(text, button:GetID())
+    normal_text.classicua = text_uk and { en = text, uk = text_uk } or nil
+
+    if text_uk and options.can_translate("translate_quest") and data_hooks.preferred_lang == "uk" then
+        normal_text:SetWidth(0) -- text measures itself
+        normal_text:SetText(text_uk)
+        fit_quest_log_row(button)
+    end
+end
+
+switch_quest_log_rows = function ()
+    if utils.is_classic or utils.is_tbc then
+        for i = 1, QUESTS_DISPLAYED do
+            local row = _G["QuestLogTitle" .. i]
+            if row and row:IsVisible() and switch_quest_text(row, row.classicua) and not row.isHeader then
+                place_quest_log_check(row, numbered_row_quest_index(row))
+            end
+        end
+        return
+    end
+
+    for _, button in ipairs(QuestLogListScrollFrame.buttons) do
+        if button:IsVisible() then
+            button.normalText:SetWidth(0) -- text measures itself
+            switch_quest_text(button.normalText, button.normalText.classicua)
+            fit_quest_log_row(button)
+        end
+    end
+end
+
+-- Era and TBC: each line is already as wide as the wider of its texts; Wrath+ sizes its lines again
+switch_quest_tracker_lines = function ()
+    if utils.is_classic or utils.is_tbc then
+        for i = 1, MAX_QUESTWATCH_LINES do
+            local line = _G["QuestWatchLine" .. i]
+            if line and line:IsVisible() then
+                switch_quest_text(line, line.classicua)
+            end
+        end
+        return
+    end
+
+    for line in pairs(watch_frame_lines) do
+        local texts = line.text.classicua
+        if line:IsVisible() and texts then
+            local height = line.text:GetHeight()
+            line.text:SetHeight(0)
+            if switch_quest_text(line.text, texts) then
+                size_watch_frame_line(line, texts.full_height)
+            else
+                line.text:SetHeight(height)
+            end
+        end
+    end
+end
+
+-- Wrath+: tracker quest's menu names it in its title
+local function modify_watch_frame_link_menu(owner, root_description)
+    if owner.type ~= "QUEST" or not options.can_translate("translate_quest") then
+        return
+    end
+
+    for _, element in root_description:EnumerateElementDescriptions() do
+        local text = MenuUtil.GetElementText(element)
+        local quest_id = type(text) == "string" and find_watched_quest(text)
+        local title_uk = quest_id and entries.get_quest_title(quest_id)
+        if title_uk then
+            element:AddInitializer(function (frame)
+                frame.fontString:SetTextToFit(title_uk)
+            end)
+            return
+        end
+    end
+end
+
+-- Wrath+: quest names in popups above the tracker (quests to accept or complete)
+local function update_auto_quest_popups()
+    if not options.can_translate("translate_quest") or data_hooks.preferred_lang ~= "uk" then
+        return
+    end
+
+    for i = 1, GetNumAutoQuestPopUps() do
+        local frame = _G["WatchFrameAutoQuestPopUp" .. i]
+        local name = frame and frame.questID and frame.ScrollChild.QuestName
+        local title_uk = name and entries.get_quest_title(frame.questID)
+        local text_uk = title_uk and splice_quest_title(name:GetText(), get_quest_title_en(frame.questID), title_uk)
+        if text_uk then
+            name:SetText(text_uk)
+        end
+    end
+end
+
+-- the quest window shows either the quest log's selected quest or the one an npc offers
+local function quest_info_quest_id()
+    if not QuestInfoFrame.questLog then
+        return GetQuestID()
+    end
+    return utils.is_forever and C_QuestLog.GetSelectedQuest() or GetQuestLogSelectedID()
+end
+
+-- quest list on the map (Forever and Wrath+): the game sizes every quest button by its title right after setting it,
+-- so each title is swapped and its button resized before the game lays the list out
+local function update_quest_log_list()
     if data_hooks.preferred_lang ~= "uk" or not options.can_translate("translate_quest") then
         return
     end
@@ -733,7 +1047,8 @@ local function update_forever_quest_log_list()
         local title_uk = entries.get_quest_title(button.questID)
         local text = button.Text:GetText()
         -- the title is shown with the quest level and icons around it
-        local text_uk = title_uk and splice_quest_title(text, button.info.title, title_uk)
+        local title_en = utils.is_forever and button.info.title or GetQuestLogTitle(GetQuestLogIndexByID(button.questID))
+        local text_uk = title_uk and splice_quest_title(text, title_en, title_uk)
         if text_uk then
             local height = button.Text:GetHeight()
             button.Text:SetText(text_uk)
@@ -745,7 +1060,7 @@ local function update_forever_quest_log_list()
     for objective in QuestScrollFrame.objectiveFramePool:EnumerateActive() do
         local text = objective.Text:GetText()
         local text_uk = entries.translate_quest_objective(text, objective.questID)
-            or translate_forever_finished_quest_text(objective.questID, text)
+            or translate_finished_quest_text(objective.questID, text)
         if text_uk then
             local height = objective.Text:GetStringHeight()
             objective.Text:SetText(text_uk)
@@ -765,8 +1080,8 @@ local function update_forever_quest_log_list()
     end
 end
 
--- WoW: Forever, the objectives of a quest in the quest window, a text each
-local function update_forever_quest_info_objectives()
+-- quest objectives in the quest window, a text each
+local function update_quest_info_objectives()
     if not options.can_lookup("translate_quest") then
         return
     end
@@ -781,32 +1096,43 @@ local function update_forever_quest_info_objectives()
     end
 end
 
--- WoW: Forever, the window of an npc that only offers quests: its greeting, and the quest titles by their ids; like on
--- the other clients (see data_hooks.prepare_data_hooks_for_quest_greetings), it goes by the gossip option
-local function update_forever_quest_greeting()
-    local npc_id = utils.npc_id_from_unit_id("npc")
-    if not npc_id or not options.can_lookup("translate_gossip") then
+-- window of an npc that only offers quests: its greeting and quest titles, by the gossip option.
+-- Forever finds a title by quest id
+-- classic clients give no id, so title is found by textt and swapped in the text the game shows ("|cff000000%s (low level)|r")
+local function update_quest_greeting()
+    if not options.can_lookup("translate_gossip") then
         return
     end
 
-    local text = GreetingText:GetText()
-    local text_uk = entries.get_gossip_text_for_npc_talk(npc_id, text)
-    if text_uk then
-        GreetingText:SetText(data_hooks.set_translation("gossip", npc_id, text, text_uk))
+    -- object offering quests has no npc: its titles are still translated, though not swapped by the switch (todo)
+    local npc_id = utils.npc_id_from_unit_id("npc")
+    if npc_id then
+        local text = GreetingText:GetText()
+        local text_uk = entries.get_gossip_text_for_npc_talk(npc_id, text)
+        if text_uk then
+            GreetingText:SetText(data_hooks.set_translation("gossip", npc_id, text, text_uk))
+        end
     end
 
-    for button in QuestFrameGreetingPanel.titleButtonPool:EnumerateActive() do
-        local quest_id
-        if button.isActive == 1 then
-            quest_id = GetActiveQuestID(button:GetID())
+    for button in quest_greeting_title_buttons() do
+        local text = button:GetText()
+        local title_uk
+        if utils.is_forever then
+            local quest_id
+            if button.isActive == 1 then
+                quest_id = GetActiveQuestID(button:GetID())
+            else
+                quest_id = select(5, GetAvailableQuestInfo(button:GetID()))
+            end
+            title_uk = quest_id and entries.get_quest_title(quest_id)
         else
-            quest_id = select(5, GetAvailableQuestInfo(button:GetID()))
+            local title_en = button.isActive == 1 and GetActiveTitle(button:GetID()) or GetAvailableTitle(button:GetID())
+            local name_uk = entries.get_glossary_text(title_en)
+            title_uk = name_uk and splice_quest_title(text, title_en, name_uk)
         end
 
-        local title_uk = quest_id and entries.get_quest_title(quest_id)
         if title_uk then
-            local title = data_hooks.set_translation("gossip", npc_id, button:GetText(), title_uk)
-            set_forever_quest_greeting_title(button, title)
+            set_quest_greeting_title(button, data_hooks.set_translation("gossip", npc_id or 0, text, title_uk))
         end
     end
 end
@@ -1024,25 +1350,67 @@ local function prepare_zone_texts()
     MinimapZoneText:SetText(MinimapZoneText:GetText())
 end
 
-local function prepare_forever_quest_texts()
+local function prepare_quest_texts()
     hook_quest_text(QuestInfoTitleHeader,       entries.get_quest_title,        quest_info_quest_id)
     hook_quest_text(QuestInfoDescriptionText,   entries.get_quest_description,  quest_info_quest_id)
     hook_quest_text(QuestInfoObjectivesText,    entries.get_quest_objective,    quest_info_quest_id)
     hook_quest_text(QuestInfoRewardText,        entries.get_quest_completion,   quest_info_quest_id)
     hook_quest_text(QuestProgressTitleText,     entries.get_quest_title,        GetQuestID)
     hook_quest_text(QuestProgressText,          entries.get_quest_progress,     GetQuestID)
+    hooksecurefunc("QuestInfo_Display", update_quest_info_objectives)
 
-    hooksecurefunc("QuestInfo_Display", update_forever_quest_info_objectives)
-    hooksecurefunc("QuestInfo_OnHyperlinkEnter", on_quest_info_hyperlink_enter)
-    -- last call before QuestLogQuests_Update() lays the list out; our Layout() call would taint the map
-    hooksecurefunc(QuestScrollFrame, "UpdateBackground", update_forever_quest_log_list)
-    hooksecurefunc(QuestObjectiveTracker, "LayoutContents", update_forever_quest_tracker)
-    hooksecurefunc(QuestObjectiveTracker, "UpdateHeight", update_forever_quest_tracker_height)
+    if utils.is_classic or utils.is_tbc then
+        -- quest log texts
+        hook_quest_text(QuestLogQuestTitle,         entries.get_quest_title,        GetQuestLogSelectedID)
+        hook_quest_text(QuestLogQuestDescription,   entries.get_quest_description,  GetQuestLogSelectedID)
+        hook_quest_text(QuestLogObjectivesText,     entries.get_quest_objective,    GetQuestLogSelectedID)
+        for i = 1, MAX_OBJECTIVES do
+            hook_quest_text(_G["QuestLogObjective" .. i], get_quest_log_objective, GetQuestLogSelectedID)
+        end
+
+        -- numbered quest log rows
+        for i = 1, QUESTS_DISPLAYED do
+            local row = _G["QuestLogTitle" .. i]
+            if row then
+                hook_quest_log_row(row)
+            end
+        end
+        hooksecurefunc(QuestLogDummyText, "SetText", on_quest_log_dummy_text)
+
+        -- numbered tracker lines
+        for i = 1, MAX_QUESTWATCH_LINES do
+            local line = _G["QuestWatchLine" .. i]
+            if line then
+                hooksecurefunc(line, "SetText", on_quest_watch_line_text)
+            end
+        end
+    elseif not utils.is_forever then -- Wrath+
+        -- quest log (its quest is shown in the quest window's texts)
+        hooksecurefunc("QuestLogTitleButton_Resize", update_quest_log_row)
+
+        -- quest tracker
+        hooksecurefunc("WatchFrame_SetLine", on_watch_frame_set_line)
+        Menu.ModifyMenu("MENU_WATCH_FRAME_LINK", modify_watch_frame_link_menu)
+        hooksecurefunc("WatchFrame_Update", update_auto_quest_popups)
+
+        -- quest list on the map: last call before the game lays it out
+        hooksecurefunc("QuestPOI_HideUnusedButtons", function (parent)
+            if parent == QuestScrollFrame.Contents then
+                update_quest_log_list()
+            end
+        end)
+    else -- Forever
+        hooksecurefunc("QuestInfo_OnHyperlinkEnter", on_quest_info_hyperlink_enter)
+        -- last call before QuestLogQuests_Update() lays the list out; our Layout() call would taint the map
+        hooksecurefunc(QuestScrollFrame, "UpdateBackground", update_quest_log_list)
+        hooksecurefunc(QuestObjectiveTracker, "LayoutContents", update_forever_quest_tracker)
+        hooksecurefunc(QuestObjectiveTracker, "UpdateHeight", update_forever_quest_tracker_height)
+    end
 
     -- the greeting panel runs QuestFrameGreetingPanel_OnShow() as its OnShow (bound in xml, so hooked as a script) and
     -- by name to redraw on QUEST_LOG_UPDATE
-    QuestFrameGreetingPanel:HookScript("OnShow", update_forever_quest_greeting)
-    hooksecurefunc("QuestFrameGreetingPanel_OnShow", update_forever_quest_greeting)
+    QuestFrameGreetingPanel:HookScript("OnShow", update_quest_greeting)
+    hooksecurefunc("QuestFrameGreetingPanel_OnShow", update_quest_greeting)
 end
 
 local function prepare_gossip()
@@ -1062,8 +1430,5 @@ frame_hooks.prepare = function ()
     prepare_quest_window_hooks()
     prepare_gossip()
     prepare_zone_texts()
-
-    if utils.is_forever then
-        prepare_forever_quest_texts()
-    end
+    prepare_quest_texts()
 end
