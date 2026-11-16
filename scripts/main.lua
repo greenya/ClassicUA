@@ -121,61 +121,6 @@ end
 
 ItemTextFrame.classicua.refresh = on_item_text_ready
 
--- ----------------
--- [ gossip frame ]
--- ----------------
-
-local function on_gossip_show()
-    local npc_id = utils.npc_id_from_unit_id("npc")
-    if not npc_id then
-        return
-    end
-
-    frame_hooks.update_gossip_npc_name()
-
-    -- WoW: Forever translates rows as game sets them up (see frame_hooks)
-    if utils.is_forever or not options.can_lookup("translate_gossip") then
-        return
-    end
-
-    local is_translation_on = options.can_translate("translate_gossip")
-
-    local gossip_scroll_box = GossipFrame and GossipFrame.GreetingPanel and GossipFrame.GreetingPanel.ScrollBox
-    if not gossip_scroll_box then
-        return
-    end
-
-    local is_any_text_translated = false
-
-    for _, child in gossip_scroll_box:EnumerateFrames() do
-        local element_data = child.GetElementData and child:GetElementData()
-        if element_data and element_data.buttonType == GOSSIP_BUTTON_TYPE_OPTION then
-            local text_en = child:GetText()
-            local text_ua = entries.get_gossip_text_for_player_reply(npc_id, text_en)
-            if text_ua and is_translation_on then
-                local translation = data_hooks.set_translation("gossip", npc_id, text_en, text_ua) or text_ua
-                child:SetText(translation)
-                child:Resize()
-                element_data.info.name = translation
-                element_data.titleOptionButton:Setup(element_data.info)
-                is_any_text_translated = true
-            end
-        end
-    end
-
-    if is_any_text_translated then
-        gossip_scroll_box:FullUpdate(true)
-    end
-end
-
-local function on_quest_log_update()
-    -- the gossip window redraws itself on this event while it has active quests,
-    -- which puts the original npc name back into its header
-    if GossipFrame:IsShown() and GossipFrame.hasActiveQuests then
-        frame_hooks.update_gossip_npc_name()
-    end
-end
-
 -- -------------------------------
 -- [ target frame and nameplates ]
 -- -------------------------------
@@ -285,10 +230,13 @@ event_frame:SetScript("OnEvent", function (self, event, ...)
     elseif event == "ITEM_TEXT_READY" then
         on_item_text_ready()
 
-    elseif (event=="GOSSIP_SHOW") then
-        on_gossip_show()
+    elseif event == "GOSSIP_SHOW" then
+        frame_hooks.update_gossip_npc_name()
 
     elseif event == "QUEST_LOG_UPDATE" then
-        on_quest_log_update()
+        -- gossip window redraws itself on this event if it has active quests, putting original npc name back into header
+        if GossipFrame:IsShown() and GossipFrame.hasActiveQuests then
+            frame_hooks.update_gossip_npc_name()
+        end
     end
 end)

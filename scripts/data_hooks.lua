@@ -25,10 +25,7 @@ data_hooks.original = {
     GetAvailableTitle               = _G.GetAvailableTitle,
     GetActiveTitle                  = _G.GetActiveTitle,
     -- gossips
-    C_GossipInfo_GetText            = _G.C_GossipInfo.GetText,
     C_GossipInfo_GetPoiInfo         = _G.C_GossipInfo.GetPoiInfo,
-    C_GossipInfo_GetAvailableQuests = _G.C_GossipInfo.GetAvailableQuests,
-    C_GossipInfo_GetActiveQuests    = _G.C_GossipInfo.GetActiveQuests,
     -- zones
     C_Map_GetMapInfo                = _G.C_Map.GetMapInfo,
     C_Map_GetMapChildrenInfo        = _G.C_Map.GetMapChildrenInfo,
@@ -270,53 +267,12 @@ local function prepare_data_hooks_for_quest_greetings()
 end
 
 local function prepare_data_hooks_for_gossip()
-    _G.C_GossipInfo.GetText = function (...)
-        local text = data_hooks.original.C_GossipInfo_GetText(...)
-        if text and options.can_lookup("translate_gossip") then
-            -- the gossip window can be opened for objects, for example for "Hero's Call Board"
-            -- (object id 206111) and npc_id will not be resolved; when in gossip with such object,
-            -- the UnitGUID() actually returns valid result "GameObject-...-206111-...", so technically
-            -- we can support such gossip-able objects in future
-            local npc_id = utils.npc_id_from_unit_id("npc")
-            if npc_id then
-                local text_ua = entries.get_gossip_text_for_npc_talk(npc_id, text)
-                if text_ua then
-                    text = data_hooks.set_translation("gossip", npc_id, text, text_ua) or text_ua
-                end
-            end
-        end
-        return text
-    end
-
     _G.C_GossipInfo.GetPoiInfo = function (...)
         local info = data_hooks.original.C_GossipInfo_GetPoiInfo(...)
         if info and info.name and options.can_translate("translate_gossip") then
             info.name = entries.get_glossary_text(info.name, info.name)
         end
         return info
-    end
-
-    local function translate_gossip_quest_list(list)
-        if not options.can_lookup("translate_gossip") then
-            return list
-        end
-
-        for _, item in ipairs(list) do
-            local title_ua
-            if item.questID then
-                title_ua = entries.get_quest_title(item.questID)
-            end
-            item.title = translate_gossip_title(item.title, title_ua)
-        end
-        return list
-    end
-
-    _G.C_GossipInfo.GetAvailableQuests = function (...)
-        return translate_gossip_quest_list(data_hooks.original.C_GossipInfo_GetAvailableQuests(...))
-    end
-
-    _G.C_GossipInfo.GetActiveQuests = function (...)
-        return translate_gossip_quest_list(data_hooks.original.C_GossipInfo_GetActiveQuests(...))
     end
 end
 

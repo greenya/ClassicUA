@@ -12,6 +12,7 @@ local utils         = addon_table.use("utils") ---@class utils_class
 local math_max             = _G.math.max
 local string_format        = _G.string.format
 local string_gmatch        = _G.string.gmatch
+local C_GossipInfo_GetText = _G.C_GossipInfo.GetText -- pinned before our post-hook wraps it
 local C_QuestLog           = _G.C_QuestLog
 local GetQuestID           = _G.GetQuestID
 local GetQuestLogQuestText = _G.GetQuestLogQuestText
@@ -144,7 +145,7 @@ local function update_quest_frame_item_names(quest_state)
     update_numbered_item_buttons(quest_state .. "Item", get_item_link)
 end
 
-local function forever_gossip_translation(get_text, ...)
+local function gossip_translation(get_text, ...)
     local npc_id = utils.npc_id_from_unit_id("npc")
     if not npc_id or not options.can_lookup("translate_gossip") then
         return
@@ -154,28 +155,17 @@ local function forever_gossip_translation(get_text, ...)
     return options.can_translate("translate_gossip") and text_uk or nil
 end
 
-local function get_forever_gossip_quest_title(_, quest_id)
-    return entries.get_quest_title(quest_id)
+local function get_gossip_quest_title(_, info)
+    return entries.get_quest_title(info.questID) or entries.get_glossary_text(info.title)
 end
 
--- a row: the hidden copies are children of the gossip window itself, the rows shown are in its scroll box
-local function set_forever_gossip_row_text(row, text_en, text_uk)
-    if row:GetParent() == GossipFrame then
-        local height_en = row:GetHeight()
-        row:SetText(text_uk)
-        row:Resize()
-        if row:GetHeight() < height_en then
-            row:SetText(text_en)
-            row:Resize()
-        end
-    else
-        row:SetText(data_hooks.preferred_lang == "uk" and text_uk or text_en)
-        row:Resize()
-    end
+local function set_gossip_row_text(row, text_en, text_uk)
+    row:SetText(data_hooks.preferred_lang == "uk" and text_uk or text_en)
+    row:Resize()
 end
 
 -- a player reply as GossipOptionButtonMixin:Setup() shows it
-local function forever_gossip_reply_text(info, name)
+local function gossip_reply_text(info, name)
     local flags = info.flags or 0
     local prepends = {}
     if FlagsUtil.IsSet(flags, Enum.GossipOptionRecFlags.QuestLabelPrepend) then
@@ -188,116 +178,75 @@ local function forever_gossip_reply_text(info, name)
 end
 
 -- a quest title as GossipSharedQuestButtonMixin:UpdateTitleForQuest() shows it
-local function forever_gossip_quest_text(info, title)
+local function gossip_quest_text(info, title)
     local format = info.isIgnored and IGNORED_QUEST_DISPLAY or info.isTrivial and TRIVIAL_QUEST_DISPLAY
         or NORMAL_QUEST_DISPLAY
     return string_format(format, title)
 end
 
-local function on_forever_gossip_reply_setup(row, info)
-    local text_uk = forever_gossip_translation(entries.get_gossip_text_for_player_reply, info.name)
+local function on_gossip_reply_setup(row, info)
+    local text_uk = gossip_translation(entries.get_gossip_text_for_player_reply, info.name)
     if text_uk then
-        set_forever_gossip_row_text(row, forever_gossip_reply_text(info, info.name),
-            forever_gossip_reply_text(info, text_uk))
+        set_gossip_row_text(row, gossip_reply_text(info, info.name), gossip_reply_text(info, text_uk))
     end
 end
 
-local function on_forever_gossip_quest_setup(row, info)
-    local title_uk = forever_gossip_translation(get_forever_gossip_quest_title, info.questID)
+local function on_gossip_quest_setup(row, info)
+    local title_uk = gossip_translation(get_gossip_quest_title, info)
     if title_uk then
-        set_forever_gossip_row_text(row, forever_gossip_quest_text(info, info.title),
-            forever_gossip_quest_text(info, title_uk))
+        set_gossip_row_text(row, gossip_quest_text(info, info.title), gossip_quest_text(info, title_uk))
     end
 end
 
-local function on_forever_gossip_npc_talk_setup(row, text)
-    local text_uk = forever_gossip_translation(entries.get_gossip_text_for_npc_talk, text)
+local function on_gossip_npc_talk_setup(row, text)
+    local text_uk = gossip_translation(entries.get_gossip_text_for_npc_talk, text)
     if text_uk then
         row.GreetingText:SetText(data_hooks.preferred_lang == "uk" and text_uk or text)
         row:SetHeight(row.GreetingText:GetHeight())
     end
 end
 
-local function on_forever_gossip_get_text()
+-- the game measures the npc's text on a hidden copy by its english text right after reading it, so the copy's height is set to fit ours
+local function on_gossip_get_text()
     for _, child in ipairs({ GossipFrame:GetChildren() }) do
         local font_string = child.GreetingText
         if font_string then
             font_string:SetHeight(0) -- back to fitting its text
-            local text = data_hooks.original.C_GossipInfo_GetText()
-            local text_uk = forever_gossip_translation(entries.get_gossip_text_for_npc_talk, text)
+            local text_uk = data_hooks.preferred_lang == "uk"
+                and gossip_translation(entries.get_gossip_text_for_npc_talk, C_GossipInfo_GetText())
             if text_uk then
-                -- setting height to the highest of texts
                 font_string:SetText(text_uk)
-                local height_uk = font_string:GetHeight()
-                font_string:SetText(text)
-                font_string:SetHeight(math_max(height_uk, font_string:GetHeight()))
+                font_string:SetHeight(font_string:GetHeight())
             end
             return
         end
     end
 end
 
-local function switch_forever_gossip_rows(scroll_box)
+-- the rows shown after language switch
+-- classic clients then lay the window out anew, so the rows fit
+-- on Forever layout fills QuestCache, adding @taint, which blocks the map in combat
+local function update_gossip_scroll_box()
+    local scroll_box = GossipFrame.GreetingPanel.ScrollBox
     for _, row in scroll_box:EnumerateFrames() do
         local data = row.GetElementData and row:GetElementData()
         local button_type = data and data.buttonType
         if button_type == GOSSIP_BUTTON_TYPE_TITLE then
-            on_forever_gossip_npc_talk_setup(row, data.text)
+            on_gossip_npc_talk_setup(row, data.text)
         elseif button_type == GOSSIP_BUTTON_TYPE_OPTION then
-            on_forever_gossip_reply_setup(row, data.info)
+            on_gossip_reply_setup(row, data.info)
         elseif button_type == GOSSIP_BUTTON_TYPE_ACTIVE_QUEST or button_type == GOSSIP_BUTTON_TYPE_AVAILABLE_QUEST then
-            on_forever_gossip_quest_setup(row, data.info)
-        end
-    end
-end
-
-local function update_gossip_scroll_box()
-    local npc_id = utils.npc_id_from_unit_id("npc")
-    local scroll_box = GossipFrame and GossipFrame.GreetingPanel and GossipFrame.GreetingPanel.ScrollBox
-
-    if not npc_id or not scroll_box then
-        return
-    end
-
-    if utils.is_forever then
-        switch_forever_gossip_rows(scroll_box)
-        return
-    end
-
-    local is_any_text_translated = false
-
-    for _, child in scroll_box:EnumerateFrames() do
-        local element_data = child.GetElementData and child:GetElementData()
-        local info = element_data and element_data.info
-
-        if info then
-            -- a player reply ("name") or a quest title ("title")
-            for _, key in ipairs({ "name", "title" }) do
-                local found = info[key] and data_hooks.get_translation("gossip", npc_id, info[key])
-                if found then
-                    info[key] = found
-                    is_any_text_translated = true
-                end
-            end
-
-            if child.Setup then
-                child:Setup(info)
-            end
-
-        elseif element_data and element_data.text then
-            local found = data_hooks.get_translation("gossip", npc_id, element_data.text)
-            if found then
-                element_data.text = found
-                is_any_text_translated = true
-                if child.Setup then
-                    child:Setup(found)
-                end
-            end
+            on_gossip_quest_setup(row, data.info)
         end
     end
 
-    if is_any_text_translated then
-        scroll_box:FullUpdate(true)
+    if not utils.is_forever then
+        on_gossip_get_text()
+
+        -- the same calculator, set again, drops the sizes the view keeps
+        local view = scroll_box:GetView()
+        view:SetElementExtentCalculator(view:GetElementExtentCalculator())
+        scroll_box:FullUpdate(ScrollBoxConstants.UpdateImmediately)
     end
 end
 
@@ -505,7 +454,7 @@ local function update_lang_switchers()
                 hd_key = utils.npc_id_from_unit_id("npc")
             end
 
-            if s.hd_type and hd_key then
+            if s.hd_type and hd_key and s.frame:IsVisible() then
                 update_lang_switcher_translation_for_frame(s.frame:GetParent(), s.hd_type, hd_key)
 
                 if s.extra_target then
@@ -968,12 +917,12 @@ local function prepare_forever_quest_texts()
     hooksecurefunc("QuestFrameGreetingPanel_OnShow", update_forever_quest_greeting)
 end
 
-local function prepare_forever_gossip()
-    hooksecurefunc(GossipGreetingTextMixin, "Setup", on_forever_gossip_npc_talk_setup)
-    hooksecurefunc(GossipOptionButtonMixin, "Setup", on_forever_gossip_reply_setup)
-    hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", on_forever_gossip_quest_setup)
-    hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", on_forever_gossip_quest_setup)
-    hooksecurefunc(C_GossipInfo, "GetText", on_forever_gossip_get_text)
+local function prepare_gossip()
+    hooksecurefunc(GossipGreetingTextMixin, "Setup", on_gossip_npc_talk_setup)
+    hooksecurefunc(GossipOptionButtonMixin, "Setup", on_gossip_reply_setup)
+    hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", on_gossip_quest_setup)
+    hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", on_gossip_quest_setup)
+    hooksecurefunc(C_GossipInfo, "GetText", on_gossip_get_text)
 end
 
 frame_hooks.update_gossip_npc_name = update_gossip_npc_name
@@ -983,10 +932,10 @@ frame_hooks.prepare = function ()
     update_hooked_labels() -- need this update to initially translate labels which never gets updated by the game
     prepare_lang_switchers()
     prepare_quest_window_hooks()
+    prepare_gossip()
 
     if utils.is_forever then
         prepare_forever_quest_texts()
         prepare_forever_zone_texts()
-        prepare_forever_gossip()
     end
 end
