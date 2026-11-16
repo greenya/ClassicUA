@@ -1,14 +1,18 @@
 local _, addon_table = ...
 
-local assets        = addon_table.use("assets") ---@class assets_class
-local dev_log       = addon_table.use("dev_log") ---@class dev_log_class
-local entries       = addon_table.use("entries") ---@class entries_class
-local frame_hooks   = addon_table.use("frame_hooks") ---@class frame_hooks_class
-local frames        = addon_table.use("frames") ---@class frames_class
-local options       = addon_table.use("options") ---@class options_class
-local switcher      = addon_table.use("switcher") ---@class switcher_class
-local tooltip_core  = addon_table.use("tooltip_core") ---@class tooltip_core_class
-local utils         = addon_table.use("utils") ---@class utils_class
+local assets       = addon_table.use("assets") ---@class assets_class
+local dev_log      = addon_table.use("dev_log") ---@class dev_log_class
+local entries      = addon_table.use("entries") ---@class entries_class
+local frame_core   = addon_table.use("frame_core") ---@class frame_core_class
+local frame_gossip = addon_table.use("frame_gossip") ---@class frame_gossip_class
+local frame_hooks  = addon_table.use("frame_hooks") ---@class frame_hooks_class
+local frame_quests = addon_table.use("frame_quests") ---@class frame_quests_class
+local frame_zones  = addon_table.use("frame_zones") ---@class frame_zones_class
+local frames       = addon_table.use("frames") ---@class frames_class
+local options      = addon_table.use("options") ---@class options_class
+local switcher     = addon_table.use("switcher") ---@class switcher_class
+local tooltip_core = addon_table.use("tooltip_core") ---@class tooltip_core_class
+local utils        = addon_table.use("utils") ---@class utils_class
 
 local math_max              = _G.math.max
 local math_min              = _G.math.min
@@ -22,7 +26,7 @@ local GetQuestLogQuestText  = _G.GetQuestLogQuestText
 local GetQuestLogSelectedID = _G.GetQuestLogSelectedID
 local UnitName              = _G.UnitName
 
-local is_set_text_hook_allowed = true
+frame_core.is_set_text_hook_allowed = true
 
 local hooked_labels = {
     { frame=CurrentQuestsText }, -- "Current Quests"
@@ -42,7 +46,7 @@ local hooked_labels = {
     { frame=QuestLogItemReceiveText }, -- "You will receive:", "You will also receive:"
 }
 
-local function npc_name_in_preferred_lang(unit_id)
+frame_core.npc_name_in_preferred_lang = function (unit_id)
     if not options.can_translate("translate_npc") then
         return
     end
@@ -57,15 +61,15 @@ local function npc_name_in_preferred_lang(unit_id)
     return switcher.preferred_lang == "uk" and utils.cap(name) or UnitName(unit_id)
 end
 
-local function update_gossip_npc_name()  -- todo: move from frame_hooks?
-    local name = GossipFrame.SetGossipTitle and npc_name_in_preferred_lang("npc")
+frame_hooks.update_gossip_npc_name = function ()  -- todo: move from frame_hooks?
+    local name = GossipFrame.SetGossipTitle and frame_core.npc_name_in_preferred_lang("npc")
     if name then
         GossipFrame:SetGossipTitle(name)
     end
 end
 
-local function update_quest_npc_name()
-    local name = npc_name_in_preferred_lang("questnpc")
+frame_quests.update_quest_npc_name = function ()
+    local name = frame_core.npc_name_in_preferred_lang("questnpc")
     if not name then
         return
     end
@@ -94,7 +98,7 @@ local function set_quest_item_name(font_string, item_link)
 end
 
 -- the rewards a quest offers, in the talk windows and in the quest log alike
-local function update_quest_reward_names()
+frame_quests.update_quest_reward_names = function ()
     if not options.can_translate("translate_item", "translate_quest_item") then
         return
     end
@@ -128,7 +132,7 @@ local function update_numbered_item_buttons(name_prefix, get_item_link)
     end
 end
 
-local function update_quest_required_item_names()
+frame_quests.update_quest_required_item_names = function ()
     if not options.can_translate("translate_item", "translate_quest_item") or not GetQuestItemLink then
         return
     end
@@ -136,7 +140,7 @@ local function update_quest_required_item_names()
     update_numbered_item_buttons("QuestProgressItem", GetQuestItemLink)
 end
 
-local function update_quest_frame_item_names(quest_state)
+frame_quests.update_quest_frame_item_names = function (quest_state)
     if not options.can_translate("translate_item", "translate_quest_item") or type(quest_state) ~= "string" then
         return
     end
@@ -230,7 +234,7 @@ end
 -- the rows shown after language switch
 -- classic clients then lay the window out anew, so the rows fit
 -- on Forever layout fills QuestCache, adding @taint, which blocks the map in combat
-local function update_gossip_scroll_box()
+frame_gossip.update_gossip_scroll_box = function ()
     local scroll_box = GossipFrame.GreetingPanel.ScrollBox
     for _, row in scroll_box:EnumerateFrames() do
         local data = row.GetElementData and row:GetElementData()
@@ -275,7 +279,7 @@ local function quest_greeting_title_buttons()
 end
 
 -- quest titles after language switch
-local function update_quest_greeting_titles()
+frame_quests.update_quest_greeting_titles = function ()
     local npc_id = utils.npc_id_from_unit_id("npc")
     if not npc_id then
         return
@@ -293,27 +297,27 @@ local lang_switchers = {
     -- quests
     { hd_type="quest", parent={ frame=QuestDetailScrollFrame, point="TOPRIGHT", x=-6, y=-10 },
       post_update=function ()
-          update_quest_npc_name()
-          update_quest_reward_names()
+          frame_quests.update_quest_npc_name()
+          frame_quests.update_quest_reward_names()
       end },
     { hd_type="quest", parent={ frame=QuestProgressScrollFrame, point="TOPRIGHT", x=-6, y=-10 },
       post_update=function ()
-          update_quest_npc_name()
-          update_quest_required_item_names()
+          frame_quests.update_quest_npc_name()
+          frame_quests.update_quest_required_item_names()
       end },
     { hd_type="quest", parent={ frame=QuestRewardScrollFrame, point="TOPRIGHT", x=-6, y=-10 },
       post_update=function ()
-          update_quest_npc_name()
-          update_quest_reward_names()
+          frame_quests.update_quest_npc_name()
+          frame_quests.update_quest_reward_names()
       end },
     { hd_type="quest", parent={ frame=QuestLogDetailScrollFrame, point="TOPRIGHT", x=-8, y=-12 },
       post_update=function ()
-          update_quest_reward_names()
-          update_quest_frame_item_names("QuestLog")
+          frame_quests.update_quest_reward_names()
+          frame_quests.update_quest_frame_item_names("QuestLog")
       end },
     { hd_type="quest", parent={ frame=QuestMapDetailsScrollFrame, point="TOPRIGHT", x=-2, y=-4 },
       extra_target=QuestMapFrame and QuestMapFrame.DetailsFrame and QuestMapFrame.DetailsFrame.RewardsFrame or nil,
-      post_update=function () update_quest_reward_names() end },
+      post_update=function () frame_quests.update_quest_reward_names() end },
 
     -- item texts (books, notes, scrolls)
     { hd_type="item_text", parent={ frame=ItemTextScrollFrame, point="TOPRIGHT", x=-2, y=-12 },
@@ -329,18 +333,18 @@ local lang_switchers = {
     { hd_type="gossip", parent={ frame=GossipFrameInset, relative_to=GossipFrame.GreetingPanel.ScrollBox,
                                  point="TOPRIGHT", x=-12, y=-10 },
       post_update=function ()
-          update_gossip_scroll_box()
-          update_gossip_npc_name()
+          frame_gossip.update_gossip_scroll_box()
+          frame_hooks.update_gossip_npc_name()
       end },
     { hd_type="gossip", parent={ frame=QuestGreetingScrollFrame, point="TOPRIGHT", x=-6, y=-10 },
       post_update=function ()
-          update_quest_npc_name()
-          update_quest_greeting_titles()
+          frame_quests.update_quest_npc_name()
+          frame_quests.update_quest_greeting_titles()
       end },
 }
 
 local function on_hooked_label_set_text(self, text)
-    if not is_set_text_hook_allowed then
+    if not frame_core.is_set_text_hook_allowed then
         return
     end
 
@@ -353,9 +357,9 @@ local function on_hooked_label_set_text(self, text)
 
     local new_text = switcher.preferred_lang == "uk" and self.classicua.uk or self.classicua.en
     if new_text then
-        is_set_text_hook_allowed = false
+        frame_core.is_set_text_hook_allowed = false
         self:SetText(new_text)
-        is_set_text_hook_allowed = true
+        frame_core.is_set_text_hook_allowed = true
     end
 end
 
@@ -453,7 +457,7 @@ local function update_lang_switcher_tooltip(frame)
 end
 
 local function update_lang_switchers()
-    is_set_text_hook_allowed = false
+    frame_core.is_set_text_hook_allowed = false
 
     for _, s in ipairs(lang_switchers) do
         if s.frame then
@@ -483,7 +487,7 @@ local function update_lang_switchers()
         end
     end
 
-    is_set_text_hook_allowed = true
+    frame_core.is_set_text_hook_allowed = true
 end
 
 -- the game decorates a quest title (the quest level, a dungeon icon, "Failed"), so only the english title in the text
@@ -580,7 +584,7 @@ local function update_forever_quest_tracker_height(module)
 end
 
 -- the language switchers swap the tracker texts in place, and the module takes the height that changed
-local function switch_forever_quest_tracker()
+frame_quests.switch_forever_quest_tracker = function ()
     local added_height = forever_quest_tracker_added_height
 
     for _, block in pairs(forever_quest_tracker_blocks()) do
@@ -592,18 +596,15 @@ local function switch_forever_quest_tracker()
     QuestObjectiveTracker:SetHeight(QuestObjectiveTracker:GetHeight() + forever_quest_tracker_added_height - added_height)
 end
 
--- classic clients' quest log rows and trackers swap their texts in place (below, by hooks)
-local switch_quest_log_rows, switch_quest_tracker_lines
-
 -- texts that language switch changes outside switcher windows: without calling game's own refresh (would add @taint) and reorder of tracked quests
 local function update_known_game_ui_places()
     if utils.is_forever then
-        switch_forever_quest_tracker()
+        frame_quests.switch_forever_quest_tracker()
         return
     end
 
-    switch_quest_log_rows()
-    switch_quest_tracker_lines()
+    frame_quests.switch_quest_log_rows()
+    frame_quests.switch_quest_tracker_lines()
 end
 
 local function create_lang_switcher_frame(parent, relative_to, point, x, y)
@@ -643,30 +644,30 @@ local function prepare_lang_switchers()
     end
 end
 
-local function prepare_quest_window_hooks()
+frame_quests.prepare_quest_window_hooks = function ()
     -- NPC name in quest window
     if QuestFrame_SetPortrait then
-        hooksecurefunc("QuestFrame_SetPortrait", update_quest_npc_name)
+        hooksecurefunc("QuestFrame_SetPortrait", frame_quests.update_quest_npc_name)
     end
 
     -- rewards in the quest talk windows, in the wrath+ world map, in cata+ quest logs
     if QuestInfo_Display then
-        hooksecurefunc("QuestInfo_Display", update_quest_reward_names)
+        hooksecurefunc("QuestInfo_Display", frame_quests.update_quest_reward_names)
     end
 
     -- QUEST_ITEM_UPDATE repaints the rewards, without going through QuestInfo_Display
     if QuestInfo_ShowRewards then
-        hooksecurefunc("QuestInfo_ShowRewards", update_quest_reward_names)
+        hooksecurefunc("QuestInfo_ShowRewards", frame_quests.update_quest_reward_names)
     end
 
     -- required quest items in progress window
     if QuestFrameProgressItems_Update then
-        hooksecurefunc("QuestFrameProgressItems_Update", update_quest_required_item_names)
+        hooksecurefunc("QuestFrameProgressItems_Update", frame_quests.update_quest_required_item_names)
     end
 
     -- rewards in pre-cata quest log
     if QuestFrameItems_Update then
-        hooksecurefunc("QuestFrameItems_Update", update_quest_frame_item_names)
+        hooksecurefunc("QuestFrameItems_Update", frame_quests.update_quest_frame_item_names)
     end
 end
 
@@ -692,7 +693,7 @@ end
 
 local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
     hooksecurefunc(widget, "SetText", function (self, text)
-        if not is_set_text_hook_allowed or type(text) ~= "string" or not options.can_lookup("translate_quest") then
+        if not frame_core.is_set_text_hook_allowed or type(text) ~= "string" or not options.can_lookup("translate_quest") then
             return
         end
 
@@ -708,9 +709,9 @@ local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
             end
             local text_new = switcher.set_translation("quest", quest_id, text, text_uk)
 
-            is_set_text_hook_allowed = false
+            frame_core.is_set_text_hook_allowed = false
             self:SetText(text_new)
-            is_set_text_hook_allowed = true
+            frame_core.is_set_text_hook_allowed = true
         end
     end)
 end
@@ -741,7 +742,7 @@ local last_quest_log_row_en, last_quest_log_row_uk
 -- Era and TBC: quest log row's title as the game sets it
 local function hook_quest_log_row(button)
     hooksecurefunc(button, "SetText", function (self, text)
-        if not is_set_text_hook_allowed or type(text) ~= "string" or text == "" or not options.can_lookup("translate_quest") then
+        if not frame_core.is_set_text_hook_allowed or type(text) ~= "string" or text == "" or not options.can_lookup("translate_quest") then
             return
         end
 
@@ -749,19 +750,19 @@ local function hook_quest_log_row(button)
         last_quest_log_row_en, last_quest_log_row_uk = text, text_uk
         self.classicua = text_uk and { en = text, uk = text_uk } or nil
         if text_uk and options.can_translate("translate_quest") and switcher.preferred_lang == "uk" then
-            is_set_text_hook_allowed = false
+            frame_core.is_set_text_hook_allowed = false
             self:SetText(text_uk)
-            is_set_text_hook_allowed = true
+            frame_core.is_set_text_hook_allowed = true
         end
     end)
 end
 
 local function on_quest_log_dummy_text(self, text)
-    if is_set_text_hook_allowed and last_quest_log_row_uk and text == last_quest_log_row_en
+    if frame_core.is_set_text_hook_allowed and last_quest_log_row_uk and text == last_quest_log_row_en
             and options.can_translate("translate_quest") and switcher.preferred_lang == "uk" then
-        is_set_text_hook_allowed = false
+        frame_core.is_set_text_hook_allowed = false
         self:SetText(last_quest_log_row_uk)
-        is_set_text_hook_allowed = true
+        frame_core.is_set_text_hook_allowed = true
     end
 end
 
@@ -795,7 +796,7 @@ end
 
 -- Era and TBC: QuestWatchLineN, " - " before an objective, with resize on widest text
 local function on_quest_watch_line_text(line, text)
-    if not is_set_text_hook_allowed or type(text) ~= "string" then
+    if not frame_core.is_set_text_hook_allowed or type(text) ~= "string" then
         return
     end
     line:SetWidth(0) -- back to fitting its text
@@ -817,13 +818,13 @@ local function on_quest_watch_line_text(line, text)
     end
 
     local width = line:GetWidth()
-    is_set_text_hook_allowed = false
+    frame_core.is_set_text_hook_allowed = false
     line:SetText(text_uk)
     local width_uk = line:GetWidth()
     if switcher.preferred_lang ~= "uk" then
         line:SetText(text)
     end
-    is_set_text_hook_allowed = true
+    frame_core.is_set_text_hook_allowed = true
     line:SetWidth(math_max(width, width_uk))
 end
 
@@ -847,7 +848,7 @@ local watch_frame_lines = {}
 -- Wrath+: WatchFrame_SetLine() sets a line's text and sizes it; objective comes count first ("0/8 Kobold Vermin slain")
 -- Translation is sized again the same way; the game's count of lines stays as was made in english
 local function on_watch_frame_set_line(line, _, _, is_header, text, _, _, full_height)
-    if not is_set_text_hook_allowed or type(text) ~= "string" or text == "" or not options.can_lookup("translate_quest") then
+    if not frame_core.is_set_text_hook_allowed or type(text) ~= "string" or text == "" or not options.can_lookup("translate_quest") then
         return
     end
 
@@ -878,9 +879,9 @@ local function switch_quest_text(widget, texts)
         return false
     end
 
-    is_set_text_hook_allowed = false
+    frame_core.is_set_text_hook_allowed = false
     widget:SetText(switcher.preferred_lang == "uk" and texts.uk or texts.en)
-    is_set_text_hook_allowed = true
+    frame_core.is_set_text_hook_allowed = true
     return true
 end
 
@@ -888,9 +889,9 @@ end
 local function place_quest_log_check(row, quest_index)
     local name = row:GetName()
     local tag, check, normal_text = _G[name .. "Tag"], _G[name .. "Check"], _G[name .. "NormalText"]
-    is_set_text_hook_allowed = false
+    frame_core.is_set_text_hook_allowed = false
     QuestLogDummyText:SetText(row:GetText())
-    is_set_text_hook_allowed = true
+    frame_core.is_set_text_hook_allowed = true
 
     local is_watched = IsQuestWatched(quest_index)
     local tag_text = tag:GetText()
@@ -943,7 +944,7 @@ local function update_quest_log_row(button)
     end
 end
 
-switch_quest_log_rows = function ()
+frame_quests.switch_quest_log_rows = function ()
     if utils.is_classic or utils.is_tbc then
         for i = 1, QUESTS_DISPLAYED do
             local row = _G["QuestLogTitle" .. i]
@@ -964,7 +965,7 @@ switch_quest_log_rows = function ()
 end
 
 -- Era and TBC: each line is already as wide as the wider of its texts; Wrath+ sizes its lines again
-switch_quest_tracker_lines = function ()
+frame_quests.switch_quest_tracker_lines = function ()
     if utils.is_classic or utils.is_tbc then
         for i = 1, MAX_QUESTWATCH_LINES do
             local line = _G["QuestWatchLine" .. i]
@@ -1143,7 +1144,7 @@ local function hook_zone_text(font_string, kind)
     hooksecurefunc(font_string, "SetText", function (self, text)
         -- map label shows the original while the key for it is held; the game sets the label every frame
         -- small map's title copies the zone list's choice, translated there already
-        if not is_set_text_hook_allowed or type(text) ~= "string" or text == WORLD_MAP
+        if not frame_core.is_set_text_hook_allowed or type(text) ~= "string" or text == WORLD_MAP
                 or kind == "label" and tooltip_core.is_original_shown()
                 or kind == "title" and text == WorldMapZoneDropdown:GetText() then
             return
@@ -1158,9 +1159,9 @@ local function hook_zone_text(font_string, kind)
             or kind == "minimap" and text ~= GetMinimapZoneText()
         local name_uk = entries.translate_zone_text(name, is_unlogged)
         if name_uk ~= name then
-            is_set_text_hook_allowed = false
+            frame_core.is_set_text_hook_allowed = false
             self:SetText(name_uk .. (levels or ""))
-            is_set_text_hook_allowed = true
+            frame_core.is_set_text_hook_allowed = true
         end
     end)
 end
@@ -1298,7 +1299,7 @@ end
 -- [ hooks ]
 -- ---------
 
-local function prepare_zone_texts()
+frame_zones.prepare_zone_texts = function ()
     hook_zone_text(ZoneTextString)
     hook_zone_text(SubZoneTextString)
     hook_zone_text(MinimapZoneText, "minimap")
@@ -1350,7 +1351,7 @@ local function prepare_zone_texts()
     MinimapZoneText:SetText(MinimapZoneText:GetText())
 end
 
-local function prepare_quest_texts()
+frame_quests.prepare_quest_texts = function ()
     hook_quest_text(QuestInfoTitleHeader,       entries.get_quest_title,        quest_info_quest_id)
     hook_quest_text(QuestInfoDescriptionText,   entries.get_quest_description,  quest_info_quest_id)
     hook_quest_text(QuestInfoObjectivesText,    entries.get_quest_objective,    quest_info_quest_id)
@@ -1413,7 +1414,7 @@ local function prepare_quest_texts()
     hooksecurefunc("QuestFrameGreetingPanel_OnShow", update_quest_greeting)
 end
 
-local function prepare_gossip()
+frame_gossip.prepare_gossip = function ()
     hooksecurefunc(GossipGreetingTextMixin, "Setup", on_gossip_npc_talk_setup)
     hooksecurefunc(GossipOptionButtonMixin, "Setup", on_gossip_reply_setup)
     hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", on_gossip_quest_setup)
@@ -1421,14 +1422,12 @@ local function prepare_gossip()
     hooksecurefunc(C_GossipInfo, "GetText", on_gossip_get_text)
 end
 
-frame_hooks.update_gossip_npc_name = update_gossip_npc_name
-
 frame_hooks.prepare = function ()
     prepare_hooked_labels()
     update_hooked_labels() -- need this update to initially translate labels which never gets updated by the game
     prepare_lang_switchers()
-    prepare_quest_window_hooks()
-    prepare_gossip()
-    prepare_zone_texts()
-    prepare_quest_texts()
+    frame_quests.prepare_quest_window_hooks()
+    frame_gossip.prepare_gossip()
+    frame_zones.prepare_zone_texts()
+    frame_quests.prepare_quest_texts()
 end
