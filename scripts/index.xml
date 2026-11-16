@@ -8,7 +8,7 @@
     <Script file="dev_log.lua"/>
     <Script file="entries.lua"/>
     <Script file="fonts.lua"/>
-    <Script file="frame_hooks.lua"/>
+    <Include file="frame_hooks\index.xml"/>
     <Script file="frames.lua"/>
     <Script file="main.lua"/>
     <Script file="options.lua"/>
