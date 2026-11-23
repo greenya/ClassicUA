@@ -73,10 +73,7 @@ local function modify_queue_status_menu(_, root_description)
             from, to = text:find(zone, 1, true)
         end
         if from then
-            local text_uk = text:sub(1, from - 1) .. zone_uk .. text:sub(to + 1)
-            element:AddInitializer(function (frame)
-                frame.fontString:SetTextToFit(text_uk)
-            end)
+            frame_core.show_menu_text(element, text:sub(1, from - 1) .. zone_uk .. text:sub(to + 1))
         end
     end
 end
@@ -116,38 +113,50 @@ end
 -- -----------------------
 
 -- Classic clients' dropdowns of continents and zones.
--- Game sorts zones by english names in a list addons can't reorder, so each item gets zone at its place in our order: its data, texts and radio tick.
+-- Game sorts zones by english names in a list addons can't reorder, so we move items into our order once the game has laid them out.
+-- Each item keeps its zone, click and radio tick: our data or initializer on an item would add @taint to its click (see frame_core.show_menu_text).
 
-local function show_world_map_zone_item(button, info, text)
-    button.fontString:SetTextToFit(text)
-    local is_selected = WorldMapFrame:GetMapID() == info.mapID
-    local atlas = is_selected and "common-dropdown-icon-radialtick-yellow-classic" or "common-dropdown-tickradial-classic"
-    button.leftTexture1:SetAtlas(atlas, TextureKitConstants.UseAtlasSize)
-end
+-- weak keys: game makes new descriptions each time it fills the menu, entries of old ones go away with them
+local zone_sort_keys = setmetatable({}, { __mode = "k" }) -- zone item's description -> its sort key
 
 local function modify_world_map_zone_menu(_, root_description)
     if not options.can_translate("translate_zone") then
         return
     end
 
-    local items, order = {}, {}
     for _, element in root_description:EnumerateElementDescriptions() do
         local info = element:GetData()
-        if type(info) == "table" and info.name and info.mapID then
+        if type(info) == "table" and info.name then
             local text = entries.translate_zone_text(info.name)
-            items[#items + 1] = { element = element, info = info, text = text, key = utils.uk_sort_key(text) }
-            order[#items] = items[#items]
+            MenuUtil.SetElementText(element, text)
+            frame_core.show_menu_text(element, text)
+            zone_sort_keys[element] = utils.uk_sort_key(text)
         end
     end
-    table.sort(order, function (a, b) return a.key < b.key end)
+end
 
-    for i, item in ipairs(items) do
-        local target = order[i]
-        item.element:SetData(target.info)
-        MenuUtil.SetElementText(item.element, target.text)
-        item.element:AddInitializer(function (button)
-            show_world_map_zone_item(button, target.info, target.text)
-        end)
+-- every vertical layout of the game, zone list's included; forbidden frames (shop) are skipped
+local function order_world_map_zone_items(frames, initial_anchor, padding)
+    local first = frames[1]
+    if not first or first:IsForbidden() or not first.GetElementDescription then
+        return
+    end
+
+    local keys, ordered = {}, {}
+    for i, frame in ipairs(frames) do
+        keys[frame] = zone_sort_keys[frame:GetElementDescription()]
+        if not keys[frame] then
+            return
+        end
+        ordered[i] = frame
+    end
+    table.sort(ordered, function (a, b) return keys[a] < keys[b] end)
+
+    -- as the game lays them out: first at the anchor, each next under the one before
+    initial_anchor:SetPoint(ordered[1], true)
+    for i = 2, #ordered do
+        ordered[i]:ClearAllPoints()
+        ordered[i]:SetPoint("TOPLEFT", ordered[i - 1], "BOTTOMLEFT", 0, -padding)
     end
 end
 
@@ -157,9 +166,7 @@ local function modify_world_map_continent_menu(_, root_description)
         local text = type(info) == "table" and info.name and entries.translate_zone_text(info.name)
         if text and text ~= info.name then
             MenuUtil.SetElementText(element, text)
-            element:AddInitializer(function (button)
-                button.fontString:SetTextToFit(text)
-            end)
+            frame_core.show_menu_text(element, text)
         end
     end
 end
@@ -189,28 +196,26 @@ frame_zones.prepare_zone_texts = function ()
 
         -- the list of sibling maps behind the arrow of such button; every navigation bar (e.g. the dungeon journal) has
         -- this menu tag
-        Menu.ModifyMenu("MENU_MINIMAP_BATTLEFIELD", function (owner, root_description)
+        frame_core.modify_menu("MENU_MINIMAP_BATTLEFIELD", function (owner, root_description)
             if owner:GetParent():GetParent() ~= WorldMapFrame.NavBar then
                 return
             end
 
-            -- a button shows the text its initializer got, so one more initializer shows the translation
             for _, element in root_description:EnumerateElementDescriptions() do
                 local text = MenuUtil.GetElementText(element)
                 local text_uk = entries.translate_zone_text(text)
                 if text_uk ~= text then
-                    element:AddInitializer(function (button)
-                        button.fontString:SetTextToFit(text_uk)
-                    end)
+                    frame_core.show_menu_text(element, text_uk)
                 end
             end
         end)
     else
         hook_zone_text(MiniWorldMapTitle, "title")
         hooksecurefunc(PVPInfoTextString, "SetFormattedText", update_zone_territory_text)
-        Menu.ModifyMenu("MENU_WORLD_MAP_CONTINENT", modify_world_map_continent_menu)
-        Menu.ModifyMenu("MENU_WORLD_MAP_ZONE", modify_world_map_zone_menu)
-        Menu.ModifyMenu("MENU_QUEUE_STATUS_FRAME", modify_queue_status_menu)
+        frame_core.modify_menu("MENU_WORLD_MAP_CONTINENT", modify_world_map_continent_menu)
+        frame_core.modify_menu("MENU_WORLD_MAP_ZONE", modify_world_map_zone_menu)
+        hooksecurefunc(AnchorUtil, "VerticalLayout", order_world_map_zone_items)
+        frame_core.modify_menu("MENU_QUEUE_STATUS_FRAME", modify_queue_status_menu)
         for _, dialog in ipairs({ StaticPopup1, StaticPopup2, StaticPopup3, StaticPopup4 }) do
             hooksecurefunc(dialog, "SetFormattedText", update_instance_lock_text)
         end
