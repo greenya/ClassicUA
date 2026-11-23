@@ -590,7 +590,7 @@ end
 
 -- Wrath+: tracker quest's menu names it in its title
 local function modify_watch_frame_link_menu(owner, root_description)
-    if owner.type ~= "QUEST" or not options.can_translate("translate_quest") then
+    if owner.type ~= "QUEST" or not options.can_translate("translate_quest") or switcher.preferred_lang ~= "uk" then
         return
     end
 
@@ -599,9 +599,7 @@ local function modify_watch_frame_link_menu(owner, root_description)
         local quest_id = type(text) == "string" and find_watched_quest(text)
         local title_uk = quest_id and entries.get_quest_title(quest_id)
         if title_uk then
-            element:AddInitializer(function (frame)
-                frame.fontString:SetTextToFit(title_uk)
-            end)
+            frame_core.show_menu_text(element, title_uk)
             return
         end
     end
@@ -776,7 +774,7 @@ frame_quests.prepare_quest_texts = function ()
 
         -- quest tracker
         hooksecurefunc("WatchFrame_SetLine", on_watch_frame_set_line)
-        Menu.ModifyMenu("MENU_WATCH_FRAME_LINK", modify_watch_frame_link_menu)
+        frame_core.modify_menu("MENU_WATCH_FRAME_LINK", modify_watch_frame_link_menu)
         hooksecurefunc("WatchFrame_Update", update_auto_quest_popups)
 
         -- quest list on the map: last call before the game lays it out
