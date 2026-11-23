@@ -5,22 +5,25 @@ local entries   = addon_table.use("entries") ---@class entries_class
 local options   = addon_table.use("options") ---@class options_class
 local utils     = addon_table.use("utils") ---@class utils_class
 
-local pcall         = _G.pcall
-local C_Item        = _G.C_Item
-local COMPLETE      = _G.COMPLETE
-local string_find   = _G.string.find
-local string_format = _G.string.format
-local string_gmatch = _G.string.gmatch
-local string_gsub   = _G.string.gsub
-local string_match  = _G.string.match
-local string_rep    = _G.string.rep
-local string_split  = _G.string.split
-local string_trim   = _G.string.trim
-local table_concat  = _G.table.concat
-local table_insert  = _G.table.insert
-local table_sort    = _G.table.sort
-local UnitName      = _G.UnitName
-local UnitSex       = _G.UnitSex
+local pcall                = _G.pcall
+local C_Item               = _G.C_Item
+local C_QuestLog           = _G.C_QuestLog
+local COMPLETE             = _G.COMPLETE
+local GetQuestLogIndexByID = _G.GetQuestLogIndexByID
+local GetQuestLogQuestText = _G.GetQuestLogQuestText
+local string_find          = _G.string.find
+local string_format        = _G.string.format
+local string_gmatch        = _G.string.gmatch
+local string_gsub          = _G.string.gsub
+local string_match         = _G.string.match
+local string_rep           = _G.string.rep
+local string_split         = _G.string.split
+local string_trim          = _G.string.trim
+local table_concat         = _G.table.concat
+local table_insert         = _G.table.insert
+local table_sort           = _G.table.sort
+local UnitName             = _G.UnitName
+local UnitSex              = _G.UnitSex
 
 local function prepare_quests(is_alliance)
     local at = addon_table
@@ -891,6 +894,22 @@ entries.translate_quest_objective = function (text, quest_id, is_count_first)
         is_count_first = utils.is_forever
     end
     return translate_objective_line(text, quest_id, is_count_first)
+end
+
+-- objective text of a logged quest, also given for a finished one as its completion text
+entries.translate_finished_quest_text = function (quest_id, text)
+    local log_index
+    if utils.is_forever then
+        -- nil for quest out of the log (tracker may still show it)
+        log_index = C_QuestLog.GetLogIndexForQuestID(quest_id)
+        if not log_index then
+            return nil
+        end
+    else
+        log_index = GetQuestLogIndexByID(quest_id)
+    end
+    local _, objective_en = GetQuestLogQuestText(log_index)
+    return text == objective_en and entries.get_quest_objective(quest_id) or nil
 end
 
 -- zone name in shown language

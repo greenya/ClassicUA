@@ -67,13 +67,9 @@ local function modify_queue_status_menu(_, root_description)
     end
 
     for _, element in root_description:EnumerateElementDescriptions() do
-        local text = MenuUtil.GetElementText(element)
-        local from, to
-        if type(text) == "string" then
-            from, to = text:find(zone, 1, true)
-        end
-        if from then
-            frame_core.show_menu_text(element, text:sub(1, from - 1) .. zone_uk .. text:sub(to + 1))
+        local text_uk = utils.splice(MenuUtil.GetElementText(element), zone, zone_uk)
+        if text_uk then
+            frame_core.show_menu_text(element, text_uk)
         end
     end
 end
@@ -82,9 +78,9 @@ end
 local function update_instance_lock_text(dialog)
     local name = dialog.which == "INSTANCE_LOCK" and dialog.name
     local name_uk = type(name) == "string" and name ~= "" and entries.translate_zone_text(name)
-    local text = dialog.Text:GetText()
-    if name_uk and name_uk ~= name and text then
-        dialog.Text:SetText((text:gsub(utils.esc(name), (name_uk:gsub("%%", "%%%%")))))
+    local text_uk = name_uk and name_uk ~= name and utils.splice(dialog.Text:GetText(), name, name_uk)
+    if text_uk then
+        dialog.Text:SetText(text_uk)
     end
 end
 
