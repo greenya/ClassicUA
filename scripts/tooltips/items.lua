@@ -121,9 +121,9 @@ local function add_item_set_texts(texts, item_set, lines_en, first, last)
         local text = lines_en[i]
         local bare = utils.strip_color_codes(text):match("^%s*(.-)%s*$")
         local name_en = bare:match("^(.-) %(%d+/%d+%)$") or bare
-        local from, to = text:find(name_en, 1, true)
-        if names[name_en] and from then
-            texts[i] = text:sub(1, from - 1) .. names[name_en] .. text:sub(to + 1)
+        local spliced = names[name_en] and utils.splice(text, name_en, names[name_en])
+        if spliced then
+            texts[i] = spliced
         else
             for kind, pattern in ipairs(set_bonus_patterns) do
                 local captures = { text:match(pattern.pattern) }

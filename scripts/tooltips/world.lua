@@ -67,10 +67,10 @@ local function translate_world_names(text)
         end
 
         -- the translation takes the english's place inside the part, so the part's colors stay
-        if part_uk and bare ~= "" then
-            local count
-            parts[i], count = part:gsub(utils.esc(bare), (part_uk:gsub("%%", "%%%%")), 1)
-            is_translated = is_translated or count > 0
+        local spliced = part_uk and utils.splice(part, bare, part_uk)
+        if spliced then
+            parts[i] = spliced
+            is_translated = true
         end
     end
     return is_translated and table_concat(parts, "\n") or nil
@@ -179,12 +179,6 @@ local function find_logged_quest_id_by_objective(text)
     end
 end
 
--- objective text of a logged quest, also given for a finished one as its completion text
-local function translate_quest_objective_text(quest_id, text)
-    local _, objective_en = GetQuestLogQuestText(GetQuestLogIndexByID(quest_id))
-    return text == objective_en and entries.get_quest_objective(quest_id) or nil
-end
-
 -- translation of such tooltip's line, or nil.
 -- "Drive Them Out" -> "Вигнати їх", "- Kobold Vermin slain: 3/8" -> "- Кобольд-шкідник: 3/8 вбито"
 tooltip_world.translate_quest_line = function (tooltip, index, text)
@@ -214,5 +208,5 @@ tooltip_world.translate_quest_line = function (tooltip, index, text)
         local objective_uk = claim.quest_id and entries.translate_quest_objective(objective, claim.quest_id)
         return objective_uk and QUEST_DASH .. objective_uk or nil
     end
-    return claim.quest_id and translate_quest_objective_text(claim.quest_id, text) or nil
+    return claim.quest_id and entries.translate_finished_quest_text(claim.quest_id, text) or nil
 end

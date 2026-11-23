@@ -93,9 +93,8 @@ local function add_rune_paragraphs(text_uk, line_en, entry, spell_id)
             local bare = heading and utils.bare_text(heading)
             local name_en = bare and C_Spell.GetSpellName and C_Spell.GetSpellName(rune_spell_id)
             if name_en and rune_spell[1] and bare == name_en then
-                local first, last = heading:find(bare, 1, true)
                 local name_uk = utils.cap(entries.make_entry_text(rune_spell[1], { line_en }))
-                prefix = (first and heading:sub(1, first - 1) .. name_uk .. heading:sub(last + 1) or name_uk) .. "\n" .. prefix
+                prefix = (utils.splice(heading, bare, name_uk) or name_uk) .. "\n" .. prefix
             end
             paragraphs[#paragraphs + 1] = prefix .. rune_text
         end

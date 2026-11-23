@@ -226,6 +226,16 @@ utils.bare_text = function (text)
     return string_trim(utils.strip_icons(utils.strip_color_codes(text)))
 end
 
+-- text with first plain match of old swapped for new, so what the game puts around it stays (quest level, icon);
+-- nil if old isn't in it. ("  [12] Drive Them Out", "Drive Them Out", "Вигнати їх") -> "  [12] Вигнати їх"
+utils.splice = function (text, old, new)
+    local from, to
+    if type(text) == "string" and old and old ~= "" then
+        from, to = string_find(text, old, 1, true)
+    end
+    return from and text:sub(1, from - 1) .. new .. text:sub(to + 1)
+end
+
 -- Splits text by a plain separator string and returns the parts as a table,
 -- e.g. utils.split_by_text("||", "a||b") -> { "a", "b" }
 utils.split_by_text = function (separator, text)

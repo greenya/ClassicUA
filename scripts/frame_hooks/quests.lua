@@ -13,7 +13,6 @@ local math_min              = _G.math.min
 local string_trim           = _G.string.trim
 local C_QuestLog            = _G.C_QuestLog
 local GetQuestID            = _G.GetQuestID
-local GetQuestLogQuestText  = _G.GetQuestLogQuestText
 local GetQuestLogSelectedID = _G.GetQuestLogSelectedID
 
 frame_quests.update_quest_npc_name = function ()
@@ -136,22 +135,6 @@ frame_quests.update_quest_greeting_titles = function ()
     end
 end
 
--- the game decorates a quest title (the quest level, a dungeon icon, "Failed"), so only the english title in the text
--- is swapped; nil when the text has no such title
-local function splice_quest_title(text, title_en, title_uk)
-    local from, to
-    if text and title_en and title_en ~= "" then
-        from, to = text:find(title_en, 1, true)
-    end
-    return from and text:sub(1, from - 1) .. title_uk .. text:sub(to + 1)
-end
-
-local function translate_finished_quest_text(quest_id, text)
-    local log_index = utils.is_forever and C_QuestLog.GetLogIndexForQuestID(quest_id) or GetQuestLogIndexByID(quest_id)
-    local _, objective_en = GetQuestLogQuestText(log_index)
-    return text == objective_en and entries.get_quest_objective(quest_id)
-end
-
 -- WoW: Forever, the quest tracker lays out its blocks by the heights of the english texts, so the heights a translation
 -- adds are added to its line, its block and the module (after the game sets the module height, see prepare)
 local forever_quest_tracker_added_height = 0
@@ -205,7 +188,7 @@ local function update_forever_quest_tracker()
             local title_uk = entries.get_quest_title(quest_id)
             local text = block.HeaderText:GetText()
             -- the title is shown with the quest level before it
-            local text_uk = title_uk and splice_quest_title(text, C_QuestLog.GetTitleForQuestID(quest_id), title_uk)
+            local text_uk = title_uk and utils.splice(text, C_QuestLog.GetTitleForQuestID(quest_id), title_uk)
             if text_uk then
                 block.HeaderText.classicua = { en=text, uk=text_uk, shown=text }
             end
@@ -213,7 +196,7 @@ local function update_forever_quest_tracker()
             for key, line in pairs(block.usedLines) do
                 local text_en = line.Text:GetText()
                 local text_uk = type(key) == "number" and entries.translate_quest_objective(text_en, quest_id)
-                    or key == "QuestComplete" and translate_finished_quest_text(quest_id, text_en)
+                    or key == "QuestComplete" and entries.translate_finished_quest_text(quest_id, text_en)
                 if text_uk then
                     line.Text.classicua = { en=text_en, uk=text_uk, shown=text_en }
                 end
@@ -300,7 +283,7 @@ local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
         if text_uk then
             if text_uk_getter == entries.get_quest_title then
                 local title_en = get_quest_title_en(quest_id) or GetTitleText()
-                text_uk = splice_quest_title(text, title_en, text_uk) or text_uk
+                text_uk = utils.splice(text, title_en, text_uk) or text_uk
                 if entries.is_quest_ai(quest_id) then
                     text_uk = "|H" .. QUEST_AI_LINK .. "|h" .. assets.icon_ai_inline .. "|h " .. text_uk
                 end
@@ -326,7 +309,7 @@ local function translate_quest_log_row(text, quest_index)
         return nil
     end
     local title_uk = not is_header and entries.get_quest_title(quest_id) or entries.get_glossary_text(title)
-    return title_uk and splice_quest_title(text, title, title_uk)
+    return title_uk and utils.splice(text, title, title_uk)
 end
 
 -- Era and TBC number rows from the top of the list
@@ -387,7 +370,7 @@ local function translate_tracker_line(text, is_title, is_count_first)
         local title
         tracker_quest_id, title = find_watched_quest(text)
         local title_uk = tracker_quest_id and entries.get_quest_title(tracker_quest_id)
-        return title_uk and splice_quest_title(text, title, title_uk)
+        return title_uk and utils.splice(text, title, title_uk)
     end
     return tracker_quest_id and entries.translate_quest_objective(text, tracker_quest_id, is_count_first)
 end
@@ -615,7 +598,7 @@ local function update_auto_quest_popups()
         local frame = _G["WatchFrameAutoQuestPopUp" .. i]
         local name = frame and frame.questID and frame.ScrollChild.QuestName
         local title_uk = name and entries.get_quest_title(frame.questID)
-        local text_uk = title_uk and splice_quest_title(name:GetText(), get_quest_title_en(frame.questID), title_uk)
+        local text_uk = title_uk and utils.splice(name:GetText(), get_quest_title_en(frame.questID), title_uk)
         if text_uk then
             name:SetText(text_uk)
         end
@@ -645,7 +628,7 @@ local function update_quest_log_list()
         local text = button.Text:GetText()
         -- the title is shown with the quest level and icons around it
         local title_en = utils.is_forever and button.info.title or GetQuestLogTitle(GetQuestLogIndexByID(button.questID))
-        local text_uk = title_uk and splice_quest_title(text, title_en, title_uk)
+        local text_uk = title_uk and utils.splice(text, title_en, title_uk)
         if text_uk then
             local height = button.Text:GetHeight()
             button.Text:SetText(text_uk)
@@ -657,7 +640,7 @@ local function update_quest_log_list()
     for objective in QuestScrollFrame.objectiveFramePool:EnumerateActive() do
         local text = objective.Text:GetText()
         local text_uk = entries.translate_quest_objective(text, objective.questID)
-            or translate_finished_quest_text(objective.questID, text)
+            or entries.translate_finished_quest_text(objective.questID, text)
         if text_uk then
             local height = objective.Text:GetStringHeight()
             objective.Text:SetText(text_uk)
@@ -725,7 +708,7 @@ local function update_quest_greeting()
         else
             local title_en = button.isActive == 1 and GetActiveTitle(button:GetID()) or GetAvailableTitle(button:GetID())
             local name_uk = entries.get_glossary_text(title_en)
-            title_uk = name_uk and splice_quest_title(text, title_en, name_uk)
+            title_uk = name_uk and utils.splice(text, title_en, name_uk)
         end
 
         if title_uk then

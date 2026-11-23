@@ -42,11 +42,7 @@ local function on_chat_frame_add_message(frame, text)
     frame:TransformMessages(function (message)
         return not utils.is_secret(message) and type(message) == "string" and message:find(text, 1, true) ~= nil
     end, function (message, ...)
-        local from, to = message:find(line.prefix_en, 1, true)
-        if from then
-            message = message:sub(1, from - 1) .. line.prefix_uk .. message:sub(to + 1)
-        end
-        return message, ...
+        return utils.splice(message, line.prefix_en, line.prefix_uk) or message, ...
     end)
 end
 
