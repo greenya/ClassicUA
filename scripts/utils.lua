@@ -506,6 +506,15 @@ utils.get_text_hash = function (text)
     return utils.string_hash(text)
 end
 
+-- [!] Any changes made to get_page_hash() func must be kept in sync with Python impl
+-- book page's hash, its line breaks and multi-spaces ignored
+utils.get_page_hash = function (text)
+    if type(text) ~= "string" then
+        return 0
+    end
+    return utils.get_text_hash((text:gsub("%s+", " ")))
+end
+
 -- [!] Must be kept in sync with values in utils.py
 local known_gossip_dynamic_seq_with_multiple_words_for_get_text_code = {
     {"night elf", "nightelf"},

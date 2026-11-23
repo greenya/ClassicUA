@@ -99,7 +99,7 @@ local function on_item_text_ready()
         if type(name_en) == "string" and name_en ~= "" then
             meta.entry_id = name_en
 
-            local name_uk = entries.get_object_text(name_en) or entries.get_glossary_text(name_en, nil, "object")
+            local name_uk = entries.get_object_text(name_en) or entries.get_glossary_text(name_en)
             if name_uk then
                 set_item_text_title(switcher.set_translation("item_text", name_en, name_en, utils.cap(name_uk)))
             end
@@ -111,9 +111,11 @@ local function on_item_text_ready()
                 meta.pages = entries.get_object_text_pages(name_en, en) or false
             end
 
-            if meta.pages and meta.pages[page_num] then
-                set_item_text_page(switcher.set_translation("item_text", name_en, en, meta.pages[page_num]))
-            elseif not meta.pages and options.account.dev_mode then
+            local uk = meta.pages and entries.get_object_text_page(meta.pages, page_num, en)
+            if uk then
+                set_item_text_page(switcher.set_translation("item_text", name_en, en, uk))
+            elseif options.account.dev_mode and (not meta.pages or type(meta.pages[page_num]) == "table") then
+                -- page with variants logs the shown text if no translated variant matches
                 dev_log.missing_object_text(name_en, page_num, en)
             end
         end

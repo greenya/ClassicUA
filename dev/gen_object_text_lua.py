@@ -40,18 +40,17 @@ def collect_objects():
                 filename_name, id = match.groups()
                 id = int(id)
 
-                pages = []
-                for s in ElementTree.parse(os.path.join(dirpath, filename)).getroot().findall('./string'):
-                    if s.text:
-                        pages.append(utils.get_clean_text(s.text))
+                strings = [(s.attrib.get('name'), utils.get_clean_text(s.text))
+                           for s in ElementTree.parse(os.path.join(dirpath, filename)).getroot().findall('./string')
+                           if s.text]
 
                 # TODO: like the books, the page numbers ("PAGE_1", ...) are not checked; fine until a
                 # partially translated object shows up
 
-                if not pages:
+                if not strings:
                     continue
 
-                for page in pages:
+                for _, page in strings:
                     for issue in utils.get_inline_code_issues(page):
                         issues.append(f'{expansion}: object #{id} "{filename_name.strip()}": {issue}')
 
@@ -62,11 +61,26 @@ def collect_objects():
                                   f'the file name "{name}" is used, which may lack a character ("&", ":", "?")')
 
                 en_file = os.path.join(en_path, os.path.relpath(dirpath, uk_path), filename)
-                h1 = None
+                en_pages = {}
                 if os.path.isfile(en_file):
-                    en_strings, _ = utils.get_strings_map_from_xml_file(en_file)
-                    if isinstance(en_strings, dict) and en_strings.get('PAGE_1'):
-                        h1 = utils.get_text_hash(en_strings['PAGE_1'])
+                    en_pages = {s.attrib.get('name'): s.text
+                                for s in ElementTree.parse(en_file).getroot().findall('./string')}
+
+                # page with variants comes as PAGE_<n>_1, PAGE_<n>_2... (Evenshade's Journal: its text, or
+                # "<This page is missing.>" until player finds it), texts keyed by hash of raw english (cleaning changes quotes and dashes)
+                pages, page_key = [], None
+                for key, page in strings:
+                    variant = re.fullmatch(r'(PAGE_\d+)_\d+', key)
+                    if not variant:
+                        pages.append(page)
+                        page_key = None
+                        continue
+                    if variant[1] != page_key:
+                        pages.append({})
+                        page_key = variant[1]
+                    pages[-1][utils.get_page_hash(en_pages.get(key))] = page
+
+                h1 = utils.get_page_hash(en_pages.get('PAGE_1')) or None
                 if h1 is None:
                     issues.append(f'{expansion}: object #{id} "{name}" has no english first page in {en_file}; '
                                   f'it cannot be told apart from a namesake')

@@ -371,23 +371,49 @@ local function resolve_entry_with_possible_ref(entry_type, entry_id, depth)
     return entry
 end
 
+local function make_pages(entry)
+    local pages = {}
+    for i = 1, #entry do
+        local page = entry[i]
+        if type(page) == "table" then
+            pages[i] = {}
+            for hash, text in pairs(page) do
+                pages[i][hash] = entries.make_text(text)
+            end
+        else
+            pages[i] = entries.make_text(page)
+        end
+    end
+    return pages
+end
+
 entries.get_object_text_pages = function (name, first_page_text)
     local entry = addon_table.object_text and addon_table.object_text[name]
     if not entry then
         return
     end
 
-    if type(entry[1]) == "table" then
-        local hash = utils.get_text_hash(first_page_text)
+    if type(entry[1]) == "table" and entry[1].h1 then
+        local hash = utils.get_page_hash(first_page_text)
         for _, variant in ipairs(entry) do
             if variant.h1 == hash then
-                return make_text_array(variant)
+                return make_pages(variant)
             end
         end
         return
     end
 
-    return make_text_array(entry)
+    return make_pages(entry)
+end
+
+-- page by its number
+-- page with variants (Evenshade's Journal: its text, or "<This page is missing.>" until player finds it) by hash of the english shown
+entries.get_object_text_page = function (pages, page_num, text)
+    local page = pages[page_num]
+    if type(page) == "table" then
+        return page[utils.get_page_hash(text)]
+    end
+    return page
 end
 
 -- a quest of the player's faction or of both factions; a missing one is logged in dev mode
