@@ -90,6 +90,11 @@ fonts.prepare = function ()
         override_font(f)
     end
 
+    -- game's default font files, which some addons use for their own texts (MapWise and Questie may use them)
+    -- no game Lua reads these globals
+    STANDARD_TEXT_FONT = assets.font_frizqt
+    UNIT_NAME_FONT = assets.font_frizqt
+
     -- WoW: Forever, the text size setting of the quest tracker gives its lines another font family, which no longer changes the size of the font set above
     -- May be replaced with list of tracked fonts that can change size
     if utils.is_forever then
