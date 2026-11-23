@@ -364,7 +364,8 @@ local function find_watched_quest(text)
     end
 end
 
--- line of classic clients' quest tracker: watched quest's title, then its objectives
+-- line of classic clients' quest tracker: watched quest's title, then its objectives.
+-- Finished quest, or one with no objectives, shows its completion text, which is the quest's objective text
 local tracker_quest_id
 
 local function translate_tracker_line(text, is_title, is_count_first)
@@ -374,7 +375,8 @@ local function translate_tracker_line(text, is_title, is_count_first)
         local title_uk = tracker_quest_id and entries.get_quest_title(tracker_quest_id)
         return title_uk and utils.splice(text, title, title_uk)
     end
-    return tracker_quest_id and entries.translate_quest_objective(text, tracker_quest_id, is_count_first)
+    return tracker_quest_id and (entries.translate_quest_objective(text, tracker_quest_id, is_count_first)
+        or entries.translate_finished_quest_text(tracker_quest_id, text))
 end
 
 -- Era and TBC: QuestWatchLineN, " - " before an objective, with resize on widest text
@@ -771,6 +773,15 @@ local function update_quest_info_texts(_, parent_frame)
     translate_quest_info_text(QuestInfoRewardText, parent_frame, entries.get_quest_completion, quest_id)
 end
 
+-- Wrath+ quest log: Leatrix Plus there writes level and english title over translation once the game has shown the quest
+-- Title the switcher knows is translated already, or the english a switch asked for
+local function update_quest_log_title()
+    local quest_id, title = GetQuestLogSelectedID(), QuestInfoTitleHeader:GetText()
+    if options.can_lookup("translate_quest") and switcher.get_translation("quest", quest_id, title) ~= title then
+        translate_quest_info_text(QuestInfoTitleHeader, QuestLogDetailScrollChildFrame, entries.get_quest_title, quest_id)
+    end
+end
+
 -- quest progress window's title and text
 local function update_quest_progress_texts()
     if not options.can_lookup("translate_quest") then
@@ -874,6 +885,7 @@ frame_quests.prepare_quest_texts = function ()
     elseif not utils.is_forever then -- Wrath+
         -- quest log (its quest is shown in the quest window's texts)
         hooksecurefunc("QuestLogTitleButton_Resize", update_quest_log_row)
+        hooksecurefunc("QuestLog_UpdateQuestDetails", update_quest_log_title)
 
         -- quest tracker
         hooksecurefunc("WatchFrame_SetLine", on_watch_frame_set_line)
