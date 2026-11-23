@@ -22,8 +22,6 @@ local hooked_labels = {
     { frame=QuestInfoDescriptionHeader }, -- "Description"
     { frame=QuestInfoObjectivesHeader }, -- "Quest Objectives"
     { frame=QuestInfoRewardsFrame.Header }, -- "Rewards"
-    { frame=QuestInfoRewardsFrame.ItemChooseText }, -- "You will be able to choose one of these rewards:", "Choose your reward:"
-    { frame=QuestInfoRewardsFrame.ItemReceiveText }, -- "You will receive:"
     { frame=QuestInfoRewardsFrame.PlayerTitleText }, -- "You shall be granted the title:"
     { frame=QuestInfoXPFrame.ReceiveText }, -- "Experience:"
     { frame=QuestProgressRequiredItemsText }, -- "Required items:"
@@ -40,6 +38,7 @@ local lang_switchers = {
       post_update=function ()
           frame_quests.update_quest_npc_name()
           frame_quests.update_quest_reward_names()
+          frame_quests.fit_quest_reward_labels()
       end },
     { hd_type="quest", parent={ frame=QuestProgressScrollFrame, point="TOPRIGHT", x=-6, y=-10 },
       post_update=function ()
@@ -50,15 +49,20 @@ local lang_switchers = {
       post_update=function ()
           frame_quests.update_quest_npc_name()
           frame_quests.update_quest_reward_names()
+          frame_quests.fit_quest_reward_labels()
       end },
     { hd_type="quest", parent={ frame=QuestLogDetailScrollFrame, point="TOPRIGHT", x=-8, y=-12 },
       post_update=function ()
           frame_quests.update_quest_reward_names()
+          frame_quests.fit_quest_reward_labels()
           frame_quests.update_quest_frame_item_names("QuestLog")
       end },
     { hd_type="quest", parent={ frame=QuestMapDetailsScrollFrame, point="TOPRIGHT", x=-2, y=-4 },
       extra_target=QuestMapFrame and QuestMapFrame.DetailsFrame and QuestMapFrame.DetailsFrame.RewardsFrame or nil,
-      post_update=function () frame_quests.update_quest_reward_names() end },
+      post_update=function ()
+          frame_quests.update_quest_reward_names()
+          frame_quests.fit_quest_reward_labels()
+      end },
 
     -- item texts (books, notes, scrolls)
     { hd_type="item_text", parent={ frame=ItemTextScrollFrame, point="TOPRIGHT", x=-2, y=-12 },
@@ -92,7 +96,7 @@ local function on_hooked_label_set_text(self, text)
     local at = addon_table
 
     -- we don't know the language of the "text" arg, as game could just pass value of
-    -- a global string, e.g. REWARD_ITEMS_ONLY, which we already changed in string.lua
+    -- a global string, e.g. AVAILABLE_QUESTS, which we already changed in string.lua
     self.classicua.en = at.string_back[text] or text
     self.classicua.uk = entries.get_glossary_text(text, text)
 
@@ -283,7 +287,6 @@ frame_hooks.prepare = function ()
     prepare_hooked_labels()
     update_hooked_labels() -- need this update to initially translate labels which never gets updated by the game
     prepare_lang_switchers()
-    frame_quests.prepare_quest_window_hooks()
     frame_gossip.prepare_gossip()
     frame_zones.prepare_zone_texts()
     frame_quests.prepare_quest_texts()

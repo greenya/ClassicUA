@@ -66,6 +66,7 @@ Known so far:
 - global strings:
     - changing strings from context menu of unit frame blocks the actions "Copy Character Name" and "Set Focus"
     - changing GENERAL_SPELLS (and potentially other strings in Spell Book) blocks its opening in combat
+    - changing COMPLETE, REWARD_CHOICES, REWARD_CHOOSE, REWARD_ITEMS, REWARD_ITEMS_ONLY blocks opening a tracked quest from the tracker in combat (Wrath+)
 - global functions:
     - changing C_GossipInfo.GetOptions blocks gossip from opening in combat
     - changing ItemTextGetText or ItemTextGetItem blocks book from opening in combat
