@@ -12,6 +12,7 @@ local math_max              = _G.math.max
 local math_min              = _G.math.min
 local string_trim           = _G.string.trim
 local C_QuestLog            = _G.C_QuestLog
+local COMPLETE              = _G.COMPLETE
 local GetQuestID            = _G.GetQuestID
 local GetQuestLogSelectedID = _G.GetQuestLogSelectedID
 
@@ -225,33 +226,6 @@ frame_quests.switch_forever_quest_tracker = function ()
     QuestObjectiveTracker:SetHeight(QuestObjectiveTracker:GetHeight() + forever_quest_tracker_added_height - added_height)
 end
 
-frame_quests.prepare_quest_window_hooks = function ()
-    -- NPC name in quest window
-    if QuestFrame_SetPortrait then
-        hooksecurefunc("QuestFrame_SetPortrait", frame_quests.update_quest_npc_name)
-    end
-
-    -- rewards in the quest talk windows, in the wrath+ world map, in cata+ quest logs
-    if QuestInfo_Display then
-        hooksecurefunc("QuestInfo_Display", frame_quests.update_quest_reward_names)
-    end
-
-    -- QUEST_ITEM_UPDATE repaints the rewards, without going through QuestInfo_Display
-    if QuestInfo_ShowRewards then
-        hooksecurefunc("QuestInfo_ShowRewards", frame_quests.update_quest_reward_names)
-    end
-
-    -- required quest items in progress window
-    if QuestFrameProgressItems_Update then
-        hooksecurefunc("QuestFrameProgressItems_Update", frame_quests.update_quest_required_item_names)
-    end
-
-    -- rewards in pre-cata quest log
-    if QuestFrameItems_Update then
-        hooksecurefunc("QuestFrameItems_Update", frame_quests.update_quest_frame_item_names)
-    end
-end
-
 -- the robot icon before the title of AI translated quest
 local QUEST_AI_LINK = "classicua_ai:0"
 
@@ -272,34 +246,50 @@ local function get_quest_title_en(quest_id)
     return C_QuestLog.GetQuestInfo(quest_id)
 end
 
-local function hook_quest_text(widget, text_uk_getter, quest_id_getter)
-    hooksecurefunc(widget, "SetText", function (self, text)
-        if not frame_core.is_set_text_hook_allowed or type(text) ~= "string" or not options.can_lookup("translate_quest") then
-            return
+-- quest text the game has just set
+local function translate_quest_text(widget, text, text_uk_getter, quest_id)
+    local text_uk = type(text) == "string" and text_uk_getter(quest_id, text)
+    if not text_uk then
+        return
+    end
+
+    if text_uk_getter == entries.get_quest_title then
+        local title_en = get_quest_title_en(quest_id) or GetTitleText()
+        text_uk = utils.splice(text, title_en, text_uk) or text_uk
+        if entries.is_quest_ai(quest_id) then
+            text_uk = "|H" .. QUEST_AI_LINK .. "|h" .. assets.icon_ai_inline .. "|h " .. text_uk
         end
+    end
 
-        local quest_id = quest_id_getter()
-        local text_uk = text_uk_getter(quest_id, text)
-        if text_uk then
-            if text_uk_getter == entries.get_quest_title then
-                local title_en = get_quest_title_en(quest_id) or GetTitleText()
-                text_uk = utils.splice(text, title_en, text_uk) or text_uk
-                if entries.is_quest_ai(quest_id) then
-                    text_uk = "|H" .. QUEST_AI_LINK .. "|h" .. assets.icon_ai_inline .. "|h " .. text_uk
-                end
-            end
-            local text_new = switcher.set_translation("quest", quest_id, text, text_uk)
+    frame_core.is_set_text_hook_allowed = false
+    widget:SetText(switcher.set_translation("quest", quest_id, text, text_uk))
+    frame_core.is_set_text_hook_allowed = true
+end
 
-            frame_core.is_set_text_hook_allowed = false
-            self:SetText(text_new)
-            frame_core.is_set_text_hook_allowed = true
+-- quest text as its widget gets it (Era and TBC quest log)
+local function hook_quest_text(widget, text_uk_getter)
+    hooksecurefunc(widget, "SetText", function (self, text)
+        if frame_core.is_set_text_hook_allowed and options.can_lookup("translate_quest") then
+            translate_quest_text(self, text, text_uk_getter, GetQuestLogSelectedID())
         end
     end)
 end
 
+-- classic: "(Complete)" text after a finished objective or quest log row's title
+-- built of COMPLETE string, which strings.lua leaves alone to prevent taint
+-- "Kobold Vermin slain: 8/8 (Complete)" -> "Kobold Vermin slain: 8/8 (Завершено)"
+local function translate_complete_tag(text)
+    local complete_uk = addon_table.string and addon_table.string[COMPLETE]
+    local tag_en = "(" .. COMPLETE .. ")"
+    if complete_uk and not utils.is_forever and type(text) == "string" and text:sub(-#tag_en) == tag_en
+            and options.can_translate("translate_string") then
+        return text:sub(1, -#tag_en - 1) .. "(" .. complete_uk .. ")"
+    end
+end
+
 -- objective line of classic quest log: "Kobold Vermin slain: 0/8"
 local function get_quest_log_objective(quest_id, text)
-    return entries.translate_quest_objective(text, quest_id)
+    return entries.translate_quest_objective(text, quest_id) or translate_complete_tag(text)
 end
 
 -- row of classic quest log: header (zone) or quest title after the game's indent
@@ -345,6 +335,18 @@ local function on_quest_log_dummy_text(self, text)
         self:SetText(last_quest_log_row_uk)
         frame_core.is_set_text_hook_allowed = true
     end
+end
+
+-- Era and TBC: quest log row's tag
+local function hook_quest_log_row_tag(font_string)
+    hooksecurefunc(font_string, "SetText", function (self, text)
+        local text_uk = frame_core.is_set_text_hook_allowed and translate_complete_tag(text)
+        if text_uk then
+            frame_core.is_set_text_hook_allowed = false
+            self:SetText(text_uk)
+            frame_core.is_set_text_hook_allowed = true
+        end
+    end)
 end
 
 -- watched quest a tracker line names
@@ -510,17 +512,22 @@ local function fit_quest_log_row(button)
     normal_text:SetWidth(normal_text:GetWidth() - math_max(normal_text:GetRight() - right_edge, 0))
 end
 
--- Mists: quest log row's title, after the game's last call for the row.
--- Leatrix Plus' hook on the same call runs before and writes the level into the text: "  [61] Through the Dark Portal"
+-- Wrath+: quest log row's title and tag, after the game's last call for the row.
 local function update_quest_log_row(button)
+    local tag_uk = translate_complete_tag(button.tag:GetText())
+    if tag_uk then
+        button.tag:SetText(tag_uk)
+    end
+
     local normal_text = button.normalText
     local text = normal_text:GetText()
     local text_uk = text and options.can_lookup("translate_quest") and translate_quest_log_row(text, button:GetID())
     normal_text.classicua = text_uk and { en = text, uk = text_uk } or nil
 
-    if text_uk and options.can_translate("translate_quest") and switcher.preferred_lang == "uk" then
+    local is_uk_shown = text_uk and options.can_translate("translate_quest") and switcher.preferred_lang == "uk"
+    if tag_uk or is_uk_shown then
         normal_text:SetWidth(0) -- text measures itself
-        normal_text:SetText(text_uk)
+        normal_text:SetText(is_uk_shown and text_uk or text)
         fit_quest_log_row(button)
     end
 end
@@ -662,17 +669,121 @@ end
 
 -- quest objectives in the quest window, a text each
 local function update_quest_info_objectives()
+    local is_looked_up = options.can_lookup("translate_quest")
+    local quest_id = is_looked_up and quest_info_quest_id()
+    for _, objective in ipairs(QuestInfoObjectivesFrame.Objectives) do
+        local text = objective:IsShown() and objective:GetText()
+        local text_uk = text and is_looked_up and entries.translate_quest_objective(text, quest_id)
+        if text_uk then
+            objective:SetText(switcher.set_translation("quest", quest_id, text, text_uk))
+        else
+            local tagged_uk = translate_complete_tag(text)
+            if tagged_uk then
+                objective:SetText(tagged_uk)
+            end
+        end
+    end
+end
+
+-- rewards frame ends where its lowest part does, as the game sums them.
+-- Our labels change its parts' height, and the game's sum can be a line short:
+-- TBC counted english choose label as one line and showed it wrapped to two
+frame_quests.fit_quest_reward_labels = function ()
+    local rewards_frame = QuestInfoFrame and QuestInfoFrame.rewardsFrame
+    local top = rewards_frame and rewards_frame:IsShown() and rewards_frame:GetTop()
+    if not top or utils.is_secret(top) then
+        return
+    end
+
+    local money = rewards_frame.MoneyFrame
+    local parts = { rewards_frame:GetRegions() }
+    for _, child in ipairs({ rewards_frame:GetChildren() }) do
+        parts[#parts + 1] = child
+    end
+
+    local bottom
+    for _, part in ipairs(parts) do
+        -- chosen item's highlight left out: it hangs 16 below its item
+        if part:IsShown() and part ~= rewards_frame.ItemHighlight then
+            local height, part_bottom = part:GetHeight(), part:GetBottom()
+            if utils.is_secret(height) or utils.is_secret(part_bottom) then
+                return
+            end
+            if part_bottom and height > 0 and part ~= money then
+                bottom = math_min(bottom or part_bottom, part_bottom)
+            end
+        end
+    end
+
+    -- money beside "You will receive:" left out, as the game does; money below the rest (the map's) counts
+    if bottom and money and money:IsShown() and (money:GetTop() or bottom) < bottom then
+        bottom = money:GetBottom() or bottom
+    end
+    if bottom then
+        rewards_frame:SetHeight(top - bottom)
+    end
+end
+
+-- reward labels the game words by quest ("You will receive:")
+local function update_quest_reward_labels()
+    local rewards_frame = QuestInfoFrame and QuestInfoFrame.rewardsFrame
+    if not rewards_frame then
+        return
+    end
+
+    for _, label in ipairs({ rewards_frame.ItemChooseText, rewards_frame.ItemReceiveText }) do
+        local text = label:GetText()
+        local text_uk = text and entries.get_glossary_text(text)
+        if text_uk then
+            label.classicua = { en = text, uk = text_uk }
+            label:SetText(switcher.preferred_lang == "uk" and text_uk or text)
+        end
+    end
+    frame_quests.fit_quest_reward_labels()
+end
+
+-- Quest window's texts are translated once the game has filled the window
+local function translate_quest_info_text(widget, parent_frame, text_uk_getter, quest_id)
+    if widget:GetParent() == parent_frame then
+        translate_quest_text(widget, widget:GetText(), text_uk_getter, quest_id)
+    end
+end
+
+local function update_quest_info_texts(_, parent_frame)
+    update_quest_reward_labels()
+    update_quest_info_objectives()
+
+    -- "Learn Spell: (Complete)" label
+    local learn_label = QuestInfoSpellObjectiveLearnLabel
+    local learn_uk = learn_label and learn_label:IsShown() and translate_complete_tag(learn_label:GetText())
+    if learn_uk then
+        learn_label:SetText(learn_uk)
+    end
+
     if not options.can_lookup("translate_quest") then
         return
     end
 
     local quest_id = quest_info_quest_id()
-    for _, objective in ipairs(QuestInfoObjectivesFrame.Objectives) do
-        local text = objective:GetText()
-        local text_uk = objective:IsShown() and text and entries.translate_quest_objective(text, quest_id)
-        if text_uk then
-            objective:SetText(switcher.set_translation("quest", quest_id, text, text_uk))
-        end
+    translate_quest_info_text(QuestInfoTitleHeader, parent_frame, entries.get_quest_title, quest_id)
+    translate_quest_info_text(QuestInfoDescriptionText, parent_frame, entries.get_quest_description, quest_id)
+    translate_quest_info_text(QuestInfoObjectivesText, parent_frame, entries.get_quest_objective, quest_id)
+    translate_quest_info_text(QuestInfoRewardText, parent_frame, entries.get_quest_completion, quest_id)
+end
+
+-- quest progress window's title and text
+local function update_quest_progress_texts()
+    if not options.can_lookup("translate_quest") then
+        return
+    end
+
+    local quest_id = GetQuestID()
+    local title, text = GetTitleText(), GetProgressText()
+    if QuestProgressTitleText:GetText() == title then
+        translate_quest_text(QuestProgressTitleText, title, entries.get_quest_title, quest_id)
+    end
+    if QuestProgressText:GetText() == text then
+        translate_quest_text(QuestProgressText, text, entries.get_quest_progress, quest_id)
     end
 end
 
@@ -718,21 +829,26 @@ local function update_quest_greeting()
 end
 
 frame_quests.prepare_quest_texts = function ()
-    hook_quest_text(QuestInfoTitleHeader,       entries.get_quest_title,        quest_info_quest_id)
-    hook_quest_text(QuestInfoDescriptionText,   entries.get_quest_description,  quest_info_quest_id)
-    hook_quest_text(QuestInfoObjectivesText,    entries.get_quest_objective,    quest_info_quest_id)
-    hook_quest_text(QuestInfoRewardText,        entries.get_quest_completion,   quest_info_quest_id)
-    hook_quest_text(QuestProgressTitleText,     entries.get_quest_title,        GetQuestID)
-    hook_quest_text(QuestProgressText,          entries.get_quest_progress,     GetQuestID)
-    hooksecurefunc("QuestInfo_Display", update_quest_info_objectives)
+    -- quest window; QUEST_ITEM_UPDATE redraws the rewards by QuestInfo_ShowRewards alone
+    hooksecurefunc("QuestFrameProgressItems_Update", frame_quests.update_quest_required_item_names)
+    hooksecurefunc("QuestFrameProgressItems_Update", update_quest_progress_texts)
+    hooksecurefunc("QuestFrame_SetPortrait", frame_quests.update_quest_npc_name)
+    hooksecurefunc("QuestInfo_Display", frame_quests.update_quest_reward_names)
+    hooksecurefunc("QuestInfo_Display", update_quest_info_texts)
+    hooksecurefunc("QuestInfo_ShowRewards", frame_quests.update_quest_reward_names)
+    hooksecurefunc("QuestInfo_ShowRewards", update_quest_reward_labels)
+    -- rewards in classic clients' quest log
+    if not utils.is_forever then
+        hooksecurefunc("QuestFrameItems_Update", frame_quests.update_quest_frame_item_names)
+    end
 
     if utils.is_classic or utils.is_tbc then
         -- quest log texts
-        hook_quest_text(QuestLogQuestTitle,         entries.get_quest_title,        GetQuestLogSelectedID)
-        hook_quest_text(QuestLogQuestDescription,   entries.get_quest_description,  GetQuestLogSelectedID)
-        hook_quest_text(QuestLogObjectivesText,     entries.get_quest_objective,    GetQuestLogSelectedID)
+        hook_quest_text(QuestLogQuestTitle,         entries.get_quest_title)
+        hook_quest_text(QuestLogQuestDescription,   entries.get_quest_description)
+        hook_quest_text(QuestLogObjectivesText,     entries.get_quest_objective)
         for i = 1, MAX_OBJECTIVES do
-            hook_quest_text(_G["QuestLogObjective" .. i], get_quest_log_objective, GetQuestLogSelectedID)
+            hook_quest_text(_G["QuestLogObjective" .. i], get_quest_log_objective)
         end
 
         -- numbered quest log rows
@@ -740,6 +856,10 @@ frame_quests.prepare_quest_texts = function ()
             local row = _G["QuestLogTitle" .. i]
             if row then
                 hook_quest_log_row(row)
+            end
+            local tag = _G["QuestLogTitle" .. i .. "Tag"]
+            if tag then
+                hook_quest_log_row_tag(tag)
             end
         end
         hooksecurefunc(QuestLogDummyText, "SetText", on_quest_log_dummy_text)

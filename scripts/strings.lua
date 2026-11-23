@@ -30,6 +30,16 @@ local function prepare_lookups()
     end
 end
 
+-- globals the quest window reads as it lays a quest out: translating them adds @taint to the rest of its update,
+-- blocking what follows in combat (Mists' tracker opening the quest log); translated where shown instead (frame_hooks/quests.lua)
+local QUEST_WINDOW_GLOBALS = {
+    COMPLETE = true,
+    REWARD_CHOICES = true,
+    REWARD_CHOOSE = true,
+    REWARD_ITEMS = true,
+    REWARD_ITEMS_ONLY = true,
+}
+
 strings.prepare = function ()
     if not addon_table.string_globals then
         return
@@ -47,7 +57,9 @@ strings.prepare = function ()
     end
 
     for key, val_uk in pairs(addon_table.string_globals) do
-        _G[key] = val_uk
+        if not QUEST_WINDOW_GLOBALS[key] then
+            _G[key] = val_uk
+        end
     end
 
     -- rebuild the table the game filled in with the original strings while it was loading
