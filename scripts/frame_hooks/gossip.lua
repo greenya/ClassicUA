@@ -11,19 +11,20 @@ local string_format        = _G.string.format
 local C_GossipInfo_GetText = _G.C_GossipInfo.GetText -- pinned before our post-hook wraps it
 
 frame_gossip.update_gossip_npc_name = function ()
-    local name = GossipFrame.SetGossipTitle and frame_core.npc_name_in_preferred_lang("npc")
+    local name = GossipFrame.SetGossipTitle and (frame_core.npc_name_in_preferred_lang("npc")
+        or frame_core.object_name_in_preferred_lang("npc", "translate_gossip"))
     if name then
         GossipFrame:SetGossipTitle(name)
     end
 end
 
+-- object's window ("WANTED" boards) has no npc id: its quest titles are found by ids, other texts among common ones
 local function gossip_translation(get_text, ...)
-    local npc_id = utils.npc_id_from_unit_id("npc")
-    if not npc_id or not options.can_lookup("translate_gossip") then
+    if not options.can_lookup("translate_gossip") then
         return
     end
 
-    local text_uk = get_text(npc_id, ...)
+    local text_uk = get_text(utils.npc_id_from_unit_id("npc"), ...)
     return options.can_translate("translate_gossip") and text_uk or nil
 end
 

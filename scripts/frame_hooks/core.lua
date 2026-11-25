@@ -6,8 +6,10 @@ local options    = addon_table.use("options") ---@class options_class
 local switcher   = addon_table.use("switcher") ---@class switcher_class
 local utils      = addon_table.use("utils") ---@class utils_class
 
-local Menu     = _G.Menu
-local UnitName = _G.UnitName
+local Menu        = _G.Menu
+local UnitGUID    = _G.UnitGUID
+local UnitName    = _G.UnitName
+local string_find = _G.string.find
 
 frame_core.is_set_text_hook_allowed = true
 
@@ -24,6 +26,22 @@ frame_core.npc_name_in_preferred_lang = function (unit_id)
 
     local name = entries.get_npc_name_and_tag(entry, unit_id)
     return switcher.preferred_lang == "uk" and utils.cap(name) or UnitName(unit_id)
+end
+
+-- name of the object that opened the window (quest board), under the window's option like a book's title:
+-- "Call to Arms!" -> "Заклик до зброї!"
+frame_core.object_name_in_preferred_lang = function (unit_id, option_key)
+    local guid = UnitGUID(unit_id)
+    if not options.can_translate(option_key) or type(guid) ~= "string" or utils.is_secret(guid)
+        or not string_find(guid, "^GameObject%-") then
+        return
+    end
+
+    local name = UnitName(unit_id)
+    local name_uk = type(name) == "string" and not utils.is_secret(name) and entries.get_object_text(name)
+    if name_uk then
+        return switcher.preferred_lang == "uk" and name_uk or name
+    end
 end
 
 -- our changes to game menus, by tag: each runs as the game fills its menu, every time the menu opens

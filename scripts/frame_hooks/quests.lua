@@ -18,6 +18,7 @@ local GetQuestLogSelectedID = _G.GetQuestLogSelectedID
 
 frame_quests.update_quest_npc_name = function ()
     local name = frame_core.npc_name_in_preferred_lang("questnpc")
+        or frame_core.object_name_in_preferred_lang("questnpc", "translate_quest")
     if not name then
         return
     end
@@ -123,11 +124,7 @@ end
 
 -- quest titles after language switch
 frame_quests.update_quest_greeting_titles = function ()
-    local npc_id = utils.npc_id_from_unit_id("npc")
-    if not npc_id then
-        return
-    end
-
+    local npc_id = utils.npc_id_from_unit_id("npc") or 0
     for button in quest_greeting_title_buttons() do
         local found = switcher.get_translation("gossip", npc_id, button:GetText())
         if found then
@@ -806,14 +803,12 @@ local function update_quest_greeting()
         return
     end
 
-    -- object offering quests has no npc: its titles are still translated, though not swapped by the switch (todo)
+    -- object offering quests has no npc: its texts are kept under 0
     local npc_id = utils.npc_id_from_unit_id("npc")
-    if npc_id then
-        local text = GreetingText:GetText()
-        local text_uk = entries.get_gossip_text_for_npc_talk(npc_id, text)
-        if text_uk then
-            GreetingText:SetText(switcher.set_translation("gossip", npc_id, text, text_uk))
-        end
+    local text = GreetingText:GetText()
+    local text_uk = entries.get_gossip_text_for_npc_talk(npc_id, text)
+    if text_uk then
+        GreetingText:SetText(switcher.set_translation("gossip", npc_id or 0, text, text_uk))
     end
 
     for button in quest_greeting_title_buttons() do

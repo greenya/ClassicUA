@@ -215,7 +215,8 @@ local function update_lang_switchers()
             elseif s.hd_type == "item_text" then
                 hd_key = utils.get_currently_viewed_text_id()
             elseif s.hd_type == "gossip" then
-                hd_key = utils.npc_id_from_unit_id("npc")
+                -- object's window (quest board) has no npc: its texts are kept under 0
+                hd_key = utils.npc_id_from_unit_id("npc") or 0
             end
 
             if s.hd_type and hd_key and s.frame:IsVisible() then
