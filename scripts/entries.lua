@@ -730,17 +730,18 @@ end
 local function get_gossip_text(npc_id, gossip_text)
     local at = addon_table
 
-    if not npc_id or type(gossip_text) ~= "string" or #gossip_text < 1 or type(at.gossip) ~= "table" then
+    if type(gossip_text) ~= "string" or #gossip_text < 1 or type(at.gossip) ~= "table" then
         return nil, nil
     end
 
-    npc_id = tonumber(npc_id)
+    -- object's window (quest board) has no npc: common texts only
+    local gossip_keys = npc_id and { tonumber(npc_id), "!common" } or { "!common" }
 
     -- check text hash hit
 
     local gossip_text_hash = utils.get_text_hash(gossip_text)
 
-    for _, gossip_key in ipairs({ npc_id, '!common' }) do
+    for _, gossip_key in ipairs(gossip_keys) do
         local npc_strings = at.gossip[gossip_key]
         if npc_strings and npc_strings[gossip_text_hash] then
             return entries.make_text(entries.make_optional_text(npc_strings[gossip_text_hash], gossip_text)), nil
@@ -752,7 +753,7 @@ local function get_gossip_text(npc_id, gossip_text)
     local gossip_code = utils.get_text_code(gossip_text)
 
     if gossip_code and #gossip_code > 0 then
-        for _, gossip_key in ipairs({ npc_id, '!common' }) do
+        for _, gossip_key in ipairs(gossip_keys) do
             local npc_strings = at.gossip[gossip_key]
             if npc_strings and npc_strings['!code'] then
                 local known_gossip_keys = utils.table_string_keys(npc_strings['!code'])
@@ -769,7 +770,7 @@ local function get_gossip_text(npc_id, gossip_text)
 end
 
 entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text)
-    if not npc_id or type(gossip_text) ~= "string" then
+    if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
     end
 
@@ -784,7 +785,7 @@ entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text)
 end
 
 entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
-    if not npc_id or type(gossip_text) ~= "string" then
+    if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
     end
 
