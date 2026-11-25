@@ -213,6 +213,14 @@ local function make_text_array(array)
     return result
 end
 
+-- WoW: Forever's skyborne clans read as plain skyborne in NPC lines, as in quests ("Windshaper Skyborne" -> "skyborne")
+local CHAT_RACE_KEYS = { highorderskyborne = "skyborne", windshaperskyborne = "skyborne" }
+
+local function get_chat_race_key(race_en)
+    local key = race_en:lower():gsub(" ", "")
+    return CHAT_RACE_KEYS[key] or key
+end
+
 local function make_chat_text(original, translation)
     local known_templates = { name=true, race=true, class=true, target=true }
     local at = addon_table
@@ -276,7 +284,7 @@ local function make_chat_text(original, translation)
 
         if pattern_uk_type:lower() == "раса" then
             local race_en = template_matches["race"]
-            local race_key = race_en:lower():gsub(" ", "")
+            local race_key = get_chat_race_key(race_en)
             local race_uk = at.race[race_key] and at.race[race_key][case][sex]
             race_uk = race_uk and pattern_uk_type == "Раса" and utils.cap(race_uk) or race_uk
             race_uk = race_uk and pattern_uk_type == "РАСА" and utils.upper(race_uk) or race_uk
@@ -299,9 +307,8 @@ local function make_chat_text(original, translation)
                 target_uk = options.character.name_cases and options.character.name_cases[case]
             elseif at.class[target_en:lower():gsub(" ", "")] then
                 target_uk = at.class[target_en:lower():gsub(" ", "")][case][sex]
-            elseif at.race[target_en:lower():gsub(" ", "")] then
-                local race_key = target_en:lower():gsub(" ", "")
-                target_uk = at.race[race_key][case][sex]
+            elseif at.race[get_chat_race_key(target_en)] then
+                target_uk = at.race[get_chat_race_key(target_en)][case][sex]
             elseif at.glossary[target_en:lower()] then
                 target_uk = at.glossary[target_en:lower()]
             end
@@ -1055,6 +1062,12 @@ local function get_class_or_race_name(name_en, is_female)
         return class["н"][is_female and 2 or 1]
     end
 
+    -- no race is named just "Skyborne"
+    -- or else bare name would read "Level ?? High Order Skyborne (Player)" as race "High Order" and class "Skyborne"
+    if key == "skyborne" then
+        return nil
+    end
+
     -- the undead are "scourge" in the game's data
     local race = at.race[key == "undead" and "scourge" or key]
     -- humans use neutral_singular: "людина", not "чоловік"
@@ -1129,12 +1142,24 @@ local function translate_value(value, is_strict, depth, is_female)
     return table_concat(names, ", ")
 end
 
+-- "друїд, шаман" (in "Класи: %S") -> "Друїд, Шаман"
+-- Line break and color before a name stay before its capital: "|n|cffff2020крижана олія|r" (a missing reagent)
+local function cap_names(value)
+    local names = utils.split_by_text(", ", value)
+    for i, name in ipairs(names) do
+        local head = string_match(name, "^|n") or ""
+        head = head .. (string_match(name, "^|c%x%x%x%x%x%x%x%x", #head + 1) or "")
+        names[i] = head .. utils.cap(name:sub(#head + 1))
+    end
+    return table_concat(names, ", ")
+end
+
 -- Line of names, joined by commas, each keeping its count and color. Spaces before the names stay. nil unless every name is known.
--- Used in recipe reagents on Forever
+-- Used in recipe reagents, each name is capitalized
 entries.translate_names = function (text)
     local space, names = string_match(text, "^(%s*)(.*)$")
     local names_uk = translate_value(names, true, 1)
-    return names_uk and names_uk ~= names and space .. names_uk or nil
+    return names_uk and names_uk ~= names and space .. cap_names(names_uk) or nil
 end
 
 -- how many words a name split anew (resplit_values) may have on average: "Blood Elf", "Death Knight"
@@ -1240,15 +1265,6 @@ local function find_format(text, groups, depth, is_female)
         end
     end
     return first_format, first_values
-end
-
--- "друїд, шаман" (in "Класи: %S") -> "Друїд, Шаман"
-local function cap_names(value)
-    local names = utils.split_by_text(", ", value)
-    for i, name in ipairs(names) do
-        names[i] = utils.cap(name)
-    end
-    return table_concat(names, ", ")
 end
 
 -- a value that leaves a color on gets it closed after it, as a translation's order may put text after the value

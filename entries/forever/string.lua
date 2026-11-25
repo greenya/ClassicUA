@@ -136,7 +136,7 @@ local tooltip_texts = {
 { "Frost Piercing", "проникність криги" },
 { "Leatherworking Bag", "сумка шкірника" },
 { "Level %s %s %s", "%2$s-%3$s %1$s-го рівня" },
-{ "Loot: %s", "Здобич: %N" },
+{ "Loot: %s", "Здобич %N" },
 { "Mana Regeneration per 5 sec", "відновлення мани кожні 5 с" },
 { "Mining Bag", "сумка гірника" },
 { "Nature Piercing", "проникність природи" },
