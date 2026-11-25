@@ -205,7 +205,7 @@ local tooltip_strings = {
 { "COMBO_POINTS_COST", "%s прийомів комбінації" }, -- "%s Combo |4Point:Points;"
 { "CONTAINER_SLOTS", "%2$s (комірок: %1$d)" }, -- "%d Slot %s"
 { "CORPSE", "труп" }, -- "Corpse"
-{ "CORPSE_TOOLTIP", "Труп: %N" }, -- "Corpse of %s"
+{ "CORPSE_TOOLTIP", "Труп %N" }, -- "Corpse of %s"
 { "DAMAGE_TEMPLATE", "%s – %s шкоди" }, -- "%s - %s Damage"
 { "DAMAGE_TEMPLATE_WITH_SCHOOL", "%s – %s шкоди (%s)" }, -- "%s - %s %s Damage"
 { "DPS_TEMPLATE", "(%s шкоди за секунду)" }, -- "(%s damage per second)"
@@ -266,7 +266,7 @@ local tooltip_strings = {
 { "ITEM_COOLDOWN_TOTAL_HOURS", "(Відновлення: %d год)" }, -- "(%d |4Hour:Hours; Cooldown)"
 { "ITEM_COOLDOWN_TOTAL_MIN", "(Відновлення: %d хв)" }, -- "(%d Min Cooldown)"
 { "ITEM_COOLDOWN_TOTAL_SEC", "(Відновлення: %d с)" }, -- "(%d Sec Cooldown)"
-{ "ITEM_CREATED_BY", "|cff00ff00<Виготовлено: %N>|r" }, -- "|cff00ff00<Made by %s>|r"
+{ "ITEM_CREATED_BY", "|cff00ff00<Виготовлено %N>|r" }, -- "|cff00ff00<Made by %s>|r"
 { "ITEM_DISENCHANT_ANY_SKILL", "Можна зруйнувати чари" }, -- "Disenchantable"
 { "ITEM_DISENCHANT_MIN_SKILL", "Для руйнування чарів потрібно: %S (%d)" }, -- "Disenchanting requires %s (%d)"
 { "ITEM_DISENCHANT_NOT_DISENCHANTABLE", "Не можна зруйнувати чари" }, -- "Cannot be disenchanted"
@@ -312,7 +312,7 @@ local tooltip_strings = {
 { "ITEM_UNIQUE", "Унікальний" }, -- "Unique"
 { "ITEM_UNIQUE_EQUIPPABLE", "Унікальний у спорядженні" }, -- "Unique-Equipped"
 { "ITEM_UNIQUE_MULTIPLE", "Унікальний (%d)" }, -- "Unique (%d)"
-{ "ITEM_WRAPPED_BY", "|cff00ff00<Подарунок від: %N>|r" }, -- "|cff00ff00<Gift from %s>|r"
+{ "ITEM_WRAPPED_BY", "|cff00ff00<Подарунок від %N>|r" }, -- "|cff00ff00<Gift from %s>|r"
 { "ITEM_WRITTEN_BY", "Автор: %N" }, -- "Written by %s"
 { "LOCKED", "Замкнено" }, -- "Locked"
 { "MANA_COST", "%d мани" }, -- "%s Mana"
@@ -393,18 +393,18 @@ local tooltip_strings = {
 { "TOY", "Іграшка" }, -- "Toy"
 { "TRANSMOGRIFIED_HEADER", "Трансмогрифіковано в:" }, -- "Transmogrified to:"
 { "TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN", "Ви ще не зібрали цей вигляд" }, -- "You haven't collected this appearance"
-{ "UNITNAME_SUMMON_TITLE10", "Скакун: %N" }, -- "%s's Mount"
-{ "UNITNAME_SUMMON_TITLE4", "Тотем: %N" }, -- "%s's Totem"
-{ "UNITNAME_SUMMON_TITLE6", "Рунічний клинок: %N" }, -- "%s's Runeblade"
-{ "UNITNAME_SUMMON_TITLE7", "Конструкт: %N" }, -- "%s's Construct"
-{ "UNITNAME_SUMMON_TITLE9", "Транспорт: %N" }, -- "%s's Vehicle"
-{ "UNITNAME_TITLE_COMPANION", "Супутник: %N" }, -- "%s's Companion"
-{ "UNITNAME_TITLE_CREATION", "Створіння: %N" }, -- "%s's Creation"
-{ "UNITNAME_TITLE_GUARDIAN", "Охоронець: %N" }, -- "%s's Guardian"
-{ "UNITNAME_TITLE_MINION", "Прислужник: %N" }, -- "%s's Minion"
-{ "UNITNAME_TITLE_OPPONENT", "Суперник: %N" }, -- "%s's Opponent"
-{ "UNITNAME_TITLE_PET", "Вихованець: %N" }, -- "%s's Pet"
-{ "UNITNAME_TITLE_SQUIRE", "Зброєносець: %N" }, -- "%s's Squire"
+{ "UNITNAME_SUMMON_TITLE10", "Скакун %N" }, -- "%s's Mount"
+{ "UNITNAME_SUMMON_TITLE4", "Тотем %N" }, -- "%s's Totem"
+{ "UNITNAME_SUMMON_TITLE6", "Рунічний клинок %N" }, -- "%s's Runeblade"
+{ "UNITNAME_SUMMON_TITLE7", "Конструкт %N" }, -- "%s's Construct"
+{ "UNITNAME_SUMMON_TITLE9", "Транспорт %N" }, -- "%s's Vehicle"
+{ "UNITNAME_TITLE_COMPANION", "Супутник %N" }, -- "%s's Companion"
+{ "UNITNAME_TITLE_CREATION", "Створіння %N" }, -- "%s's Creation"
+{ "UNITNAME_TITLE_GUARDIAN", "Захисник %N" }, -- "%s's Guardian"
+{ "UNITNAME_TITLE_MINION", "Прислужник %N" }, -- "%s's Minion"
+{ "UNITNAME_TITLE_OPPONENT", "Суперник %N" }, -- "%s's Opponent"
+{ "UNITNAME_TITLE_PET", "Вихованець %N" }, -- "%s's Pet"
+{ "UNITNAME_TITLE_SQUIRE", "Зброєносець %N" }, -- "%s's Squire"
 { "UNIT_LETHAL_LEVEL_DEAD_TEMPLATE", "Труп невідомого рівня" }, -- "Level ?? Corpse"
 { "UNIT_LETHAL_LEVEL_TEMPLATE", "Невідомий рівень" }, -- "Level ??"
 { "UNIT_LEVEL_DEAD_TEMPLATE", "Труп %d-го рівня" }, -- "Level %d Corpse"
@@ -542,7 +542,7 @@ local tooltip_texts = {
 { "Ranged Attack Power", "сила атаки дальнього бою" },
 { "Ranged Weapon", "зброя дальнього бою" },
 { "Rank %d", "ранг %d" },
-{ "Reagents: %s", "Реагенти: %s" },
+{ "Reagents: %s", "Реагенти: %S" },
 { "Revered", "шанована" },
 { "Riding", "верхова їзда" },
 { "Shadow", "тінь" },

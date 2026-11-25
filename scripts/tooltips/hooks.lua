@@ -374,7 +374,9 @@ local function add_glossary_entry_to_tooltip(tooltip, glossary_key, is_processin
             end
         end
 
-        if not found and options.account.dev_mode and utils.mouse_hover_frame() == WorldFrame then
+        -- object is named only by world's tooltip with mouse over world, not by a game phrase: "Corpse of %s"
+        if not found and is_world and options.account.dev_mode and utils.mouse_hover_frame() == WorldFrame
+            and not tooltip_core.translate_line(glossary_key) then
             dev_log.missing_object(glossary_key)
         end
     end
