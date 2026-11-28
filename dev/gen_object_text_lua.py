@@ -78,9 +78,9 @@ def collect_objects():
                     if variant[1] != page_key:
                         pages.append({})
                         page_key = variant[1]
-                    pages[-1][utils.get_page_hash(en_pages.get(key))] = page
+                    pages[-1][utils.get_text_hash(en_pages.get(key))] = page
 
-                h1 = utils.get_page_hash(en_pages.get('PAGE_1')) or None
+                h1 = utils.get_text_hash(en_pages.get('PAGE_1')) or None
                 if h1 is None:
                     issues.append(f'{expansion}: object #{id} "{name}" has no english first page in {en_file}; '
                                   f'it cannot be told apart from a namesake')
@@ -142,7 +142,7 @@ def collect_ai_objects(objects):
                 issues.append(f'{expansion}: object #{id} "{name}" (AI) has pages {sorted(pages)}, not 1 to {len(pages)}; skipped')
                 continue
 
-            h1 = utils.get_page_hash(pages[1][min(pages[1])][0]) or None
+            h1 = utils.get_text_hash(pages[1][min(pages[1])][0]) or None
             approved = objects[expansion].get(name)
             if approved and not (isinstance(approved, list) and all(h1 != v[2] for v in approved)):
                 continue
@@ -151,7 +151,7 @@ def collect_ai_objects(objects):
             for n in sorted(pages):
                 variants = [ pages[n][v] for v in sorted(pages[n]) ]
                 page_texts.append(utils.get_clean_text(variants[0][1]) if len(variants) == 1 else
-                                  { utils.get_page_hash(en): utils.get_clean_text(uk) for en, uk in variants })
+                                  { utils.get_text_hash(en): utils.get_clean_text(uk) for en, uk in variants })
             code_issues = [ issue for page in page_texts
                             for text in (page.values() if isinstance(page, dict) else [page])
                             for issue in utils.get_inline_code_issues(text) ]
