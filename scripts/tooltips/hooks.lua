@@ -166,15 +166,16 @@ local function get_talent_owner(tooltip)
 end
 
 -- lines the game's Lua adds after item/spell data (sell price, stat changes under comparison)
--- or talent's title and rank, added before any data
-local function replace_added_line(tooltip, side, text)
+-- or talent's title and rank, added before any data, or lines of a quest tooltip on the map
+local function replace_added_line(tooltip, side, text, is_set_text)
     local claim = tooltip.classicua
     if claim.is_adding or type(text) ~= "string" or utils.is_secret(text) or text == "" then
         return
     end
     local talent = not claim.plan and tooltip_core.is_replacement_style("spell") and options.can_translate("translate_spell") and get_talent_owner(tooltip)
     local is_place = not (claim.plan or talent) and tooltip_world.is_place_tooltip(tooltip)
-    if not (claim.plan or talent or is_place) then
+    local is_lua_built = not (claim.plan or claim.style_kind or get_talent_owner(tooltip))
+    if not (claim.plan or talent or is_place or is_lua_built) then
         return
     end
     -- a data line our pre-call left to the game (add_planned_line): the plan already tried it, and gave its text if it had one
@@ -197,6 +198,7 @@ local function replace_added_line(tooltip, side, text)
         return
     end
 
+    local is_quest_line
     if talent and index == 1 then
         -- the title is always a talent's spell name
         local spell_id = talent.definitionInfo and talent.definitionInfo.spellID
@@ -204,6 +206,8 @@ local function replace_added_line(tooltip, side, text)
         text_uk = entry and entry[1] and utils.cap(entries.make_entry_text(entry[1], { text }))
     elseif is_place then
         text_uk = tooltip_world.translate_place_line(tooltip, index, text)
+    elseif is_lua_built then
+        is_quest_line, text_uk = tooltip_world.translate_map_quest_line(tooltip, side, index, text)
     elseif not text_uk then
         text_uk = tooltip_core.translate_line(text)
     end
@@ -212,9 +216,14 @@ local function replace_added_line(tooltip, side, text)
         -- forever's GetText() has no color codes: the line's color goes inline, so either text keeps it on Alt
         local code = color_code(font_string:GetTextColor())
         claim.lines[font_string] = { code .. text .. "|r", code .. text_uk .. "|r" }
-        -- a place's tooltip keeps the game's text while the modifier key is held, as it gets no Show() to switch it
-        if not (is_place and tooltip_core.is_original_shown()) then
+        -- place and map quest tooltips keep the game's text while the modifier key is held, as they may get no Show() to switch it
+        -- SetText() lays one out by itself, with no Show() after it, so it is laid out anew
+        local is_own = (is_place or is_quest_line) and tooltip_core.can_show(tooltip)
+        if not (is_own and tooltip_core.is_original_shown()) then
             font_string:SetText(code .. text_uk .. "|r")
+        end
+        if is_own and is_set_text and tooltip:IsShown() then
+            tooltip:Show()
         end
     end
 end
@@ -855,7 +864,10 @@ local function hook_forever_tooltip_methods()
         self:UnregisterEvent("PLAYER_ENTERING_WORLD")
         for _, tt in ipairs(tooltip_core.known_tooltips) do
             -- SetText() replaces the whole tooltip: else the modifier key would write an old item's lines into it
-            hooksecurefunc(tt, "SetText", tooltip_cleared)
+            hooksecurefunc(tt, "SetText", function (tooltip, text)
+                tooltip_cleared(tooltip)
+                replace_added_line(tooltip, "TextLeft", text, true)
+            end)
 
             hooksecurefunc(tt, "AddLine", function (tooltip, text)
                 replace_added_line(tooltip, "TextLeft", text)

@@ -308,7 +308,7 @@ end
 
 -- not for a world tooltip on classic clients (GameTooltip owned by UIParent): or else is stays on the screen forever
 -- WoW: Forever: only for a tooltip with no game data, whose layout may touch secret values
-local function can_show(tooltip)
+tooltip_core.can_show = function (tooltip)
     if utils.is_forever then
         return not tooltip.classicua.style_kind and not utils.tooltip_has_secret(tooltip)
     end
@@ -369,7 +369,7 @@ tooltip_core.fit_width = function (tooltip, width_before)
 end
 
 tooltip_core.lay_out = function (tooltip, width_before)
-    if can_show(tooltip) then
+    if tooltip_core.can_show(tooltip) then
         tooltip:Show()
     else
         tooltip_core.fit_width(tooltip, width_before)
@@ -451,7 +451,7 @@ tooltip_core.on_modifier_state_changed = function (key)
     local is_original = tooltip_core.is_original_shown()
     for _, tooltip in ipairs(tooltip_core.known_tooltips) do
         -- a fading tooltip is left alone only where lay_out() would Show() it: a world tooltip is just resized
-        if tooltip:IsShown() and next(tooltip.classicua.lines) and not (can_show(tooltip) and is_fading(tooltip)) then
+        if tooltip:IsShown() and next(tooltip.classicua.lines) and not (tooltip_core.can_show(tooltip) and is_fading(tooltip)) then
             local width = tooltip_core.get_lines_width(tooltip)
             tooltip_core.switch_lines(tooltip, is_original)
             tooltip_core.lay_out(tooltip, width)
