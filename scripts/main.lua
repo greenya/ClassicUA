@@ -73,6 +73,7 @@ end
 
 local function on_item_text_ready()
     local meta = ItemTextFrame.classicua
+    local is_ai = false
 
     if meta.entry_type == "item" and meta.entry_id and options.can_lookup("translate_book") then
         local item_id = meta.entry_id
@@ -84,13 +85,14 @@ local function on_item_text_ready()
             set_item_text_title(switcher.set_translation("item_text", item_id, en, uk))
         end
 
-        local item_text_entry = entries.get_entry("item_text", item_id)
+        local item_text_entry, is_item_text_ai = entries.get_entry("item_text", item_id)
         if item_text_entry then
             local page_num = ItemTextGetPage()
             if item_text_entry[page_num] then
                 local en = ItemTextGetText()
                 local uk = item_text_entry[page_num]
                 set_item_text_page(switcher.set_translation("item_text", item_id, en, uk))
+                is_ai = is_item_text_ai
             end
         end
 
@@ -108,18 +110,22 @@ local function on_item_text_ready()
             local en = ItemTextGetText()
             local page_num = ItemTextGetPage()
             if meta.pages == nil then
-                meta.pages = entries.get_object_text_pages(name_en, en) or false
+                local pages, is_pages_ai = entries.get_object_text_pages(name_en, en)
+                meta.pages, meta.is_pages_ai = pages or false, is_pages_ai
             end
 
             local uk = meta.pages and entries.get_object_text_page(meta.pages, page_num, en)
             if uk then
                 set_item_text_page(switcher.set_translation("item_text", name_en, en, uk))
+                is_ai = meta.is_pages_ai
             elseif options.account.dev_mode and (not meta.pages or type(meta.pages[page_num]) == "table") then
                 -- page with variants logs the shown text if no translated variant matches
                 dev_log.missing_object_text(name_en, page_num, en)
             end
         end
     end
+
+    frame_hooks.mark_ai_translation(ItemTextScrollFrame, is_ai and options.can_translate("translate_book"))
 end
 
 ItemTextFrame.classicua.refresh = on_item_text_ready

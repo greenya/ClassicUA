@@ -3,7 +3,9 @@ local _, addon_table = ...
 local assets       = addon_table.use("assets") ---@class assets_class
 local entries      = addon_table.use("entries") ---@class entries_class
 local frame_core   = addon_table.use("frame_core") ---@class frame_core_class
+local frame_hooks  = addon_table.use("frame_hooks") ---@class frame_hooks_class
 local frame_quests = addon_table.use("frame_quests") ---@class frame_quests_class
+local frames       = addon_table.use("frames") ---@class frames_class
 local options      = addon_table.use("options") ---@class options_class
 local switcher     = addon_table.use("switcher") ---@class switcher_class
 local utils        = addon_table.use("utils") ---@class utils_class
@@ -228,11 +230,7 @@ local QUEST_AI_LINK = "classicua_ai:0"
 
 local function on_quest_info_hyperlink_enter(owner, link)
     if link == QUEST_AI_LINK then
-        GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_RIGHT")
-        GameTooltip:SetText("Перекладено ШІ", 1, 1, 1)
-        GameTooltip:AddLine("Перекладачі ще не вичитали цей текст. Переклади ШІ можна вимкнути в налаштуваннях (/ua).",
-            nil, nil, nil, true)
-        GameTooltip:Show()
+        frames.show_ai_tooltip(owner)
     end
 end
 
@@ -800,16 +798,18 @@ end
 -- classic clients give no id, so title is found by text and swapped in the text the game shows ("|cff000000%s (low level)|r")
 local function update_quest_greeting()
     if not options.can_lookup("translate_gossip") then
+        frame_hooks.mark_ai_translation(QuestGreetingScrollFrame, false)
         return
     end
 
     -- object offering quests has no npc: its texts are kept under 0
     local npc_id = utils.npc_id_from_unit_id("npc")
     local text = GreetingText:GetText()
-    local text_uk = entries.get_gossip_text_for_npc_talk(npc_id, text)
+    local text_uk, is_ai = entries.get_gossip_text_for_npc_talk(utils.gossip_key_from_unit_id("npc"), text)
     if text_uk then
         GreetingText:SetText(switcher.set_translation("gossip", npc_id or 0, text, text_uk))
     end
+    frame_hooks.mark_ai_translation(QuestGreetingScrollFrame, text_uk and is_ai and options.can_translate("translate_gossip"))
 
     for button in quest_greeting_title_buttons() do
         local text = button:GetText()

@@ -194,10 +194,51 @@ local function update_lang_switcher_translation_for_frame(self, hd_type, hd_key,
 end
 
 local function update_lang_switcher_tooltip(frame)
-    frame.tooltip_text = switcher.preferred_lang == "uk" and "Показати оригінал" or "Показати переклад"
+    frame.tooltip_text = (switcher.preferred_lang == "uk" and "Показати оригінал" or "Показати переклад")
+        .. (frame.is_ai and "\n\nЦей текст містить ШІ-переклад." or "")
 
     if GameTooltip:IsShown() and GameTooltip:GetOwner() == frame then
         GameTooltip:SetText(frame.tooltip_text, nil, nil, nil, nil, true)
+    end
+end
+
+-- scroll in flag colors, or robot while the window shows AI translation
+local function update_lang_switcher_look(frame)
+    local icon = frame.is_ai and assets.icon_robot or assets.icon_scroll
+    frame:SetNormalTexture(icon)
+    frame:SetCheckedTexture(icon)
+
+    local normal, checked = frame:GetNormalTexture(), frame:GetCheckedTexture()
+    for _, texture in ipairs({ normal, checked }) do
+        texture:ClearAllPoints()
+        if frame.is_ai then
+            texture:SetPoint("TOPLEFT", 6, -6)
+            texture:SetPoint("BOTTOMRIGHT", -6, 6)
+            texture:SetBlendMode("BLEND")
+        else
+            texture:SetAllPoints()
+            texture:SetBlendMode("ADD")
+        end
+    end
+
+    normal:SetDesaturated(frame.is_ai and frame:GetChecked() and true or false)
+    if frame.is_ai then
+        normal:SetVertexColor(1, 1, 1, 0.2)
+        checked:SetVertexColor(1, 1, 1, 0)
+    else
+        normal:SetGradient("VERTICAL", CreateColor(1, 1, 0, 1), CreateColor(0, 0, 0.8, 1))
+        checked:SetGradient("VERTICAL", CreateColor(1, 1, 0, 0.6), CreateColor(0, 0, 0.8, 0.6))
+    end
+end
+
+frame_hooks.mark_ai_translation = function (window, is_ai)
+    is_ai = is_ai and true or false
+    for _, s in ipairs(lang_switchers) do
+        if s.frame and s.parent.frame == window and s.frame.is_ai ~= is_ai then
+            s.frame.is_ai = is_ai
+            update_lang_switcher_look(s.frame)
+            update_lang_switcher_tooltip(s.frame)
+        end
     end
 end
 
@@ -207,6 +248,7 @@ local function update_lang_switchers()
     for _, s in ipairs(lang_switchers) do
         if s.frame then
             s.frame:SetChecked(switcher.preferred_lang == "en")
+            update_lang_switcher_look(s.frame)
             update_lang_switcher_tooltip(s.frame)
 
             local hd_key
@@ -252,15 +294,9 @@ local function create_lang_switcher_frame(parent, relative_to, point, x, y)
     root:SetPoint(point, relative_to or parent, x, y)
     root:SetSize(40, 40)
 
-    root:SetNormalTexture(assets.icon_scroll)
-    root:GetNormalTexture():SetBlendMode("ADD")
-    root:GetNormalTexture():SetGradient("VERTICAL", CreateColor(1, 1, 0, 1), CreateColor(0, 0, 0.8, 1))
-
+    root.is_ai = false
+    update_lang_switcher_look(root)
     root:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-
-    root:SetCheckedTexture(assets.icon_scroll)
-    root:GetCheckedTexture():SetBlendMode("ADD")
-    root:GetCheckedTexture():SetGradient("VERTICAL", CreateColor(1, 1, 0, 0.6), CreateColor(0, 0, 0.8, 0.6))
 
     frames.add_tooltip_for_frame(root, "ANCHOR_RIGHT", nil)
     update_lang_switcher_tooltip(root)

@@ -397,6 +397,22 @@ utils.npc_id_from_unit_id = function (unit_id)
     end
 end
 
+-- whose dialog it is: npc id, or object key ("o123311")
+utils.gossip_key_from_unit_id = function (unit_id)
+    local npc_id = utils.npc_id_from_unit_id(unit_id)
+    if npc_id then
+        return npc_id
+    end
+
+    local guid = UnitGUID(unit_id)
+    if type(guid) == "string" and not utils.is_secret(guid) then
+        local kind, _, _, _, _, id = string_split("-", guid)
+        if id and kind == "GameObject" then
+            return "o" .. id
+        end
+    end
+end
+
 -- returns 0 in case no quest (no npc quest and quest log is empty)
 utils.get_currently_viewed_quest_id = function ()
     local npc_quest_id = GetQuestID()
@@ -513,6 +529,11 @@ utils.get_page_hash = function (text)
         return 0
     end
     return utils.get_text_hash((text:gsub("%s+", " ")))
+end
+
+utils.count_line_breaks = function (text)
+    local _, count = string_gsub(string_trim(text), "\n", "")
+    return count
 end
 
 -- [!] Must be kept in sync with values in utils.py

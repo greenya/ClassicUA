@@ -286,7 +286,6 @@ dev_log.missing_item_text = function (item_id, page_number, page_text)
 end
 
 dev_log.missing_gossip = function (npc_id, gossip_code, gossip_text_en, is_reply)
-    npc_id = tonumber(npc_id)
     if not npc_id or gossip_code == "" then
         return
     end
@@ -300,7 +299,7 @@ dev_log.missing_gossip = function (npc_id, gossip_code, gossip_text_en, is_reply
     end
 
     if options.account.dev_mode_notify_activity then
-        dev_print("Відсутня плітка \"" .. gossip_code:sub(0,20) .. "\" для персонажа #" .. npc_id)
+        dev_print("Відсутня плітка \"" .. gossip_code:sub(0,20) .. "\" для #" .. npc_id)
     end
 
     log.missing_gossips[npc_id][gossip_code] = { string_trim(gossip_text_en), is_reply=is_reply }
