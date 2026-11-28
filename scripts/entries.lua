@@ -282,7 +282,7 @@ local function make_chat_text(original, translation)
             local name_en = template_matches["name"]
             local name_uk
             if name_en == player_name then
-                name_uk = options.character.name_cases and options.character.name_cases[case] or name_en
+                name_uk = at.codes["{ім'я:" .. case .. "}"] or name_en
             else
                 name_uk = name_en
             end
@@ -313,7 +313,7 @@ local function make_chat_text(original, translation)
             local target_en = template_matches["target"]
             local target_uk
             if target_en == player_name then
-                target_uk = options.character.name_cases and options.character.name_cases[case]
+                target_uk = at.codes["{ім'я:" .. case .. "}"]
             elseif at.class[target_en:lower():gsub(" ", "")] then
                 target_uk = at.class[target_en:lower():gsub(" ", "")][case][sex]
             elseif at.race[get_chat_race_key(target_en)] then
@@ -409,7 +409,7 @@ local function find_object_text(entry, first_page_text)
     end
 
     if type(entry[1]) == "table" and entry[1].h1 then
-        local hash = utils.get_page_hash(first_page_text)
+        local hash = utils.get_text_hash(first_page_text)
         for _, variant in ipairs(entry) do
             if variant.h1 == hash then
                 return variant
@@ -440,7 +440,7 @@ end
 entries.get_object_text_page = function (pages, page_num, text)
     local page = pages[page_num]
     if type(page) == "table" then
-        return page[utils.get_page_hash(text)]
+        return page[utils.get_text_hash(text)]
     end
     return page
 end
@@ -751,7 +751,7 @@ entries.get_glossary_text = function (entry_key, fallback, hint_type)
 end
 
 -- translation of a gossip text, its code, and whether it is AI's
-local function get_gossip_text(npc_id, gossip_text)
+local function get_gossip_text(npc_id, gossip_text, is_hash_only)
     local at = addon_table
 
     if type(gossip_text) ~= "string" or #gossip_text < 1 or type(at.gossip) ~= "table" then
@@ -775,6 +775,10 @@ local function get_gossip_text(npc_id, gossip_text)
         end
     end
 
+    if is_hash_only then
+        return nil, nil
+    end
+
     -- check text code hit
 
     local gossip_code = utils.get_text_code(gossip_text)
@@ -784,8 +788,7 @@ local function get_gossip_text(npc_id, gossip_text)
             for _, gossip_key in ipairs(gossip_keys) do
                 local npc_strings = at[kind] and at[kind][gossip_key]
                 if npc_strings and npc_strings['!code'] then
-                    local known_gossip_keys = utils.table_string_keys(npc_strings['!code'])
-                    local gossip_key = utils.match_text_code(gossip_code, known_gossip_keys)
+                    local gossip_key = utils.match_text_code(gossip_code, npc_strings['!code'])
                     if gossip_key then
                         local hash = npc_strings['!code'][gossip_key]
                         local text_uk = entries.make_text(entries.make_optional_text(npc_strings[hash], gossip_text))
@@ -832,8 +835,9 @@ entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
     end
 
     local match_list = utils.get_match_list_of_equal_meaning_english_texts_for_phrase(gossip_text)
-    for _, text_en in pairs(match_list) do
-        local text_uk, _, is_ai = get_gossip_text(npc_id, text_en)
+    -- "bank." has the code of "bank" checked before it, so next lookup is hash only
+    for i, text_en in ipairs(match_list) do
+        local text_uk, _, is_ai = get_gossip_text(npc_id, text_en, i % 2 == 0)
         if text_uk then
             if is_ai then
                 log_ai_layout(npc_id, gossip_text, text_uk, true)
@@ -890,8 +894,7 @@ entries.get_chat_text = function (npc_name, chat_text)
             for _, npc_key in ipairs({ npc_name, '!common' }) do
                 local npc_strings = at[kind] and at[kind][npc_key]
                 if npc_strings and npc_strings['!code'] then
-                    local known_chat_keys = utils.table_string_keys(npc_strings['!code'])
-                    local chat_key = utils.match_text_code(chat_code, known_chat_keys)
+                    local chat_key = utils.match_text_code(chat_code, npc_strings['!code'])
                     if chat_key then
                         local npc_name_uk = npc_strings[1]
                         if not npc_name_uk then

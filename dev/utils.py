@@ -147,7 +147,8 @@ def build_strings_list(en_strings_map: map, uk_strings_map: list, hash_func: cal
 
 def keep_dynamic_text_codes(strings):
     for string in strings:
-        if '.' not in string['en_code']:
+        # gender pair is dynamic even if its words give same letters: <laddie/lassie> -> "le", no dot
+        if '.' not in string['en_code'] and not re.search(r'<[^<>]*/[^<>]*>', string['en']):
             # remove en_code if translation doesn't have dynamic codes
             string['en_code'] = None
         else:
@@ -196,7 +197,14 @@ def write_lua_assign_or_merge_table_one_level_code(f, var):
     f.write(f'    for k, v in pairs({var}) do\n')
     f.write(f'        if type(addonTable.{var}[k]) == "table" and type(v) == "table" then\n')
     f.write(f'            for vk, vv in pairs(v) do\n')
-    f.write(f'                addonTable.{var}[k][vk] = vv\n')
+    f.write(f'                if type(vv) == "table" and type(addonTable.{var}[k][vk]) == "table" then\n')
+    f.write(f'                    -- a block\'s "!code" adds to the earlier expansion\'s codes, not replaces them\n')
+    f.write(f'                    for ck, cv in pairs(vv) do\n')
+    f.write(f'                        addonTable.{var}[k][vk][ck] = cv\n')
+    f.write(f'                    end\n')
+    f.write(f'                else\n')
+    f.write(f'                    addonTable.{var}[k][vk] = vv\n')
+    f.write(f'                end\n')
     f.write(f'            end\n')
     f.write(f'        else\n')
     f.write(f'            addonTable.{var}[k] = v\n')
@@ -520,16 +528,9 @@ def string_hash(text: str) -> int:
 def get_text_hash(text: str) -> int:
     if not isinstance(text, str):
         return 0
-    # Replacing multiple NBSPs and spaces with single space
-    text = re.sub(r'[ \u00A0]+', ' ', text).strip().lower()
+    # any run of spaces, NBSPs and line breaks as one space, like Lua's %s (Python's '\s' matches more)
+    text = re.sub(r'[ \t\n\r\f\v\u00A0]+', ' ', text).strip().lower()
     return string_hash(text)
-
-# [!] Any changes made to get_page_hash() func must be kept in sync with Lua impl in utils.lua
-def get_page_hash(text: str) -> int:
-    # book page's hash, its line breaks and multi-spaces ignored
-    if not isinstance(text, str):
-        return 0
-    return get_text_hash(re.sub(r'[ \t\n\r\f\v]+', ' ', text))  # Lua's %s
 
 known_gossip_dynamic_seq_with_multiple_words_for_get_text_code = (
     ("night elf", "nightelf"),
@@ -553,6 +554,8 @@ def get_text_code(text) -> (str, str):
     text = text.lower()
     for p in known_gossip_dynamic_seq_with_multiple_words_for_get_text_code:
         text = text.replace(p[0], p[1])
+    # double dash stands between two words (warlock--you), hyphen inside one (boss-lady)
+    text = re.sub(r'-{2,}', ' ', text)
 
     # A gender template whose variants are more than one word (<Son/Young lady>) renders to ".-".
     text = re.sub(r'<[^<>]*/[^<>]*>',
@@ -571,7 +574,7 @@ def get_text_code(text) -> (str, str):
                 template_type = word[1:-1]
                 if template_type in ('class', 'race'):
                     result.append('..')
-                elif template_type in ('name', 'target', 'number', 'multiword'):
+                elif template_type in ('name', 'target', 'rank', 'number', 'multiword'):
                     result.append('.-')
                 elif '/' in template_type:  # Gender-specific text
                     male_word, female_word = template_type.split('/')
@@ -583,6 +586,10 @@ def get_text_code(text) -> (str, str):
                         result.append(male_word[-1])
                     else:
                         result.append('.')
+                else:
+                    # tag the game shows as written (<snort>): its words, as the addon reads them
+                    for tag_word in re.findall(r"\w[\w\-']*\w", template_type):
+                        result += [tag_word[0], tag_word[-1]]
             else:
                 word = word.strip("<>")
                 result.append(word[0])

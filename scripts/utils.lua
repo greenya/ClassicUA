@@ -79,16 +79,6 @@ utils.copy_table_deep = function (target, source)
     return target
 end
 
-utils.table_string_keys = function (tbl)
-    local result = {}
-    for k, _ in pairs(tbl) do
-        if type(k) == "string" then
-            result[#result + 1] = k
-        end
-    end
-    return result
-end
-
 utils.table_keys_count = function (tbl)
     local count = 0
     for _ in pairs(tbl) do count = count + 1 end
@@ -515,20 +505,11 @@ utils.get_text_hash = function (text)
     if type(text) ~= "string" then
         return 0
     end
-    -- Replacing multiple NBSPs and spaces with single space
-    text = text:gsub("\194\160", " "):gsub(" +", " ")
+    -- any run of spaces, NBSPs and line breaks as one space
+    text = text:gsub("\194\160", " "):gsub("%s+", " ")
     text = string_trim(text)
     text = utils.lower(text)
     return utils.string_hash(text)
-end
-
--- [!] Any changes made to get_page_hash() func must be kept in sync with Python impl
--- book page's hash, its line breaks and multi-spaces ignored
-utils.get_page_hash = function (text)
-    if type(text) ~= "string" then
-        return 0
-    end
-    return utils.get_text_hash((text:gsub("%s+", " ")))
 end
 
 utils.count_line_breaks = function (text)
@@ -561,6 +542,8 @@ utils.get_text_code = function (text)
     for i = 1, #seq_pairs do
         text_low_case = text_low_case:gsub(seq_pairs[i][1], seq_pairs[i][2])
     end
+    -- double dash stands between two words (warlock--you), hyphen inside one (boss-lady)
+    text_low_case = text_low_case:gsub("%-%-+", " ")
     local result = {}
     for word in string_gmatch(text_low_case, [===[%w[%w%-']*%w]===]) do
         if #word > 0 then
@@ -572,19 +555,19 @@ utils.get_text_code = function (text)
     return table_concat(result)
 end
 
-utils.match_text_code = function (code, candidates)
-    for _, candidate in ipairs(candidates) do
-        -- If #code == MAX_TEXT_CODE_LENGTH - we do prefix match, as code may have been stripped
-        -- If #code < MAX_TEXT_CODE_LENGTH  - we do exact match, as code is full
-        if #candidate == MAX_TEXT_CODE_LENGTH and code:match('^' .. candidate .. '.*$') then
-            return candidate
-        else
-            if #candidate < MAX_TEXT_CODE_LENGTH and code:match('^' .. candidate .. '$') then
-                return candidate
+-- longest matching code of a block: shorter one with dots (any letters) may match a longer one's text too
+utils.match_text_code = function (code, codes)
+    local best = false
+    for candidate in pairs(codes) do
+        if type(candidate) == "string" and #candidate <= MAX_TEXT_CODE_LENGTH and (not best or #candidate > #best) then
+            -- code of MAX_TEXT_CODE_LENGTH may have been cut: it matches as a prefix
+            local tail = #candidate == MAX_TEXT_CODE_LENGTH and "" or "$"
+            if code:match("^" .. candidate .. tail) then
+                best = candidate
             end
         end
     end
-    return false
+    return best
 end
 
 -- ------------------
