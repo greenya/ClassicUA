@@ -6,13 +6,17 @@ local tooltip_core  = addon_table.use("tooltip_core") ---@class tooltip_core_cla
 local tooltip_world = addon_table.use("tooltip_world") ---@class tooltip_world_class
 local utils         = addon_table.use("utils") ---@class utils_class
 
-local C_QuestLog            = _G.C_QuestLog
-local GetSubZoneText        = _G.GetSubZoneText
-local MinimapCluster        = _G.MinimapCluster
-local MinimapZoneTextButton = _G.MinimapZoneTextButton
-local QUEST_DASH            = _G.QUEST_DASH
-local string_find           = _G.string.find
-local table_concat          = _G.table.concat
+local C_QuestLog              = _G.C_QuestLog
+local GetNumQuestLeaderBoards = _G.GetNumQuestLeaderBoards
+local GetNumQuestLogEntries   = _G.GetNumQuestLogEntries
+local GetQuestLogLeaderBoard  = _G.GetQuestLogLeaderBoard
+local GetQuestLogTitle        = _G.GetQuestLogTitle
+local GetSubZoneText          = _G.GetSubZoneText
+local MinimapCluster          = _G.MinimapCluster
+local MinimapZoneTextButton   = _G.MinimapZoneTextButton
+local QUEST_DASH              = _G.QUEST_DASH
+local string_find             = _G.string.find
+local table_concat            = _G.table.concat
 
 -- -------------------------------------------------
 -- [ the replace style: the world under the cursor ]
@@ -209,4 +213,40 @@ tooltip_world.translate_quest_line = function (tooltip, index, text)
         return objective_uk and QUEST_DASH .. objective_uk or nil
     end
     return claim.quest_id and entries.translate_finished_quest_text(claim.quest_id, text) or nil
+end
+
+-- line of a quest tooltip on the map: line 1 is quest title, then objectives follow, each after a dash.
+-- The quest is the one whose id its pin keeps (POIButtonMixin's questID); quest area is drawn for the quest whose
+-- details are open (focusedQuestID), else for the tracked one (questID).
+-- Returns whether the line is the quest's, and its translation: only the title is swapped, so quest level before it
+-- and difficulty color stay. "|cffff8040[11] Drive Them Out|r" -> "|cffff8040[11] Вигнати їх|r"
+tooltip_world.translate_map_quest_line = function (tooltip, side, index, text)
+    local claim = tooltip.classicua
+    if side ~= "TextLeft" then
+        return false
+    end
+    if index == 1 then
+        -- quest title
+        local owner = tooltip:GetOwner()
+        local quest_id = not utils.is_secret(owner) and type(owner) == "table" and (owner.focusedQuestID or owner.questID)
+        claim.quest_id = not utils.is_secret(quest_id) and tonumber(quest_id) or nil
+        if not claim.quest_id then
+            return false
+        end
+
+        local title_uk = options.can_translate("translate_quest") and entries.get_quest_title(claim.quest_id)
+        return true, title_uk and utils.splice(text, C_QuestLog.GetTitleForQuestID(claim.quest_id), title_uk) or nil
+    elseif claim.quest_id and text:sub(1, #QUEST_DASH) == QUEST_DASH then
+        -- quest objectives (tasks)
+        local objective_uk = options.can_translate("translate_quest")
+            and entries.translate_quest_objective(text:sub(#QUEST_DASH + 1), claim.quest_id)
+        return true, objective_uk and QUEST_DASH .. objective_uk or nil
+    elseif claim.quest_id then
+        -- quest objective
+        local text_uk = options.can_translate("translate_quest") and entries.translate_finished_quest_text(claim.quest_id, text)
+        if text_uk then
+            return true, text_uk
+        end
+    end
+    return false
 end
