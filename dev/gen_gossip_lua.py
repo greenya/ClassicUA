@@ -1,11 +1,12 @@
 import sys, os, re
+import sqlite3
 import utils
 
 def collect_gossip():
     gossip = { e: {} for e in utils.known_expansions }
     issues = []
 
-    filename_pattern = re.compile(r'^([^_]+)_(\d+)\.xml$')
+    filename_pattern = re.compile(r'^([^_]+)_(o?\d+)\.xml$')
 
     for expansion in gossip:
         gossip_folder_name = f'gossip_{expansion}' if expansion != 'classic' else 'gossip'
@@ -62,13 +63,7 @@ def collect_gossip():
                     for issue in utils.get_inline_code_issues(string['uk']):
                         issues.append(f'[!] Gossip [{expansion}] {filename}: {issue}')
 
-                    if '.' not in string['en_code']:
-                        # remove en_code if translation doesn't have dynamic codes,
-                        # e.g. this removes fuzzy key for "Bank", "Auction House", "I want to browse your goods." etc.
-                        string['en_code'] = None
-                    else:
-                        # limit en_code length to MAX_TEXT_CODE_LENGTH
-                        string['en_code'] = string['en_code'][:utils.MAX_TEXT_CODE_LENGTH]
+                utils.keep_dynamic_text_codes(npc_gossip_strings)
 
                 gossip[expansion][npc_id] = {
                     'name'      : npc_name,
@@ -79,7 +74,41 @@ def collect_gossip():
 
     return gossip, issues
 
-def print_report(gossip, issues):
+def collect_ai_gossip(gossip):
+    conn = sqlite3.connect('database/classicua.db')
+    texts = {}
+    for expansion, npc, kind, name, text, translation in conn.execute(
+            'SELECT expansion, npc, type, name, text, translation FROM gossips_ai'):
+        key = f'o{npc}' if kind == 'object' else str(npc)
+        npc_texts = texts.setdefault(expansion, {}).setdefault(key, { 'name': name, 'texts': [] })
+        npc_texts['texts'].append((text, translation))
+
+    gossip_ai = { e: {} for e in utils.known_expansions }
+    issues = []
+
+    for expansion in texts:
+        if expansion not in gossip_ai:
+            issues.append(f'[!] Unexpected expansion "{expansion}" in gossips_ai. Its texts are skipped.')
+            continue
+
+        for key, npc_texts in texts[expansion].items():
+            approved = gossip[expansion].get(key)
+            strings, strings_issues = utils.build_ai_strings_list(npc_texts['texts'], approved['strings'] if approved else [])
+            issues.extend(f'{issue} (AI, [{expansion}] {key})' for issue in strings_issues)
+            strings = utils.drop_ai_strings_with_code_issues(strings, issues, f'Gossip [{expansion}] {key}')
+            if not strings:
+                continue
+
+            gossip_ai[expansion][key] = {
+                'name'      : npc_texts['name'],
+                'strings'   : sorted(strings, key=lambda s: s['en']),
+            }
+
+        gossip_ai[expansion] = dict(sorted(gossip_ai[expansion].items()))
+
+    return gossip_ai, issues
+
+def print_report(gossip, gossip_ai, issues):
     print('-' * 80)
 
     total_texts = 0
@@ -93,6 +122,8 @@ def print_report(gossip, issues):
     print('-' * 80)
     print('Total npcs:', ', '.join([f'[{e}] {len(gossip[e])}' for e in gossip]))
     print('Total gossip texts:', total_texts)
+    print('AI gossip texts:', ', '.join(
+        [f'[{e}] {sum(len(npc["strings"]) for npc in gossip_ai[e].values())}' for e in gossip_ai]))
 
     if issues:
         print('-' * 80)
@@ -104,10 +135,12 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
 
     gossip, issues = collect_gossip()
+    gossip_ai, ai_issues = collect_ai_gossip(gossip)
+    issues.extend(ai_issues)
 
     for expansion in gossip:
-        utils.write_lua_gossip_file(f'../entries/{expansion}', 'gossip', gossip[expansion])
+        utils.write_lua_gossip_file(f'../entries/{expansion}', 'gossip', gossip[expansion], gossip_ai[expansion])
 
-    print_report(gossip, issues)
+    print_report(gossip, gossip_ai, issues)
 
 main()

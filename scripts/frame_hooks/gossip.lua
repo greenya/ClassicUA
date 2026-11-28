@@ -3,6 +3,7 @@ local _, addon_table = ...
 local entries      = addon_table.use("entries") ---@class entries_class
 local frame_core   = addon_table.use("frame_core") ---@class frame_core_class
 local frame_gossip = addon_table.use("frame_gossip") ---@class frame_gossip_class
+local frame_hooks  = addon_table.use("frame_hooks") ---@class frame_hooks_class
 local options      = addon_table.use("options") ---@class options_class
 local switcher     = addon_table.use("switcher") ---@class switcher_class
 local utils        = addon_table.use("utils") ---@class utils_class
@@ -18,14 +19,26 @@ frame_gossip.update_gossip_npc_name = function ()
     end
 end
 
--- object's window ("WANTED" boards) has no npc id: its quest titles are found by ids, other texts among common ones
+-- object's window ("WANTED" boards) has no npc id: its quest titles are found by ids, other texts among common ones and its own.
+-- Returns translation, and whether it is AI's
 local function gossip_translation(get_text, ...)
     if not options.can_lookup("translate_gossip") then
         return
     end
 
-    local text_uk = get_text(utils.npc_id_from_unit_id("npc"), ...)
-    return options.can_translate("translate_gossip") and text_uk or nil
+    local text_uk, is_ai = get_text(utils.gossip_key_from_unit_id("npc"), ...)
+    if options.can_translate("translate_gossip") and text_uk then
+        return text_uk, is_ai
+    end
+end
+
+local function mark_gossip_row(row, is_ai)
+    row.classicua_ai = is_ai or nil
+    local is_window_ai = false
+    for _, frame in GossipFrame.GreetingPanel.ScrollBox:EnumerateFrames() do
+        is_window_ai = is_window_ai or frame.classicua_ai == true
+    end
+    frame_hooks.mark_ai_translation(GossipFrameInset, is_window_ai)
 end
 
 local function get_gossip_quest_title(_, info)
@@ -58,10 +71,11 @@ local function gossip_quest_text(info, title)
 end
 
 local function on_gossip_reply_setup(row, info)
-    local text_uk = gossip_translation(entries.get_gossip_text_for_player_reply, info.name)
+    local text_uk, is_ai = gossip_translation(entries.get_gossip_text_for_player_reply, info.name)
     if text_uk then
         set_gossip_row_text(row, gossip_reply_text(info, info.name), gossip_reply_text(info, text_uk))
     end
+    mark_gossip_row(row, is_ai)
 end
 
 local function on_gossip_quest_setup(row, info)
@@ -69,14 +83,16 @@ local function on_gossip_quest_setup(row, info)
     if title_uk then
         set_gossip_row_text(row, gossip_quest_text(info, info.title), gossip_quest_text(info, title_uk))
     end
+    mark_gossip_row(row, false)
 end
 
 local function on_gossip_npc_talk_setup(row, text)
-    local text_uk = gossip_translation(entries.get_gossip_text_for_npc_talk, text)
+    local text_uk, is_ai = gossip_translation(entries.get_gossip_text_for_npc_talk, text)
     if text_uk then
         row.GreetingText:SetText(switcher.preferred_lang == "uk" and text_uk or text)
         row:SetHeight(row.GreetingText:GetHeight())
     end
+    mark_gossip_row(row, is_ai)
 end
 
 -- the game measures the npc's text on a hidden copy by its english text right after reading it, so the copy's height is set to fit ours

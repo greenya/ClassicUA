@@ -82,14 +82,7 @@ def collect_chats():
                 if not npc_name_uk and npc_name_en not in [ '!common', '!player' ]:
                     issues.append(f'[?] Missing translation for [{expansion}] {npc_name_en}')
 
-                for string in npc_chats:
-                    if '.' not in string['en_code']:
-                        # remove en_code if translation doesn't have dynamic codes,
-                        # e.g. this removes fuzzy key for "Bank", "Auction House", "I want to browse your goods." etc.
-                        string['en_code'] = None
-                    else:
-                        # limit en_code length to MAX_TEXT_CODE_LENGTH
-                        string['en_code'] = string['en_code'][:utils.MAX_TEXT_CODE_LENGTH]
+                utils.keep_dynamic_text_codes(npc_chats)
 
                 if npc_name_en not in chats[expansion]:
                     chats[expansion][npc_name_en] = {
@@ -105,7 +98,50 @@ def collect_chats():
 
     return chats, issues
 
-def print_report(chats, issues):
+def collect_ai_chats(chats):
+    conn = sqlite3.connect('database/classicua.db')
+    # npc with no approved chats is named from npcs table (lowest id among namesakes)
+    db_npc_names_uk = {}
+    for exp, name_en, name_uk in conn.execute("SELECT expansion, name, name_ua FROM npcs WHERE name_ua != '' ORDER BY id"):
+        db_npc_names_uk.setdefault((exp, name_en), name_uk)
+
+    texts = {}
+    for expansion, npc_name, text, translation in conn.execute('SELECT expansion, npc, text, translation FROM chats_ai'):
+        texts.setdefault(expansion, {}).setdefault(npc_name, []).append((text, translation))
+
+    chats_ai = { e: {} for e in utils.known_expansions }
+    issues = []
+
+    for expansion in texts:
+        if expansion not in chats_ai:
+            issues.append(f'[!] Unexpected expansion "{expansion}" in chats_ai. Its texts are skipped.')
+            continue
+
+        for npc_name, npc_texts in texts[expansion].items():
+            approved = chats[expansion].get(npc_name)
+            npc_chats, npc_chats_issues = utils.build_ai_strings_list(npc_texts, approved['strings'] if approved else [])
+            issues.extend(f'{issue} (AI, [{expansion}] {npc_name})' for issue in npc_chats_issues)
+            npc_chats = utils.drop_ai_strings_with_code_issues(npc_chats, issues, f'Chat [{expansion}] {npc_name}', is_chat=True)
+            if not npc_chats:
+                continue
+
+            npc_name_uk = approved['uk'] if approved else None
+            if not npc_name_uk and not npc_name.startswith('!'):
+                for exp in reversed(utils.known_expansions_inclusion[expansion]):
+                    npc_name_uk = npc_name_uk or db_npc_names_uk.get((exp, npc_name))
+                if not npc_name_uk:
+                    issues.append(f'[?] Missing translation for [{expansion}] {npc_name} (AI chats)')
+
+            chats_ai[expansion][npc_name] = {
+                'uk'        : npc_name_uk,
+                'strings'   : sorted(npc_chats, key=lambda s: s['en']),
+            }
+
+        chats_ai[expansion] = dict(sorted(chats_ai[expansion].items()))
+
+    return chats_ai, issues
+
+def print_report(chats, chats_ai, issues):
     print('-' * 80)
 
     total_texts = 0
@@ -118,6 +154,8 @@ def print_report(chats, issues):
     print('-' * 80)
     print('Total npcs:', ', '.join([f'[{e}] {len(chats[e])}' for e in chats]))
     print(f'Total chats texts: {total_texts}')
+    print('AI chats texts:', ', '.join(
+        [f'[{e}] {sum(len(npc["strings"]) for npc in chats_ai[e].values())}' for e in chats_ai]))
 
     if issues:
         print('-' * 80)
@@ -129,10 +167,12 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
 
     chats, issues = collect_chats()
+    chats_ai, ai_issues = collect_ai_chats(chats)
+    issues.extend(ai_issues)
 
     for expansion in chats:
-        utils.write_lua_chat_file(f'../entries/{expansion}', 'chat', chats[expansion])
+        utils.write_lua_chat_file(f'../entries/{expansion}', 'chat', chats[expansion], chats_ai[expansion])
 
-    print_report(chats, issues)
+    print_report(chats, chats_ai, issues)
 
 main()

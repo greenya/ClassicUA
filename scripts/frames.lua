@@ -17,6 +17,15 @@ frames.add_tooltip_for_frame = function (frame, anchor, text)
     end)
 end
 
+-- robot before AI translation
+frames.show_ai_tooltip = function (owner)
+    GameTooltip:SetOwner(owner, "ANCHOR_CURSOR_RIGHT")
+    GameTooltip:SetText("Перекладено ШІ", 1, 1, 1)
+    GameTooltip:AddLine("Перекладачі ще не вичитали цей текст. Переклади ШІ можна вимкнути в налаштуваннях (/ua).",
+        nil, nil, nil, true)
+    GameTooltip:Show()
+end
+
 -- Without "on_changed" the box is read only: it selects itself when focused and puts back
 -- whatever was last set on it, so the value stays safe to copy.
 frames.create_edit_box_frame = function (parent, point, x, y, width, height, text, on_changed)

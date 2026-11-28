@@ -43,6 +43,14 @@ local function prepare_quests(is_alliance)
     end
 end
 
+-- AI translations of dialogs, chats and books in their own tables, looked up after approved ones; dropped with the option off
+local function prepare_ai()
+    if not options.account.translate_ai then
+        local at = addon_table
+        at.gossip_ai, at.chat_ai, at.item_text_ai, at.object_text_ai = nil, nil, nil, nil
+    end
+end
+
 -- pushes codes "xxx", "Xxx", "XXX" to given table
 -- all string args are expected to be lowercased; case_key is optional
 local push_code_group_to_table = function (tbl, name_key, case_key, text)
@@ -172,6 +180,7 @@ entries.prepare = function ()
     local is_alliance   = faction == "Alliance"
 
     prepare_quests(is_alliance)
+    prepare_ai()
     prepare_codes(name, options.character.name_cases, race, class, is_male)
     prepare_glossary()
 end
@@ -394,8 +403,7 @@ local function make_pages(entry)
     return pages
 end
 
-entries.get_object_text_pages = function (name, first_page_text)
-    local entry = addon_table.object_text and addon_table.object_text[name]
+local function find_object_text(entry, first_page_text)
     if not entry then
         return
     end
@@ -404,13 +412,27 @@ entries.get_object_text_pages = function (name, first_page_text)
         local hash = utils.get_page_hash(first_page_text)
         for _, variant in ipairs(entry) do
             if variant.h1 == hash then
-                return make_pages(variant)
+                return variant
             end
         end
         return
     end
 
-    return make_pages(entry)
+    return entry
+end
+
+-- pages, and whether they are AI translation
+entries.get_object_text_pages = function (name, first_page_text)
+    local at = addon_table
+    local entry = find_object_text(at.object_text and at.object_text[name], first_page_text)
+    if entry then
+        return make_pages(entry), false
+    end
+
+    entry = find_object_text(at.object_text_ai and at.object_text_ai[name], first_page_text)
+    if entry then
+        return make_pages(entry), true
+    end
 end
 
 -- page by its number
@@ -491,9 +513,10 @@ entries.get_entry = function (entry_type, entry_id)
 
     if entry_type == "item_text" then
         local item_text = at.item_text[entry_id]
+        local ai_item_text = not item_text and at.item_text_ai and at.item_text_ai[entry_id]
 
-        if item_text then
-            return make_text_array(item_text)
+        if item_text or ai_item_text then
+            return make_text_array(item_text or ai_item_text), ai_item_text and true or false
         elseif options.account.dev_mode and entry_id ~= 8383 then -- #8383 is a saved letter inventory item
             dev_log.missing_item_text(entry_id, ItemTextGetPage(), ItemTextGetText())
         end
@@ -727,6 +750,7 @@ entries.get_glossary_text = function (entry_key, fallback, hint_type)
     return fallback
 end
 
+-- translation of a gossip text, its code, and whether it is AI's
 local function get_gossip_text(npc_id, gossip_text)
     local at = addon_table
 
@@ -734,17 +758,20 @@ local function get_gossip_text(npc_id, gossip_text)
         return nil, nil
     end
 
-    -- object's window (quest board) has no npc: common texts only
-    local gossip_keys = npc_id and { tonumber(npc_id), "!common" } or { "!common" }
+    -- object's window (quest board) has no npc: common texts, and object's own ("o123311")
+    local gossip_keys = npc_id and { npc_id, "!common" } or { "!common" }
 
     -- check text hash hit
 
     local gossip_text_hash = utils.get_text_hash(gossip_text)
 
-    for _, gossip_key in ipairs(gossip_keys) do
-        local npc_strings = at.gossip[gossip_key]
-        if npc_strings and npc_strings[gossip_text_hash] then
-            return entries.make_text(entries.make_optional_text(npc_strings[gossip_text_hash], gossip_text)), nil
+    for _, kind in ipairs({ "gossip", "gossip_ai" }) do
+        for _, gossip_key in ipairs(gossip_keys) do
+            local npc_strings = at[kind] and at[kind][gossip_key]
+            if npc_strings and npc_strings[gossip_text_hash] then
+                local text_uk = entries.make_text(entries.make_optional_text(npc_strings[gossip_text_hash], gossip_text))
+                return text_uk, nil, kind == "gossip_ai"
+            end
         end
     end
 
@@ -753,14 +780,17 @@ local function get_gossip_text(npc_id, gossip_text)
     local gossip_code = utils.get_text_code(gossip_text)
 
     if gossip_code and #gossip_code > 0 then
-        for _, gossip_key in ipairs(gossip_keys) do
-            local npc_strings = at.gossip[gossip_key]
-            if npc_strings and npc_strings['!code'] then
-                local known_gossip_keys = utils.table_string_keys(npc_strings['!code'])
-                local gossip_key = utils.match_text_code(gossip_code, known_gossip_keys)
-                if gossip_key then
-                    local hash = npc_strings['!code'][gossip_key]
-                    return entries.make_text(entries.make_optional_text(npc_strings[hash], gossip_text)), gossip_code
+        for _, kind in ipairs({ "gossip", "gossip_ai" }) do
+            for _, gossip_key in ipairs(gossip_keys) do
+                local npc_strings = at[kind] and at[kind][gossip_key]
+                if npc_strings and npc_strings['!code'] then
+                    local known_gossip_keys = utils.table_string_keys(npc_strings['!code'])
+                    local gossip_key = utils.match_text_code(gossip_code, known_gossip_keys)
+                    if gossip_key then
+                        local hash = npc_strings['!code'][gossip_key]
+                        local text_uk = entries.make_text(entries.make_optional_text(npc_strings[hash], gossip_text))
+                        return text_uk, gossip_code, kind == "gossip_ai"
+                    end
                 end
             end
         end
@@ -769,14 +799,25 @@ local function get_gossip_text(npc_id, gossip_text)
     return nil, gossip_code
 end
 
+-- AI translation with line breaks unlike the game's text (its English came flattened) is logged as missing
+local function log_ai_layout(npc_id, gossip_text, text_uk, is_reply)
+    if options.account.dev_mode and utils.count_line_breaks(gossip_text) ~= utils.count_line_breaks(text_uk) then
+        dev_log.missing_gossip(npc_id, utils.get_text_code(gossip_text), gossip_text, is_reply)
+    end
+end
+
+-- translation of npc text, and whether it is AI's
 entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text)
     if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
     end
 
-    local text_uk, gossip_code = get_gossip_text(npc_id, gossip_text)
+    local text_uk, gossip_code, is_ai = get_gossip_text(npc_id, gossip_text)
     if text_uk then
-        return text_uk
+        if is_ai then
+            log_ai_layout(npc_id, gossip_text, text_uk, false)
+        end
+        return text_uk, is_ai
     end
 
     if options.account.dev_mode and gossip_code then
@@ -784,6 +825,7 @@ entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text)
     end
 end
 
+-- translation of player's reply, and whether it is AI's
 entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
     if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
@@ -791,9 +833,12 @@ entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
 
     local match_list = utils.get_match_list_of_equal_meaning_english_texts_for_phrase(gossip_text)
     for _, text_en in pairs(match_list) do
-        local text_uk = get_gossip_text(npc_id, text_en)
+        local text_uk, _, is_ai = get_gossip_text(npc_id, text_en)
         if text_uk then
-            return text_uk
+            if is_ai then
+                log_ai_layout(npc_id, gossip_text, text_uk, true)
+            end
+            return text_uk, is_ai
         end
     end
 
@@ -811,6 +856,7 @@ entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
     end
 end
 
+-- speaker's name and translation of npc's chat line, line's code, and whether translation is AI's
 entries.get_chat_text = function (npc_name, chat_text)
     local at = addon_table
 
@@ -821,15 +867,17 @@ entries.get_chat_text = function (npc_name, chat_text)
     -- check text hash hit
 
     local chat_hash = utils.get_text_hash(chat_text)
-    for _, npc_key in ipairs({ npc_name, '!common' }) do
-        local npc_strings = at.chat[npc_key]
-        if npc_strings and npc_strings[chat_hash] then
-            local npc_name_uk = at.chat[npc_key][1]
-            if not npc_name_uk then
-                npc_name_uk = entries.get_glossary_text(npc_name, npc_name)
+    for _, kind in ipairs({ "chat", "chat_ai" }) do
+        for _, npc_key in ipairs({ npc_name, '!common' }) do
+            local npc_strings = at[kind] and at[kind][npc_key]
+            if npc_strings and npc_strings[chat_hash] then
+                local npc_name_uk = npc_strings[1]
+                if not npc_name_uk then
+                    npc_name_uk = entries.get_glossary_text(npc_name, npc_name)
+                end
+                local chat_text_uk = safe_make_chat_text(chat_text, npc_strings[chat_hash])
+                return utils.cap(npc_name_uk), chat_text_uk, nil, kind == "chat_ai"
             end
-            local chat_text_uk = safe_make_chat_text(chat_text, at.chat[npc_key][chat_hash])
-            return utils.cap(npc_name_uk), chat_text_uk, nil
         end
     end
 
@@ -838,19 +886,21 @@ entries.get_chat_text = function (npc_name, chat_text)
     local chat_code = utils.get_text_code(chat_text)
 
     if chat_code and #chat_code > 0 then
-        for _, npc_key in ipairs({ npc_name, '!common' }) do
-            local npc_strings = at.chat[npc_key]
-            if npc_strings and npc_strings['!code'] then
-                local known_chat_keys = utils.table_string_keys(npc_strings['!code'])
-                local chat_key = utils.match_text_code(chat_code, known_chat_keys)
-                if chat_key then
-                    local npc_name_uk = npc_strings[1]
-                    if not npc_name_uk then
-                        npc_name_uk = entries.get_glossary_text(npc_name, npc_name)
+        for _, kind in ipairs({ "chat", "chat_ai" }) do
+            for _, npc_key in ipairs({ npc_name, '!common' }) do
+                local npc_strings = at[kind] and at[kind][npc_key]
+                if npc_strings and npc_strings['!code'] then
+                    local known_chat_keys = utils.table_string_keys(npc_strings['!code'])
+                    local chat_key = utils.match_text_code(chat_code, known_chat_keys)
+                    if chat_key then
+                        local npc_name_uk = npc_strings[1]
+                        if not npc_name_uk then
+                            npc_name_uk = entries.get_glossary_text(npc_name, npc_name)
+                        end
+                        local hash = npc_strings['!code'][chat_key]
+                        local chat_text_uk = safe_make_chat_text(chat_text, npc_strings[hash])
+                        return utils.cap(npc_name_uk), chat_text_uk, chat_code, kind == "chat_ai"
                     end
-                    local hash = npc_strings['!code'][chat_key]
-                    local chat_text_uk = safe_make_chat_text(chat_text, npc_strings[hash])
-                    return utils.cap(npc_name_uk), chat_text_uk, chat_code
                 end
             end
         end

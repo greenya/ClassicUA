@@ -1,4 +1,5 @@
 import sys, os, re
+import sqlite3
 from xml.etree import ElementTree
 import utils
 
@@ -38,7 +39,42 @@ def collect_item_texts():
 
     return item_texts, issues
 
-def print_report(item_texts, issues):
+def collect_ai_item_texts(item_texts):
+    conn = sqlite3.connect('database/classicua.db')
+    books = {}
+    for expansion, id, name, page, translation in conn.execute(
+            'SELECT expansion, id, name, page, translation FROM item_texts_ai'):
+        books.setdefault((expansion, int(id)), (name, {}))[1][int(page)] = translation
+
+    item_texts_ai = { e: {} for e in utils.known_expansions }
+    issues = []
+
+    for (expansion, id), (name, pages) in sorted(books.items()):
+        if expansion not in item_texts_ai:
+            issues.append(f'[!] Unexpected expansion "{expansion}" in item_texts_ai for #{id}. Skipped.')
+            continue
+        if id in item_texts[expansion]:
+            continue
+        if sorted(pages) != list(range(1, len(pages) + 1)):
+            issues.append(f'[!] Item text (AI) [{expansion}] #{id} {name}: pages {sorted(pages)}, not 1 to {len(pages)}. Skipped.')
+            continue
+
+        page_texts = [ utils.get_clean_text(pages[n]) for n in sorted(pages) ]
+        code_issues = [ issue for page in page_texts for issue in utils.get_inline_code_issues(page) ]
+        if code_issues:
+            issues.extend(f'[!] Item text [{expansion}] #{id} {name}: {issue}, the AI book is left out' for issue in code_issues)
+            continue
+
+        shadowing = [ e for e in utils.known_expansions_inclusion[expansion] if e != expansion and id in item_texts[e] ]
+        if shadowing:
+            issues.append(f'[!] Item text (AI) [{expansion}] #{id} {name}: approved book of [{shadowing[-1]}] is shown instead, until [{expansion}] has its own translation')
+
+        pages_wording = 'page' if len(page_texts) == 1 else 'pages'
+        item_texts_ai[expansion][id] = (page_texts, f'{name} ({len(page_texts)} {pages_wording}, AI)')
+
+    return item_texts_ai, issues
+
+def print_report(item_texts, item_texts_ai, issues):
     print('-' * 80)
     for expansion in item_texts:
         for id in item_texts[expansion]:
@@ -47,6 +83,7 @@ def print_report(item_texts, issues):
 
     print('-' * 80)
     print('Total item texts:', ', '.join([f'[{e}] {len(item_texts[e])}' for e in item_texts]))
+    print('AI item texts:', ', '.join([f'[{e}] {len(item_texts_ai[e])}' for e in item_texts_ai]))
 
     if issues:
         print('-' * 80)
@@ -58,14 +95,17 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
 
     item_texts, issues = collect_item_texts()
+    item_texts_ai, ai_issues = collect_ai_item_texts(item_texts)
+    issues.extend(ai_issues)
 
     for expansion in item_texts:
         utils.write_lua_item_text_file(
-            path        =f'../entries/{expansion}',
-            filename    ='item_text',
-            item_texts  =item_texts[expansion]
+            path          = f'../entries/{expansion}',
+            filename      = 'item_text',
+            item_texts    = item_texts[expansion],
+            item_texts_ai = item_texts_ai[expansion],
         )
 
-    print_report(item_texts, issues)
+    print_report(item_texts, item_texts_ai, issues)
 
 main()
