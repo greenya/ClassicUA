@@ -9,8 +9,10 @@ local enchant = { -- see classic/enchant.lua
 ["Healing Spells +%d, Damage Spells +%d"] = "зцілення заклять +%d, шкода заклять +%d",
 ["Healing Spells +%d/Damage Spells +%d"] = "зцілення заклять +%d/шкода заклять +%d",
 ["Insight"] = "прозріння",
+["Luminarian's Binding"] = "зв'язування Люмінаріана",
 ["Nature Damage +%d"] = "шкода від природи +%d",
 ["Poison (%d Dmg)"] = "отрута (%d шкоди)",
+["Speed Increase"] = "збільшення швидкості",
 ["Spell Power +%d"] = "сила заклять +%d",
 ["Spell Power +%d and Armor +%d"] = "сила заклять +%d та броня +%d",
 }
