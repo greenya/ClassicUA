@@ -234,8 +234,8 @@ event_frame:SetScript("OnEvent", function (self, event, ...)
         frame_gossip.update_gossip_npc_name()
 
     elseif event == "QUEST_LOG_UPDATE" then
-        -- gossip window redraws itself on this event if it has active quests, putting original npc name back into header
-        if GossipFrame:IsShown() and GossipFrame.hasActiveQuests then
+        -- gossip window redraws itself on this event if it has active or available (on WoW: Forever) quests, putting original npc name back into header
+        if GossipFrame:IsShown() and (GossipFrame.hasActiveQuests or GossipFrame.hasAvailableQuests) then
             frame_gossip.update_gossip_npc_name()
         end
     end
