@@ -137,3 +137,12 @@ if addonTable.item_text then
 else
     addonTable.item_text = item_text
 end
+
+local item_text_ai = { -- the same for the texts AI has translated, not approved yet
+}
+
+if addonTable.item_text_ai then
+    for k, v in pairs(item_text_ai) do addonTable.item_text_ai[k] = v end
+else
+    addonTable.item_text_ai = item_text_ai
+end

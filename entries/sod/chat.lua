@@ -393,8 +393,8 @@ local chat = { -- [npc_name_en] = { [1] = npc_name_uk (optional), [hash]=transla
 -- Blackrock Mountain is about to erupt!
 -- Powerful servants of the Firelord are coming!
 -- Seek shelter now!
-[404120873] = [===[Чорноскельна гора ось-ось вивергнеться!
-Могутні слуги Володаря вогню наближаються!
+[2656681054] = [===[Чорноскельна гора ось-ось вивергнеться!
+Могутні слуги Володаря Вогню наближаються!
 Негайно шукайте укриття!]===],
 },
 ["Kajind"] = { "Каджинд",
@@ -613,7 +613,14 @@ if addonTable.chat then
     for k, v in pairs(chat) do
         if type(addonTable.chat[k]) == "table" and type(v) == "table" then
             for vk, vv in pairs(v) do
-                addonTable.chat[k][vk] = vv
+                if type(vv) == "table" and type(addonTable.chat[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.chat[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.chat[k][vk] = vv
+                end
             end
         else
             addonTable.chat[k] = v
@@ -621,4 +628,28 @@ if addonTable.chat then
     end
 else
     addonTable.chat = chat
+end
+
+local chat_ai = { -- the same for the texts AI has translated, not approved yet
+}
+
+if addonTable.chat_ai then
+    for k, v in pairs(chat_ai) do
+        if type(addonTable.chat_ai[k]) == "table" and type(v) == "table" then
+            for vk, vv in pairs(v) do
+                if type(vv) == "table" and type(addonTable.chat_ai[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.chat_ai[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.chat_ai[k][vk] = vv
+                end
+            end
+        else
+            addonTable.chat_ai[k] = v
+        end
+    end
+else
+    addonTable.chat_ai = chat_ai
 end

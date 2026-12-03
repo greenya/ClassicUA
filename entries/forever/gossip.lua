@@ -15,7 +15,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Greetings, <class>.
 --
 -- I can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. Do you wish to utilize my services?
-[1522051887] = [===[Вітаю, {клас:к}.
+[422051741] = [===[Вітаю, {клас:к}.
 
 Я можу навчити тебе вплітати в предмети магію, щоб змінювати вигляд спорядження. Хочеш скористатися моїми послугами?]===],
 -- I'd like to change the appearance of my equipment.
@@ -23,7 +23,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I'd like to disable transmogrification.
 [1124974792] = [===[Я хочу вимкнути трансмогрифікацію.]===],
 ["!code"] = {
-["gs..cnswyuhwtowemcatyftoceteaeofyretifyuso"] = 1522051887,
+["gs..cnswyuhwtowemcatyftoceteaeofyretifyuso"] = 422051741,
 },
 },
 }
@@ -32,7 +32,14 @@ if addonTable.gossip then
     for k, v in pairs(gossip) do
         if type(addonTable.gossip[k]) == "table" and type(v) == "table" then
             for vk, vv in pairs(v) do
-                addonTable.gossip[k][vk] = vv
+                if type(vv) == "table" and type(addonTable.gossip[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip[k][vk] = vv
+                end
             end
         else
             addonTable.gossip[k] = v
@@ -40,4 +47,4724 @@ if addonTable.gossip then
     end
 else
     addonTable.gossip = gossip
+end
+
+local gossip_ai = { -- the same for the texts AI has translated, not approved yet, an object's own under ["o<id>"]
+["!common"] = {
+-- <Back away from the raptor.>
+[1983755030] = [===[<Відійти від раптора.>]===],
+-- <Back away from the saber.>
+[2657384289] = [===[<Відійти від шаблезуба.>]===],
+-- <Back away from the skeletal horse.>
+[413310327] = [===[<Відійти від коня-скелета.>]===],
+-- <Back away from the strider.>
+[1284310136] = [===[<Відійти від буреступа.>]===],
+-- Ah, hello. You look as though you have a question for me.
+[1794442875] = [===[А, привіт. Схоже, ти хочеш мене про щось запитати.]===],
+-- Care to learn how to gather leather from slain beasts? Or do you need some new tools?
+[1162753987] = [===[Хочеш навчитися здирати шкури з убитих звірів? Чи тобі потрібні нові інструменти?]===],
+-- Congratulations, your mind has been expanded.
+[2320611581] = [===[Вітаю, твій розум розширено.]===],
+-- Cooking is a life long pursuit and I see we share the same passion!
+[4189965412] = [===[Куховарство — справа всього життя, і, бачу, ми поділяємо цю пристрасть!]===],
+-- Gales greetings, friend. Is there something I can help you with?
+[1214834136] = [===[Вітри вітають тебе, {стать:друже:подруго}. Чи можу я чимось тобі допомогти?]===],
+-- Great choice. I have marked that location on your map.
+[1965863297] = [===[Чудовий вибір. Я позначу це місце на твоїй мапі.]===],
+-- Greetings, citizen.
+[398224003] = [===[Вітаю, {стать:громадянине:громадянко}.]===],
+-- Greetings.
+[2895820662] = [===[Вітаю.]===],
+-- Hello, <name>! Have you considered taking up a tradeskill?
+--
+-- I would be happy to answer any questions you might have, or point you toward the local trainers.
+--
+-- If this feels overwhelming, that's okay! You can always return here or visit trainers in capital cities to get started on your crafting journey at any time.
+[225448095] = [===[Привіт, {ім'я:к}! Чи не хочеш опанувати ремесло?
+
+Я з радістю відповім на твої запитання або підкажу, де знайти місцевих тренерів.
+
+Якщо все це здається надто складним, нічого страшного! Ти будь-коли можеш повернутися сюди або звернутися до тренерів у столицях, щоб почати свій шлях ремісника.]===],
+-- How can I help you?
+[3858550842] = [===[Чим можу допомогти?]===],
+-- I am glad you asked!  Professions are skills pertaining to crafting, gathering, and general survival. There are many to choose from, with each offering their own unique benefits and economic opportunities. Whether you seek wealth, an opportunity to stock your guild's warehouse with useful items, or simply enjoy the satisfaction of wearing equipment crafted by your own hand, there's a profession for that.  Crafting recipes can be learned from trainers, such as those around here, and numerous other sources across Azeroth. Once learned, you can craft as many of that item as you wish, provided you can acquire the necessary materials.
+[2970568840] = [===[Чудове запитання! Професії — це вміння виготовляти речі, збирати ресурси й дбати про виживання. Їх чимало, і кожна має свої переваги та можливості заробітку. Прагнеш ти багатства, хочеш поповнити сховище своєї гільдії корисними речами чи просто любиш носити спорядження, зроблене власноруч, — для цього знайдеться професія. Рецепти можна вивчити в тренерів, як-от тутешні, а також з багатьох інших джерел по всьому Азероту. Вивчивши рецепт, ти зможеш виготовляти скільки завгодно таких речей, якщо тільки здобудеш потрібні матеріали.]===],
+-- I am sorry, <class>, but you are not experienced enough yet to enter Darkspear Islands.
+[1692283520] = [===[Вибач, {клас:к}, але тобі ще бракує досвіду, щоб потрапити на острови Темного Списа.]===],
+-- I hope that your interruption is for a good cause, I was in the middle of some important work.
+[2393206562] = [===[Сподіваюся, ти відволікаєш мене не просто так. Я якраз займаюся важливою справою.]===],
+-- I hope that your interruption is for a good cause. I was in the middle of some important work.
+[2658907605] = [===[Сподіваюся, ти відволікаєш мене не просто так. Я якраз займаюся важливою справою.]===],
+-- I need a report for Executor Zygand.
+[978317684] = [===[Мені потрібен звіт для карателя Зиґанда.]===],
+-- I seek training in the ways of the Hunter.
+[3769435425] = [===[Я хочу навчитися мисливської справи.]===],
+-- I wish to unlearn my class or legacy talents.
+[1693211645] = [===[Я хочу забути свої таланти класу або таланти спадщини.]===],
+-- I would like to see your wares.
+[2910225511] = [===[Я хочу переглянути товари.]===],
+-- I would like to train further in the ways of the Light.
+[1701059708] = [===[Я хочу далі вчитися шляхам Світла.]===],
+-- I'd like to see your wares.
+[3680069997] = [===[Я хочу переглянути товари.]===],
+-- I'd like training!
+[412768463] = [===[Я хочу навчатися!]===],
+-- I'm ready when you are!
+[401884714] = [===[Я {стать:готовий:готова}, тільки скажи!]===],
+-- Learn about Dual Talent Specialization.
+[3235069366] = [===[Я хочу дізнатися про подвійну спеціалізацію.]===],
+-- Of course! Which profession would you like me to guide you towards?  I will mark your map with the location of a local trainer of your choice. Remember that you can visit trainers in capital cities for more thorough training.
+[687598398] = [===[Звісно! До тренера якої професії тебе скерувати? Я позначу на твоїй мапі, де знайти місцевого тренера, якого ти обереш. Пам'ятай, що для ґрунтовнішого навчання можна звернутися до тренерів у столицях.]===],
+-- Our ancient lands are in the northeast of the Eastern Kingdom. Named after Lordain himself, it was once a proud and powerful kingdom. Its history is rich and offers many lessons to upstart nobles and kings. One of its defining moments was assisting in the foundation of the Alliance that we know today.
+--
+-- Unfortunately, its history is also dark, and its current inhabitants defile its lands day by day. There is still much of significance in the ruins that now rest above the Undercity, but it is folly to attempt that journey and expect to return still among the living.
+[2678010709] = [===[Наші древні землі лежать на північному сході Східних Королівств. Колись це було горде й могутнє королівство, назване на честь самого Лордейна. Його історія багата й може багато чого навчити новоспечених вельмож і королів. Одним із її визначальних моментів була допомога в заснуванні Альянсу, яким ми знаємо його сьогодні.
+
+На жаль, у цієї історії є й темні сторінки, а нинішні мешканці щодня оскверняють ці землі. У руїнах над Підмістям досі чимало важливого, але вирушати туди з надією вціліти — безумство.]===],
+-- Professions are divided between two main categories: primary and secondary.  You are limited to a maximum of two primary professions at a time. You can abandon your skill in a primary profession at any time; however, the wealth of knowledge you gathered for it will be lost. If you choose to return to your original profession, you will need to train from the basics and seek out recipes you previously acquired to refamiliarize yourself with them.  Secondary professions do not have such a limit. These skills tend to err towards self-sufficiency with your basic survival needs. You are free to train any or all of these, but may find fewer opportunities to turn a profit.
+[3915644159] = [===[Професії бувають двох видів: основні та другорядні. Одночасно можна мати щонайбільше дві основні професії. Ти можеш будь-коли відмовитися від основної професії, але всі здобуті в ній знання буде втрачено. Якщо вирішиш повернутися до попередньої професії, доведеться вчитися з азів і знову розшукувати вивчені раніше рецепти, щоб їх пригадати. Для другорядних професій такого обмеження немає. Ці навички радше допомагають самотужки забезпечувати базові потреби для виживання. Можеш опанувати будь-які з них або всі, проте заробити на них вдасться менше.]===],
+-- Purchase a Dual Talent Specialization.
+[2124625582] = [===[Придбати подвійну спеціалізацію.]===],
+-- Show me your selection of grimoires.
+[50304886] = [===[Покажіть, які у вас є гримуари.]===],
+-- Slay your enemies and swoon your paramours with this one weird trick.
+--
+-- If you follow the path of the rogue, I can teach you... for a cost, of course.
+[4190406095] = [===[Один дивний трюк, щоб убивати ворогів і зводити з розуму коханців!
+
+Якщо ти йдеш шляхом пройдисвіта, я можу тебе навчити... звісно, не задарма.]===],
+-- The entrance to Whelgar's Excavation Site can be found in the southern valley of the Wetlands. A cave along the western mountain ridge marks the passage.
+[1056269245] = [===[Вхід до розкопок Вельґара розташований у південній долині Заболоття. Шлях туди лежить через печеру на західному гірському хребті.]===],
+-- The followers of the old Highborne ways have never been more hungry for knowledge and to reclaim what we've lost. If you would seek to wield the power of the arcane and have the aptitude, I can help you take your next steps.
+[2598891253] = [===[Послідовники давніх звичаїв високородних ще ніколи так не прагнули знань і так не жадали повернути втрачене. Якщо хочеш володіти силою таємної магії і маєш до цього хист, я допоможу тобі зробити наступні кроки.]===],
+-- The followers of the old Highborne ways have never been more hungry to gain knowledge and reclaim what we've lost. If you would seek to wield the power of the arcane and have the aptitude, I can help you take your next steps.
+[935908113] = [===[Прихильники давніх звичаїв високородних ще ніколи так не прагнули здобувати знання й повертати втрачене. Якщо ти хочеш опанувати силу аркани і маєш до цього хист, я допоможу тобі зробити наступні кроки.]===],
+-- The hunters and rangers of Zephras have never been more needed. The winds grow ever harsher, and the magic that sustains our island is fading. The wilds have never been more wild, and people like me are needed to keep our people safe.
+--
+-- If you have the proper aptitude as a hunter, I can give you the tools to survive the wilds.
+[4092780163] = [===[Мисливці й слідопити Зефрасу ще ніколи не були такі потрібні. Вітри стають дедалі лютішими, а магія, що підтримує наш острів, згасає. Дика природа ще ніколи не була такою дикою, і такі, як я, потрібні, щоб захищати наш народ.
+
+Якщо маєш належний хист {стать:мисливця:мисливиці}, я дам тобі все потрібне, щоб вижити в дикій природі.]===],
+-- The old kingdom of Lordaeron is perilous. We urge caution for anyone who dares to venture into the now decaying lands of Tirisfal Glades. If you must, find the Undercity; the upper courtyards are what you seek.
+[4249544825] = [===[Старе королівство Лордерон небезпечне. Закликаємо до обережності всіх, хто наважиться вирушити в нині занепалі землі Тірісфальського перелісся. Якщо таки мусиш, шукай Підмістя: тобі потрібні верхні подвір'я.]===],
+-- The once flourishing and proud kingdom of Dalaran was met with ill fate when the Burning Legion came. The mighty Kirin Tor had no pause in returning the city of mages to its former glory. Its looming spires cast a shadow on even the tallest mountain in Alterac.
+--
+-- The arcane ward that shielded the city and its inhabitants has fulfilled its purpose and while the city has yet to open its borders to all allies, it is extending a welcoming hand to all those willing to help see its majesty blossom once more.
+[3882142185] = [===[Колись квітуче й горде королівство Даларан спіткала лиха доля, коли прийшов Палаючий Легіон. Могутній Кірін-Тор без зволікань узявся повертати місту магів його колишню славу. Високі шпилі міста кидають тінь навіть на найвищу гору Альтераку.
+
+Арканічний щит, що оберігав місто та його мешканців, виконав своє призначення, і хоча місто ще не відчинило кордонів для всіх союзників, воно гостинно простягає руку всім, хто бажає допомогти йому знову розквітнути у всій величі.]===],
+-- The sharpest shears and most delicate hands are found at Curls and Furls here in the trade district. Take a gander if you have some spare time and are interested in taking a little off the top.
+[1821357575] = [===[Найгостріші ножиці й найвправніші руки — у цирульні «Кучері-кручері», тут, у Торговому районі. Зазирніть, якщо маєте вільну хвилинку й хочете трохи підстригтися.]===],
+-- The warrior who flinches is the warrior who dies. If you would look death in the face as a warrior, I will teach you how not to flinch.
+[4289093006] = [===[Воїн, який здригається, — воїн, який гине. Якщо хочеш дивитися смерті в очі як воїн, я навчу тебе не здригатися.]===],
+-- We don't have much in the way of story or history of the Wetlands Excavation Site, but we do know that a mining crew of perilous arrogance attempted to blast a passage into the southern mountains overlooking Dun Morogh. A marshland that was forgotten was in the shadow of a lost titan watcher. Many have been sent in an attempt to discover the fate of the lost miners.
+[150439309] = [===[Про історію розкопок у Заболотті ми знаємо небагато, але відомо, що зухвала до безрозсудності бригада шахтарів намагалася пробити вибухами прохід у південні гори, які височіють над Дун-Морогом. У тіні зниклого наглядача титанів лежало забуте всіма болото. Багатьох посилали з'ясувати долю зниклих шахтарів.]===],
+-- What do you want?
+[1934197222] = [===[Чого ти хочеш?]===],
+-- Winds tidings. What can I help you with?
+[2320575580] = [===[Добрих вістей від вітрів. Чим я можу тобі допомогти?]===],
+-- Yes. I would like to unlearn my class talents.
+[1143893139] = [===[Так. Я хочу забути свої таланти класу.]===],
+-- Yes. I would like to unlearn my legacy talents.
+[342237054] = [===[Так. Я хочу забути свої таланти спадщини.]===],
+-- You can't teach an old dog new tricks.  At least that's what someone once told me.  Lucky for you, I've discovered it to be untrue.
+--
+-- However, pets do tend to get resistant to the technique, and I need more food each time to keep them happy.  What that means is that you'll owe me more money the more times I untrain the same pet.
+--
+-- Now then, would you like me to start untraining?
+[673211926] = [===[Старого пса нових штук не навчиш. Принаймні так мені колись казали. На твоє щастя, це виявилося неправдою.
+
+Однак вихованці дедалі гірше піддаються цьому методу, і щоразу мені потрібно більше їжі, щоб вони були задоволені. Тобто що частіше я скидатиму навчання того самого вихованця, то більше ти мені платитимеш.
+
+Ну що, починаємо скидати навчання?]===],
+-- You may not be a paladin, but you may yet find solace in the light should you seek it.
+[3868044550] = [===[Може, ти й не {стать:паладин:паладинка}, але й ти можеш знайти розраду у Світлі, якщо шукатимеш її.]===],
+["!code"] = {
+["ho.-heyucdtguptlwdbehytoarayqsyumtheorptyu"] = 225448095,
+["amsy..btyuaentedehyttoerdris"] = 1692283520,
+},
+},
+[10181] = { -- Lady Sylvanas Windrunner
+-- <Lady Sylvanas Windrunner regards you silently.>
+[940393952] = [===[<Леді Сильвана Вітрогін мовчки розглядає вас.>]===],
+-- Greetings, Lady Windrunner. I am a member of the Windshapers and I've been sent by Thrall to speak with you.
+[518348284] = [===[Вітаю, леді Вітрогін. Я {стать:вітротворець:вітротвориця}, і мене прислав Тралл поговорити з вами.]===],
+-- I've heard of you. Windshapers. Wayward children of ancient Eldre'Thalas.
+--
+-- I once would have called you kin--albeit distant kin. Now I have no more in common with elfkind than I have with any of the other living races. All I value from any creature that draws breath is how well they may further the goals of the Forsaken. Make yourself useful to my people, and you will be welcome in our lands.
+--
+-- Go. Explore the Undercity as you like and enjoy its comforts, such as they are. Just remember, nothing escapes my notice within my own domain.
+[481356947] = [===[Я чула про вас. Вітротворці. Блудні діти древнього Ельдре'Таласа.
+
+Колись я назвала б вас ріднею — хай і далекою. Тепер у мене з ельфами не більше спільного, ніж із будь-якою іншою живою расою. Від кожної істоти, що дихає, мені важливо лише одне: наскільки вона може прислужитися цілям відречених. Прислужися моєму народові — і на наших землях тобі будуть раді.
+
+Іди. Оглядай Підмістя скільки завгодно й користуйся його вигодами, хоч які вони є. Тільки пам'ятай: у моїх володіннях ніщо не сховається від мого погляду.]===],
+},
+[10302] = { -- Krakle
+-- The ravasaur here in Un'Goro seem to be related to the raptors of the barrens--highly intelligent, volatile, and with a sense or code of conduct. The greatest of these that I have encountered is  Lar'korwi. He is one of the most dangerous beasts I've ever seen. In taurahe, Lar'korwi means "sharp claw," but that does not do him justice.
+--
+-- Do not underestimate Lar'korwi if you ever plan on hunting him, but I will help you in any way I can if you do.
+[3321902435] = [===[Равазаври тут, в Ун'Ґоро, схоже, споріднені з рапторами Степів — дуже розумні, непередбачувані й мають власне чуття чи навіть кодекс поведінки. Наймогутніший із тих, кого я зустрічав, — Лар'корві. Це один із найнебезпечніших звірів, яких я будь-коли бачив. Мовою таур-ахе «Лар'корві» означає «гострий кіготь», але це й близько не передає, який він насправді.
+
+Якщо колись збиратимешся на нього полювати, не недооцінюй Лар'корві. А я допоможу тобі, чим тільки зможу.]===],
+},
+[10540] = { -- Vol'jin
+-- Ah yes, I heard of the Windshapers. It be good to be meetin' you now.
+--
+-- You know, my people been fighting elves for thousands of years. If you be half as fierce as your cousins from Darnassus or Quel'Thalas, the Darkspear would be glad to call you friend.
+--
+-- I be wishin' you well in your travels, <class>. We Darkspear know all too well what it's like to have no home, so I hope you be finding what your people need to save yours.
+[2229490052] = [===[Ах, так, я чув про Вітротворців. Радий нарешті з тобою зустрітися.
+
+Знаєш, мій народ тисячі років воює з ельфами. Якщо ти хоч наполовину {стать:такий лютий:така люта}, як твої родичі з Дарнаса чи Квел'Таласу, плем'я Темного Списа радо назве тебе другом.
+
+Бажаю тобі щасливої дороги, {клас:к}. Ми, тролі Темного Списа, надто добре знаємо, як це — не мати дому, тож сподіваюся, шо ти знайдеш те, шо потрібно твоєму народу, аби врятувати свій.]===],
+-- Greetings, Vol'jin. I am a member of the Windshapers and I've been sent by Thrall to speak with you.
+[3629927462] = [===[Вітаю, Вол'джине. Я {стать:вітротворець:вітротвориця}, і мене прислав Тралл поговорити з вами.]===],
+-- Greetings, Vol'jin. I am a member of the Windshapers and Thrall has asked me to speak with you.
+[3139442709] = [===[Вітаю, Вол'джине. Я {стать:вітротворець:вітротвориця}, і Тралл попросив мене поговорити з вами.]===],
+-- I am Vol'jin, of the Darkspear. Do you be friend, or enemy?
+[2612472056] = [===[Я Вол'джин із племені Темного Списа. Ти друг чи ворог?]===],
+["!code"] = {
+["ahyshdoftewsitbegdtobemnyunwyukwmypebnfges"] = 2229490052,
+},
+},
+[10666] = { -- Gordo
+-- Oh yeah. Us gots it right here.
+[3153640568] = [===[О, так. Ми мати це прям тут.]===],
+-- Us is busy with important things!
+[2453057769] = [===[Нас зайняті важливими справами!]===],
+},
+[1070] = { -- Deputy Feldon
+-- You'll find the town of Lakeshire yonder, across the bridge. But you'll not find it a peaceful place. If you're here for adventure, lad, then mark me--you've found it!
+[2593492410] = [===[Он там, за мостом, — містечко Приозер'я. Але спокою ти там не знайдеш. Якщо ти шукаєш пригод, {стать:хлопче:дівчино}, то запам'ятай мої слова: ти їх {стать:знайшов:знайшла}!]===],
+},
+[10721] = { -- Novice Warrior
+-- Are you here to prove yourself as well?
+[3587501925] = [===[Ти теж тут, щоб проявити себе?]===],
+-- Are you ready to begin?
+[1526113716] = [===[Ти {стать:готовий:готова} почати?]===],
+-- I am ready.
+[1758233911] = [===[Я напоготові.]===],
+-- I challenge you.
+[1442514908] = [===[Я викликаю тебе на бій.]===],
+},
+[10880] = { -- Warcaller Gorlach
+-- I would like to rewrite my legacy.
+[666762849] = [===[Я хочу переписати свою спадщину.]===],
+},
+[10881] = { -- Bluff Runner Windstrider
+-- I would like to rewrite my legacy.
+[666762849] = [===[Я хочу переписати свою спадщину.]===],
+},
+[11025] = { -- Mukdrak
+-- I know a few things. You want me to show you?
+[1911040476] = [===[Я дещо знаю. Хочеш, покажу?]===],
+-- You know who can really show you some things? Nogg! You go find him in Orgrimmar.
+[525730571] = [===[Знаєш, хто справді може дечого навчити? Ноґґ! Пошукай його в Орґріммарі.]===],
+},
+[11044] = { -- Doctor Martin Felben
+-- Doctor Felben, I have brought you a potion from Alessandro Luca.
+[2727260111] = [===[Докторе Фелбене, я {стать:приніс:принесла} вам зілля від Алессандро Луки.]===],
+-- Have you now? This certainly doesn't look like something I had asked for.
+--
+-- This potion is clearly inert, meaning it will no longer create reactions. Hence it is of no use to my studies.
+--
+-- Take it back to Alessandro. Perhaps next time he sends me a potion he can find someone with faster feet.
+--
+-- <Doctor Felben waves a dismissive hand.>
+[417389907] = [===[Невже? Це геть не схоже на те, що я замовляв.
+
+Це зілля явно інертне, тобто вже не вступає в реакції. Отже, для моїх досліджень воно непридатне.
+
+Віднеси його назад Алессандро. Може, наступного разу, коли він надсилатиме мені зілля, то знайде когось прудкішого.
+
+<Доктор Фелбен зневажливо відмахується.>]===],
+},
+[11046] = { -- Whuut
+-- Why should I pace myself if this is working?
+[499853710] = [===[Навіщо мені пригальмовувати, якщо все виходить?]===],
+},
+[11071] = { -- Mot Dawnstrider
+-- What I wouldn't give to be out on the open plains on a day like this... but, my duty binds me.
+[2916100748] = [===[Чого б я тільки не віддав, щоб у такий день опинитися на просторих рівнинах... але обов'язок тримає мене тут.]===],
+},
+[11185] = { -- Xizzer Fizzbolt
+-- If you need any engineering supplies, I've got you covered.
+[4216909361] = [===[Якщо тобі потрібні якісь інженерні припаси — у мене все є.]===],
+},
+[11216] = { -- Eva Sarkhoff
+-- How can I help?
+[1106196621] = [===[Чим я можу допомогти?]===],
+},
+[1139] = { -- Magistrate Bluntnose
+-- Well hello there, citizen. The name's Bluntnose, Magistrate Bluntnose, to be precise. I'm charged with overseeing the well-being of Thelsamar, and believe you me, we could always use another strong set of arms around here!
+[3553243032] = [===[Ну, привіт, {стать:містянине:містянко}. Мене звати Кирпоніс, а якщо точніше — війт Кирпоніс. Я дбаю про добробут Телсамара, і повір мені, зайва пара сильних рук нам тут ніколи не завадить!]===],
+},
+[11438] = { -- Bibbly F'utzbuckle
+-- <Bibbly sniffs the air>
+--
+-- Can you smell that? It's the smell of a successful Goblin
+--
+-- <Bibbly sniffs the air again>
+--
+-- Or is that the smell of these old bones?
+[3694123257] = [===[<Біблі втягує носом повітря.>
+
+Чуєш цей запах? Так пахне успішний гоблін.
+
+<Біблі знову втягує носом повітря.>
+
+Чи це так пахнуть оці старі кістки?]===],
+},
+[11596] = { -- Smeed Scrabblescrew
+-- My business plan never accounted for housing giant kodos... maybe I should have gone into the underwater basket weaving business instead.
+[2228549207] = [===[У моєму бізнес-плані ніде не було утримання велетенських кодо... Може, краще було взятися за підводне плетіння кошиків.]===],
+},
+[11701] = { -- Mor'vek
+-- Hey, mon. You be speaking with Mor'vek, the first to tame a Venomhide Ravasaur. I've been keeping my methods a secret for quite some time, but now I be getting old. It's time to train others in the ways of the ravasaur, so that my legacy can continue to live on.
+--
+-- If you be wanting to learn the technique for yourself, I gotta warn ya', it is not easy. You must earn not just my respect, but the loyalty of the ravasaurs themselves.
+[1342259149] = [===[Привіт, {стать:друже:подруго}. Ти говориш із Мор'веком, першим, хто приручив отрутошкірого равазавра. Я довго тримав свої методи в таємниці, але тепер старію. Час передати іншим знання про равазаврів, шоб моя спадщина жила й далі.
+
+Якшо хочеш {стать:сам:сама} цього навчитися, мушу попередить: це непросто. Ти мусиш заслужити не тільки мою повагу, а й вірність самих равазаврів.]===],
+},
+[12022] = { -- Lorelae Wintersong
+-- How may I aid you?
+[1211056079] = [===[Чим я можу тобі допомогти?]===],
+},
+[12657] = { -- Don Pompa
+-- This dock here? Well, you can catch the ship that goes to Southshore, and then stops at that night elf place after. What's its name? Uhh... Auberdine, I think.
+--
+-- I don't really know for sure, I just load and unload stuff.
+[3827234220] = [===[Оцей причал? Ну, звідси можна сісти на корабель до Південнобережжя, а потім він заходить у те місце нічних ельфів. Як же воно зветься? Е-е... Аубердін, здається.
+
+Я точно не знаю, я тільки вантажу й розвантажую.]===],
+},
+[12736] = { -- Je'neu Sancrea
+-- I'd like to talk about something else.
+[2673385572] = [===[Я хочу поговорити про щось інше.]===],
+-- May I have the globe I brought you? I believe it can help me with something relating to the highborne in the area.
+[3972194394] = [===[Можна мені забрати кулю, яку я тобі {стать:приніс:принесла}? Гадаю, вона допоможе мені в одній справі, пов'язаній із високородними в цих краях.]===],
+-- So be it. I only ask that you share any findings with me that may help with our research into the Twilight's Hammer.
+--
+-- Elements be with you, <class>.
+[593801184] = [===[Нехай буде так. Прошу лише ділитися зі мною всім, що знайдеш і що може допомогти нашим дослідженням Сутінкового Молота.
+
+Нехай стихії будуть з тобою, {клас:к}.]===],
+["!code"] = {
+["sobeitoyakttyuseayfswhmettmyhpwhorrhiotets"] = 593801184,
+},
+},
+[1385] = { -- Brawn
+-- We're pretty far from anything I'd call civilization here, at least until the Horde can send us more reinforcements. You must really like working with leather.
+[3507188931] = [===[Тут ми далеченько від усього, що я назвав би цивілізацією, — принаймні доки Орда не пришле нам ще підкріплення. Ти, мабуть, справді любиш працювати зі шкірою.]===],
+},
+[14624] = { -- Master Smith Burninate
+-- Burninate's the name, smithin's my game.
+[3276302572] = [===[Вогнерод на ім'я, кувать — то справа моя.]===],
+},
+[1466] = { -- Gretta Finespindle
+-- Aww, what rotten luck! My skills aren't good enough to be of any use to you. Oh well. Talk to Fimble Finespindle over there by the loom. He's been working with leather for longer than I have.
+[917355029] = [===[Ох, от невдача! Моїх умінь замало, щоб стати тобі в пригоді. Ну що ж. Поговори з Фімблем Гострошпильком, он там, біля ткацького верстата. Він працює зі шкірою довше за мене.]===],
+-- Oh, goody, something else to do while I wait! You're a real life-saver, <name>!
+[2705072051] = [===[Ой, чудово, буде чим зайнятися, поки чекаю! Ти мене просто рятуєш, {ім'я:к}!]===],
+["!code"] = {
+["ohgysgeetodowewtyerllr.-"] = 2705072051,
+},
+},
+[1480] = { -- Caitlin Grassman
+-- Alchemy can help so many people! It's my life's passion.
+[1053653054] = [===[Алхімія може допомогти стільком людям! Це пристрасть усього мого життя.]===],
+},
+[14828] = { -- Gelvas Grimegate
+-- Prizes, you say? Count me in!
+[3902453495] = [===[Призи, кажеш? Я в грі!]===],
+-- Step right up, step right up! If you have tickets from the Darkmoon Faire you'd like redeemed, then just say so! You can redeem tickets in various denominations for wondrous and fantastic prizes. Don't be shy, give it a try!
+[4237127370] = [===[Підходь, підходь! Маєш купони ярмарку Темного місяця й хочеш їх обміняти? То тільки скажи! Купони різного номіналу можна обміняти на дивовижні й неймовірні призи. Не соромся, спробуй щастя!]===],
+},
+[1496] = { -- Deathguard Dillinger
+-- Take it, then. It seems Zygand is too busy for the agonizing trip here to retrieve it himself.
+[1006505928] = [===[Тоді бери. Схоже, Зиґанд надто зайнятий, щоб самому здолати цю болісну дорогу сюди й забрати це.]===],
+},
+[1498] = { -- Bethor Iceshard
+-- The struggle for freedom against the Scourge is constant, and yet they are not our only foes.  Our chance in survival lies in shrewd politics, research, and brutal exploitation of our enemy's weaknesses.
+--
+-- If you are ready, then we will talk.
+[2898765413] = [===[Ми безустанно боремося за свободу від Скари, проте вона не єдиний наш ворог. Наш шанс вижити — у хитрій політиці, дослідженнях і безжальному використанні слабкостей ворога.
+
+Якщо ти {стать:готовий:готова}, поговорімо.]===],
+},
+[15077] = { -- Riggle Bassbait
+-- Welcome to the Stranglethorn Fishing Extravaganza where each week we choose the finest fisherman to be the Master Angler!
+--
+-- When the tournament is being held, schools of tastyfish will appear up and down the coast of Stranglethorn. While fishing, if your fishing bobber lands in a tastyfish school, then you will catch something from the school rather than the normal Stranglethorn fishing fare.
+[3547260926] = [===[Ласкаво просимо на Великі рибальські змагання Тернистої долини, де щотижня ми обираємо найкращого рибалку, який стає рибалкою-майстром!
+
+Поки триває турнір, уздовж усього узбережжя Тернистої долини з'являтимуться косяки смачнориби. Якщо під час риболовлі твій поплавець потрапить у такий косяк, ти впіймаєш рибу з нього, а не звичайний улов Тернистої долини.]===],
+},
+[1684] = { -- Khara Deepwater
+-- There's never an end to the chores around here.
+[474004904] = [===[Тут клопотам ніколи немає кінця.]===],
+},
+[1719] = { -- Warden Thelwater
+-- Over here, you worthless...! If you want to do something useful, listen quick!
+[3673546801] = [===[Сюди, ти, нікчемо...! Якщо хочеш зробити щось корисне, то слухай, і швидко!]===],
+},
+[1748] = { -- Highlord Bolvar Fordragon
+-- Welcome to Stormwind Keep, citizen.
+[3977438716] = [===[Ласкаво просимо до фортеці Штормовію, {стать:містянине:містянко}.]===],
+},
+[1938] = { -- Dalar Dawnweaver
+-- The Kirin Tor did not heed my warnings! The Alliance is a sham. Arugal is a reckless fool.
+[913832129] = [===[Кірін-Тор знехтував моїми попередженнями! Альянс — суцільна облуда. Аруґал — безрозсудний дурень.]===],
+},
+[1992] = { -- Tarindrella
+-- Only in Nature do we find purity.
+[2088580808] = [===[Лише в природі ми знаходимо чистоту.]===],
+},
+[2057] = { -- Huldar
+-- This is a dangerous line of business!
+--
+-- Miran just left with a delivery. He should be back in a few minutes.
+[429649812] = [===[Небезпечне в нас ремесло!
+
+Міран щойно поїхав із вантажем. Має повернутися за кілька хвилин.]===],
+},
+[205729] = { -- Boarton Shadetotem
+-- Most impressive that you have noticed me, tauren. You may have a talent for the shadows.
+--
+-- I am Boarton Shadetotem, a master of the arts of stealth and subtlety. You may find the idea of a tauren rogue implausible, even impossible. For many years I took pride that my skills were mine alone. But I have seen my people face unimaginable challenges, and I now feel a duty to share my knowledge with the tribe.
+[1480286610] = [===[Вражає, що ти мене {стать:помітив:помітила}, {стать:таурене:тауренко}. Можливо, в тебе хист до тіньових справ.
+
+Я Бортон Тінистий Тотем, майстер мистецтва непомітності й витонченості. Можливо, таурен-пройдисвіт здається тобі чимось неймовірним, ба навіть неможливим. Багато років я пишався тим, що мої вміння належать лише мені. Та я бачив, з якими нечуваними випробуваннями зіткнувся мій народ, і тепер вважаю своїм обов'язком поділитися знаннями з племенем.]===],
+},
+[2080] = { -- Denalan
+-- The creation of Teldrassil was a grand achievement, but now the world must shift to regain its balance.
+[1598317865] = [===[Створення Тельдрассіля було величним досягненням, але тепер світ мусить змінитися, щоб відновити рівновагу.]===],
+},
+[2082] = { -- Gilshalan Windwalker
+-- The flora and fauna of Shadowglen is a testament to our talents at working with nature.  It is an honor to bear witness to our grand achievement.
+[1627355241] = [===[Флора і фауна Тінистої долини свідчать про наш хист працювати з природою. Для мене честь бачити на власні очі це велике досягнення.]===],
+},
+[2094] = { -- James Halloran
+-- Greetings, <class>. I'm in a bit of a pinch right now, running very low on hides.
+[2712715564] = [===[Вітаю, {клас:к}. У мене зараз невелика скрута: шкури майже скінчилися.]===],
+["!code"] = {
+["gs..iminbtofphrtnwrgvylwonhs"] = 2712715564,
+},
+},
+[2104] = { -- Captain Stoutfist
+-- Menethil Harbor enjoys a bit of peace these days, thanks to the mountaineers.  But we must be ever watchful of new threats from our enemies.
+[2142953279] = [===[Завдяки горянам у гавані Менетілів нині доволі спокійно. Але ми мусимо завжди пильнувати, щоб вороги не завдали нового удару.]===],
+},
+[214954] = { -- Rix Xizzix
+-- Show me what's for sale.
+[375886067] = [===[Покажи, що в тебе на продаж.]===],
+},
+[215655] = { -- Illari Duskfeather
+-- (Fight Illari)
+[4019921190] = [===[(Битися з Ілларі)]===],
+-- But you're a night elf. Why would you do such a thing?
+[3374551705] = [===[Але ж ти нічна ельфа. Як ти могла таке вчинити?]===],
+-- Ha! That's exactly what I told those savages I left to die in the desert.
+--
+-- I have no love for your people, tauren. You are a blight on this land just the same as the Alliance.
+[1013071327] = [===[Ха! Саме це я й сказала тим дикунам, яких залишила помирати в пустелі.
+
+Я не люблю твій народ, {стать:таурене:тауренко}. Ви така сама пошесть для цієї землі, як і Альянс.]===],
+-- I don't expect a weakling such as yourself to understand. If you value your life, however, you will stay out of my way.
+[535578886] = [===[Не чекаю, що слабаки на кшталт тебе це зрозуміють. Але якщо життя тобі дороге, тримайся від мене подалі.]===],
+-- I share your hatred for the Alliance. The enemy of my enemy is a friend.
+[581895263] = [===[Я теж ненавиджу Альянс. Ворог мого ворога — мій друг.]===],
+-- Kalimdor belongs to the kaldorei. I refuse to see it defiled by the lesser races.
+--
+-- Our leaders act as if the Alliance and the Horde are so different, but they debase our lands all the same. Do you not see how the dwarves plunder the earth for all that they can? Do you think the human appetite for expansion will not bring them to the foot of Teldrassil some day; blades and torches in hand?
+--
+-- To think my people bowed to those vermin over a few orcish lumber camps. Pathetic.
+--
+-- If our leaders cannot protect us, then I will do what must be done.
+[3723454405] = [===[Калімдор — земля калдорай. Я не дозволю нижчим расам його осквернити.
+
+Наші очільники поводяться так, ніби Альянс і Орда чимось відрізняються, але ті й інші однаково паплюжать наші землі. Хіба ти не бачиш, як дворфи грабують надра, видираючи з них усе, що можуть? Думаєш, людська жадоба до нових земель колись не приведе їх до підніжжя Тельдрассіля з мечами й смолоскипами в руках?
+
+Подумати лише: мій народ схилився перед цими шкідниками через кілька оркських лісорубних таборів. Жалюгідно.
+
+Якщо наші очільники не можуть нас захистити, я сама зроблю те, що потрібно.]===],
+-- The people you killed were civilians. What you've done is abhorrent.
+[2106134447] = [===[Ті, кого ти вбила, були мирними жителями. Твій вчинок мерзенний.]===],
+-- Yes, and I'd do it again if those damned Marshals weren't so persistent.
+[2990210873] = [===[Так, і я б зробила це знову, якби ці кляті маршали не сиділи в мене на хвості.]===],
+-- You're the one who attacked those Alliance camps in Desolace, aren't you?
+[2046759684] = [===[Це ж ти напала на ті табори Альянсу в Спустошищі, так?]===],
+},
+[2211] = { -- Captured Mountaineer
+-- Greetings, traveler! Care to delve into the mysteries of the arcane? Hm?
+[2360971529] = [===[Вітаю, {стать:мандрівнику:мандрівнице}! Бажаєш поринути в таємниці аркани? Хм?]===],
+},
+[223] = { -- Dan Golthas
+-- Take every word I say and commit it to memory. Until our enemies have been eradicated, we must never shirk a chance to further our knowledge. Reinforce your armor, and never relax your guard.
+[1189871833] = [===[Запам'ятай кожне моє слово. Доки наших ворогів не знищено, ми не маємо права нехтувати жодною нагодою поглибити знання. Зміцнюй броню й ніколи не втрачай пильності.]===],
+},
+[2263] = { -- Marshal Redpath
+-- I hope you're here to work, <class>.  We have a lot to do and the Horde, the Syndicate and the Ogres aren't going to help us.
+[584488554] = [===[Сподіваюся, ти {стать:прийшов:прийшла} працювати, {клас:к}. Роботи в нас багато, а Орда, Синдикат і огри нам не допоможуть.]===],
+["!code"] = {
+["heyehetowk..wehelttodoadteheteseadteosatgg"] = 584488554,
+},
+},
+[2277] = { -- Loremaster Dibbs
+-- Hello, <name>! What can I do for you?
+[2815754768] = [===[Вітаю, {ім'я:к}! Чим можу вам допомогти?]===],
+["!code"] = {
+["ho.-wtcndofryu"] = 2815754768,
+},
+},
+[2278] = { -- Melisara
+-- What would you ask of death?
+[1011678719] = [===[Чого ти хочеш від смерті?]===],
+},
+[235903] = { -- Ekkal
+-- The Blackmaw will persevere.
+[3328741171] = [===[Чорнопащі вистоять.]===],
+},
+[237] = { -- Farmer Furlbrow
+-- Nothing but trouble in these parts.  I tried to tell that fool Saldean to get out while he still could be he won't hear of it.  But I ain't no fool.  Verna and I are gonna mosey on out as soon as we get this wagon fixed.
+[1725211722] = [===[Тут самі лише негаразди. Казав я тому дурневі Салдену забиратися, поки ще може, але він і слухати не хоче. А я не дурень. Ми з Верною потихеньку заберемося звідси, щойно полагодимо цього воза.]===],
+},
+[240482] = { -- Berdun Cliffbrew
+-- Greetings, <class>! What brings ye all the way out here?
+[2642682972] = [===[Вітаю, {клас:к}! Яким вітром тебе аж сюди занесло?]===],
+["!code"] = {
+["gs..wtbsyealtewyothe"] = 2642682972,
+},
+},
+[2410] = { -- Magus Wordeen Voidglare
+-- My studies take me far from the Under City, but to truly learn one must be near to the source of knowledge.
+[2556547611] = [===[Мої дослідження завели мене далеко від Підмістя, але щоб справді чогось навчитися, треба бути поблизу джерела знань.]===],
+},
+[241834] = { -- Istaria
+-- Greetings, <class>. I've come to Moonglade to seek an audience with the Cenarion Circle's leadership. My mother lives here. Unfortunately, she went missing recently, and I'm growing concerned about her. Unless you know where she is, I really must focus on securing that  audience.
+[383864085] = [===[Вітаю, {клас:к}. Я прибула на Місячну галявину, щоб домогтися аудієнції в очільників Кенарійського Кола. Тут живе моя мати. На жаль, нещодавно вона зникла, і я дедалі більше тривожуся за неї. Якщо ти не знаєш, де вона, мені справді треба зосередитися на тому, щоб домогтися цієї аудієнції.]===],
+["!code"] = {
+["gs..iecetometoskanaewhtecncslpmymrlsheuyse"] = 383864085,
+},
+},
+[243855] = { -- Toron Rockhoof
+-- I am Toron Rockhoof, and I serve as the smith for all tasks here at the summit.
+--
+-- Recently, matters have become... tense. I do not usually involve myself in politics, but it seems that there is a good deal of mistrust. Several druids have left to join a new faction, following one who calls himself the Wild King.
+--
+-- If the other druids do not sort out their problems, they may not be able to keep the summit protected!
+[1735823501] = [===[Я Торон Кам'яне Копито, і вся ковальська робота тут, на вершині, — на мені.
+
+Останнім часом обстановка стала... напруженою. Зазвичай я не втручаюся в політику, але, схоже, тут панує чимала недовіра. Кілька друїдів пішли до нового угруповання — слідом за тим, хто називає себе Диким Королем.
+
+Якщо решта друїдів не владнає своїх негараздів, вони можуть не вберегти вершину!]===],
+},
+[244511] = { -- Zet'gan
+-- Dem great battles come an' go. Now alls we left wit be da pains o' war and da cleanup needed to make sure none of them scourge be creepin' towards us no longer.
+[1082274237] = [===[Великі битви приходять і минають. Тепер усе, шо нам лишилося, — це біль війни та прибирання, шоб ніхто зі Скари більше до нас не підкрадався.]===],
+},
+[244512] = { -- Ortak Lomgok
+-- Aka'Magos, outsider.
+[997082004] = [===[Ака'Маґос, {стать:чужинцю:чужинко}.]===],
+-- I'd like to train in cooking.
+[2451107332] = [===[Я хочу навчатися куховарства.]===],
+},
+[244517] = { -- Sefira Everbright
+-- Greetings, outsider. Light be with you.
+[3930034727] = [===[Вітаю, {стать:чужинцю:чужинко}. Нехай Світло буде з тобою.]===],
+},
+[244808] = { -- Aramis Hammerhand
+-- Welcome back to the light, friend. Do you require training?
+[2764927075] = [===[З поверненням до світла, {стать:друже:подруго}. Тобі потрібне навчання?]===],
+},
+[246143] = { -- Frightened Paladin
+-- Get away from me, monster!
+[4151633704] = [===[Геть від мене, потворо!]===],
+-- Greetings, fellow paladin. I know this is a shock, but you have been raised and given another chance to serve the light. Come with me and I will help you acclimate to this new reality.
+[3361476187] = [===[Вітаю, сестро-паладинко. Знаю, це шок, але тебе воскресили й дали ще один шанс служити Світлу. Ходімо зі мною, я допоможу тобі звикнути до нової дійсності.]===],
+-- No! No, no, no! This can't be. I'd rather be dead than Forsaken!
+--
+-- <The Frightened Paladin raises her weapon, preparing to attack!>
+[437446708] = [===[Ні! Ні, ні, ні! Не може бути. Краще смерть, ніж стати відреченою!
+
+<Налякана паладинка підіймає зброю, готуючись до нападу!>]===],
+-- Please don't do this...
+[2832121288] = [===[Будь ласка, не роби цього...]===],
+},
+[246152] = { -- Shari Stilwell
+-- I can teach you the finer points of Skeletal Horse Riding, provided you have enough gold to cover the lesson!
+[3616833988] = [===[Я можу навчити тебе тонкощів верхової їзди на коні-скелеті, якщо маєш досить золота, щоб заплатити за урок!]===],
+-- The light is a beacon that shines for all. What can I do for you, <class>?
+[3929209298] = [===[Світло, мов маяк, сяє для всіх. Чим можу допомогти, {клас:к}?]===],
+["!code"] = {
+["teltisbnttssfralwtcndofryu.."] = 3929209298,
+},
+},
+[246344] = { -- Alodan the Hopeful
+-- Welcome back to the light, friend. Do you require training?
+[2764927075] = [===[З поверненням до світла, {стать:друже:подруго}. Тобі потрібне навчання?]===],
+},
+[246349] = { -- Breton Samuels
+-- If you've come seeking the fellowship of your fellow paladins, you've come to the right place.
+--
+-- Welcome home.
+[1106579848] = [===[Якщо шукаєш братерства з іншими паладинами, ти там, де треба.
+
+Ласкаво просимо додому.]===],
+-- Welcome to Bandarion Keep, <class>.
+[2354258592] = [===[Ласкаво просимо до фортеці Бандаріона, {клас:к}.]===],
+["!code"] = {
+["wetobnkp.."] = 2354258592,
+},
+},
+[246378] = { -- Danitha Morr
+-- Welcome to Bandarion Keep, <class>.
+[2354258592] = [===[Ласкаво просимо до фортеці Бандаріона, {клас:к}.]===],
+["!code"] = {
+["wetobnkp.."] = 2354258592,
+},
+},
+[246389] = { -- Hilda the Breaker
+-- A little bit of a lot of things. Mostly I take the soft and weak and reshape them into hardened fighters once again.
+--
+-- It's a tough world out there, and even our own people mistrust us. We need to be tough and self-reliant if we are to fit into this "Horde" with the rest of our people.
+[3288224851] = [===[Потроху всього. Здебільшого я беру м'яких і слабких і знову роблю з них загартованих бійців.
+
+Світ там суворий, і навіть свої нам не довіряють. Ми мусимо бути сильними й покладатися лише на себе, якщо хочемо знайти місце в цій "Орді" разом з рештою нашого народу.]===],
+-- What do you do here, Hilda?
+[2014758327] = [===[Чим ви тут займаєтеся, Гільдо?]===],
+-- Why do they call me "The Breaker"?
+--
+-- Trust me, you don't want to know.
+[1853168431] = [===[Чому мене називають "Руйнівницею"?
+
+Повір, тобі краще не знати.]===],
+},
+[246393] = { -- Jorin Croge
+-- I make sure we are provisioned and that the scant resources we do have are distributed properly.
+--
+-- If this were a proper order, I'd be something of a quartermaster. Such as we are, however, I just do my best to make sure we are at least somewhat equipped to deal with the dangers all around us.
+[1487482088] = [===[Я стежу, щоб ми мали припаси і щоб ті мізерні ресурси, які в нас є, розподілялися як слід.
+
+Якби ми були справжнім орденом, я був би кимось на кшталт квартирмейстера. А так я просто роблю все, що можу, щоб ми мали хоч якесь спорядження проти небезпек, які чатують довкола.]===],
+-- I've been asked to seek you out. What is it you do here at Bandarion Keep?
+[2926339910] = [===[Мене попросили вас знайти. Чим ви займаєтеся тут, у фортеці Бандаріона?]===],
+-- There are many things lurking out there in the dark and the light is needed now more than ever. If only these poor souls could see that just because our world has changed doesn't mean we have to be the monsters that the living think we are.
+[591408884] = [===[У темряві довкола чаїться багато лиха, і Світло зараз потрібне як ніколи. Якби ж ці бідолахи зрозуміли: те, що наш світ змінився, ще не означає, що ми мусимо бути чудовиськами, якими нас вважають живі.]===],
+},
+[246394] = { -- Ander Solliden
+-- In my previous life, I lived nearby here. I still wander the fields of my childhood farmstead occasionally. It fills me with sadness to see those I knew and loved, shambling around as mindless thralls. It pains me, but it's that very pain that gives me strength and purpose.
+[3778575194] = [===[У попередньому житті я жив неподалік звідси. Іноді я досі блукаю полями ферми, де минуло моє дитинство. Мені сумно бачити, як ті, кого я знав і любив, тиняються довкола безмозкими рабами. Мені боляче, але саме цей біль дає мені силу й мету.]===],
+-- Mostly the usual. Murloc attacks, the occasional Scarlet Crusade skirmish. There are even some paladins that can't quite adjust to life as a Forsaken. Far too often we have to put those down that turn their blades upon their brothers.
+--
+-- By far the worst is when some mindless thrall wanders too close. I can kill murlocs all day, but some of the scourge I've had to destroy were former friends of mine. Some were even family members.
+--
+-- I'd rather it be me who puts them down than some random adventurer, but it still stings.
+[2717320729] = [===[Здебільшого все як завжди. Напади мурлоків, часом сутички з Багряним Походом. Трапляються навіть паладини, які ніяк не звикнуть жити як відречені. Надто часто нам доводиться знищувати тих, хто обертає клинки проти власних братів.
+
+Але найгірше, коли надто близько підходить якийсь безмозкий раб. Мурлоків я можу вбивати хоч цілий день, але серед Скари, яку мені довелося знищити, траплялися мої колишні друзі. А дехто був навіть моєю ріднею.
+
+Краще вже я їх упокою, ніж якийсь випадковий шукач пригод, але все одно боляче.]===],
+-- What sort of dangers do the brothers and sisters of Bandarion Keep face out here, Ander?
+[1109095322] = [===[Які небезпеки чатують тут на братів і сестер з фортеці Бандаріона, Андере?]===],
+},
+[2464] = { -- Commander Aggro'gosh
+-- Grom'Gol's safety is my highest priority.
+[3355029557] = [===[Безпека Ґром'ґола — моє найголовніше завдання.]===],
+},
+[246752] = { -- Arcanist Ginsberg
+-- Unfortunately, the rumor of our plight is true. Disruptions to our ley lines have unveiled a disturbance amongst the arcane forces of our city.  With Dalaran on the cusp of reopening its borders to our allies, we are in dire need of immediate solutions.
+[1576393043] = [===[На жаль, чутки про нашу скруту правдиві. Збої в наших лей-лініях виявили розлад серед магічних сил нашого міста. Даларан ось-ось знову відчинить кордони для наших союзників, тож нам негайно потрібне рішення.]===],
+},
+[246848] = { -- Kirin Tor Guard
+-- Greetings, <name>. Welcome to the kingdom of Dalaran.  There are restrictions in place while the city remains under construction. If you have important matters that must be presented to the Kirin Tor, you may speak with Arcanist Ginsberg in the overlook to the east.
+[1075394930] = [===[Вітаю, {ім'я:к}. Ласкаво просимо до королівства Даларан. Поки місто будується, тут діють обмеження. Якщо маєш важливі справи до Кірін-Тору, можеш звернутися до арканіста Семенка на оглядовому майданчику на сході.]===],
+-- I don't get by there enough, but I miss those children. If you need a quick way to cheer up, head over to the Orphanage.
+[3461577670] = [===[Я нечасто туди навідуюся, але сумую за тими дітлахами. Якщо хочеш швидко підняти собі настрій, зайди до сиротинця.]===],
+-- Is there something I can help you with?
+[3310086599] = [===[Чи можу я чимось тобі допомогти?]===],
+-- It is still under construction and only a short walk up the northeast road. The Alterac mountains have brought unneeded attention from some wild creatures and our recent interest in Silverpine Forest has kept our patrols quite busy.  Some small rumors have even spread about a juvenile drake soaring over the mountains with a full eye.
+[2616640497] = [===[Там ще триває будівництво, а йти недалеко — північно-східною дорогою вгору. В Альтерацьких горах до нас аж надто вчащають дикі звірі, а відколи ми зацікавилися Срібнохвойним пралісом, наші патрулі мають повно роботи. Ходять навіть чутки про молодого драка, який ширяє над горами й пильно все видивляється.]===],
+-- What is your curiosity looking for?
+[2164056853] = [===[Що ж тебе цікавить?]===],
+-- Which profession are you looking for?
+[2643169959] = [===[Яка професія тебе цікавить?]===],
+-- You'll want to visit the shop Talismanic Textiles in the commerce exchange. Spellweave Thaldris is our resident transmogrifier.
+[289362376] = [===[Тобі варто зайти до крамниці «Тканини-обереги» в торговому районі. Наш трансмогрифікатор — чароплет Талдріс.]===],
+["!code"] = {
+["gs.-wetotekmofdnteaersinpewetecyrsurcnifyu"] = 1075394930,
+},
+},
+[247226] = { -- Kelsey Fargo
+-- Blast these kobolds. I can't get any work done with them running back and forth, getting in my way. Well, I've got nothing better to do. Would you like to learn about mining techniques? Or perhaps you just need some new tools?
+[1121972750] = [===[Трясця цим кобольдам! Не можу нічого зробити, бо вони снують туди-сюди й плутаються під ногами. Ну що ж, кращих справ у мене однаково немає. Хочеш дізнатися про прийоми гірництва? Чи, може, тобі просто потрібні нові інструменти?]===],
+-- Greetings, <name>.
+[2239105831] = [===[Вітаю, {ім'я:к}.]===],
+["!code"] = {
+["gs.-"] = 2239105831,
+},
+},
+[247229] = { -- Daniel
+-- I would like to ask for directions to a local profession trainer.
+[2659754844] = [===[Я хочу дізнатися, де знайти місцевого тренера професії.]===],
+-- What are professions?
+[1402955844] = [===[Що таке професії?]===],
+-- What does Brother Paxton need now?
+[1095301353] = [===[Що цього разу потрібно братові Пакстону?]===],
+-- What types of professions are there?
+[4053781960] = [===[Які бувають професії?]===],
+},
+[247264] = { -- Emissary Jacques
+-- Hail and well met, traveler.
+--
+-- I wish my arrival was met with good tidings but the realm of Dalaran is in need of aid from the kingdoms of the Alliance.
+[923708259] = [===[Вітаю, {стать:мандрівнику:мандрівнице}! Радий зустрічі.
+
+Хотів би я прибути з добрими вістями, але Даларан потребує допомоги від королівств Альянсу.]===],
+},
+[247473] = { -- Izvi Gildfizz
+-- I'm just here doin' what any goblin gal worth her salt has to do in this grisly world--turn a profit!
+[2131006753] = [===[Я просто роблю те, що має робити кожна гоблінка, яка чогось варта, в цьому жорстокому світі, — заробляю!]===],
+},
+[248196] = { -- Apothecary Durelle
+-- Please do not touch the vials unless you intend to purchase one.
+--
+-- Fingerprints ruin the value, you see.
+[2961385308] = [===[Будь ласка, не чіпай флакони, якщо не збираєшся купувати.
+
+Розумієш, відбитки пальців знецінюють товар.]===],
+},
+[248197] = { -- Gor'mak
+-- You won't find better equipment anywhere else!
+[349469192] = [===[Кращого спорядження ти ніде не знайдеш!]===],
+},
+[248199] = { -- Beneris
+-- Oh! Greetings, friend. Feel free to browse my wares.
+[948109157] = [===[О! Вітаю, {стать:друже:подруго}. Не соромся, розглядай мої товари.]===],
+},
+[248200] = { -- Fizzlefuse
+-- Yo, what do you need?
+[96719019] = [===[Йо, чого тобі треба?]===],
+},
+[248201] = { -- Pawani
+-- Greetings, friend! I have ample supply of leather and hides, and I know a few techniques I might be willing to share. Interested in doing business?
+[2809909595] = [===[Вітаю, {стать:друже:подруго}! У мене вдосталь шкіри та шкур, а ще я знаю кілька прийомів, якими, можливо, поділюся. Ну що, домовимося?]===],
+-- Greetings, friend! I have an ample supply of leather and hides, and I know a few techniques I might be willing to share. Interested in doing business?
+[412429839] = [===[Вітаю, {стать:друже:подруго}! У мене вдосталь шкіри та шкур, а ще я знаю кілька прийомів, якими, можливо, поділюся. Ну що, домовимося?]===],
+},
+[248202] = { -- Jim'bek
+-- <Jim'bek locks eyes with you as he takes a deep puff from his hookah.>
+--
+-- 'Ello, mon. Need a rug? A blanket? Or just some cloth for your next project? I got you.
+[225828281] = [===[<Джим'бек дивиться вам просто в очі, глибоко затягуючись кальяном.>
+
+Здоров, {стать:друже:подруго}. Потрібен килим? Ковдра? Чи просто тканина для наступної роботи? Шо треба — усе знайдеться.]===],
+},
+[248366] = { -- Fraxinus
+-- The fel ash that has fallen on the mountain twists all that it touches... but nothing is eternal. In time, the mountain will recover.
+[3386168267] = [===[Попіл скверни, що впав на гору, спотворює все, чого торкається... але ніщо не вічне. З часом гора відновиться.]===],
+},
+[248367] = { -- Hyacinth
+-- The removal of a venom so thick may seem impossible, like a tide that cannot be stemmed. But with gradual changes and daily effort, we will heal what has been scarred. Mount Hyjal will see growth where there have been burns and return to magnificent beauty and strength.
+[3210472212] = [===[Позбутися такої густої отрути здається неможливим, наче спинити приплив. Та крок за кроком, щоденною працею, ми зцілимо те, що вкрилося шрамами. На згарищах гори Гіджал знову проросте життя, і вона поверне собі колишню красу, велич і силу.]===],
+},
+[248415] = { -- Tordrin Sternblade
+-- I heard ol' Marshal McBride was sendin' ye' my way.
+[3718306679] = [===[Я чув, шо старий маршал Макбрайд посилає тя до мене.]===],
+-- Wot kin I do fer ye?
+[1479882773] = [===[Шо я можу для тя зробити?]===],
+},
+[248840] = { -- Trevan Rol
+-- <Reach out your hand and take the note from Trevan.>
+[548278928] = [===[<Простягнути руку й узяти записку в Тревана.>]===],
+-- In the darkest of nights, trust in the light to protect you. Of course, having a nice, sturdy mace doesn't hurt either.
+[3546225837] = [===[У найтемнішу ніч покладайся на Світло — воно тебе захистить. Хоча, звісно, добра міцна булава теж не завадить.]===],
+-- Tell me about how to forge the weapon we need to destroy Old Fire-Eye.
+[931735738] = [===[Розкажи, як викувати зброю, щоб знищити старого Вогнеока.]===],
+-- The Light has not abandoned us, <name>, whatever the living may whisper. Silverpine is crawling with worgen, and someone has to hold the line here.
+[2016982010] = [===[Світло не покинуло нас, {ім'я:к}, хоч би що шепотіли живі. Срібнохвой кишить воргенами, і хтось мусить тримати тут оборону.]===],
+-- The Son of Arugal that attacked Lumina is known as Old Fire-Eye. He's not only well-known for his ferocity, but for his stubborn refusal to die. I've been doing a fair amount of research and I think that we can forge a blade that will do the trick and put him down for good.
+--
+-- Here, I've prepared a list of materials and information about how to get them for you. When you've gathered what we need, return to me and we'll get started.
+[4074066038] = [===[Сина Аруґала, що напав на Люміну, називають старим Вогнеоком. Він славиться не лише лютістю, а й тим, що вперто не хоче вмирати. Я чимало досліджував і думаю, що ми можемо викувати клинок, який прикінчить його раз і назавжди.
+
+Ось, я склав для тебе список матеріалів і як їх здобути. Коли збереш усе потрібне, повертайся до мене, і ми візьмемося до справи.]===],
+["!code"] = {
+["telthsntadus.-wrtelgmywrseiscgwhwnadsehsto"] = 2016982010,
+},
+},
+[249052] = { -- Witherbeard
+-- Little one... the mountain is dangerous... we must hold against the demons and the undead. Otherwise everything here will die...
+[1643854316] = [===[Маля... гора небезпечна... ми мусимо стримати демонів і невмерлих. Інакше тут усе загине...]===],
+},
+[249234] = { -- Johun "Punchy" Dillas
+-- Eh, sure, I'll rest for a minute. Seems like every time I stick my head back up from this foxhole another traveler drops in.  You made it up here too, huh? You here to help?
+[3199667987] = [===[Е, гаразд, перепочину хвилинку. Щоразу, як я висуваю голову з цього окопу, сюди звалюється ще якийсь мандрівник. Ти теж сюди {стать:дістався:дісталася}, га? {стать:Прийшов:Прийшла} допомогти?]===],
+},
+[249235] = { -- Kaylaena Springwhisper
+-- I would like to gain engineering knowledge from you.
+[959872184] = [===[Я хочу навчитися в тебе інженерії.]===],
+-- I've got plenty to do around here, but there's always time for visitors interested in technology. The shop has certainly been more orderly than you see it now, but without my mentor Yaely around anymore I don't have anyone to nag me to pick up after myself.
+--
+-- Ah... to go back to the pre-war days.
+[671902057] = [===[Роботи тут вистачає, але для гостей, яких цікавлять технології, час завжди знайдеться. Звісно, колись у майстерні було більше ладу, ніж зараз, але відколи не стало моєї наставниці Яелі, нікому пиляти мене, щоб я прибирала за собою.
+
+Ех... повернутися б у довоєнні часи.]===],
+-- Where'd you get all this stuff?
+[2209514579] = [===[Звідки в тебе все це добро?]===],
+-- Where's Yaely now?
+[2919422913] = [===[А де зараз Яелі?]===],
+},
+[249363] = { -- Yala Windwatcher
+-- The Wind Spirits have left us.
+--
+-- Now, only mindless echoes remain. Be wary, however. These winds are neither kind, nor gentle.
+[3167491074] = [===[Духи вітру покинули нас.
+
+Лишилися тільки бездумні відлуння. Але стережися: ці вітри не добрі й не лагідні.]===],
+},
+[2497] = { -- Nimboya
+-- Eh? Ya have business with Nimboya?
+[4284670080] = [===[Га? Маєш якусь справу до Німбої?]===],
+},
+[249713] = { -- Odd Child
+-- Shhh! You'll give away my hiding spot!
+[924310537] = [===[Тсс! Ти викажеш мою схованку!]===],
+},
+[249968] = { -- Hnaz Blunderflame
+-- Oh hey! I'm a little busy doing meal prep, if you don't mind.
+[232932947] = [===[О, привіт! Я тут трохи зайнятий: готую їжу, якщо ти не проти.]===],
+-- Oh, yeah, that's my brothers, Gnaz and Knaz! They got the brilliant idea of setting up a shop out in the middle of the ogre territory where nobody goes. Can you imagine being stuck out in the jungles of Stranglethorn trying to run a shop in a camp?  FIVE YEARS! I'VE BEEN HERE FOR FIVE YEARS!
+[3518060777] = [===[О, так, це мої брати, Ґназ і Кназ! Їм спала на думку геніальна ідея відкрити крамницю посеред земель огрів, куди ніхто не ходить. Уявляєш, як це: застрягти в джунглях Тернистої долини й намагатися тримати крамницю в таборі? П'ЯТЬ РОКІВ! Я ТУТ УЖЕ П'ЯТЬ РОКІВ!]===],
+},
+[2504] = { -- Donyal Tovald
+-- Please clean yourself before handling our tomes.
+[1208260873] = [===[Будь ласка, помийся, перш ніж братися до наших фоліантів.]===],
+},
+[250686] = { -- Tabitha Heartweaver
+-- Praise to the Banshee Queen, it isn't often I have visitors out here.
+[251516174] = [===[Хвала Королеві-Банші, нечасто до мене сюди заходять гості.]===],
+},
+[250929] = { -- Malfunctioning Cyclone Construct
+-- <As you approach the enormous cyclone construct, you hear a faint buzzing emanating from beneath its massive armor plates. If you listen carefully you think you might be able to hear a few words being formed but they are too distorted to make out.>
+[3548081578] = [===[<Коли ви наближаєтеся до величезного циклонного творіння, то чуєте тихе дзижчання з-під його масивних бронепластин. Прислухавшись, ви ніби розрізняєте кілька слів, але вони надто спотворені, щоб їх розібрати.>]===],
+-- <As you approach the enormous cyclone construct, you hear a faint buzzing emanating from beneath its massive armor plates. If you listen carefully, you think you might be able to hear a few words being formed but they are too distorted to make out.>
+[465334931] = [===[<Коли ви наближаєтеся до величезного циклонного творіння, то чуєте тихе дзижчання з-під його масивних бронепластин. Прислухавшись, ви ніби розрізняєте кілька слів, але вони надто спотворені, щоб їх розібрати.>]===],
+},
+[251001] = { -- Deathguard Kristof
+-- If you're willing to risk yourself over the Light, then you can speak with Shari Stilwell near the stables. She can entertain your insanity.
+[4283712727] = [===[Якщо хочеш ризикувати собою заради Світла, поговори з Шарі Стілвелл біля стайні. Хай уже вона потакає твоєму божевіллю.]===],
+-- Please do see that he reads it at once. I fear our Scourge problem has only just begun.
+--
+-- Come see me again in due time. I believe I have nearly uncovered something I could use a willing blade to help with.
+[3379757474] = [===[Будь ласка, подбай, щоб він прочитав це негайно. Боюся, наші клопоти зі Скарою тільки починаються.
+
+Згодом зайди до мене знову. Здається, я майже дещо розкрив, і мені знадобиться охочий клинок.]===],
+-- Yeah, you'll always find Clyde Kellen fishing on the bank of Brightwater Lake just east of Brill.  Just watch out for psychos wearing masks while you're out there.  We had to shut down the kids' summer camp last year.
+[3008632341] = [===[Атож, Клайда Келлена завжди можна знайти на березі Ясноводного озера, трохи на схід від Брілля, — він там рибалить. Тільки стережися психів у масках, поки будеш там. Торік нам довелося закрити дитячий літній табір.]===],
+},
+[251361] = { -- Rorian the Dayseeker
+-- What do you need of me, child of Zephras?
+[3514185823] = [===[Що тобі від мене потрібно, дитя Зефрасу?]===],
+},
+[251362] = { -- Ailee Farheart
+-- Hello, <class>.
+[718238403] = [===[Привіт, {клас:к}.]===],
+["!code"] = {
+["ho.."] = 718238403,
+},
+},
+[251371] = { -- Falorne Fallwind
+-- Greetings to you, fellow High Order initiate.
+[2567501641] = [===[Вітаю тебе, {стать:побратиме:посестро} з Вищого ордену.]===],
+-- Greetings... Windshaper.
+--
+-- Those that call themselves members of the Windshapers find little common cause with most members of the High Order, as I'm sure you are aware. Outside the relative harmony of Thendal Grove, you may find that these divisions run deep indeed and rivalry can give way to outright violence, in some cases.
+--
+-- I'll say nothing more on this, save that you should mind your own business and do not interfere with the High Order's goals once you leave the grove. This is likely the only warning you'll receive.
+[954478127] = [===[Вітаю... {стать:вітротворцю:вітротворице}.
+
+Як ти, певно, знаєш, ті, хто називає себе Вітротворцями, мало в чому сходяться з більшістю членів Вищого ордену. За межами відносно мирного гаю Тендала ти побачиш, що ці розбіжності справді глибокі, а суперництво часом переростає у відверте насильство.
+
+Більше я нічого про це не скажу, хіба що одне: коли покинеш гай, не пхай носа в чужі справи й не заважай Вищому орденові досягати своїх цілей. Це, найпевніше, єдине попередження, яке ти отримаєш.]===],
+-- Magic can accomplish almost anything, but stagnation and inaction have caused us to lose so much of ourselves in the thousands of years since we left Kalimdor. The High Order seeks to reclaim the Highborne heritage that we've left behind and become the masters of our own destiny once again.
+--
+-- The Windshapers think we are simply reckless and arrogant. Hypocrisy at its finest, if you ask me. The Windshapers will entertain no ideas but their own when it comes to this crisis. Who, I wonder, is truly arrogant?
+[873451113] = [===[Магія здатна майже на все, але за тисячі років, відколи ми покинули Калімдор, застій і бездіяльність позбавили нас багато чого з того, ким ми були. Вищий орден прагне повернути собі спадщину високородних, яку ми колись облишили, і знову стати господарями власної долі.
+
+Вітротворці вважають нас просто безрозсудними й зарозумілими. Як на мене, це лицемірство чистої води. Коли йдеться про цю кризу, Вітротворці не хочуть чути жодних думок, окрім власних. Цікаво, хто ж тут насправді зарозумілий?]===],
+-- May you tell me more about the state of Zephras Isle and the High Order?
+[292205191] = [===[Можеш розповісти більше про становище на острові Зефрас і про Вищий орден?]===],
+-- What can you tell me about the status of the High Order?
+[3309877597] = [===[Що ти можеш розповісти про становище Вищого ордену?]===],
+-- Zephras is in great danger. The elemental wind spirits that brought us here to Skywall so many thousands of years ago have abandoned us, leaving us vulnerable in this unstable realm. Our once-robust society spanned multiple island sanctuaries in our corner of Skywall, but now we are not even sure if any other shen'dorei remain outside of this small island.
+--
+-- Things are dire, but the High Order is committed to rising to this challenge.
+[3662444756] = [===[Зефрас у великій небезпеці. Стихійні духи вітру, що багато тисяч років тому принесли нас сюди, до Небесного муру, покинули нас, і ми опинилися беззахисними в цьому нестабільному світі. Колись наше квітуче суспільство займало чимало острівних прихистків у нашому куточку Небесного муру, а тепер ми навіть не певні, чи лишилися ще десь шен'дорай, окрім як на цьому острівці.
+
+Становище скрутне, але Вищий орден сповнений рішучості впоратися з цим викликом.]===],
+},
+[251373] = { -- Xyton Silverwind
+-- If you have the aptitude for the druidic arts, I can train you.
+[3564436627] = [===[Якщо маєш хист до друїдського мистецтва, я можу тебе навчити.]===],
+},
+[251374] = { -- Windshaper Boro
+-- I've misplaced my Earth Sapta. May I have another?
+[3564137485] = [===[Я {стать:загубив:загубила} сапту землі. Можна мені ще одну?]===],
+-- The spirits of the wind may have left us, but the power of the elements is not entirely out of reach for those with the patience to seek them out.
+--
+-- If you are initiated in the ways of the shaman, I can help you grasp them.
+[1212032201] = [===[Можливо, духи вітру й покинули нас, але сила стихій усе ж досяжна для тих, кому вистачить терпіння її шукати.
+
+Якщо тебе посвячено в шаманський шлях, я допоможу тобі нею оволодіти.]===],
+},
+[251487] = { -- Ventaari Brightwish
+-- I can tell by your aura that you are of highborne lineage, yes? Those that call themselves members of the High Order find very little common ground with the members of my order, the Windshapers. Outside the relative harmony of Thendal Grove, you may find that these divisions run very deep, deep enough to drive division and even violence.
+--
+-- Be mindful of this as you move throughout Zephras Isle. I'll offer you this one warning... do not cross the Windshapers.
+[3529216166] = [===[З твоєї аури я бачу, що ти з роду високородних, чи не так? Ті, хто називає себе членами Вищого ордену, майже ні в чому не сходяться з членами мого ордену — Вітротворців. За межами відносно мирного гаю Тендала ти побачиш, що ці розбіжності дуже глибокі — настільки, що призводять до розколів і навіть насильства.
+
+Пам'ятай про це, мандруючи островом Зефрас. Я попереджу тебе лише раз... не переходь дорогу Вітротворцям.]===],
+-- May you tell me more about the state of Zephras Isle and the Windshapers?
+[234273307] = [===[Можеш розповісти більше про становище на острові Зефрас і про Вітротворців?]===],
+-- The shen'dorei will always owe the spirits a debt for their aid, and the Windshapers have sworn an oath to repay that debt and restore things to the way they were before. Unfortunately, we are dangerously blind to what is happening around us within Skywall without the spirits to guide us.
+--
+-- The High Order are shortsighted and arrogant, just like their highborne ancestors. They seek to master and control the magic of this place. This is the very path that led us to flee from Kalimdor and reside here in the first place. I fear that much like our forebears their confidence has vastly outpaced their competence and the end result could be disastrous.
+[56344845] = [===[Шен'дорай завжди будуть у боргу перед духами за їхню допомогу, і Вітротворці присягнули сплатити цей борг і повернути все, як було колись. На жаль, без духів, які б нас вели, ми небезпечно сліпі до того, що відбувається довкола нас у Небесному мурі.
+
+Члени Вищого ордену недалекоглядні й зарозумілі, як і їхні предки-високородні. Вони прагнуть підкорити собі тутешню магію й керувати нею. Саме цей шлях колись і змусив нас утекти з Калімдору й оселитися тут. Боюся, що, як і в наших пращурів, їхня самовпевненість набагато перевершила їхні вміння, і все може скінчитися катастрофою.]===],
+-- What can you tell me about the status of the Windshapers?
+[2937131900] = [===[Що ти можеш розповісти про становище Вітротворців?]===],
+-- What may I do for you, fellow windshaper?
+[3949551863] = [===[Чим можу тобі допомогти, {стать:побратиме:посестро} з Вітротворців?]===],
+-- Zephras is in a state of decline, unfortunately. The elemental wind spirits that brought us here to Skywall so many thousands of years ago have vanished, causing us to lose much of the magic on which we've depended for millennia.
+--
+-- The island itself is also dangerously unstable, and we've even lost contact with the other island provinces of the shen'dorei. The few Windshapers that still possess the gift of skysight have attempted to contact our brothers and sisters on the other islands, but we have had no response.
+--
+-- Many among us are worried that the shen'dorei here on Zephras are all that is left of our people.
+[918884184] = [===[На жаль, Зефрас занепадає. Стихійні духи вітру, що багато тисяч років тому принесли нас сюди, до Небесного муру, зникли, і ми втратили чимало магії, на яку покладалися тисячоліттями.
+
+Сам острів теж небезпечно нестабільний, а з іншими острівними провінціями шен'дорай ми навіть утратили зв'язок. Ті нечисленні Вітротворці, які ще мають дар небесного зору, намагалися зв'язатися з нашими братами й сестрами на інших островах, але відповіді ми так і не отримали.
+
+Багато хто з нас боїться, що шен'дорай тут, на Зефрасі, — це все, що лишилося від нашого народу.]===],
+},
+[251507] = { -- Josephine Carson
+-- Greetings, hunter. I can teach you skills and techniques.
+[1304208543] = [===[Вітаю, {стать:мисливцю:мисливице}. Я можу навчити тебе нових навичок і прийомів.]===],
+-- Sorry, you don't look like you could fully draw a longbow, nor load a musket. I teach real hunters.
+[252832496] = [===[Вибач, але, схоже, ти не зможеш ані як слід натягнути довгий лук, ані зарядити мушкет. Я навчаю справжніх мисливців.]===],
+},
+[251523] = { -- Constable Aonda
+-- <Constable Aonda wears an intense look on her face, clearly deep in thought.>
+[3756736407] = [===[<На обличчі вартової Аонди напружений вираз: вона явно глибоко замислилася.>]===],
+-- Constable, can you tell me what is happening here in the Shen'dar Highlands?
+[2630400274] = [===[Вартова, що відбувається тут, на височині Шен'дара?]===],
+-- More than I'd like, I'm afraid. We've been harassed by a group of bandits camping out in a cave to the north, and the Al'Aketh cult recently took over Falaath Village to the south of us. I trust every peacekeeper and citizen here, but we are far too few to keep the village secure.
+--
+-- If the cult decides to continue their expansion here, there's little we can do to stop them.
+[2539374815] = [===[Боюся, більше, ніж хотілося б. Нам дошкуляють бандити, що отаборилися в печері на півночі, а культ Ал'Акет нещодавно захопив селище Фалаат на південь від нас. Я довіряю кожному миротворцю й мешканцю тут, але нас надто мало, щоб уберегти селище.
+
+Якщо культ вирішить поширитися й сюди, ми мало що зможемо вдіяти.]===],
+},
+[251662] = { -- Living Lightning
+-- <The roiling cloud of living lightning before you seems to crackle menacingly as you approach. It might be best to leave. Quickly.>
+[2835116893] = [===[<Хмара живої блискавки, що клубочиться перед вами, загрозливо потріскує, щойно ви наближаєтеся. Мабуть, краще піти звідси. Негайно.>]===],
+},
+[251684] = { -- Strange Hermit
+-- H-Hello. You'll have to excuse me, I'm used to your kind running from me.
+[868876489] = [===[П-привіт. Ти вже вибач, такі, як ти, зазвичай від мене тікають.]===],
+-- No, thank you.
+[3061459792] = [===[Ні, дякую.]===],
+-- Oh, that's okay. I-I'll be here if you want to learn some other time. T-Thank you for talking to me!
+[2965072720] = [===[О, нічого страшного. Я-я буду тут, якщо захочеш повчитися іншим разом. Д-дякую за розмову!]===],
+-- Oh, these things? I built them. My little friends helped me. I'm not very good at remembering things, but, um, I do know that at one point I used to build a lot of things. Big things! But then, like I said... I was here. The things I build aren't so big and impressive anymore. Still makes me h-happy, heh.
+--
+-- B-but... If you want, I can show you how to build things too!
+[1555952792] = [===[А, оці штуки? Це моя робота. Мені допомагали мої маленькі друзі. Пам'ять у мене не дуже, але, е-е, я точно знаю, що колись моїм ділом було будувати багато всього. Великі речі! Але потім, кажу ж... мене занесло сюди. Тепер мої витвори вже не такі великі й показні. Та мене це все одно т-тішить, хе.
+
+А-але... якщо хочеш, я й тебе можу навчити майструвати!]===],
+-- Sure, why not? (Train Engineering, whatever that is?)
+[2091029050] = [===[Звісно, чому б і ні? (Навчитися інженерії, хоч би що це було?)]===],
+-- That is... a very good question. I have a hard time remembering things, but I do remember something... "Engineer", perhaps? I think that's what, or who, I was.
+--
+-- Other than that, all I can seem to remember is soaring through the sky, then seeing a flash of lightning before things got very bumpy. Then... a crash.
+--
+-- It's been... a long time though. A very long time.
+[283500658] = [===[Це... дуже добре питання. Мені важко щось згадати, але дещо я таки пам'ятаю... «Інженер», можливо? Думаю, це моє ремесло. Або моє ім'я.
+
+А крім цього, пам'ятаю хіба що політ у небі, потім спалах блискавки, і все почало страшенно трясти. А тоді... аварія.
+
+Але це було... давно. Дуже давно.]===],
+-- What are all of these contraptions?
+[1080928197] = [===[Що це за штуковини?]===],
+-- What are you?
+[2253372079] = [===[Що ти таке?]===],
+},
+[251890] = { -- Tyrus Blackhorn
+-- Come to taunt me in my bondage?
+[297360688] = [===[{стать:Прийшов:Прийшла} познущатися з мене, поки я в неволі?]===],
+},
+[2519] = { -- Kin'weelay
+-- I have lost my copy of The Tale of I'lalai. Can I have another?
+[2784150044] = [===[Я {стать:загубив:загубила} свій примірник «Оповіді про І'лалай». Можна мені ще один?]===],
+-- What can these old bones do for you, <class>? Perhaps you would like to hear of a troll legend?
+[3342909234] = [===[Чим ці старі кістки можуть тобі допомогти, {клас:к}? Може, хочеш почути тролячу легенду?]===],
+["!code"] = {
+["wtcnteodbsdofryu..psyuwdletohroftlld"] = 3342909234,
+},
+},
+[251902] = { -- Illaya Amberwind
+-- <Remain Silent>
+[2301805668] = [===[<Промовчати>]===],
+-- Alas, I have prattled on long enough. Seek out my apprentice Ayessa Dawnsinger in the port of Valanaar if you find yourself out that way. She still hears the song--if only faintly. I am old and much of my power has left me. Ayessa represents the future of our people and the path we must now walk to survive. It's up to her and young skyborne such as yourself to carry the hopes for our people forward.
+[3739204482] = [===[Ох, я вже надто довго базікаю. Якщо будеш у тих краях, знайди мою ученицю Аєссу Світанкову Пісню в порту Валанаара. Вона досі чує пісню — хоч і ледь-ледь. Я стара, і майже вся моя сила мене покинула. Аєсса — це майбутнє нашого народу і шлях, яким ми тепер мусимо йти, щоб вижити. Саме їй і таким юним небородженим, як ти, нести далі надії нашого народу.]===],
+-- Can you tell me what is happening on Zephras Isle?
+[4104113278] = [===[Можеш розповісти, що відбувається на острові Зефрас?]===],
+-- Do we know why?
+[3912973199] = [===[А відомо, чому?]===],
+-- Greetings, child. I am Illaya Amberwind and I am the Elder Windshaper here on Zephras Isle. It's always nice to meet young new faces that make their way down from the grove.
+--
+-- Don't let this old shaman hold you up, no doubt you've got many adventures to see to. Do feel free to stop by later if you'd like.
+[1768241030] = [===[Вітаю, дитя. Я Іллая Бурштиновий Вітер, старійшина Вітротворців тут, на острові Зефрас. Завжди приємно бачити нові юні обличчя, що спускаються до нас із гаю.
+
+Не марнуй часу на стару шаманку — на тебе, певно, чекає чимало пригод. Заходь пізніше, якщо захочеш.]===],
+-- How can you be so sure? If we've never dealt with the windlord directly, surely it's worth a try?
+[1474133979] = [===[Звідки така певність? Якщо ми ніколи не мали справи з володарем вітрів напряму, хіба не варто спробувати?]===],
+-- How do we solve this?
+[2168189917] = [===[Як нам це виправити?]===],
+-- I have nothing personally against members of the High Order such as yourself, but I also do not have to entertain conversation with you, either. Go in peace, <class>, but I will strongly urge you not to meddle in Windshaper affairs in your adventures on Zephras Isle.  It would end poorly for you, if you did. The Windshapers are not quick to forgive transgressions against that which we hold sacred.
+[3977544836] = [===[Особисто я нічого не маю проти членів Вищого ордену, як ти, але й розмовляти з тобою не зобов'язана. Іди з миром, {клас:к}, але наполегливо раджу тобі не втручатися у справи Вітротворців, поки мандруєш островом Зефрас. Інакше це погано для тебе скінчиться. Вітротворці не поспішають прощати зневагу до того, що ми шануємо як святиню.]===],
+-- I wish to ask you something else.
+[1892848984] = [===[Я хочу запитати про щось інше.]===],
+-- In all of our years dealing with the wind spirits, at no point did they speak of the Windlord as a figure of reverence. They acknowledged the existence of a being named Al'Akir, but they avoided invoking his name, almost as if they feared him.
+--
+-- Even if this Al'Akir is an all-powerful "Windlord" or ruler of the wind elementals, my centuries of communion with the spirits has convinced me that at the very least he is not universally loved amongst the denizens of Skywall. I fear that attempting to treat with Al'Akir could merely hasten our doom.
+[3740158756] = [===[За всі роки нашого спілкування з духами вітру вони жодного разу не говорили про володаря вітрів як про того, кого шанують. Вони визнавали, що існує істота на ім'я Ал'Акір, але уникали називати його ім'я, ніби боялися його.
+
+Навіть якщо цей Ал'Акір — всемогутній «володар вітрів» чи повелитель елементалів вітру, століття спілкування з духами переконали мене принаймні в тому, що не всі мешканці Небесного муру його люблять. Боюся, спроба домовитися з Ал'Акіром лише наблизить нашу загибель.]===],
+-- Many disagree on this point.  I believe that simple communication is the key. The songs of the wind rang so clearly to us when the spirits where still here. Since they left, its grown quiet and our power as windshapers has weakened.  However, there are those of us who can still hear something. A hushed tone. Fragments of a melody. Those that can still hear and see into the elemental planes must grow in strength. I believe that is the key to our salvation.
+[3726919758] = [===[Багато хто з цим не погоджується. Я вважаю, що ключ — у звичайному спілкуванні. Коли духи ще були тут, пісні вітру лунали для нас так чітко. Відтоді як вони пішли, все стихло, а ми, Вітротворці, ослабли. Проте є серед нас ті, хто досі щось чує. Приглушений звук. Уривки мелодії. Ті, хто досі може чути виміри стихій і зазирати в них, мусять набиратися сили. Я вірю, що в цьому ключ до нашого порятунку.]===],
+-- Many disagree on this point. I believe that simple communication is the key. The songs of the wind rang so clearly to us when the spirits were still here. Since they left, it's grown quiet and our power as windshapers has weakened.
+--
+-- However, there are those of us who can still hear something. A hushed tone. Fragments of a melody. Those that can still hear and see into the elemental planes must grow in strength. I believe that is the key to our salvation.
+[698548433] = [===[Багато хто з цим не погоджується. Я вважаю, що ключ — у звичайному спілкуванні. Коли духи ще були тут, пісні вітру лунали для нас так чітко. Відтоді як вони пішли, все стихло, а ми, Вітротворці, ослабли.
+
+Проте є серед нас ті, хто досі щось чує. Приглушений звук. Уривки мелодії. Ті, хто досі може чути виміри стихій і зазирати в них, мусять набиратися сили. Я вірю, що в цьому ключ до нашого порятунку.]===],
+-- Remind me again what is happening on Zephras Isle?
+[2138238309] = [===[Нагадай, що відбувається на острові Зефрас?]===],
+-- The Cult? They are zealots and killers. They believe that we are being punished for some unspecific sin. The reality is that those that lead them are opportunists leftover from a dubious order of so-called "Priests" of Al'Akir, the Windlord.
+--
+-- They now find themselves in a position to weaponize the fear of our people to consolidate their own power... and they have been quick to do so.
+[87659132] = [===[Культ? Це фанатики й убивці. Вони вірять, що нас карають за якийсь невідомий гріх. Насправді ж їхні ватажки — пристосуванці, що лишилися від сумнівного ордену так званих «жерців» Ал'Акіра, володаря вітрів.
+
+Тепер вони можуть обернути страх нашого народу на зброю, щоб зміцнити власну владу... і вони не забарилися цим скористатися.]===],
+-- What about the Al'Aketh? Can they help?
+[874437703] = [===[А як щодо Ал'Акет? Вони можуть допомогти?]===],
+-- What of this "Windlord"? Is Al'Akir real, or a creation of the cult?
+[70818307] = [===[А що цей «володар вітрів»? Ал'Акір справді існує чи це вигадка культу?]===],
+-- Where to begin? Our home is failing. The wards have fallen and the three provinces have begun to drift apart. There was a time not long ago when the spires of Shen'dramar were visible from the western watchtower. No longer. The anchor pylons are weakening, and if the chains finally break...
+[1956610346] = [===[З чого почати? Наш дім руйнується. Захисні чари розвіялися, і три провінції почали віддалятися одна від одної. Ще недавно із західної сторожової вежі було видно шпилі Шен'драмара. Тепер — ні. Якірні пілони слабнуть, і якщо ланцюги зрештою порвуться...]===],
+-- Why is this happening? Put simply, the spirits of the wind just... vanished. They were there one day, and they were gone the next. I can't quite describe the feeling that we windshapers felt when it happened. It was as if a great silence fell over all of us and then... a profound absence.
+--
+-- The petty wraiths you've likely encountered out there are just shades of the glory of the true spirits of wind. Non-sentient, aimless, and a far cry from the kindly spirits we lived in harmony alongside for thousands of years.
+[1991917098] = [===[Чому це відбувається? Якщо просто, духи вітру... зникли. Ще вчора вони були тут, а наступного дня їх не стало. Не можу як слід описати, що ми, Вітротворці, відчули, коли це сталося. Ніби на всіх нас опустилася велика тиша, а потім... глибока порожнеча.
+
+Жалюгідні привиди, що тобі, певно, вже траплялися, — лише тінь величі справжніх духів вітру. Бездумні, безцільні, вони й близько не схожі на добрих духів, з якими ми тисячі років жили в злагоді.]===],
+-- You must remember that while this realm has been our home for millennia, we will always be somewhat alien to this place. We are not in the terrestrial world that birthed our people. We are in the realm of Skywall, a part of the elemental plane.
+--
+-- We arrived here as the guests of spirits with whom we found common cause in ages past. Now that we Shen'dorei find ourselves bereft of their presence--and potentially--their protection, there's no telling how the other denizens of this plane may perceive us.
+[3329194249] = [===[Пам'ятай: хоч цей край уже тисячоліття є нашим домом, ми завжди будемо тут певною мірою чужими. Ми не в тому земному світі, де постав наш народ. Ми в царстві Небесного муру, частині виміру стихій.
+
+Ми прибули сюди як гості духів, з якими в давнину знайшли спільну мету. Тепер, коли ми, шен'дорай, лишилися без їхньої присутності — а можливо, і без їхнього захисту, — годі передбачити, як сприймуть нас інші мешканці цього виміру.]===],
+["!code"] = {
+["hengpyatmsoftehhorshasyfbtaodonthetoencnwh"] = 3977544836,
+},
+},
+[251903] = { -- Rathiril Sunlance
+-- Alas, I have prattled on long enough. Should you find yourself in the port of Valanaar, seek out Elaadrin Evengale. Elaadrin was once my student, but now he serves as the Chief Magister of the High Order. He is headstrong and capable, and it's now up to him and young Skyborne such as yourself to carry the hopes for our people forward.
+[1043994998] = [===[Та годі вже мені теревенити. Якщо опинишся в порту Валанаара, розшукай Елаадріна Вечірнього Вітру. Колись Елаадрін був моїм учнем, а тепер він верховний магістр Вищого ордену. Він упертий і здібний, і тепер саме йому та таким молодим небородженим, як ти, нести далі надії нашого народу.]===],
+-- Can you tell me what is happening on Zephras Isle?
+[4104113278] = [===[Можеш розповісти, що відбувається на острові Зефрас?]===],
+-- Even the Windshapers would tell you that the spirits never spoke highly of any supreme being amongst them. They acknowledged the existence of a being named Al'Akir, but they avoided invoking his name, almost as if they feared him.  Even if this Al'Akir is an all-powerful 'Windlord' or ruler of the wind elementals, relying upon elementals is what got us into this mess. We must now see ourselves out of it.
+[1579925495] = [===[Навіть Вітротворці сказали б тобі, що духи ніколи не відгукувалися шанобливо про якусь верховну істоту серед них. Вони визнавали існування істоти на ім'я Ал'Акір, але уникали згадувати його ім'я, майже наче боялися його. Навіть якщо цей Ал'Акір — всемогутній «володар вітрів» чи правитель вітряних елементалів, саме через те, що ми покладалися на елементалів, ми й потрапили в цю халепу. Тепер ми маємо самі з неї вибратися.]===],
+-- Hello there, young <class>. I am Rathiril Sunlance and I am an elder Magister of the High Order here on Zephras Isle. It's always good to see bright-eyed young shen'dorei, ready to do their duty in service to their homeland.
+--
+-- Don't let this dusty old mage hold you up, however. No doubt you've got many adventures to see to. Feel free to stop by later if you'd like to speak more.
+[3349957809] = [===[Вітаю, {стать:юний:юна} {клас:к}. Я Ратіріл Сонячний Спис, старійшина-магістр Вищого ордену тут, на острові Зефрас. Завжди приємно бачити юних шен'дорай із вогником в очах, готових виконати свій обов'язок перед батьківщиною.
+
+Утім, не марнуй часу на цього старого порохнявого мага — у тебе, певно, ще безліч пригод попереду. Заходь пізніше, якщо захочеш ще поговорити.]===],
+-- I have nothing personally against members of the Windshapers such as yourself, but I also do not need to engage in conversation with you, either. Be about your business, but I'd strongly advise that you give the High Order and our agents a wide berth in your travels through Zephras Isle.
+--
+-- The High Order does not seek conflict... but we will decisively end it, should conflict find us. Stay out of our way, Windshaper.
+[968018588] = [===[Я особисто нічого не маю проти тебе й інших Вітротворців, але й розмовляти з тобою не зобов'язаний. Займайся своїми справами, та наполегливо раджу тобі обходити Вищий орден і наших агентів десятою дорогою, поки мандруєш островом Зефрас.
+
+Вищий орден не шукає конфлікту... але якщо конфлікт знайде нас, ми рішуче його завершимо. Не стій у нас на шляху, {стать:вітротворцю:вітротворице}.]===],
+-- Many disagree on this point. The Windshapers would have you believe that joining hands and merely hoping for the spirits' return will be sufficient. Their order's power has waned, however, and their path relies on putting us back on the cycle of dependence that got us to this point. The High Order, on the other hand... we believe in a more direct approach.
+[749514890] = [===[Багато хто з цим не погоджується. Вітротворці хотіли б переконати тебе, що досить узятися за руки й просто сподіватися на повернення духів. Проте сила їхнього ордену згасла, а їхній шлях знову заганяє нас у те саме коло залежності, яке й довело нас до такого стану. А от Вищий орден... ми віримо, що діяти треба рішучіше.]===],
+-- The Cult? They are zealots and killers. They believe that we are being punished for some unspecific sin. The reality is that those that lead them are opportunists left over from a dubious order of so-called 'Priests' of Al'Akir, the Windlord.  They now find themselves in a position to weaponize the fear of our people to consolidate their own power... and they have been quick to do so.
+[41861253] = [===[Культ? Це фанатики й убивці. Вони вірять, що нас карають за якийсь невідомий гріх. Насправді ж їхні ватажки — пристосуванці, що лишилися від сумнівного ордену так званих «жерців» Ал'Акіра Володаря Вітрів. Тепер вони можуть використати страх нашого народу як зброю, щоб зміцнити власну владу... і вони не забарилися це зробити.]===],
+-- Where to begin? Our home is failing. The wards have fallen and the three provinces have begun to drift apart. There was a time not long ago when the spires of Shen'dramar were visible from the western watchtower. No longer. Day by day the wind pylons that anchor our home to this plane weaken...
+[4022612132] = [===[З чого б почати? Наш дім гине. Захисні чари розвіялися, і три провінції почали віддалятися одна від одної. Ще недавно із західної сторожової вежі було видно шпилі Шен'драмара. Тепер — ні. День за днем вітрові пілони, що прив'язують наш дім до цього виміру, слабшають...]===],
+-- Why is this happening? Put simply, the spirits of the wind just... vanished.  The petty sprites and lesser elementals you've likely encountered out there are a pale imitation of the true spirits of wind. Non-sentient, aimless, and a far cry from the kindly spirits we lived in harmony alongside for thousands of years.
+[2279194068] = [===[Чому це відбувається? Якщо просто — духи вітру... зникли. Дрібні духи-пустуни й нижчі елементалі, що тобі, певно, вже трапилися, — лише бліда подоба справжніх духів вітру. Позбавлені розуму, безцільні, вони й близько не схожі на тих добрих духів, із якими ми тисячі років жили в злагоді.]===],
+-- You must remember that while this realm has been our home for millennia, we will always be somewhat alien to this place. We are not in the terrestrial world that birthed our people. We are in the realm of Skywall, the elemental plane of air.  We arrived here as the guests of spirits with whom we found kinship in ages past. Now that we Shen'dorei find ourselves bereft of their presence--and potentially--their protection, there's no telling how the other denizens of this plane may perceive us.
+[1796008906] = [===[Пам'ятай: хоч цей світ і був нашим домом тисячоліттями, ми завжди будемо тут дещо чужими. Ми не в земному світі, що породив наш народ. Ми в царстві Небесного муру, вимірі стихії повітря. Ми прибули сюди як гості духів, із якими колись давно відчули спорідненість. Тепер, коли ми, шен'дорай, лишилися без їхньої присутності — а можливо, і без їхнього захисту, — годі й гадати, як нас сприйматимуть інші мешканці цього виміру.]===],
+["!code"] = {
+["hoteyg..amrlseadamanermroftehhorheonzsieis"] = 3349957809,
+},
+},
+[251904] = { -- Sania Silverstream
+-- <Sania says nothing but glares at you with barely contained hatred. It seems safe to assume that word of your exploits at Falaath Village has reached her by now.>
+[3478322325] = [===[<Санія мовчить, але дивиться на вас із ледве стримуваною ненавистю. Схоже, чутки про ваші подвиги в селищі Фалаат уже дійшли до неї.>]===],
+-- Greetings, <class>. Do you come seeking the blessings of the Windlord?
+[2941270161] = [===[Вітаю, {клас:к}. Ти {стать:прийшов:прийшла} по благословення володаря вітрів?]===],
+-- Hello, friend. I am Sania Silverstream and I am a missionary in service of our almighty master, Al'Akir the Windlord.  The Al'Aketh are derisively referred to as a violent 'cult' but in reality, we are seekers of peace and enlightenment. Our lord Al'Akir is the supreme force here in the realm of Skywall, and only through his grace are we to survive the trials our people currently face.  If you wish to hear more of the good news, please call upon me anytime and we will speak further. Blessings of the Windlord upon you, friend.
+[4221810157] = [===[Вітаю, {стать:друже:подруго}. Я Санія Срібний Потік, місіонерка на службі нашого всемогутнього владики, Ал'Акіра Володаря Вітрів. Нас, Ал'Акет, зневажливо називають жорстоким «культом», але насправді ми шукаємо миру та просвітлення. Наш владика Ал'Акір — найвища сила тут, у царстві Небесного муру, і тільки з його ласки ми переживемо випробування, що спіткали наш народ. Якщо хочеш почути більше благої вісті, приходь до мене будь-коли, і ми продовжимо розмову. Нехай благословення володаря вітрів буде з тобою, {стать:друже:подруго}.]===],
+-- I seem to have lost my mark of Akir. Would you please bestow it upon me once more?
+[2410329456] = [===[Здається, я {стать:загубив:загубила} свій знак Акіра. Чи не могла б ти знову мені його дати?]===],
+["!code"] = {
+["gs..doyucesgtebsoftewd"] = 2941270161,
+},
+},
+[251905] = { -- Zerril Softbreeze
+-- Ho there, traveler! New to town? Well, once you get settled in, come see me if you'd like some work. I've been working overtime preparing for the Festival of Winds and I'll take all the help I can get keeping the larders full!
+[961392008] = [===[Гей, {стать:мандрівнику:мандрівнице}! {стать:Новенький:Новенька} в місті? Що ж, як облаштуєшся, приходь до мене, якщо шукаєш роботу. Я працюю понаднормово, готуючись до Свята вітрів, тож мені знадобиться будь-яка допомога, щоб комори були повні!]===],
+-- If you need training as a cook, I have a few tips and tricks I could pass on! Ho ho! Throw on an apron and let's get started!
+[3590830344] = [===[Якщо хочеш навчитися куховарити, я можу передати тобі кілька порад і хитрощів! Хо-хо! Вдягай фартух, і почнімо!]===],
+},
+[251906] = { -- Teeri Wellwind
+-- I'm in charge of Shen'dar Village operations, and there's a lot of things to keep track of around here. Between bandits, cultists, and other random incidents that pop up, keeping this village afloat is a lot of work.
+[2379274791] = [===[Я відповідаю за роботу селища Шен'дар, і тут багато за чим треба стежити. Бандити, культисти, всякі несподівані пригоди — втримати це селище на плаву ой як непросто.]===],
+-- Unless you are here on business pertaining to V.L.O., I'm afraid I won't have a lot of time for chatter. If you want to pitch in and help out around town, I'll certainly put you to work though.  Oh, what does V.L.O. stand for? Village Live Operations, of course. Even frontier towns like these don't manage themselves. Between major incidents, unplanned wind power outages, and bug infestations, keeping this place moving forward is no joke.
+[3861588997] = [===[Якщо ти не у справах О.Ж.С., боюся, на балачки в мене часу небагато. Але якщо хочеш допомогти в селищі, роботу я тобі знайду. Ох, що означає О.Ж.С.? Оперативне життєзабезпечення селища, звісно ж. Навіть такі прикордонні містечка самі собою не керуються. Через серйозні інциденти, непланові відключення вітрової енергії й нашестя жуків підтримувати тут лад — це тобі не жарти.]===],
+},
+[251913] = { -- Aedi Thriceforged
+-- I can teach you to swing a blacksmith's hammer, if you are willing to learn.
+[535210813] = [===[Я можу навчити тебе махати ковальським молотом, якщо хочеш навчатися.]===],
+-- You're not bad, but let me show you a few tricks you might find handy.
+[601376543] = [===[Ти вже непогано вмієш, але дай покажу тобі кілька прийомів, які можуть стати в пригоді.]===],
+},
+[251968] = { -- Ayessa Dawnsinger
+-- <Ayessa Dawnsinger eyes you with barely-contained fury.>
+--
+-- You are either very bold, or very stupid to so brazenly step foot into our domain after spilling Windshaper blood. We are slow to forgive, and we never forget.
+--
+-- You should remove yourself from here at once. If we weren't in the center of Zephras, you would already be dead.
+[349948788] = [===[<Аєсса Світанкова Пісня дивиться на вас із ледь стримуваною люттю.>
+
+Ти або дуже {стать:сміливий:смілива}, або дуже {стать:дурний:дурна}, якщо так зухвало ступаєш у наші володіння, проливши кров Вітротворців. Ми повільно прощаємо і ніколи не забуваємо.
+
+Негайно забирайся звідси. Якби ми не були в самому серці Зефрасу, ти б уже {стать:був мертвий:була мертва}.]===],
+-- Greetings, I am Ayessa Dawnsinger, the current Grand Skyseer of the Windshapers. What may I do for you?
+[2822637105] = [===[Вітаю, я Аєсса Світанкова Пісня, нинішня верховна небесна провидиця Вітротворців. Чим можу тобі допомогти?]===],
+-- Hmm, I see. Very well then, <class>. The Windshapers will provide aid. Please inform Valennia that she can count on us for this fight.
+[117602549] = [===[Хм, зрозуміло. Що ж, гаразд, {клас:к}. Вітротворці допоможуть. Будь ласка, передай Валенії, що в цій битві вона може на нас розраховувати.]===],
+-- Hmm, I see. Very well then, <class>. The Windshapers will provide aid. Please inform Valennia that she can count on us for this fight.
+--
+-- <Ayessa lowers her voice dangerously.>
+--
+-- Do not mistake our cooperation for any sort of forgiveness. You owe the Windshapers blood, and someday we will collect.
+[808809341] = [===[Хм, зрозуміло. Що ж, гаразд, {клас:к}. Вітротворці допоможуть. Будь ласка, передай Валенії, що в цій битві вона може на нас розраховувати.
+
+<Аєсса загрозливо стишує голос.>
+
+Не сприймай нашу співпрацю як прощення. Ти {стать:винен:винна} Вітротворцям кров, і колись ми стягнемо цей борг.]===],
+-- If the High Order gave any mind at all to actually solving the problems we face and spent less time obsessing over the old magic, we'd be in a far better position as a people. It was highborne magic that brought about the ruin of the kaldorei to begin with. Those self-absorbed fools seek to repeat those mistakes!
+--
+-- The fact that they attempted to make peace with the cult is bad enough, but spilling Windshaper blood is what is truly unforgivable. Were it not for the imminent threat of the cult, I'd gather up our forces and go put an end to Elaadrin and the High Order once and for all.
+[1373845043] = [===[Якби Вищий орден хоч трохи дбав про те, як насправді розв'язати наші проблеми, і менше часу марнував на одержимість давньою магією, наш народ був би в набагато кращому становищі. Саме магія високородних і спричинила загибель калдорай. А ці самозакохані дурні прагнуть повторити ті самі помилки!
+
+Уже те, що вони намагалися укласти мир із культом, досить погано, але пролити кров Вітротворців — ось що справді непрощенне. Якби не загроза культу, що нависла над нами, я б зібрала наші сили й раз і назавжди покінчила з Елаадріном і Вищим орденом.]===],
+-- Understood.
+[1594282778] = [===[Зрозуміло.]===],
+-- Zephras Isle is in need of the Windshapers!
+--
+-- <Explain Valennia's plan to Ayessa.>
+[1489936802] = [===[Острову Зефрас потрібні Вітротворці!
+
+<Поясніть Аєссі план Валенії.>]===],
+["!code"] = {
+["hmsevywltn..tewswlpeadpeimvattsecnctonusfr"] = 117602549,
+["hmsevywltn..tewswlpeadpeimvattsecnctonusfr"] = 808809341,
+},
+},
+[251974] = { -- Linna Bruder
+-- Oh, hi there! I'm sorry for not noticing you sooner. I'm a student of Master Worth's. I want to be the best tailor the world has ever seen!  I think I might be onto something revolutionary in my studies. My hypothesis is that cloth, when subjected to sufficiently powerful dark magics, can turn into something extraordinary that can actually be used to fight against the forces of evil!  It's only a hypothesis right now, but I hope I can prove it someday! Wouldn't that be neat?
+[1629607247] = [===[Ой, привіт! Вибач, що не помітила тебе раніше. Я учениця майстра Варта. Я хочу стати найкращою кравчинею, яку тільки бачив світ! Здається, у своїх дослідженнях я натрапила на щось революційне. Моя гіпотеза полягає в тому, що тканина під дією достатньо потужної темної магії може перетворитися на щось надзвичайне, що справді можна використати в боротьбі з силами зла! Поки що це лише гіпотеза, але я сподіваюся колись її довести! Було б класно, правда?]===],
+},
+[251981] = { -- Sheddle Glossgleam
+-- I toe the line between quality and affordability. If you don't love it, I'll foot the bill!
+[378964588] = [===[У мене якість і доступна ціна йдуть нога в ногу. Не сподобається — гроші поверну, слово чоботаря!]===],
+-- I'm a shoo-in for this year's vendor awards. I just know it!
+[2163869884] = [===[Цьогорічна премія для торговців у мене вже в кишені... тобто в чоботі! Я це точно знаю!]===],
+-- I've cobbled together some fantastic finds for you today!
+[462268142] = [===[Сьогодні в мене для тебе чудові знахідки — підібрані й підбиті як слід!]===],
+},
+[251991] = { -- Taleen Shimmerthread
+-- I can teach you to swing a blacksmith's hammer, if you are willing to learn.
+[535210813] = [===[Я можу навчити тебе махати ковальським молотом, якщо хочеш навчатися.]===],
+-- The clothcraft of the Shen'dorei is a harmonious imitation of the flowing, carefree currents of the winds. While the spirits have left us, and I know not when I may see them dance once more... I find great comfort in my art, if only as a distraction.
+--
+-- I can teach you to work the cloth as well, if you'd like to learn?
+[3168110721] = [===[Кравецьке мистецтво шен'дорай — це гармонійне наслідування плинних, безтурботних потоків вітру. Хоч духи покинули нас, і я не знаю, коли знову побачу їхній танець... у своєму мистецтві я знаходжу велику втіху, бодай як змогу відволіктися.
+
+Хочеш, я навчу й тебе працювати з тканиною?]===],
+},
+[251992] = { -- Fenn Fairweather
+-- I'd like to see what you have to sell.
+[3826166418] = [===[Я хочу подивитися, що ти продаєш.]===],
+-- Welcome to Shen'dar Village, some of the best fishing this side of the mountain range. If you are looking to catch fish, I can teach you, for a price.
+[405451179] = [===[Ласкаво просимо до селища Шен'дар, де чи не найкраща рибалка по цей бік гірського хребта. Якщо хочеш навчитися ловити рибу, я тебе навчу, але за певну плату.]===],
+},
+[251993] = { -- Indari Sunseam
+-- I can teach you to craft fine leather armor, if you have the aptitude.
+[842068595] = [===[Я можу навчити тебе виготовляти добрі шкіряні обладунки, якщо маєш хист.]===],
+},
+[252019] = { -- Abra Cadabra
+-- How may I help you today?
+[4167965182] = [===[Чим я можу тобі допомогти?]===],
+-- See if anything speaks to you. They say the wand chooses the mage!
+[4093189665] = [===[Придивися, чи не припаде тобі щось до душі. Кажуть, що жезл сам обирає мага!]===],
+},
+[252068] = { -- Al'Aketh Stormcaller
+-- Are you new here? I have nothing to say to unshaven recruits save that you should sublimate your youthful eagerness into supplication and prayer.
+[331179197] = [===[Ти тут {стать:новенький:новенька}? Мені нема чого сказати неголеним новобранцям, хіба що порадити: спрямуй свій юнацький запал у смиренні благання й молитви.]===],
+-- Do not trouble me, recruit. Submit yourself to Commander Cyclas or Skypriest Aanders if your hands are idle.
+[3955123899] = [===[Не турбуй мене, {стать:новобранцю:новобранко}. Якщо сидиш без діла, поступи в розпорядження командира Цикласа чи небесного жреця Аандерса.]===],
+-- Does your heart beat in rhythm with the winds?
+[158387148] = [===[Чи б'ється твоє серце в лад із вітрами?]===],
+-- Have you heard the good news about Al'Akir, the Windlord?
+[166972222] = [===[Чи {стать:чув:чула} ти благу звістку про Ал'Акіра, володаря вітрів?]===],
+-- Soon all Shen'dorei will see the truth... and those that refuse will be swept away in the coming storm!
+[2056991045] = [===[Незабаром усі шен'дорай побачать правду... а тих, хто відмовиться, змете прийдешня буря!]===],
+-- The Windlord's blessings flow through me!
+[220554286] = [===[Благословення володаря вітрів струменить крізь мене!]===],
+-- The non-believers will be purged in our glorious storms! Praise the Windlord!
+[501354543] = [===[Наші славетні бурі очистять світ від невірних! Слава володарю вітрів!]===],
+-- Why are you asking me, unshaven novice?
+[1396608148] = [===[Чого ти мене питаєш, {стать:неголений послушнику:неголена послушнице}?]===],
+-- Why are you bothering me, recruit? If you want to talk to other doe-eyed fools, try the inn on the north side of town.  The recruits that congregate there tend to have brains as smooth as their freshly shaved heads.  Oh, and shave that head of yours. The only thing the windlord abhors more than chatty recruits is chatty recruits with a full head of hair.  Now, be gone from my sight.
+[1208116180] = [===[Чого ти мене турбуєш, {стать:новобранцю:новобранко}? Хочеш побалакати з іншими наївними дурнями, то йди до таверни в північній частині міста. Новобранці, що там збираються, зазвичай мають мізки такі ж гладенькі, як їхні щойно поголені голови. А, і поголи нарешті голову. Єдине, що володар вітрів ненавидить більше за балакучих новобранців, — це балакучі новобранці з густою чуприною. А тепер геть з моїх очей.]===],
+-- You are a fresh recruit, yes? Already you present yourself with a smooth, freshly-shaven scalp. Most impressive.  It's surprisingly difficult for most new recruits to part with their hair, but I can see that you have embraced this important rite of passage with aplomb.  Surely you will fly high indeed within the Al'Aketh!
+[541307030] = [===[Ти ж {стать:новобранець:новобранка}, так? І вже з гладенько поголеною головою. Вельми вражає. Більшості новачків напрочуд важко розлучитися з волоссям, але я бачу, що ти {стать:сприйняв:сприйняла} цей важливий обряд посвяти з гідністю. Ти неодмінно високо злетиш в Ал'Акеті!]===],
+-- You'll need to speak with Skypriest Aanders for instruction, there is no guidance I can provide. Be gone with you, recruit.
+[445548362] = [===[По настанови звернися до небесного жреця Аандерса, бо я тобі нічого не підкажу. Геть звідси, {стать:новобранцю:новобранко}.]===],
+},
+[252085] = { -- Archmage Celindra
+-- Yes? I am quite busy.
+[2459963668] = [===[Так? Я дуже зайнята.]===],
+},
+[252095] = { -- Hanaa Nightwind
+-- Return me to life.
+[3535217089] = [===[Поверни мене до життя.]===],
+},
+[252155] = { -- Peacekeeper Vaaniel
+-- <The corpse lying before you is covered in scorches and burn marks. He seems to be clutching something in his hand.>
+[4279919454] = [===[<Тіло перед вами вкрите підпалинами й слідами опіків. Здається, загиблий щось стискає в руці.>]===],
+},
+[252359] = { -- Lotheluum Starbreeze
+-- Our kind are rare these days, but there are those who still dream in emerald amongst the Shen'dorei.
+[3141507347] = [===[Таких, як ми, нині мало, але серед шен'дорай досі є ті, хто бачить смарагдові сни.]===],
+-- Our kind are rare these days, but there are those who still dream in emerald amongst the shen'dorei.
+--
+-- Keep your eyes open in the forest. The right light can reveal that which is hidden, protected by the north wind.
+[2525190111] = [===[Таких, як ми, нині мало, але серед шен'дорай досі є ті, хто бачить смарагдові сни.
+
+Уважно роздивляйся в лісі. За належного світла можна побачити те, що сховане під захистом північного вітру.]===],
+},
+[252376] = { -- Emerii Tallgust
+-- Do you seek training as a leatherworker?
+[1309132455] = [===[Хочеш навчитися ремесла шкірника?]===],
+},
+[252378] = { -- Yorana Windyreed
+-- Storms curse these Al'Aketh fanatics!
+[1012003741] = [===[Нехай бурі проклянуть цих фанатиків Ал'Акету!]===],
+},
+[252380] = { -- Othesia Evengale
+-- Welcome to my shop; it's good to see another Tailor here in Valanaar. Are you here for a lesson perhaps?
+[2888187403] = [===[Ласкаво просимо до моєї крамниці! Приємно бачити у Валанаарі ще {стать:одного кравця:одну кравчиню}. Може, ти {стать:прийшов:прийшла} повчитися?]===],
+},
+[252382] = { -- Sessaria Skystride
+-- The spirits of the wind may have left us, but the power of the elements is not entirely out of reach for those with the patience to seek them out.  If you are initiated in the ways of the <class>, I can help you grasp them.
+[4008739937] = [===[Може, духи вітру й покинули нас, але сила стихій не зовсім недосяжна для тих, кому стане терпцю її шукати. Якщо тебе посвячено в шлях {клас:р}, я допоможу тобі оволодіти нею.]===],
+["!code"] = {
+["tessoftewdmyheltusbtteprofteesisnteyotofrh"] = 4008739937,
+},
+},
+[252383] = { -- Valennia Stormfist
+-- <Nod at Valennia.>
+[3553058113] = [===[<Кивнути Валенії.>]===],
+-- <Valenna looks away briefly before looking hesitantly back in your direction.>  The Shal'nan was the very best of us. It was he who stood up for our people against madness and oppression in Eldre'Thalas nearly ten thousand years ago. It was the Shal'nan who led us across the uncharted sea to escape the murderous vengeance of our ancient enemies.  It was the Shal'nan who brokered the pact of friendship with the wind spirits that allowed us to ascend to Skywall... and survive.  He was ever the servant leader to his people, even after he abdicated his position of power and retired.
+[74583786] = [===[<Валенія на мить відводить погляд, а потім нерішуче знову дивиться на вас.> Шал'нан був найкращим із нас. Саме він став на захист нашого народу від безумства й гніту в Ельдре'Таласі майже десять тисяч років тому. Саме Шал'нан провів нас незвіданим морем, щоб ми врятувалися від кровожерливої помсти наших древніх ворогів. Саме Шал'нан уклав угоду про дружбу з духами вітру, завдяки якій ми змогли піднятися до Небесного муру... і вижити. Він завжди був для свого народу радше слугою, ніж володарем, навіть після того, як зрікся влади й відійшов від справ.]===],
+-- <Valennia looks away briefly before looking hesitantly back in your direction.>
+--
+-- The Shal'nan was the very best of us. It was he who stood up for our people against madness and oppression in Eldre'Thalas nearly ten thousand years ago. It was the Shal'nan who led us across the uncharted sea to escape the murderous vengeance of our ancient enemies.
+--
+-- It was the Shal'nan who brokered the pact of friendship with the wind spirits that allowed us to ascend to Skywall... and survive.
+--
+-- He was ever the servant leader to his people, even after he abdicated his position of power and retired.
+[3528303265] = [===[<Валенія на мить відводить погляд, а потім нерішуче знову дивиться на вас.>
+
+Шал'нан був найкращим із нас. Саме він став на захист нашого народу від безумства й гніту в Ельдре'Таласі майже десять тисяч років тому. Саме Шал'нан провів нас незвіданим морем, щоб ми врятувалися від кровожерливої помсти наших древніх ворогів.
+
+Саме Шал'нан уклав угоду про дружбу з духами вітру, завдяки якій ми змогли піднятися до Небесного муру... і вижити.
+
+Він завжди був для свого народу радше слугою, ніж володарем, навіть після того, як зрікся влади й відійшов від справ.]===],
+-- Do you know why he left? Why the spirits left us?
+[1283003773] = [===[Ти знаєш, чому він пішов? Чому духи покинули нас?]===],
+-- Elder Shadowsong asked me to report to you for next steps.
+[502883171] = [===[Старійшина Пісня Тіней каже, що подальші вказівки я отримаю від тебе.]===],
+-- I might be the only living shen'dorei left amongst our people who had more than a handful of words with him.
+--
+-- I served him as the captain of his Empyrean Blades for nearly nine centuries, right up until... he left us.
+--
+-- Even still, I can't rightly claim that I "knew" him. He was ever a reserved and solitary man. He spent most of his time alone or in communion with the spirits in the spires high above the Shrine of the Four Winds... the place that the cult now calls the 'Shrine of Akir'.
+[3623277855] = [===[Можливо, я єдина з живих шен'дорай, хто перемовився з ним більше ніж кількома словами.
+
+Я служила йому капітаном його Емпірейських клинків майже дев'ять століть, аж доки... він не покинув нас.
+
+І все ж я не можу чесно сказати, що «знала» його. Він завжди був стриманим і відлюдкуватим. Майже весь час він проводив на самоті або спілкуючись із духами на шпилях високо над святилищем Чотирьох Вітрів... місцем, яке культ тепер називає «святилищем Акіра».]===],
+-- I suppose that is true. I and the rest of my elites used to belong to an order known as the Empyrean Blades. We were the personal guard of our former leader, the Shal'nan.
+--
+-- In the current, uncertain times we do what we can to help lead the peacekeepers' citizen militia, since we are the closest thing to professional soldiers left on Zephras.
+[2599234825] = [===[Мабуть, так і є. Я та решта моїх добірних воїнів колись належали до ордену, відомого як Емпірейські клинки. Ми були особистою вартою нашого колишнього провідника, Шал'нана.
+
+У ці непевні часи ми робимо все можливе, щоб допомагати очолювати народне ополчення миротворців, адже на Зефрасі не лишилося нікого ближчого до професійних солдатів, ніж ми.]===],
+-- I've heard that the Shal'nan vanished along with the wind spirits. Can you tell me more about him?
+[2594962132] = [===[Я {стать:чув:чула}, що Шал'нан зник разом із духами вітру. Можеш розповісти про нього більше?]===],
+-- If I knew that then I suspect that life here on Zephras would be much, much easier. So many of our struggles and conflicts revolve around that very mystery.
+--
+-- I appreciate your curiosity on this matter but I'm afraid that is all I have to say about this for today.
+[3997661742] = [===[Якби я це знала, то, гадаю, життя тут, на Зефрасі, було б значно, значно легшим. Стільки наших негараздів і чвар крутиться саме довкола цієї таємниці.
+
+Я ціную твою цікавість, але, боюся, на сьогодні мені більше нічого про це сказати.]===],
+-- It sounds like you were very fond of him. Did you know him personally?
+[3645382061] = [===[Схоже, він був тобі дуже дорогий. Ти знала його особисто?]===],
+-- Thank you, Valennia. I want to ask you something else.
+[3465151031] = [===[Дякую, Валеніє. Я хочу запитати про щось інше.]===],
+-- The Peacekeepers can't hope to muster the numbers needed for an outright assault on the shrine. Without the Windshapers and the High Order bolstering our numbers, we stand no chance. They both pledged their aid when we need it. Now is the time.
+--
+-- Unfortunately, some recent events have led to outright bloodshed between the two factions, and tensions are high.
+--
+-- How do you feel about a bit of diplomacy?
+[2984158718] = [===[Миротворцям годі й сподіватися зібрати стільки сил, скільки потрібно для відкритого штурму святилища. Без підкріплення від Вітротворців і Вищого ордену в нас немає жодних шансів. І ті, й інші обіцяли допомогти, коли буде потрібно. Час настав.
+
+На жаль, нещодавні події призвели до відвертого кровопролиття між цими двома фракціями, і тепер між ними велика напруга.
+
+Як щодо трохи дипломатії?]===],
+-- Your armor looks much different than the other peacekeepers I've seen on Zephras Isle...
+[4260583244] = [===[Твої обладунки зовсім не схожі на обладунки інших миротворців, яких я {стать:бачив:бачила} на острові Зефрас...]===],
+},
+[252388] = { -- Halavuul Cragwind
+-- You might think that just because we live on a floating island, there would be no need for miners like me. After so many thousands of years, however, we still manage to dig up a lot of interesting things.
+--
+-- It's almost like there's some invisible force, constantly creating new mineral deposits every so often. That's magic for you though, right?
+--
+-- Regardless, if you need training as a miner, then I'm your shen'dorei.
+[1766806285] = [===[Ти, мабуть, думаєш, що раз ми живемо на летючому острові, то шахтарі, як я, тут не потрібні. Але навіть після багатьох тисяч років ми досі викопуємо чимало цікавого.
+
+Наче якась невидима сила раз у раз створює нові родовища корисних копалин. Ну, на те вона й магія, правда?
+
+Хай там як, якщо хочеш навчитися гірництва, то тобі потрібен саме цей шен'дорай.]===],
+},
+[252392] = { -- Orsaan Dalewind
+-- Greetings, young <class>. Welcome to the hall of the Tradesman's Guild. Resources are tight on Zephras right now, but you should be able to find a variety of materials and wares here to keep you in top adventuring form.
+--
+-- Please let me know if you have any questions.
+[641240534] = [===[Вітаю, {стать:юний:юна} {клас:к}. Ласкаво просимо до зали Гільдії торговців. Ресурсів на Зефрасі зараз обмаль, але тут ти знайдеш різноманітні матеріали й товари, щоб завжди бути в найкращій формі для пригод.
+
+Якщо маєш запитання — звертайся.]===],
+["!code"] = {
+["gsyg..wetotehloftetsgdrsaettonzsrtnwbtyusd"] = 641240534,
+},
+},
+[252448] = { -- Alvarion Windfield
+-- <The man lying before you shifts uncomfortably. He's recovering from some very nasty wounds.>
+[1059766497] = [===[<Чоловік, що лежить перед вами, болісно ворушиться. Він одужує після дуже тяжких поранень.>]===],
+-- Hmm, what an odd question? Not much, I suppose. My mother used to use it as a powder for babies to prevent diaper rash, but past that, I don't know of any other good use for it.
+--
+-- Why do you ask?
+[3382140000] = [===[Хм, яке дивне запитання. Та небагато, мабуть. Моя мати присипала ним немовлят, щоб не було попрілостей від пелюшок, але, крім цього, я не знаю, на що ще він годиться.
+
+А чого питаєш?]===],
+-- It's always great to see you, <name>.
+[3141967828] = [===[Завжди радий тебе бачити, {ім'я:к}.]===],
+-- No reason, thank you, Alvarion. I'd like to ask you something else.
+[3425489734] = [===[Та просто так, дякую, Альваріоне. Я хочу спитати тебе про інше.]===],
+-- Question for you, Alvarion. In your experience, what is flutterfly dust used for?
+[2859857055] = [===[Маю запитання, Альваріоне. З твого досвіду, для чого використовують пилок пурхавок?]===],
+["!code"] = {
+["isasgttoseyu.-"] = 3141967828,
+},
+},
+[252475] = { -- Elaadrin Evengale
+-- <Elaadrin eyes you with barely-contained hatred.>
+--
+-- You would dare step foot into our sanctum after spilling High Order blood? You are very brave, or very stupid. The High Order does not forgive, nor do we forget.
+--
+-- Someday, you will pay for your crimes in blood.
+[2546947421] = [===[<Елаадрін дивиться на вас із ледь стримуваною ненавистю.>
+
+Ти смієш ступити до нашого святилища, проливши кров Вищого ордену? Ти або дуже {стать:сміливий:смілива}, або дуже {стать:дурний:дурна}. Вищий орден не прощає і не забуває.
+
+Колись ти заплатиш за свої злочини кров'ю.]===],
+-- Greetings, I am Elaadrin Evengale, the current Supreme Magister of the High Order. How can I help you?
+[4294911101] = [===[Вітаю, я Елаадрін Вечірній Вітер, нинішній верховний магістр Вищого ордену. Чим можу допомогти?]===],
+-- Hmm, I see. Very well then, <class>. The High Order will assist the Peacekeepers. Please inform Valennia that she can count on us for this fight.
+--
+-- <Elaadrin lowers his voice dangerously.>
+--
+-- Do not mistake our willing cooperation for any sort of clemency. You owe the High Order blood, and we always collect on our debts.
+[3629777536] = [===[Гм, зрозуміло. Що ж, {клас:к}. Вищий орден допоможе миротворцям. Будь ласка, передай Валенії, що в цій битві вона може на нас розраховувати.
+
+<Елаадрін загрозливо стишує голос.>
+
+Не сприймай нашу готовність до співпраці як милосердя. Ти {стать:винен:винна} Вищому орденові кров, а ми завжди стягуємо свої борги.]===],
+-- I see. This seems dangerous in the extreme, but the situation seems to demand that risks be taken.
+--
+-- Very well, the High Order will provide aid. Please inform Valennia that she can count on us for this fight.
+[1136294961] = [===[Зрозуміло. Це вкрай небезпечно, але, схоже, без ризику тут не обійтися.
+
+Що ж, Вищий орден допоможе. Будь ласка, передай Валенії, що в цій битві вона може на нас розраховувати.]===],
+-- The Windshapers are almost wholly to blame for everything that has happened. Their refusal to change has damaged our ability to save ourselves from our current peril. They speak in absolutes and treat assumptions and superstitious hope as fact.
+--
+-- Do you know who else deals only in absolutes? The Al'Aketh.
+--
+-- I for one do not intend to let blind adherence to dangerous beliefs doom our people. If it weren't for the threat of the cult, I'd march our mages over to the other side of Valanaar and wipe the Windshapers out.
+[3439894349] = [===[Майже в усьому, що сталося, винні Вітротворці. Через їхнє небажання змінюватися нам тепер набагато важче врятуватися від нинішньої небезпеки. Вони мислять лише абсолютами, а здогадки й забобонні надії видають за факти.
+
+Знаєш, хто ще визнає тільки абсолюти? Ал'Акет.
+
+Я, принаймні, не дозволю, щоб сліпа відданість небезпечним віруванням занапастила наш народ. Якби не загроза культу, я б повів наших магів на інший бік Валанаара й знищив би Вітротворців.]===],
+-- The Windshapers are almost wholly to blame for everything that has happened. Their refusal to change has damaged our ability to save ourselves from our current peril. They speak in absolutes and treat assumptions and superstitious hope as fact.  Do you know who else deals only absolutes? The Al'Aketh.  I for one do not intend to let blind adherence to dangerous beliefs doom our people. If it weren't for the threat of the cult, I'd march our mages over to the other side of Valnaar and wipe the Windshapers out.
+[2416928452] = [===[Майже в усьому, що сталося, винні Вітротворці. Через їхнє небажання змінюватися нам тепер набагато важче врятуватися від нинішньої небезпеки. Вони мислять лише абсолютами, а здогадки й забобонні надії видають за факти. Знаєш, хто ще визнає тільки абсолюти? Ал'Акет. Я, принаймні, не дозволю, щоб сліпа відданість небезпечним віруванням занапастила наш народ. Якби не загроза культу, я б повів наших магів на інший бік Валанаара й знищив би Вітротворців.]===],
+-- Understood.
+[1594282778] = [===[Зрозуміло.]===],
+-- Zephras Isle is in need of the High Order!
+--
+-- <Explain Valennia's plan to Elaadrin.>
+[2233627180] = [===[Острову Зефрас потрібен Вищий орден!
+
+<Пояснити Елаадрінові план Валенії.>]===],
+["!code"] = {
+["hmsevywltn..tehhorwlattepspeimvattsecncton"] = 3629777536,
+},
+},
+[252476] = { -- Talaanis Shadowsong
+-- High Elder, what about this crystal?
+[3387314486] = [===[Верховний старійшино, а що з цим кристалом?]===],
+-- It is vital that we learn more about what the cult is planning, and with the turncoat dead, the information may have died with him...
+[1712291617] = [===[Нам конче треба дізнатися більше про плани культу, а зі смертю перебіжчика ці відомості, можливо, загинули разом із ним...]===],
+-- Welcome to Valanaar, <class>.
+[2649989722] = [===[Ласкаво просимо до Валанаара, {клас:к}.]===],
+["!code"] = {
+["wetovr.."] = 2649989722,
+},
+},
+[252477] = { -- Peacekeeper Elite
+-- A mailbox can be located just outside of the Inn, near the road leading north out of town.
+[315061858] = [===[Поштова скринька стоїть одразу біля таверни, поряд із дорогою, що веде з міста на північ.]===],
+-- Engineer? What in Skywall is that?  Now that you mention it... I think I may have heard that drunk Sirrocas over at the inn talking about some sort of forest spirit that he claimed to have encountered that called itself an 'engineer.'  That was the first I'd ever heard of such a thing.  I believe he said that this particular spirit could be found somewhere in Shadowgale Forest, but I can't recommend you go to that cursed place!
+[4267130477] = [===[Інженер? Що це, заради Небесного муру, таке? А втім... здається, мені доводилося чути, як той п'яниця Сіррокас у таверні розповідав про якогось лісового духа, якого він нібито зустрів і який називав себе «інженером». Раніше про таке мені чути не доводилося. Здається, він казав, що цього духа можна знайти десь у Тіневійному лісі, але не раджу тобі йти в те прокляте місце!]===],
+-- Is there something I can help you find?
+[1279587293] = [===[Допомогти тобі щось знайти?]===],
+-- May I help you locate something, citizen?
+[225120756] = [===[Допомогти тобі щось відшукати, {стать:громадянине:громадянко}?]===],
+-- That trainer can be found in a house near the High Order dock, on the southeastern edge of town.
+[396780502] = [===[Цього тренера можна знайти в будинку біля доку Вищого ордену, на південно-східній околиці міста.]===],
+-- That trainer can be found in the Crafter's Hall, on the west side of Valanaar.
+[3834360787] = [===[Цього тренера можна знайти в Залі ремісників, у західній частині Валанаара.]===],
+-- That trainer can be found on the southeastern edge of town, near the High Order's dock.
+[1697433585] = [===[Цього тренера можна знайти на південно-східній околиці міста, біля доку Вищого ордену.]===],
+-- The High Order's transport to Azeroth can be found at the furthest dock on the southeastern edge of Valanaar.
+[2789418550] = [===[Корабель Вищого ордену до Азероту чекає біля найдальшого доку на південно-східній околиці Валанаара.]===],
+-- The Inn can be found on the east side of the road leading northward out of town.
+[393460109] = [===[Таверна стоїть на східному боці дороги, що веде з міста на північ.]===],
+-- The bank and auction house can be found on the western side of Valanaar, near the Windshapers' skycutter dock.
+[435677631] = [===[Банк і аукціон розташовані в західній частині Валанаара, біля доку неборізів Вітротворців.]===],
+-- The town medic can be found inside the tower on the northeast edge of town.
+[1399593363] = [===[Міського медика можна знайти у вежі на північно-східній околиці міста.]===],
+-- What are you looking for, citizen?
+[3771719458] = [===[Чого ти шукаєш, {стать:громадянине:громадянко}?]===],
+-- You can find the cooking trainer in a small house on the north end of town.
+[753705410] = [===[Тренера куховарства можна знайти в невеликому будиночку на півночі міста.]===],
+-- You can find the fishing trainer near the pond at the base of the waterfall on the eastern edge of town.
+[1055602667] = [===[Тренера рибальства можна знайти біля ставка під водоспадом на східній околиці міста.]===],
+-- You'll find Lotheluum Starbreeze on a cliff overlooking the waterfall on the eastern edge of town.
+[924110569] = [===[Лотелуума Зоряного Бриза ти знайдеш на скелі над водоспадом на східній околиці міста.]===],
+-- You'll want to head over to the Hall of Arms on the north side of Valanaar.
+[3430813226] = [===[Тобі варто піти до Військового залу в північній частині Валанаара.]===],
+},
+[252478] = { -- Xy'aaria Streamrunner
+-- The skycutters and ferries haven't run in years at this point. For all we know, there are no other islands left for us to get imports from. Still though, I'm here... just in case.
+[2797541268] = [===[Неборізи й пороми не ходять уже багато років. Хтозна, може, вже й не лишилося інших островів, звідки можна було б везти товари. Але я все одно тут... про всяк випадок.]===],
+},
+[252479] = { -- Daeann Steelwind
+-- A far better blacksmith than I am, that's for sure. Though I'll deny it if you tell anyone I said that. You should go speak with Therum Deepforge. If anyone can teach you more, it's him.
+[3796887927] = [===[Він коваль куди кращий за мене, це вже точно. Щоправда, якщо комусь перекажеш мої слова, я все заперечуватиму. Тобі варто поговорити з Терумом Ковоглибом. Якщо хтось і може навчити тебе більшого, то це він.]===],
+-- You're not bad, but let me show you a few tricks you might find handy.
+[601376543] = [===[Ти вже непогано вмієш, але дай покажу тобі кілька прийомів, які можуть стати в пригоді.]===],
+},
+[252800] = { -- Aamelia Windfield
+-- I'm ready to fight, Aamelia.
+[463483732] = [===[Я {стать:готовий:готова} до бою, Амеліє.]===],
+-- Thank you for your help. Make sure you let my husband know that the farm is safe.
+[2195685937] = [===[Дякую за допомогу. Обов'язково скажи моєму чоловікові, що на фермі тепер безпечно.]===],
+-- The Windfield Orchard has seen better days...
+[1027227291] = [===[Сад Перекотиполя знавав кращі часи...]===],
+},
+[253002] = { -- Fillion Flamebreeze
+-- <Pick him up and carry him.>
+[3207314150] = [===[<Підніміть його й понесіть.>]===],
+-- <The Skyborne lying before you is unconscious.>
+[2153340249] = [===[<Небороджений, що лежить перед вами, непритомний.>]===],
+},
+[253066] = { -- Umarak
+-- An outsider approaches me?
+--
+-- I doubt we have much to discuss, unless you are here to aid an old Kolkar.
+[2089589626] = [===[{стать:Чужинець:Чужинка} підходить до мене?
+
+Навряд чи нам є про що говорити, хіба що ти {стать:прийшов:прийшла} допомогти старому Колкарові.]===],
+},
+[253092] = { -- Alba Fairmoon
+-- I am told the farms of Westfall once supplied a bounty of crops for Stormwind. But now, the soil is barren and most of the farmers have fled.
+--
+-- On behalf of Darnassus I would like to offer my aid in replenishing this land. Will you assist me?
+[1135489271] = [===[Мені казали, що колись ферми Західного краю давали Штормовію щедрі врожаї. Але тепер ґрунт неродючий, а більшість фермерів утекли.
+
+Від імені Дарнаса я хочу допомогти відродити цей край. Ти мені допоможеш?]===],
+},
+[253139] = { -- Gorhak
+-- Make it quick, outsider.
+[2876428894] = [===[Кажи швидше, {стать:чужинцю:чужинко}.]===],
+},
+[253140] = { -- Molkar
+-- If you come bearing totems of the Desolace clans, then I am willing to trade.
+[3560772334] = [===[Якщо принесеш тотеми кланів Спустошища, я готовий поторгувати.]===],
+},
+[253177] = { -- Nerlokh
+-- Behold, outsider. The forbidden lands of Desolace, where once no centaur dared to travel. Times have changed.
+[2818818722] = [===[Поглянь, {стать:чужинцю:чужинко}. Заборонені землі Спустошища, куди колись жоден кентавр не наважувався ступити. Часи змінилися.]===],
+},
+[253372] = { -- Dead Cultist
+-- <This cultist is dead. Upon close inspection, you notice that he seems to be clutching something to his chest, almost as if he was protecting it.>
+[1872060433] = [===[<Цей культист мертвий. Придивившись, ви помічаєте, що він притискає щось до грудей, наче намагався це вберегти.>]===],
+},
+[253471] = { -- Mordent Evenshade
+-- Celebrating my own life as I stare toward the mass grave of so many of my kin feels... selfish. Many among my order remain cloistered in Prince Tortheldrin's inner sanctum, I suspect to hide from their own guilt. Seeing the city from this perspective makes it difficult to avoid painful truths.
+--
+-- I still count myself among the Shen'dralar, but these days I am long estranged from the library I once called home.
+[3388892497] = [===[Святкувати власне життя, дивлячись на братську могилу стількох моїх родичів, — це здається... егоїстичним. Чимало членів мого ордену досі ховаються у внутрішньому святилищі принца Тортельдріна — гадаю, від власної провини. Коли бачиш місто звідси, від болісної правди не втечеш.
+
+Я досі вважаю себе одним із Шен'дралар, але вже давно віддалився від бібліотеки, яку колись називав домом.]===],
+-- Given the events that unfolded here, I am pleasantly surprised that any part of the city still stands at all.
+[4022247872] = [===[Зважаючи на те, що тут сталося, мене приємно дивує, що від міста взагалі щось уціліло.]===],
+-- I see you and I have much to discuss, but for now I need to speak about something else.
+[609196587] = [===[Бачу, нам є про що поговорити, але зараз мені треба обговорити інше.]===],
+-- I see, and the pylons?
+[567493787] = [===[Зрозуміло. А пілони?]===],
+-- I suspected that my fallen brethren would be too stubborn to pass on from Eldre'Thalas completely, and assumed they would either haunt those halls for eternity or venture north to this place here to live out whatever afterlives they sought out for themselves. I painstakingly created these crystals to anchor their spirits more closely with Azeroth, allowing them to experience the world almost as though they were alive.
+--
+-- Indeed, it worked then. And I suspect it is working again now. I think they will be appreciative of you restoring some of their corporeality.
+--
+-- You should go meet them.
+[4067099383] = [===[Я підозрював, що мої полеглі побратими будуть надто вперті, щоб цілком покинути Ельдре'Талас, і гадав, що вони або вічно блукатимуть тими залами, або вирушать на північ, сюди, щоб прожити таке посмертя, яке самі собі обрали. Я ретельно створив ці кристали, щоб міцніше прив'язати їхні духи до Азероту, аби вони могли відчувати світ майже так, ніби досі живі.
+
+І тоді це спрацювало. Підозрюю, що спрацьовує й тепер. Гадаю, вони будуть вдячні, що ти {стать:повернув:повернула} їм частку тілесності.
+
+Тобі варто з ними зустрітися.]===],
+-- I would like to talk about something else.
+[3639966642] = [===[Я хочу поговорити про щось інше.]===],
+-- I'm inclined to agree. Despite our people coming together to survive the Great Sundering it seems as though the city was nonetheless doomed. How pedantic is it that its fall from grace would come from something so mundane as internal strife?
+--
+-- My loyalty was unquestionable in those days, but in the years since I've come to realize that the rebellion was the moment that we truly lost Prince Tortheldrin. Everything that came after is but a consequence of that wound upon his soul.
+--
+-- For my part, I try to avoid dwelling on the past, particularly my role in those events.
+--
+-- Try as I might though... it still haunts me.
+[3932554226] = [===[Схильний погодитися. Хоч наш народ і згуртувався, щоб пережити Великий Розкол, місто, схоже, однаково було приречене. Хіба не прозаїчно, що його занепад спричинило щось таке буденне, як внутрішні чвари?
+
+Тоді моя відданість була беззаперечною, але з роками я зрозумів, що саме під час заколоту ми по-справжньому втратили принца Тортельдріна. Усе, що сталося потім, — лише наслідок тієї рани на його душі.
+
+Сам я намагаюся не жити минулим, надто своєю роллю в тих подіях.
+
+Та хоч як я стараюся... воно досі мене переслідує.]===],
+-- It is good to mourn those lost in the tragedy, but perhaps more importantly, you should celebrate the lives of those that survived.
+[3415072146] = [===[Добре оплакати загиблих у цій трагедії, але, мабуть, ще важливіше — святкувати життя тих, хто вцілів.]===],
+-- Tell me about the crystals I repaired.
+[3287113452] = [===[Розкажи про кристали, які я {стать:полагодив:полагодила}.]===],
+-- The full story requires time that I suspect you do not have, so I will attempt to be brief.
+--
+-- Perhaps the simplest way I can put it: these crystals are anchors. They can be used to permanently--well, so long as the crystals hold I suppose--bind something, someone, or even somewhere onto our plane of Azeroth. Prince Tortheldrin ordered the creation of similar pylons when he chose to bind the demon Immol'thar. Some of the Shen'dralar protested this decision and proposed a compelling alternative, but ultimately the prince was uninterested in debate and eager to silence dissent.
+--
+-- I had an opportunity to study their design before it became too unsafe for me to stay within the city's walls and I fled back to Shen'dralas.
+[717246784] = [===[Щоб розповісти все, потрібен час, якого в тебе, певно, немає, тож я спробую коротко.
+
+Мабуть, найпростіше пояснити так: ці кристали — якорі. Ними можна назавжди — ну, принаймні доки тримаються кристали — прив'язати щось, когось чи навіть якесь місце до нашого виміру, до Азероту. Принц Тортельдрін наказав створити схожі пілони, коли вирішив прив'язати демона Безсмер'тера. Дехто з Шен'дралар виступив проти цього рішення й запропонував переконливу альтернативу, але принц зрештою не схотів сперечатися, а прагнув заглушити незгоду.
+
+Я встиг вивчити будову тих пілонів, перш ніж залишатися в стінах міста стало надто небезпечно і я втік назад до Шен'драласа.]===],
+-- The proposed alternative to demonic entanglement was at odds with what Tortheldrin had already set in motion. Given that he was working with power that tends to cloud one's judgment, it's no surprise that his first instinct was to lash out.
+--
+-- Most everyone who pushed back against his plans to summon and bind a demon were slain that day. Some escaped, including some of my own kin that stood in opposition to the prince, but I have yet to meet other survivors of that schism even after all these thousands of years.
+[1271584025] = [===[Запропонований шлях без зв'язку з демонами суперечив тому, що Тортельдрін уже почав. Він мав справу з силою, яка зазвичай затьмарює розум, тож не дивно, що першим його поривом було вдарити.
+
+Майже всіх, хто опирався його задуму викликати й прив'язати демона, того дня вбили. Декому вдалося втекти, зокрема кільком моїм родичам, які виступили проти принца, але інших уцілілих після того розколу я так і не зустрів, хоча минули тисячі років.]===],
+-- This was once a part of Eldre'Thalas - the ancient city of my people that lies just over the southern mountains. Dire Maul, I believe it is commonly called these days. Perhaps you have heard of it.
+--
+-- Over time, the elements have worn away at our marvelous structures and smothered our gardens. I yearn to return to the halls of Eldre'Thalas, but I am still haunted by memories of the past.
+--
+-- For now, I am content merely watching over these lands and reminiscing over what once was.
+[2618478708] = [===[Колись це була частина Ельдре'Таласа — древнього міста мого народу, що лежить одразу за південними горами. Нині його, здається, зазвичай називають Грізним Молотом. Можливо, ти про нього {стать:чув:чула}.
+
+З часом стихії підточили наші чудові споруди й поглинули наші сади. Я прагну повернутися до залів Ельдре'Таласа, але мене досі переслідують спогади про минуле.
+
+Поки що мені досить наглядати за цими землями й згадувати те, що колись було.]===],
+-- Truly remarkable! I had never thought that I might see a part of Eldre'Thalas for myself.
+[1324249898] = [===[Просто неймовірно! Я й не {стать:думав:думала}, що колись на власні очі побачу частину Ельдре'Таласа.]===],
+-- Welcome to Shen'dralas, or what remains of it.
+--
+-- I hope you can appreciate the majesty of this place, even if it is a haunted shell of its former self.
+[2031260711] = [===[Ласкаво просимо до Шен'драласа, чи радше того, що від нього лишилося.
+
+Сподіваюся, ти зможеш оцінити велич цього місця, хоч воно й стало лише примарною тінню себе колишнього.]===],
+-- What is this place?
+[3138788422] = [===[Що це за місце?]===],
+-- Why did it become unsafe?
+[3242316581] = [===[Чому там стало небезпечно?]===],
+-- You speak of this place by name! That is a level of respect, or knowledge, that I would not expect these days. Of the few adventurers I have encountered, most refer to the city simply as "Dire Maul".
+--
+-- While I find that name insulting and diminishing of my people's proud and extensive history, I cannot deny that Eldre'Thalas no longer lives up to its historical grandeur. At times I wonder if I do our city a disservice by preserving its namesake so long after it has fallen.
+--
+-- I hope you can excuse the state the temple and its grounds are in. So much has changed over the past few millennia.
+[1397158264] = [===[Ти називаєш це місце на ім'я! Такої поваги — чи обізнаності — я нині не чекав. Ті нечисленні шукачі пригод, яких я зустрічав, здебільшого звуть місто просто "Грізним Молотом".
+
+Хоч ця назва здається мені образливою і применшує горду й багату історію мого народу, не можу заперечити, що Ельдре'Талас уже не відповідає своїй колишній величі. Часом я думаю, чи не роблю нашому місту ведмежу послугу, зберігаючи його ім'я так довго після його падіння.
+
+Сподіваюся, ти пробачиш, у якому стані храм і його околиці. За останні кілька тисячоліть так багато змінилося.]===],
+},
+[253474] = { -- Peacekeeper
+-- A mailbox can be located just outside of the Inn, near the road leading north out of town.
+[315061858] = [===[Поштова скринька стоїть одразу біля таверни, поряд із дорогою, що веде з міста на північ.]===],
+-- Be on your guard here in the highlands, citizen. There are many dangers between the beasts roaming the wild, murderous bandits, and the looming threat of the Al'Aketh.
+[2609974667] = [===[Будь насторожі тут, на височині, {стать:громадянине:громадянко}. Небезпек тут чимало: дикі звірі, бандити-вбивці, а ще над усіма нависає загроза Ал'Акет.]===],
+-- Engineer? What in Skywall is that?  Now that you mention it... I think I may have heard that drunk Sirrocas over at the inn talking about some sort of forest spirit that he claimed to have encountered that called itself an 'engineer.'  That was the first I'd ever heard of such a thing.  I believe he said that this particular spirit could be found somewhere in Shadowgale Forest, but I can't recommend you go to that cursed place!
+[4267130477] = [===[Інженер? Що це, заради Небесного муру, таке? А втім... здається, мені доводилося чути, як той п'яниця Сіррокас у таверні розповідав про якогось лісового духа, якого він нібито зустрів і який називав себе «інженером». Раніше про таке мені чути не доводилося. Здається, він казав, що цього духа можна знайти десь у Тіневійному лісі, але не раджу тобі йти в те прокляте місце!]===],
+-- Is there something I can help you find?
+[1279587293] = [===[Допомогти тобі щось знайти?]===],
+-- May I help you locate something, citizen?
+[225120756] = [===[Допомогти тобі щось відшукати, {стать:громадянине:громадянко}?]===],
+-- That trainer can be found in a house near the High Order dock, on the southeastern edge of town.
+[396780502] = [===[Цього тренера можна знайти в будинку біля доку Вищого ордену, на південно-східній околиці міста.]===],
+-- That trainer can be found in the Crafter's Hall, on the west side of Valanaar.
+[3834360787] = [===[Цього тренера можна знайти в Залі ремісників, у західній частині Валанаара.]===],
+-- That trainer can be found on the southeastern edge of town, near the High Order's dock.
+[1697433585] = [===[Цього тренера можна знайти на південно-східній околиці міста, біля доку Вищого ордену.]===],
+-- The <class> trainer can be found near the Windshaper's standing stones, on the western edge of town.
+[567342126] = [===[Тренера {клас:мр} можна знайти біля менгірів Вітротворців, на західній околиці містечка.]===],
+-- The <class> trainer can be found over in the High Order's lodge, on the southeastern edge of town.
+[2062191551] = [===[Наставника {клас:мр} можна знайти в ложі Вищого ордену, на південно-східній околиці містечка.]===],
+-- The High Order transport to Dalaran
+[509394471] = [===[Транспорт Вищого ордену до Даларана]===],
+-- The High Order's transport to Azeroth can be found at the furthest dock on the southeastern edge of Valanaar.
+[2789418550] = [===[Корабель Вищого ордену до Азероту чекає біля найдальшого доку на південно-східній околиці Валанаара.]===],
+-- The Inn can be found on the east side of the road leading northward out of town.
+[393460109] = [===[Таверна стоїть на східному боці дороги, що веде з міста на північ.]===],
+-- The Windshapers' transport to Azeroth can be found at the westernmost dock along Valanaar's southern edge.
+[3260541800] = [===[Транспорт Вітротворців до Азероту чекає біля найзахіднішого причалу на південному краю Валанаара.]===],
+-- The Windshapers' transport to Mulgore
+[1702598423] = [===[Транспорт Вітротворців до Мулґору]===],
+-- The bank and auction house can be found on the western side of Valanaar, near the Windshapers' skycutter dock.
+[435677631] = [===[Банк і аукціон розташовані в західній частині Валанаара, біля доку неборізів Вітротворців.]===],
+-- The mailbox
+[142592738] = [===[Поштова скринька]===],
+-- The town medic can be found inside the tower on the northeast edge of Valanaar.
+[4059770266] = [===[Міського медика можна знайти у вежі на північно-східній околиці Валанаара.]===],
+-- The town medic can be found inside the tower on the northeast edge of town.
+[1399593363] = [===[Міського медика можна знайти у вежі на північно-східній околиці міста.]===],
+-- What are you looking for, citizen?
+[3771719458] = [===[Чого ти шукаєш, {стать:громадянине:громадянко}?]===],
+-- You can find the cooking trainer in a small house on the north end of town.
+[753705410] = [===[Тренера куховарства можна знайти в невеликому будиночку на півночі міста.]===],
+-- You can find the fishing trainer near the pond at the base of the waterfall on the eastern edge of town.
+[1055602667] = [===[Тренера рибальства можна знайти біля ставка під водоспадом на східній околиці міста.]===],
+-- You'll find Lotheluum Starbreeze on a cliff overlooking the waterfall on the eastern edge of town.
+[924110569] = [===[Лотелуума Зоряного Бриза ти знайдеш на скелі над водоспадом на східній околиці міста.]===],
+-- You'll want to head over to the Hall of Arms on the north side of Valanaar.
+[3430813226] = [===[Тобі варто піти до Військового залу в північній частині Валанаара.]===],
+["!code"] = {
+["te..trcnbefdnrtewssgssontewneeoftn"] = 567342126,
+["te..trcnbefdorintehhosleontesneeoftn"] = 2062191551,
+},
+},
+[253576] = { -- Hyusaa Quickbreeze
+-- Most of the cultists at the Sanctum of Storms seem to have come out to respond to our attack. I never would have expected this to go so well. This was almost too easy...
+--
+-- I think that the Windshapers and High Order have made their push. Valennia should be with them. You should head inside and find her. We'll stay here and keep watch while Valennia and the others finish what they came here to do.
+[3898306654] = [===[Схоже, більшість культистів зі святилища Штормів вийшла відбивати наш напад. Я й не сподівалася, що все піде так добре. Це було майже надто легко...
+
+Гадаю, Вітротворці й Вищий орден уже пішли в наступ. Валенія має бути з ними. Іди всередину і знайди її. Ми залишимося тут і стерегтимемо, поки Валенія та інші доведуть до кінця те, заради чого прийшли.]===],
+},
+[253590] = { -- Valennia Stormfist
+-- <Valennia is severely wounded and is barely holding on to consciousness.>
+[3598534923] = [===[<Валенія тяжко поранена й ледве тримається при свідомості.>]===],
+},
+[253847] = { -- Elaadrin Evengale
+-- Lorthuna is performing some sort of ritual up there. She may be trying to bring down the wards!
+--
+-- The help we sent for has not yet arrived, but we'll just have to manage with what we have. When you are ready, let me know and we'll go confront her.
+[555177122] = [===[Лортуна проводить там, нагорі, якийсь ритуал. Можливо, вона намагається зняти захисні чари!
+
+Підмога, по яку ми посилали, ще не прибула, тож доведеться обійтися тим, що маємо. Коли будеш {стать:готовий:готова}, скажи мені, і ми підемо на неї.]===],
+},
+[253849] = { -- Ayessa Dawnsinger
+-- Lorthuna is performing some sort of ritual up there. She may be trying to bring down the wards!
+--
+-- The help we sent for has not yet arrived, but we'll just have to manage with what we have. When you are ready, let me know and we'll go confront her.
+[555177122] = [===[Лортуна проводить там, нагорі, якийсь ритуал. Можливо, вона намагається зняти захисні чари!
+
+Підмога, по яку ми посилали, ще не прибула, тож доведеться обійтися тим, що маємо. Коли будеш {стать:готовий:готова}, скажи мені, і ми підемо на неї.]===],
+},
+[254081] = { -- Naeluna Swiftmend
+-- If you have the aptitude for the druidic arts, I can train you.
+[3564436627] = [===[Якщо маєш хист до друїдського мистецтва, я можу тебе навчити.]===],
+},
+[254082] = { -- Aarnor Galestrike
+-- The spirits of the wind may have left us, but the power of the elements is not entirely out of reach for those with the patience to seek them out.
+--
+-- If you are initiated in the ways of the shaman, I can help you grasp them.
+[1212032201] = [===[Можливо, духи вітру й покинули нас, але сила стихій усе ж досяжна для тих, кому вистачить терпіння її шукати.
+
+Якщо тебе посвячено в шаманський шлях, я допоможу тобі нею оволодіти.]===],
+},
+[254089] = { -- Coriella Calmbreeze
+-- Welcome to the Calmbreeze Inn, traveler. Would you like some refreshment?
+[2870196171] = [===[Ласкаво просимо до таверни «Тихий Бриз», {стать:мандрівнику:мандрівнице}. Може, чогось випити чи перекусити?]===],
+},
+[254100] = { -- Zephras Citizen
+-- Be wary of anyone you meet with grey robes and a shaved head. The Al'Aketh they call themselves, and they are a menace.  I even heard that they've been doing things to the anchor pylons around the island.  If the Windshapers are to be believed, those pylons are the only thing keeping Zephras afloat here in the elemental plane. It would be madness to tamper with them!
+[1243618822] = [===[Остерігайся тих, хто ходить у сірих шатах і з голеною головою. Вони називають себе Ал'Акет, і від них самі біди. Кажуть навіть, що вони щось роблять з якірними пілонами довкола острова. Якщо вірити Вітротворцям, лише ці пілони й утримують Зефрас у повітрі тут, у вимірі стихій. Чіпати їх — чисте божевілля!]===],
+-- Be wary of anyone you meet with grey robes and a shaved head. They call themselves the Al'Aketh, and they are a menace.
+--
+-- I even heard that they've been doing things to the anchor pylons around the island.
+--
+-- If the Windshapers are to be believed, those pylons are the only thing keeping Zephras afloat here in the elemental plane. It would be madness to tamper with them!
+[4082906290] = [===[Остерігайся всіх, хто ходить у сірих мантіях і з голеною головою. Вони називають себе Ал'Акет, і від них лише біда.
+
+Кажуть навіть, що вони щось роблять з якірними пілонами по всьому острову.
+
+Якщо вірити Вітротворцям, тільки ці пілони й тримають Зефрас на плаву тут, у вимірі стихій. Чіпати їх — чисте божевілля!]===],
+-- Have you heard of what's become of Ban'aethal? The peacekeepers are warning people to stay away from the ruins and the Shadowgale Forest entirely.
+--
+-- I overheard someone at the inn talking about seeing malevolent wind spirits that seemed to be little more than a hazy outline, as if they were... hollowed out somehow.
+--
+-- Gives me the chills just thinking about such a thing.
+[2489100675] = [===[Ти {стать:чув:чула}, що сталося з Бан'еталом? Миротворці застерігають усіх триматися подалі від руїн і взагалі від Тіневійного лісу.
+
+У таверні хтось розповідав, що бачив злісних духів вітру, схожих на ледь помітні туманні обриси, наче вони були... якось спустошені зсередини.
+
+Аж мурашки по шкірі, як подумаю про таке.]===],
+-- Have you seen them? The skycutters are running again! I've heard that we still have no contact with the other shen'dorei islands, though.
+--
+-- I hope we re-establish contact with Shen'dramar and Eldranaar soon... if they are even still out there.
+[1894688010] = [===[Ти їх {стать:бачив:бачила}? Неборізи знову літають! Хоча, кажуть, зв'язку з іншими островами шен'дораїв досі немає.
+
+Сподіваюся, ми скоро відновимо зв'язок із Шен'драмаром та Ельдре'нааром... якщо вони взагалі ще існують.]===],
+-- I've seen the skycutters sailing through the sky more and more recently. It's good to know that they are running again. If only the elders would tell us what is going on. They only tell us that nothing has changed and we still have no contact with the other islands.
+--
+-- I can't help but wonder what this means...
+[1809013596] = [===[Останнім часом неборізів у небі дедалі більше. Добре, що вони знову літають. Якби ж то старійшини пояснили нам, що відбувається! Вони лише кажуть, що нічого не змінилося і зв'язку з іншими островами досі немає.
+
+Мимоволі замислюєшся, що це означає...]===],
+-- If the Al'Aketh cult isn't stopped soon, we'll all be press-ganged into joining those fanatics. I will NOT look good with a shaved head.
+[3700131080] = [===[Якщо культ Ал'Акет не зупинити найближчим часом, нас усіх силоміць заженуть до лав цих фанатиків. А мені НІЯК не личитиме голена голова.]===],
+-- The Al'Aketh cult claims that Al'Akir the "Windlord" will save us from our current woes here on Zephras. If Al'Akir is real and really is the ruler of Skywall, why did the wind spirits refuse to speak of him for so long?
+--
+-- Either he isn't real, or even worse, he's real and he's not as benevolent as the cult claims him to be. Either way, nothing about what the cult is doing is good for us normal folk.
+[2305531000] = [===[Культ Ал'Акет стверджує, що Ал'Акір «Володар Вітрів» врятує нас від нинішніх негараздів тут, на Зефрасі. Якщо Ал'Акір справді існує і насправді править Небесним муром, то чому духи вітру так довго відмовлялися про нього говорити?
+
+Або його не існує, або, що ще гірше, він існує, але зовсім не такий добрий, як запевняє культ. Хай там як, нічого з того, що робить культ, не йде на користь нам, простому люду.]===],
+-- The Al'Aketh cult is becoming a major problem and the peacekeepers seem powerless to stop them. We can only hope that the Windshapers and the High Order can put aside their bickering and work with the peacekeepers to protect us.
+--
+-- I certainly don't want to join a cult!
+[2629991911] = [===[Культ Ал'Акет стає серйозною проблемою, а миротворці, схоже, нічого не можуть із ним вдіяти. Лишається тільки сподіватися, що Вітротворці та Вищий орден облишать свої чвари й разом із миротворцями захистять нас.
+
+Я вже точно не хочу вступати до жодного культу!]===],
+-- The Windshapers and the High Order are up to something. There are rumors floating around that both groups plan to get the skycutters running again and use them to leave the Skywall. LEAVE SKYWALL? How ridiculous. Where would they even go?
+[4208576085] = [===[Вітротворці та Вищий орден щось замишляють. Ходять чутки, що обидві групи хочуть знову запустити неборізи й покинути на них Небесний мур. ПОКИНУТИ НЕБЕСНИЙ МУР? Яка нісенітниця. І куди вони взагалі подінуться?]===],
+},
+[254128] = { -- Wardrobe
+-- <Hide behind the wardrobe and try to listen in on the cultists' conversation.>
+[2946686059] = [===[<Сховатися за шафою й спробувати підслухати розмову культистів.>]===],
+-- <The two cultists nearby are talking. You might be able to learn something if you hide behind this wardrobe and eavesdrop.>
+[2099966461] = [===[<Неподалік розмовляють двоє культистів. Можливо, ви щось дізнаєтеся, якщо сховаєтеся за цією шафою й підслухаєте.>]===],
+},
+[254149] = { -- Sirocca "Swimmers" Starfeather
+-- <The skyborne before you sways unsteadily, clearly very inebriated.>
+--
+-- I used to be a sailor, you know? Before the trouble started. The skycutters used to run between the islands. Now it's unsafe or some such, or so they say.
+--
+-- I see the High Order and the Windshapers have their skycutters running again, but I'm stuck here, grounded!
+--
+-- What aren't we being told!
+--
+-- <He turns and yells loudly at the innkeeper.>
+--
+-- WHAT AREN'T WE BEING TOLD, DONAAL!?
+[4047733830] = [===[<Небороджений перед вами непевно хитається — він явно добряче п'яний.>
+
+Я колись був моряком, знаєш? Ще до того, як почалися негаразди. Неборізи тоді ходили між островами. А тепер, кажуть, це небезпечно чи щось таке.
+
+Бачу, у Вищого ордену й Вітротворців неборізи знову ходять, а я застряг тут, на землі!
+
+Що від нас приховують?!
+
+<Він обертається й голосно кричить на корчмаря.>
+
+ЩО ВІД НАС ПРИХОВУЮТЬ, ДОНААЛЕ?!]===],
+-- <The skyborne before you sways unsteadily, clearly very inebriated.>  I used to be a sailor you know? Before the trouble started. The skycutters used to run between the islands. Now its unsafe or some such, or so they say.  I see the High Order and the Windshapers have their skycutters running again, but I'm stuck here, grounded!  What aren't we being told!  <He turns and yells loudly at the innkeeper.>  WHAT AREN'T WE BEING TOLD, DONAAL!?
+[2407788302] = [===[<Небороджений перед вами непевно хитається — він явно добряче п'яний.> Я колись був моряком, знаєш? Ще до того, як почалися негаразди. Неборізи тоді ходили між островами. А тепер, кажуть, це небезпечно чи щось таке. Бачу, у Вищого ордену й Вітротворців неборізи знову ходять, а я застряг тут, на землі! Що від нас приховують?! <Він обертається й голосно кричить на корчмаря.> ЩО ВІД НАС ПРИХОВУЮТЬ, ДОНААЛЕ?!]===],
+-- Shadowgale Forest!
+--
+-- It's haunted! Haunted as the sky is blue! Terrible forest spirits, terror birds with talons as big as yer arm! It's... a nightmare!
+--
+-- <Swimmers turns to Donaal and belches loudly.>
+--
+--  IT'S NOT CRAZY TALK, DONAAL!
+[335942580] = [===[Тіневійний ліс!
+
+Там водяться привиди! Правда, як те, що небо синє! Жахливі лісові духи, страхітливі птахи з кігтями завбільшки з твою руку! Це... справжній кошмар!
+
+<Плавець обертається до Донаала й гучно відригує.>
+
+ЦЕ НЕ МАЯЧНЯ, ДОНААЛЕ!]===],
+-- What is it that you had to say about the forest?
+[2375260195] = [===[Що ти там казав про ліс?]===],
+},
+[254151] = { -- Vayn Moongaze
+-- Show me what I've earned the right to purchase, Vayn.
+[3969355197] = [===[Покажи, які товари я вже {стать:заслужив:заслужила}, Вайне.]===],
+-- The Nightclaw do not take kindly to reckless intruders. Tread carefully while in Shadowgale, <class>.
+[2294764069] = [===[Нічний Пазур не терпить необачних чужинців. Ходи обережно в Тіневійному лісі, {клас:к}.]===],
+-- You've earned a degree of trust amongst the Nightclaw, <class>. We don't have much to offer you as a reward, but we have managed to scavenge a number of crafting plans from the ruins of Ban'aethal.
+--
+-- The magesmiths of Ban'aethal were widely regarded to be the best artisans in all of the Skyborne Isles. The Nightclaw are naturalists, not crafters, so these records are of little use to us.
+--
+-- Continue to prove yourself to be a valuable ally, and I would make these secrets available to you.
+[1467237128] = [===[Нічний Пазур уже певною мірою довіряє тобі, {клас:к}. Нам небагато чим тебе винагородити, але ми зуміли знайти в руїнах Бан'етала чимало ремісничих креслень.
+
+Магоковалі Бан'етала вважалися найкращими майстрами на всіх островах небороджених. Ми в Нічному Пазурі дослідники природи, а не ремісники, тож нам ці записи мало що дають.
+
+Доводь і далі, що на тебе можна покластися, і я поділюся з тобою цими секретами.]===],
+["!code"] = {
+["tenwdonttekytorsistdcyweinse.."] = 2294764069,
+["yeeddeofttattenw..wedthemhtooryuasrdbtwehe"] = 1467237128,
+},
+},
+[254345] = { -- Syriel Nightrain
+-- Another Herbalist, hmm. I doubt your skill is as great as my own so perhaps I can train you in a few proper techniques.
+[3851454375] = [===[Ще {стать:один травник:одна травниця}, гм. Навряд чи твоя майстерність зрівняється з моєю, тож, мабуть, я навчу тебе кількох правильних прийомів.]===],
+},
+[254411] = { -- Quel'dora Quickgale
+-- Ah friend, I only help hunters and their pets.
+[1233051477] = [===[Ох, {стать:друже:подруго}, я допомагаю лише мисливцям і їхнім вихованцям.]===],
+-- You've come for training in order to pass it on to your pets?
+[4135143516] = [===[Ти {стать:прийшов:прийшла} навчитися, щоб передати знання своїм вихованцям?]===],
+},
+[254578] = { -- Mithera
+-- The whole of this valley was once a garden of Eldre'Thalas, but that blighted land ahead of us was the highlight of it all. Nearly everyone contributed to its arrangement and growth. When tensions were high, often many of us would take a stroll to clear our minds.
+--
+-- Had it withered purely from neglect, I suspect it would look no different than the rest of Shen'dralas.
+[4232273550] = [===[Колись уся ця долина була садом Ельдре'Таласа, а та зачахла земля перед нами була його окрасою. Майже кожен доклав руку до її облаштування й розквіту. Коли напруга зростала, багато хто з нас часто приходив сюди прогулятися й прояснити думки.
+
+Якби вона зів'яла лише через занедбаність, гадаю, мала б такий самий вигляд, як і решта Шен'драласа.]===],
+},
+[254674] = { -- Woodwyrd
+-- I tended to these gardens long ago. I plucked the weeds. Trimmed the shrubbery. Planted the flowers. Alongside an elven woman, and her enchanted amulet.
+--
+-- Time passed. My bark aged. Weeds retaliated. Bushes wilted. Flowers withered. My branches were stiff and my movement slow, yet the elf and her people still smiled. What I could no longer do, they did in my stead.
+--
+-- But they stopped suddenly. This valley grew quiet. Dark. But all was well, with the elven woman's gift. Then, it was taken.
+--
+-- I was left with no choice. I set myself aflame. To burn it all down. So the restless weeds would not spread further.
+--
+-- I have died, but I still burn. The weeds still grow. I have failed.
+[1995368708] = [===[Колись давно я доглядав ці сади. Я виполював бур'яни. Підстригав кущі. Садив квіти. Пліч-о-пліч з ельфійкою та її зачарованим амулетом.
+
+Минав час. Моя кора старіла. Бур'яни давали відсіч. Кущі в'янули. Квіти сохли. Мої гілки задубіли, а рухи сповільнилися, та ельфійка і її народ усе одно всміхалися. Чого вже не міг зробити я, робили вони замість мене.
+
+Але раптом вони перестали. Долина затихла. Потемніла. Та все було гаразд завдяки дару ельфійки. А потім його забрали.
+
+У мене не лишилося вибору. Я підпалив себе. Щоб спалити все дотла. Щоб неспокійні бур'яни не поширювалися далі.
+
+Я помер, але досі горю. Бур'яни досі ростуть. Я не впорався.]===],
+},
+[254717] = { -- Vindael
+-- Ah, a traveler! A fully opaque one at that. Why, you look so alive I can't see a damn thing through you!
+--
+-- I have no shortage of questions and an urge to try to peddle my wares, but that will have to wait. I am in urgent need of someone with roughly your level of alive-ness.
+[3179709694] = [===[О, {стать:мандрівник:мандрівниця}! Та ще й {стать:геть непрозорий:геть непрозора}! Від тебе так і пашить життям — крізь тебе ні чорта не видно!
+
+У мене купа запитань, і так кортить спробувати збути тобі свій крам, але це почекає. Мені терміново потрібен хтось приблизно з таким рівнем живості, як у тебе.]===],
+},
+[254915] = { -- Thisalee Crow
+-- Only the most arrogant of fools would try to subjugate nature herself to the yoke of control.
+[3303561421] = [===[Лише найзарозуміліший дурень спробував би підкорити саму природу й накинути на неї ярмо.]===],
+},
+[255038] = { -- Veteran of the Third War
+-- (Keep listening)
+[3997176465] = [===[(Слухати далі)]===],
+-- I'm sorry, take your time.
+[3563177098] = [===[Вибач, не поспішай.]===],
+-- In the midst of battle, you may see a glimpse of massacre about to happen, with a chance to stop it. A quick decision, an order shouted, an arrow released, a blow deflected. During the battle that raged across Mount Hyjal, strategic retreats are all we had to slow the advancing undead and allow our defenders more time to prepare.
+--
+-- Our barricades were starting to break, and our front line was close to being overrun. My childhood friend Tobin, who had been paired up with me ever since basic training, was positioned at an overlook tower over our established stronghold. I was supporting our flank, with our riflemen and siege engines.
+[2335008792] = [===[Посеред бою іноді на мить бачиш різанину, що от-от станеться, і маєш шанс її відвернути. Швидке рішення, вигукнутий наказ, випущена стріла, відбитий удар. Під час битви, що вирувала на горі Гіджал, лише стратегічні відступи допомагали нам стримувати наступ невмерлих і давали нашим захисникам більше часу на підготовку.
+
+Наші барикади почали тріщати, а передову от-от мали прорвати. Мій друг дитинства Тобін, з яким нас поставили в пару ще на початковій підготовці, стояв на оглядовій вежі над нашим укріпленням. Моїм завданням було підтримувати фланг разом зі стрільцями й облоговими машинами.]===],
+-- Mortal, thank you. The vitality within you gives me the will to reform what presence of myself I still recognize as my own.
+--
+-- Tormented for years with undeath, my entire existence was haunting these hills and shambling endlessly. Tracing back my history with you is gradually helping clear the cobwebs of this dusty memory.
+--
+-- The war raging across this mountain years ago took with it countless lives. The damage can't be quantified, but to think of what more misery could have yet still occurred if Archimonde, and not our forces, were victorious.
+[2041795143] = [===[Дякую, {стать:смертний:смертна}. Життєва сила в тобі дає мені волю зібрати докупи ту частку себе, яку я ще впізнаю як свою.
+
+Роками мене мучила невмерлість, і все моє існування зводилося до безкінечного блукання цими пагорбами. Згадуючи з тобою своє минуле, я поволі змітаю павутиння із запорошеної пам'яті.
+
+Війна, що вирувала на цій горі багато років тому, забрала безліч життів. Збитків не злічити, але тільки подумати, скільки ще горя могло б статися, якби переміг Архімонд, а не ми.]===],
+-- Our commanders behind us signaled for a retreat, so our forces began to rotate away from the front line, and towards the narrow chokepoint granting an escape path. A massive frost wyrm crested over the mountain...
+--
+-- <The war veteran pauses for a prolonged time.>
+--
+-- It's too dark there yet.
+--
+-- Tobin's presence in the battle is still blocked in my mind... I only have the good memories of our younger years bleeding back into my soul.
+[3623714727] = [===[Командири позаду подали сигнал до відступу, і наші сили почали відходити з передової до вузького проходу, що відкривав шлях до втечі. Над горою здійнявся величезний крижаний змій...
+
+<Ветеран надовго замовкає.>
+
+Там поки що надто темно.
+
+Пам'ять досі не пускає мене до того, що сталося з Тобіном у битві... До душі повертаються лише добрі спогади про нашу юність.]===],
+-- Tell me. I may be able to help.
+[1377487276] = [===[Розкажи. Можливо, я зможу допомогти.]===],
+},
+[255151] = { -- Rhylin Stonethorn
+-- Greetings, traveler.
+--
+-- If you are looking to procure supplies from the Guardians of Hyjal, either myself or Aisarra should be able to assist. She can provide tradeskill plans to those who have proven themselves worthy, while I offer other goods that do not require a crafter's expertise.
+[4087369108] = [===[Вітаю, {стать:мандрівнику:мандрівнице}.
+
+Якщо хочеш придбати припаси у Вартових Гіджалу, тобі допоможу я або Айсарра. Вона пропонує ремісничі креслення тим, хто довів, що гідний їх, а я — інші товари, для яких не потрібна майстерність ремісника.]===],
+-- I am working with the druids who are still trying to protect Mount Hyjal. To my shame, I was until recently following one whom I thought was doing so.  My name is Rhylin, and I served as a warrior and guardian for the druid who now calls himself the Wild King. He claimed that by channeling the power of the Wild Gods, he could restore our lost immortality... a hope that I shared with many others. Druids flocked to him for the promise of renewed life.  But his methods became untenable. He would confront the gods and try to destroy them to claim their power. I eventually came to realize that he must be stopped.  Now I work with the few left here who are fighting to defend Nordrassil and the Well of Eternity.
+[1278346045] = [===[Я допомагаю друїдам, які досі намагаються захистити гору Гіджал. На свій сором, донедавна я йшла за тим, хто, як я думала, робив те саме. Мене звати Рілін, я була воїтелькою та охоронницею друїда, що тепер зве себе Диким Королем. Він стверджував, що, черпаючи силу Диких Богів, зможе повернути нам утрачене безсмертя... і цю надію я поділяла з багатьма іншими. Друїди стікалися до нього, бо він обіцяв нове життя. Але його методи стали неприйнятними. Він кидав виклик богам і намагався знищити їх, щоб забрати їхню силу. Зрештою я зрозуміла, що його треба зупинити. Тепер я допомагаю тим небагатьом, хто лишився тут і захищає Нордрассіль та Колодязь Вічності.]===],
+-- What are you doing out here, and what's going on?
+[4031784668] = [===[Що ти тут робиш і що відбувається?]===],
+},
+[255385] = { -- Liranne
+-- A visitor to Shen'dralas? To what do we owe the pleasure?
+[872338120] = [===[Гість у Шен'драласі? Що привело тебе до нас?]===],
+},
+[255486] = { -- Historian Biraxas
+-- Ah, it's you! The one who "borrowed" our mana sieve. As much as I would love to give you a very stern talking to for mishandling precious artifacts, the fact that we can communicate at all is a sign you must have done something right with it.
+--
+-- Despite that, I must insist you do not touch it again. Ever.
+[4104975959] = [===[А, це ти! Це ж ти «{стать:позичив:позичила}» наше сито для мани. Хоч я дуже хотів би добряче тебе відчитати за недбале поводження з цінними артефактами, те, що ми взагалі можемо розмовляти, свідчить, що ти таки щось {стать:зробив:зробила} з ним як слід.
+
+Утім, наполягаю: більше його не чіпай. Ніколи.]===],
+},
+[255683] = { -- Shalla'kal
+-- I'm bored already.
+[1263866856] = [===[Мені вже нудно.]===],
+},
+[255693] = { -- Kala'th
+-- Do not trouble me, mundane one!
+[3442496815] = [===[Не турбуй мене, {стать:простий смертний:проста смертна}!]===],
+},
+[255829] = { -- Clugfist
+-- Ogres no longer servants. Strong fists help make new path.
+[2089192370] = [===[Огри більше не слуги. Сильні кулаки допомагати прокласти новий шлях.]===],
+},
+[255853] = { -- Urs'endris
+-- The spirit of strength does not always refer to physical strength. To face adversity both from within and without is what it means to take my shape.
+[1196045497] = [===[Дух сили — це не завжди фізична сила. Протистояти негараздам, і внутрішнім, і зовнішнім, — ось що означає прийняти мою подобу.]===],
+},
+[255877] = { -- Hunter Moore
+-- Not many folk make it out this way, it's a pleasure to have your company.  What brings you out?
+[3425543823] = [===[Сюди мало хто добирається, тож я радий товариству. Що тебе сюди привело?]===],
+},
+[255894] = { -- Innkeeper Zizplink
+-- Ah, a worldly explorer!
+--
+-- Can you smell that fresh, ocean air? Just don't inhale too deeply. Sometimes it smells a bit fishy.
+[3322051873] = [===[А, {стать:бувалий мандрівник:бувала мандрівниця}!
+
+Відчуваєш це свіже морське повітря? Тільки не вдихай надто глибоко. Часом воно трохи відгонить рибою.]===],
+-- Crafted from the same vines as Razorfen Kraul, Razorfen Downs is the traditional capital city of the quilboar race. The sprawling, thorn-ridden labyrinth houses a veritable army of loyal quilboar as well as their high priests - the Death's Head tribe. Recently, however, a looming shadow has fallen over the crude den. Agents of the undead Scourge - led by the lich, Amnennar the Coldbringer - have taken control over the quilboar race and turned the maze of thorns into a bastion of undead might.
+[3518741833] = [===[Нори Бритвоболотих, сплетені з тих самих лоз, що й крааль Бритвоболотих, — традиційна столиця свинобразів. У цьому розлогому, порослому терням лабіринті живе справжнє військо вірних свинобразів, а також їхні верховні жерці — плем'я Мертвоголових. Однак останнім часом над цим грубим лігвом нависла зловісна тінь. Агенти невмерлої Скари на чолі з личем Амненнаром Стужевієм підкорили свинобразів і перетворили терновий лабіринт на оплот невмерлих.]===],
+-- In the northwesternmost mountain range of the Riverlands is the ogre fortress known as Krol'dok Stronghold.
+[3073365122] = [===[На крайньому північному заході Поріччя, у горах, стоїть фортеця огрів — твердиня Крол'док.]===],
+-- Off the coast of Stranglethorn Vale, west of Grom'gol Base Camp, ruins of an ancient troll city have risen from the Vile Reef.
+[261490113] = [===[Біля узбережжя Тернистої долини, на захід від військового табору Ґром'ґол, з Підступного рифу піднялися руїни древнього тролячого міста.]===],
+-- Scholars from all around are racing to discover what they can about this relic of the ocean. We know very little, and progress toward obtaining information is slow. The city is rumored to be I'lalai, a lost city of the old Gurubashi empire. Stories have begun to spread and trickle out into the villages that knowledge of the nefarious rituals that once took place will perhaps find its way into the hands of the trolls again.
+[2296357875] = [===[Дослідники звідусіль наввипередки намагаються дізнатися якомога більше про цю реліквію океану. Ми знаємо дуже мало, а нові відомості здобуваємо повільно. Кажуть, що це І'лалай — загублене місто давньої імперії Ґурубаші. По селах уже ширяться чутки, що знання про лиховісні ритуали, які колись тут відбувалися, можуть знову потрапити до рук тролів.]===],
+-- The looming fortress is controlled by the Twilight's Hammer. It stinks with their filth and every day their shadow grows like an affliction. We don't have sight into their dealings within the walls of their mountain hold, but our scouts have reported their activity through the mountain pass that leads into the Badlands.
+[938888787] = [===[Цю грізну фортецю захопив Сутінковий Молот. Там усе просякло їхньою мерзотою, і з кожним днем їхня тінь розростається, мов пошесть. Ми не знаємо, що вони замишляють за стінами своєї гірської твердині, але наші розвідники помічали їх на гірському перевалі, що веде до Безплідних країв.]===],
+-- Uldaman can be found at the very northern end of the Badlands.
+[4285494967] = [===[Ульдаман розташований на крайній півночі Безплідних країв.]===],
+-- Uldaman is an ancient Titan vault that has laid buried within the earth since the world's creation. Dwarven excavations of the city have recently released the Titans' first failed creations: the troggs. Legends say that when the Titans deemed the trogg experiment a failure they tried again, resulting in the creation of the dwarven race. These secrets are recorded on the fabled Discs of Norgannon - massive artifacts that lie at the bottom of the ancient city, protected by giant constructs of living stone.
+[996295990] = [===[Ульдаман — древнє сховище титанів, яке лежить під землею від самого створення світу. Нещодавно дворфи під час розкопок цього міста випустили на волю перші невдалі творіння титанів — трогів. Легенди кажуть, що коли титани визнали експеримент із трогами невдалим, вони спробували знову, і так з'явилася раса дворфів. Ці таємниці записано на легендарних Дисках Норґаннона — величезних артефактах, що лежать у самих глибинах древнього міста під охороною велетенських конструктів із живого каменю.]===],
+},
+[255895] = { -- Grizzek
+-- Hey, hey! What can I do for ya?
+[166280751] = [===[Гей, гей! Чим тобі допомогти?]===],
+},
+[255897] = { -- Friz Frazzlespark
+-- Need something?
+[2490683131] = [===[Щось потрібно?]===],
+},
+[255940] = { -- Donaal Downbreeze
+-- Welcome to the Calmbreeze Inn, traveler. Would you like some refreshment?
+[2870196171] = [===[Ласкаво просимо до таверни «Тихий Бриз», {стать:мандрівнику:мандрівнице}. Може, чогось випити чи перекусити?]===],
+},
+[255993] = { -- Grakna
+-- As experienced as one might be, I urge you to travel with caution. These plains are home to ferocious beasts and others who seek to remove us from these lands. Even the skies have become too dangerous for our wyverns.
+[2634125470] = [===[Яким би не був твій досвід, раджу тобі подорожувати обережно. На цих рівнинах живуть люті звірі та інші, хто прагне вигнати нас із цих земель. Навіть небо стало надто небезпечним для наших виверн.]===],
+},
+[256076] = { -- Damaged Construct
+-- <A faint whirring sound can be heard coming from underneath the construct's metal armor plates. The wind powering this machine is present but is listless and only faintly churning. You don't need to know much about air constructs to know that this unit is clearly not in good repair.>
+[1173318946] = [===[<З-під металевих броньованих пластин творіння долинає ледь чутне дзижчання. Вітер, що живить цю машину, ще є, але він млявий і ледь крутиться. Не треба багато знати про повітряні творіння, щоб зрозуміти: цей механізм явно несправний.>]===],
+-- <A faint whirring sound can be heard coming from underneath the constructs metal armor plates. The wind powering this machine is present but is listless and only faintly churning. You don't need to know much about air constructs to know that this unit is clearly not in good repair.>
+[423776942] = [===[<З-під металевих броньованих пластин творіння долинає ледь чутне дзижчання. Вітер, що живить цю машину, ще є, але він млявий і ледь крутиться. Не треба багато знати про повітряні творіння, щоб зрозуміти: цей механізм явно несправний.>]===],
+},
+[256083] = { -- Riaani Nightwind
+-- <Riaani seems to be intently focused on his work on the wind construct.>
+[200483693] = [===[<Ріаані, здається, повністю зосереджений на роботі над вітряним творінням.>]===],
+-- Can you remind me of what I need to do to help?
+[1083643595] = [===[Можеш нагадати, що мені треба зробити, щоб допомогти?]===],
+-- Have you found what we need yet?
+[827425856] = [===[Ти вже {стать:знайшов:знайшла} те, що нам потрібно?]===],
+},
+[256222] = { -- Ketharas
+-- Greetings, traveler. The road to Mount Hyjal is long and dangerous. You may rest in the shelter of this cave, if you wish. I am a friend to all who come in peace.
+[7664380] = [===[Вітаю, {стать:мандрівнику:мандрівнице}. Дорога до гори Гіджал довга й небезпечна. Якщо хочеш, можеш відпочити в цій печері. Я друг усім, хто приходить із миром.]===],
+},
+[256247] = { -- Belathaan Brightwish
+-- Belathaan! The Windshapers demand to know what cause you had to remove parts from our construct in Valanaar!
+[2740876337] = [===[Белатаане! Вітротворці вимагають пояснити, навіщо ти зняв деталі з нашого творіння у Валанаарі!]===],
+-- What are you doing here? Quickly, leave this place now. You are going to ruin everything!
+[2293563838] = [===[Що ти тут робиш? Мерщій іди звідси. Ти все зіпсуєш!]===],
+},
+[256252] = { -- Whispering Winds
+-- <The spinning column of wind before you seems to hum with contentment. It clearly cannot speak, but you have a clear sense of the sensations it feels. It seems... happy to provide you with the blessing of the winds.>
+[2552343445] = [===[<Вихровий стовп вітру перед вами ніби задоволено гуде. Говорити він, звісно, не може, але ви чітко відчуваєте те, що відчуває він. Здається, він... радий дати вам благословення вітрів.>]===],
+},
+[256306] = { -- Arcanist Laurain
+-- Welcome to Dalaran, <class>.
+--
+-- Please pay no mind to some of the construction that is still underway. Oh, and should you encounter a rogue arcane anomaly, demon, or other malign entity, please feel free to seek assistance from the nearest member of the Kirin Tor before fleeing--um... proceeding--to the nearest exit in an orderly fashion!
+--
+-- <Arcanist Laurain laughs nervously.>
+--
+-- Thank you for visiting!
+[4239040198] = [===[Ласкаво просимо до Даларана, {клас:к}.
+
+Не зважай, будь ласка, на будівельні роботи, які ще тривають. Ой, і якщо натрапиш на некеровану арканічну аномалію, демона чи іншу зловорожу сутність, не соромся звернутися по допомогу до найближчого члена Кірін-Тору, перш ніж тікати... е-е... тобто організовано прямувати до найближчого виходу!
+
+<Арканістка Лорейн нервово сміється.>
+
+Дякуємо за відвідини!]===],
+["!code"] = {
+["wetodn..pepynomdtoseoftecnttissluyohadsdyu"] = 4239040198,
+},
+},
+[256388] = { -- Jornah
+-- Do you use gold as your primary currency?
+[4019665742] = [===[Ваша основна валюта — золото?]===],
+-- Greetings and well met, <name>! Your arrival is timely, and we here at the Durotar Supply and Logistics company are always in need of new contractors.
+--
+-- If you are someone with a knack for gathering useful materials or the skills to craft something from scratch, you have a place here.
+--
+-- Please let me know if you have any questions.
+[110522875] = [===[Вітаю, {ім'я:к}, рада зустрічі! Ти саме вчасно: Службі постачання та логістики Дуротару завжди потрібні нові підрядники.
+
+Якщо ти вмієш добувати корисні матеріали чи майструвати щось із нуля, тобі тут знайдеться місце.
+
+Якщо маєш запитання, звертайся.]===],
+-- I am glad you asked! We are far more than just a delivery service, <name>. We employ and contract craftsmen across a variety of specialties and trades, and keep our ear to the ground for any new opportunities to keep their hands busy and goods flowing. We cannot possibly predict the emergent needs of any potential client, so we depend on their crafting orders to arrive to us.
+--
+-- You can imagine that this pipeline is... not as effective as we would hope. We encourage any crafters to satisfy these demands and deliver the goods directly to the customers, wherever they may be. Worry not, you will be fairly compensated for your troubles and earn respect among our organization.
+[4265741719] = [===[Добре, що ти питаєш! Ми не просто служба доставки, {ім'я:к}. Ми наймаємо майстрів найрізноманітніших спеціальностей і ремесел та пильно стежимо за кожною нагодою, щоб їхні руки не сиділи без діла, а товари не переставали надходити. Ми ніяк не можемо передбачити, що раптом знадобиться тому чи іншому клієнтові, тож покладаємося на те, що замовлення на вироби надійдуть до нас самі.
+
+Як можеш здогадатися, такий порядок працює... не так добре, як нам хотілося б. Тож ми заохочуємо всіх ремісників виконувати ці замовлення й доставляти вироби просто замовникам, хоч би де ті були. Не хвилюйся, за свій клопіт ти отримаєш чесну винагороду й заслужиш повагу в нашій організації.]===],
+-- I would like to talk about something else.
+[3639966642] = [===[Я хочу поговорити про щось інше.]===],
+-- Recently there has been a sharp rise in lost orders. We strive to ensure that each delivery is efficient and safe, but with a rise of bandits, rowdy creatures, and those damned Alliance, inevitably not every delivery goes according to plan.
+--
+-- Should you find these shipments, take a look over the label for what it should contain. It is not your responsibility to deal with our mistakes, but if you complete the shipment, you will be rewarded in kind.
+--
+-- Dokimi over by the wagon can handle the logistics and your compensation. We will take it from there.
+[3706917513] = [===[Останнім часом різко побільшало загублених замовлень. Ми стараємося, щоб кожна доставка була швидкою й безпечною, але через бандитів, буйних звірів і клятий Альянс, звісно, не кожна доставка йде за планом.
+
+Якщо натрапиш на такі вантажі, поглянь на етикетку: там написано, що має бути всередині. Виправляти наші помилки — не твій обов'язок, але якщо доповниш вантаж, тебе гідно винагородять.
+
+Докімі біля воза подбає про логістику й твою винагороду. Далі ми вже самі впораємося.]===],
+-- What are Craftsman's Writs?
+[619137507] = [===[Що таке замовлення майстра?]===],
+-- What are Waylaid Supply Crates?
+[3811333116] = [===[Що таке загублені ящики з припасами?]===],
+-- Yes! Well. Sort of.
+--
+-- Gold is the true universal currency, but we have our own system for trade amongst ourselves known as Merchant's Favor. It abstracts away the ever-fluctuating value of gold and silver, and ensures fair and equitable trade between members of the organization. It cannot be liquidated to gold, unless you're engaging in some shady activity, I suppose.
+--
+-- We still use gold for typical day-to-day needs such as materials needed for common crafts, but otherwise rely on Merchant's Favor for any kind of internal commerce.
+--
+-- If you assist us with recovering waylaid crates and ensuring swift fulfillment of craftsman's writs, you will earn plenty!
+[3221221864] = [===[Так! Ну. Майже.
+
+Золото — справжня загальна валюта, але для торгівлі між собою ми маємо власну систему, яка зветься купецькою прихильністю. Вона не залежить від вічно мінливої ціни золота й срібла і забезпечує чесну й рівну торгівлю між членами організації. Обміняти її на золото не можна — хіба що вдатися до якихось темних оборудок, мабуть.
+
+Золотом ми досі платимо за щоденні потреби, як-от матеріали для звичайних виробів, а для всієї внутрішньої торгівлі покладаємося на купецьку прихильність.
+
+Якщо допомагатимеш нам повертати загублені ящики й швидко виконувати замовлення майстра, заробиш чимало!]===],
+["!code"] = {
+["gsadwlmt.-yralistyadweheattedrsyadlscyaeas"] = 110522875,
+["amgdyuadweaefrmetnjtdyse.-weeyadctcnasvyof"] = 4265741719,
+},
+},
+[256391] = { -- Elaine Compton
+-- Not every order goes according to plan. While we strive to ensure that each delivery arrives intact and efficiently, a recent rise of beasts, bandits, and even Horde attacks, unfortunately cause some unavoidable loss of goods.  Should you find any lost shipments and are feeling particularly helpful, you can take a look over the label and identify its expected contents. It is not your responsibility to deal with our shortcomings of course, but if you completed the shipment, you will be rewarded in kind.  Ms. Baker near the crates will handle your compensation, and we will take care of the logistics from there.
+[3902749481] = [===[Не кожне замовлення виконується за планом. Ми прагнемо, щоб кожна доставка прибувала вчасно й неушкодженою, але останнім часом почастішали напади звірів, бандитів і навіть Орди, тож, на жаль, частина товарів неминуче губиться. Якщо знайдеш загублений вантаж і маєш бажання допомогти, можеш оглянути бирку й визначити, що там мало бути. Звісно, розгрібати наші негаразди — не твій обов'язок, але якщо завершиш доставку, отримаєш гідну винагороду. Пані Бейкер біля ящиків розрахується з тобою, а далі логістику ми візьмемо на себе.]===],
+-- Of course we trade in gold! It is a universal currency, after all.  However, we have our own system for exchanges made amongst ourselves. It is known as Merchant's Favor, and it effectively abstracts away the ever-fluctuating value of gold and silver. This ensures consistent, fair, and equitable trade between members of the Azeroth Commerce Authority. Before you ask, no, it cannot be liquidated into gold.  We still use gold for simple trades such as basic threads or alchemy vials, you know - everyday crafts. Otherwise we rely on Merchant's Favor.  The more you help with our lost shipments and influx of crafting orders, the more Favor you will earn!
+[308697111] = [===[Звісно, ми торгуємо за золото! Зрештою, це загальноприйнята валюта. Але для обміну між собою ми маємо власну систему. Ми звемо її купецькою прихильністю, і вона, по суті, не залежить від постійних коливань ціни золота й срібла. Так торгівля між членами Азеротського торгового бюро лишається сталою, чесною й рівноправною. І наперед відповім: ні, обміняти її на золото не можна. Золото ми досі використовуємо для простих угод — скажімо, за звичайні нитки чи алхімічні флакони, ну, знаєш, усе для повсякденного ремесла. В усьому іншому покладаємося на купецьку прихильність. Що більше допомагатимеш нам із загубленими вантажами й потоком замовлень на ремесло, то більше прихильності заробиш!]===],
+-- Oh goodness, you snuck up on me! Glad to see you, <name>, the Azeroth Commerce Authority is always in need of new contractors.  If you are the sort to enjoy a stroll through the forest gathering useful materials or possess the skills to craft something from scratch, well, you have found yourself right at home!  Please let me know if you have any questions.
+[3631783298] = [===[Ой леле, як ти тихо {стать:підкрався:підкралася}! Рада тебе бачити, {ім'я:к}. Азеротське торгове бюро завжди потребує нових підрядників. Якщо ти з тих, хто любить прогулятися лісом, збираючи корисні матеріали, або вміє змайструвати щось із нуля, — що ж, тут ти як удома! Якщо маєш запитання, звертайся.]===],
+-- We have rapidly expanded our business in recent months, but we are still developing the means to ensure swift communication between clients across all corners of the world. As such, we have to keep our eyes out for opportunities to keep our craftsmen's hands busy. We depend on couriers or other brave souls to bring crafting orders directly to us.  You can probably imagine that business model brings about challenges. In the meantime, we strongly encourage our crafters to satisfy these orders and deliver the goods directly to the customers themselves, wherever they may currently be. Fret not, friend, you will be fairly compensated for your troubles and earn our respect!
+[3310375181] = [===[Останніми місяцями наша справа стрімко розширилася, але ми ще тільки налагоджуємо швидкий зв'язок між клієнтами в усіх куточках світу. Тож мусимо пильнувати кожну нагоду, щоб наші ремісники не сиділи без діла. Ми покладаємося на кур'єрів та інших сміливців, які приносять замовлення на ремесло просто до нас. Можеш собі уявити, скільки клопоту з такою схемою роботи. А поки що ми наполегливо заохочуємо наших ремісників виконувати ці замовлення й доставляти товари просто замовникам, хоч би де ті зараз були. Не хвилюйся, {стать:друже:подруго}, ти отримаєш справедливу винагороду за свої клопоти й заслужиш нашу повагу!]===],
+["!code"] = {
+["ohgsyuskuponmegdtoseyu.-teahceayisasinndof"] = 3631783298,
+},
+},
+[256418] = { -- Krom'rosh
+-- The blood of our enemy across these plains has only led to the flourishing of these lands.
+[3897365078] = [===[Кров наших ворогів, пролита на цих рівнинах, лише допомогла цим землям розквітнути.]===],
+},
+[256438] = { -- Halligan Turner
+-- Ah, nothing beats the smell of fresh air with a hint of sweet sap.
+[594305558] = [===[Ах, ніщо не зрівняється із запахом свіжого повітря з ноткою солодкої живиці.]===],
+},
+[256514] = { -- Contemplative Bandit
+-- <A solitary bandit sits on the edge of the precipice, clearly deep in thought. If he notices you, he doesn't seem interested in attacking you.>
+[2810738803] = [===[<Самотній бандит сидить на краю урвища, поринувши в думки. Якщо він вас і помічає, нападати, схоже, не збирається.>]===],
+-- Anyway, I should probably get back to work. Speaking of, do you have any food or valuables that I could lift off of you? Maybe some windstones? Could always use more windstones?
+[2847367695] = [===[Гаразд, мабуть, пора вертатися до роботи. До речі, маєш якусь їжу чи цінності, які можна в тебе поцупити? Може, кілька вітрокаменів? Вітрокаменів забагато не буває, правда ж?]===],
+-- Just thinking. It's scary out here these days, you know? Any minute this section of the island could drop out from under me and I'd go tumbling... somewhere? Tell me, do you even know what happens to skyborne who fall off the island?
+[3725805756] = [===[Та просто думаю. Страшно тут нині, розумієш? Будь-якої миті ця частина острова може обвалитися з-під мене, і я полечу шкереберть... кудись? Скажи, ти взагалі знаєш, що стається з небородженими, які падають з острова?]===],
+-- Look around you. There's so much beauty here. The wind on your face, the blue skies overhead. It's so bright and alive, but yes, it's also quite dark. It feels like a prison. A prison where the guards have all left the prisoners in their cells to fend for themselves.
+[838454295] = [===[Роззирнися. Тут стільки краси. Вітер в обличчя, синє небо над головою. Усе таке яскраве й живе, але так, водночас тут доволі похмуро. Наче у в'язниці. У в'язниці, де вартові пішли й покинули в'язнів у камерах напризволяще.]===],
+-- No one does. Because the only people who've done it have never come back. When the skycutters used to run between Valanaar and New Eldranaar or Shen'dramar, sometimes an accident or other misfortune would cause someone to go overboard. When it happened, they wouldn't even slow the ship down. No point.  For all we know, anyone who fell off is still out there... tumbling endlessly forever.
+[1306040345] = [===[Ніхто не знає. Бо ті, з ким це сталося, так і не повернулися. Коли неборізи ще ходили між Валанааром і Новим Ельдре'нааром чи Шен'драмаром, бувало, що через нещасний випадок чи якусь іншу халепу хтось падав за борт. Тоді корабель навіть не сповільнювали. Нема сенсу. Хтозна, може, всі, хто впав, досі десь там... падають без кінця й краю.]===],
+-- You don't look like much, but something tells me you are right. I think I'll just sit here a bit longer. Thanks for the chat, stranger.
+[582982624] = [===[З вигляду ти нічого особливого, але щось мені підказує, що ти маєш рацію. Мабуть, посиджу тут ще трохи. Дякую за розмову, {стать:незнайомцю:незнайомко}.]===],
+},
+[256627] = { -- Elder Mistpaw
+-- Barkskin survive because we honor the mountain, and heed what it says. Are you calm enough inside to listen?
+[3476614930] = [===[Дубошкірі вижили, бо ми шануємо гору й слухаємо, що вона каже. Чи досить у тобі спокою, щоб слухати?]===],
+},
+[256628] = { -- Thalruk Thickfur
+-- I'm a hoard guard, not a horde guard. <Thalruk growls below his breath.>
+[3625819273] = [===[Я вартовий скарбниці, а не ординський вартовий. <Талрук гарчить собі під ніс.>]===],
+},
+[256629] = { -- Dala Fairmaw
+-- Come to trade with the Barkskin, have you?
+[3886231101] = [===[{стать:Прийшов:Прийшла} поторгувати з Дубошкірими, еге ж?]===],
+},
+[256635] = { -- Peacekeeper
+-- Adventurer! The wind bridge leading to the other spire is unstable. You may need to wait here with me until it returns.
+[1105240841] = [===[{стать:Шукачу:Шукачко} пригод! Вітряний міст до іншого шпиля нестабільний. Можливо, тобі доведеться почекати тут зі мною, доки він не повернеться.]===],
+},
+[256646] = { -- Osi Mistpaw
+-- I have seen your kind, like folk that make their homes above ours. Our fight is with the Deadwood, not you, one of short-claws.
+[2202924907] = [===[Я бачив таких, як ти, — схожих на тих, хто будує домівки над нашими. Ми воюємо з Мертволісими, не з тобою, з роду короткопазурих.]===],
+},
+[256650] = { -- Elder Pinespeaker
+-- The wild provides, but it also devours. Where do you tread?
+[1425181280] = [===[Дика природа годує, але й пожирає. Якою стежкою ти ходиш?]===],
+},
+[256655] = { -- Gorg
+-- Wulan in Shadowprey Village can sell you the "Expert Cookbook".  You will need that if you are to better yourself.
+[4196828820] = [===[Вулан у селищі Тінездобич може продати тобі «Кулінарну книгу експерта». Вона тобі знадобиться, якщо хочеш удосконалюватися.]===],
+},
+[256657] = { -- Kreza Darkthorn
+-- Orcs don't kill humans. Weapons do. And I make weapons.
+[2711273613] = [===[Людей убивають не орки, а зброя. А зброю роблю я.]===],
+},
+[256658] = { -- Gur'dok
+-- Crafting a battle-ready blade is the key to victory. I won't rest until I've mastered my craft.
+[1212796355] = [===[Викувати клинок, готовий до бою, — ось запорука перемоги. Я не спочину, доки не опаную своє ремесло.]===],
+-- You learn quickly, that is not a bad thing. Just be sure to do the job right, as long as it takes to do so. Now, I fear I must send you to Snarl to learn more. Learn what he can teach, but do not listen to his angry words. He gets that way when Saru's daughters laugh at him.
+[2055690108] = [===[Ти швидко вчишся, і це непогано. Тільки роби все як слід, хоч скільки часу це забере. А тепер, боюся, мушу відправити тебе по нові знання до Гарча. Навчися всього, чого він може навчити, але не зважай на його злі слова. Він такий стає, коли дочки Сару з нього сміються.]===],
+},
+[256660] = { -- Thobon Sapclaw
+-- Mount Hyjal's woods and eyes have much to teach. We have more to learn, and you the same.
+[3541714738] = [===[Ліси й очі гори Гіджал можуть багато чого навчити. Нам ще є чого вчитися, як і тобі.]===],
+},
+[256672] = { -- Kurvelk Shadowhoof
+-- Ehh? You look a little too new to be doing business with me.
+--
+-- Come back once you're a bit more familiar with how they do things around here. Trust me.
+[2673108356] = [===[Е? Видно, ти тут ще без року тиждень — рано тобі зі мною справи вести.
+
+Повертайся, коли краще знатимеш тутешні порядки. Повір мені.]===],
+-- Psssst. Hey, you! Yes, you, tauren. You're <name>, right?
+--
+-- I've heard that name mentioned a few times around here. You're doing well for yourself. Making friends, closing deals, all the usual business. I bet by now you've run the numbers and realized that you're being short-changed a bit, aye?
+--
+-- Well, I'm not going to promise you riches beyond your wildest dreams, but I might have a thing or two that could help tip the scales in your favor.
+--
+-- Interested?
+[642264594] = [===[Пс-с-ст. Гей, ти! Так, ти, {стать:таурене:тауренко}. Ти ж {ім'я:н}, правда?
+
+Я тут кілька разів чув це ім'я. Справи в тебе йдуть непогано. Заводиш друзів, укладаєш угоди, усе як завжди. Б'юся об заклад, ти вже все {стать:підрахував:підрахувала} й {стать:зрозумів:зрозуміла}, що тебе трохи обраховують, га?
+
+Що ж, я не обіцятиму тобі багатств, які й не снилися, але в мене знайдеться дещо, що допоможе схилити терези на твій бік.
+
+Цікавить?]===],
+-- What are you offering?
+[424221261] = [===[Що ти пропонуєш?]===],
+["!code"] = {
+["pthyyuysyutnye.-rtiehdttnemdfwtsadheyedgwl"] = 642264594,
+},
+},
+[256675] = { -- Innkeeper Toka
+-- You must be tired from your travels. Take rest while you can.
+[3446487684] = [===[Дорога, мабуть, тебе втомила. Відпочинь, поки є змога.]===],
+},
+[256710] = { -- Tran'gul
+-- There are dark powers growing within the Riverglades, <name>. We must learn what we can from them, then snuff them out.
+[3868313054] = [===[У Поріччі зростають темні сили, {ім'я:к}. Ми мусимо дізнатися про них усе, що зможемо, а тоді знищити їх.]===],
+["!code"] = {
+["teaedkpsggwnters.-wemtlnwtwecnfmtmtnsftmot"] = 3868313054,
+},
+},
+[256728] = { -- Na'zok
+-- Dry winds carry the salt of the sea. Cracked skin and burning eyes are the least of your concerns out here.
+[4213755574] = [===[Сухі вітри несуть морську сіль. Потріскана шкіра й печія в очах — найменше, про що тут варто хвилюватися.]===],
+},
+[256729] = { -- Nina Surefire
+-- I know what you're thinking, but don't worry, we keep our cooking and alchemy ingredients separate!  How can I help you?
+[3085041118] = [===[Знаю, про що ти думаєш, але не хвилюйся: інгредієнти для куховарства й алхімії ми тримаємо окремо! Чим можу допомогти?]===],
+},
+[256730] = { -- Stondry Darkhammer
+-- The ingots are for display only!
+[243626091] = [===[Злитки тут лише для показу!]===],
+},
+[256732] = { -- Alynsia
+-- You look like you could use a few enchants. You have come to the right place!
+[2765902559] = [===[Схоже, тобі не завадять кілька чарів. Ти за адресою!]===],
+},
+[256733] = { -- Fritz Fizzle
+-- Pleased to meet you! If you like to tinker, you have come to the right place!
+[149509674] = [===[Приємно познайомитися! Якщо любиш майструвати, ти за адресою!]===],
+},
+[256734] = { -- Daniel Stitchsong
+-- Hello there! I've got the finest leathers this side of Stormwind. Interested?
+[1844721688] = [===[Привіт! У мене найкраща шкіра по цей бік Штормовію. Цікавить?]===],
+},
+[256735] = { -- Mivin Shadowweave
+-- <Mivin gestures toward his wares and back at you again with a smile, but says nothing.>
+[1013836486] = [===[<Мівін з усмішкою показує на свої товари, потім знову на вас, але нічого не каже.>]===],
+},
+[256742] = { -- Dianne Softstep
+-- Ah, I am afraid you and I have no business at this time.
+--
+-- If you end up fulfilling some contracts with the trade authority, then perhaps we will have something to discuss later.
+[3731973423] = [===[Ох, боюся, поки що в нас із тобою немає спільних справ.
+
+Якщо ти таки виконаєш кілька контрактів для торговельної управи, тоді, можливо, нам буде що обговорити.]===],
+},
+[256930] = { -- Captured Bandit
+-- Are all bandits in the highlands refugees?
+[561781071] = [===[Усі бандити на височині — біженці?]===],
+-- Desperation? Hunger? I'm not exactly here doing this because I like robbing and murdering. I lost my home, had nowhere to go, and I don't much care to shave my head and worship some imaginary wind god, so I became a bandit. The rest is obvious.
+[3194257356] = [===[Відчай? Голод? Я ж не тому цим займаюся, що люблю грабувати й убивати. Дому в мене не стало, піти не було куди, а голити голову й молитися якомусь вигаданому богові вітру мені не дуже кортить, тож лишилося одне — розбій. Решта й так зрозуміла.]===],
+-- Killed a peacekeeper and stole some windstones.
+[2392466244] = [===[За вбивство миротворця й крадіжку кількох вітрокаменів.]===],
+-- Largely, yes. The thing we all have in common is that we have nowhere else to go and that we prefer thieving over enslaving ourselves to some insane cult.
+[1748822042] = [===[Здебільшого так. Нас усіх об'єднує те, що нам більше нікуди піти і що ми воліємо красти, ніж іти в рабство до якогось божевільного культу.]===],
+-- Most of my outfit did. Displaced from the ground falling out from under our feet. Some came from other islands entirely. I came from the city of Shen'dramar, on the big island. Well, what used to be the big island, I suppose.
+--
+-- My family and I managed to get on one of the last skycutters out of there before the entire island broke apart. We thought that Zephras would save us. Well, it didn't. They are all long dead and now I'm here, awaiting execution.
+[1283312991] = [===[Як і більшість моєї ватаги. Земля буквально пішла з-під ніг. Дехто взагалі прибув з інших островів. Я родом із Шен'драмара, міста на великому острові. Ну, на тому, що колись був великим островом.
+
+Нам із родиною вдалося сісти на один з останніх неборізів, що відлітали звідти, перш ніж увесь острів розколовся. Ми думали, що Зефрас нас урятує. Та де там. Уся моя рідня давно померла, а я тепер тут — чекаю на страту.]===],
+-- Very interesting. Thank you for sharing.
+[606062521] = [===[Дуже цікаво. Дякую за розповідь.]===],
+-- What are you looking at?
+[701453024] = [===[Чого дивишся?]===],
+-- Why are you in this cage?
+[799653891] = [===[За що тебе посадили в клітку?]===],
+-- Why bother denying it, the constable already passed her judgement. No point lying.
+[669768954] = [===[Навіщо заперечувати? Вартова вже винесла вирок. Брехати нема сенсу.]===],
+-- Why did you do it?
+[153395586] = [===[Що тебе до цього підштовхнуло?]===],
+-- You lost your home?
+[1107524846] = [===[У тебе немає дому?]===],
+-- You seem very "matter-of-fact" about that.
+[2990269994] = [===[Ти так «буденно» про це говориш.]===],
+},
+[256978] = { -- Brerufa
+-- How can I prove myself to the Barkskin furbolg?
+[1282486154] = [===[Як мені довести дубошкірим хутропузам, чого я {стать:вартий:варта}?]===],
+-- We are last of our kind. Barkskin still stand, with no rot like Deadwood. Yet same doom weigh on us. You folk think all furbolg foul.
+--
+-- Doubt makes hearts hard. My kin strike at all who come near, in fear of tricks.
+--
+-- But, you may walk soft, show true, grow trust. Prove self strong. Then Barkskin call you friend, not foe.
+[3165790997] = [===[Ми — останні з нашого роду. Дубошкірі ще стоять, без гнилі, як у Мертволісих. Та й над нами та сама загибель. Ваш люд думає: всі хутропузи лихі.
+
+Сумнів робить серця твердими. Мої родичі б'ють усіх, хто підходить, бо бояться підступу.
+
+Але ти можеш ступати тихо, показати щирість, виростити довіру. Доведи свою силу. Тоді Дубошкірі назвуть тебе другом, не ворогом.]===],
+-- You must find way to show you both fight same side. Barkskin may strike now, but if you stay strong, you will find ways.
+--
+-- Do not harm barkskin kin, or you lose all hope to make them friend.
+--
+-- Start with Deadwood. They roam much of Hyjal. Deadwood are foe of pure furbolg kin. Slay them, and Barkskin see you true.
+[205669371] = [===[Мусиш знайти спосіб показати, що ви з ними на одному боці. Дубошкірі можуть зараз нападати, але якщо не здаватимешся, знайдеш шляхи.
+
+Не завдавай шкоди нікому з Дубошкірих, інакше втратиш усяку надію з ними здружитися.
+
+Почни з Мертволісих. Вони бродять майже всім Гіджалом. Мертволісі — вороги чистих хутропузів. Убий їх — і Дубошкірі побачать, хто ти насправді.]===],
+},
+[257003] = { -- Ishlee Breezewhisper
+-- I don't get too many Skinners in here looking for training, but I guess I could teach you something if you're ready.
+[675204447] = [===[Шкуродери нечасто приходять сюди повчитися, але, мабуть, я можу дечого тебе навчити, якщо ти {стать:готовий:готова}.]===],
+},
+[257004] = { -- Eaysaa Brightgust
+-- Welcome to my shop; it's good to see another Enchanter here in Valanaar. Are you here for a lesson perhaps?
+[326994999] = [===[Ласкаво прошу до моєї крамниці! Приємно бачити ще {стать:одного чародія:одну чародійку} тут, у Валанаарі. Може, хочеш узяти урок?]===],
+},
+[257005] = { -- Valiena Swiftgale
+-- Another Alchemist, hmm. I doubt your skill is as great as my own so perhaps I can train you in a few proper techniques.
+[238759716] = [===[Ще один алхімік, хм. Сумніваюся, що твоя майстерність зрівняється з моєю, тож, мабуть, я можу навчити тебе кількох справжніх прийомів.]===],
+},
+[257006] = { -- Nyalah Brightfire
+-- Can you tell me more about the recipes you teach?
+[3585449142] = [===[Можеш розповісти більше про рецепти, яких ти навчаєш?]===],
+-- Cooking on Zephras may seem difficult to the untrained eye, but I enjoy the creation of every dish. Even though our dwindling home is lacking many of our traditional kaldorei ingredients, it has been fun to create new variations of the recipes of our ancestors.
+--
+-- I hope that no matter where the winds take you, these recipes remind you of home.
+[1696155024] = [===[Непосвяченим куховарство на Зефрасі може здатися складним, але я щиро люблю готувати кожну страву. Хоча нашому дедалі меншому домові бракує багатьох традиційних калдорайських інгредієнтів, вигадувати нові варіації рецептів наших предків було цікаво.
+
+Сподіваюся, хоч куди б тебе занесли вітри, ці рецепти нагадуватимуть тобі про дім.]===],
+-- I don't get too many cooks in here looking for training, but I guess I could teach you something if you're ready.
+[3331350305] = [===[Кухарі до мене вчитися заходять нечасто, але, мабуть, я можу тебе чогось навчити, якщо ти {стать:готовий:готова}.]===],
+-- It appears the winds have brought you my way! I am happy to train you in the ways of cooking if you have the inclination to learn.
+[1974924880] = [===[Схоже, вітри привели тебе до мене! Я охоче навчу тебе куховарства, якщо маєш бажання вчитися.]===],
+-- Seek out Shandrina in Silverwind Refuge.  She can sell you the 'Expert Cookbook'.
+[1371810597] = [===[Знайди Шандріну в притулку Срібновію. Вона може продати тобі «кулінарну книгу експерта».]===],
+},
+[257007] = { -- Melasa Fairmend
+-- Oh, a fellow Physician. I would be glad to teach you anything that would aid your journeys.
+[455764626] = [===[О, {стать:колега-лікар:колега-лікарка}! Я радо навчу тебе всього, що стане в пригоді в мандрах.]===],
+},
+[257008] = { -- Baelann Swiftcurrent
+-- Ah, a fellow Fisherman. Are you perhaps in need of a little training? Maybe I can show you a thing or two?
+[4156293297] = [===[А, колега-рибалка! Може, тобі треба трохи повчитися? Я міг би показати тобі кілька прийомів.]===],
+-- Your skill exceeds mine, though  I've heard that Old Man Heming in Booty Bay has copies of 'The Bass and You'.  That is sure to help you increase your skill.
+[3984381147] = [===[Ти вже вмієш більше за мене, але я чув, що в старого Гемінґа в Грабіжній Бухті є примірники книжки «Я і окунь». Вона точно допоможе тобі вдосконалитися.]===],
+},
+[257018] = { -- Naleeia Tattermend
+-- Oh, a fellow Physician. I would be glad to teach you anything that would aid your journeys.
+[455764626] = [===[О, {стать:колега-лікар:колега-лікарка}! Я радо навчу тебе всього, що стане в пригоді в мандрах.]===],
+},
+[257019] = { -- Nyassa Swiftdraught
+-- Another Alchemist, hmm. I doubt your skill is as great as my own so perhaps I can train you in a few proper techniques.
+[238759716] = [===[Ще один алхімік, хм. Сумніваюся, що твоя майстерність зрівняється з моєю, тож, мабуть, я можу навчити тебе кількох справжніх прийомів.]===],
+},
+[257020] = { -- Nasalanna Windsinger
+-- Welcome to my shop, it's good to see another Enchanter here in Shen'dar. Are you here for a lesson perhaps?
+[491025853] = [===[Ласкаво просимо до моєї крамниці! Приємно бачити у Шен'дарі ще {стать:одного чародія:одну чародійку}. Може, ти {стать:прийшов:прийшла} повчитися?]===],
+},
+[257021] = { -- Halassa Fernbreeze
+-- Another Herbalist, hmm. I doubt your skill is as great as my own so perhaps I can train you in a few proper techniques.
+[3851454375] = [===[Ще {стать:один травник:одна травниця}, гм. Навряд чи твоя майстерність зрівняється з моєю, тож, мабуть, я навчу тебе кількох правильних прийомів.]===],
+},
+[257022] = { -- Messana Crestwind
+-- You might think that just because we live on a floating island, there would be no need for miners like me. After so many thousands of years however, we still manage to dig up a lot of interesting things.  It's almost like there's some invisible force, constantly creating new mineral deposits every so often. That's magic for you though, right?  Regardless, if you need training as a miner them I'm your shen'dorei.
+[2785919718] = [===[Ти, мабуть, думаєш, що раз ми живемо на летючому острові, то шахтарі, як я, тут не потрібні. Але навіть після багатьох тисяч років ми досі викопуємо чимало цікавого. Наче якась невидима сила раз у раз створює нові родовища корисних копалин. Ну, на те вона й магія, правда? Хай там як, якщо хочеш навчитися гірництва, то тобі потрібен саме цей шен'дорай.]===],
+-- You might think that just because we live on a floating island, there would be no need for miners like me. After so many thousands of years, however, we still manage to dig up a lot of interesting things.
+--
+-- It's almost like there's some invisible force, constantly creating new mineral deposits every so often. That's magic for you though, right?
+--
+-- Regardless, if you need training as a miner, then I'm your shen'dorei.
+[1766806285] = [===[Ти, мабуть, думаєш, що раз ми живемо на летючому острові, то шахтарі, як я, тут не потрібні. Але навіть після багатьох тисяч років ми досі викопуємо чимало цікавого.
+
+Наче якась невидима сила раз у раз створює нові родовища корисних копалин. Ну, на те вона й магія, правда?
+
+Хай там як, якщо хочеш навчитися гірництва, то тобі потрібен саме цей шен'дорай.]===],
+},
+[257024] = { -- Mendalass Tattermend
+-- I don't get too many Skinners in here looking for training, but I guess I could teach you something if you're ready.
+[675204447] = [===[Шкуродери нечасто приходять сюди повчитися, але, мабуть, я можу дечого тебе навчити, якщо ти {стать:готовий:готова}.]===],
+},
+[257036] = { -- Baelann Favorbreeze
+-- Welcome to the Bank of Valanaar. We can secure your belongings and valuables here should you so desire. Do you wish to access your deposit box?
+[3113450096] = [===[Ласкаво просимо до банку Валанаара. Якщо бажаєш, ми збережемо тут твої речі й цінності. Хочеш відкрити свою скриньку?]===],
+},
+[257055] = { -- Clobrok
+-- Clobrok clobber and smash gudder dan da rest of dem!
+[112670862] = [===[Лупрок лупить і трощить краще за всіх отих!]===],
+},
+[257062] = { -- Jezap Jinglesprocket
+-- If my pockets ain't jingling, we ain't mingling, friend.
+[2696199312] = [===[Як кишеня не дзеленчить, то й мій язик мовчить, друже.]===],
+},
+[257065] = { -- Missionary Jasaan
+-- Do you seek the blessings of the Windlord?
+[483409741] = [===[Шукаєш благословення володаря вітрів?]===],
+-- I seem to have lost my mark of Akir. Would you please bestow it upon me once more?
+[2410329456] = [===[Здається, я {стать:загубив:загубила} свій знак Акіра. Чи не могла б ти знову мені його дати?]===],
+},
+[257087] = { -- Gretchen Mayberry
+-- Need a lift? Our gryphons are always ready to take to the skies.
+[2026751368] = [===[Тебе підвезти? Наші грифони завжди готові злетіти в небо.]===],
+},
+[257250] = { -- Marshal Ryan
+-- <The Marshal is covered in wounds and his breathing is shallow.>
+[2978076539] = [===[<Маршал весь у ранах і ледве дихає.>]===],
+},
+[257446] = { -- Teo Hammerstorm
+-- The stone an' soil speak truer than any tongue, if ye quiet the clatter in yer heart long enough to hear 'em.  If ye've the makings of a <class>, I'll teach ye.
+[1409864344] = [===[Камінь і земля кажуть правдивіше за будь-який язик, якшо досить надовго вгамуєш гуркіт у серці, шоб їх почути. Якшо маєш задатки {клас:р}, я тя навчу.]===],
+["!code"] = {
+["teseanslsktrtnayteifyeqttecrinyrhtlgehtohr"] = 1409864344,
+},
+},
+[257554] = { -- Halaan Hawk-Eye
+-- <The gaze of the ranger standing before you is fixed on the enormous anchor pylon in the distance.>
+[2634272460] = [===[<Погляд слідопита, що стоїть перед вами, прикутий до величезного якірного пілона вдалині.>]===],
+-- Halaan, please lend me your gift.
+[1603678591] = [===[Галаане, прошу, поділися зі мною своїм даром.]===],
+},
+[257558] = { -- Demar Brant
+-- Ah, it's been some time since we've had adventurers roam these halls. Welcome to Farholde Keep. Enjoy these comforts while you can. I'm sure you've seen the conditions we're forced to keep.
+--
+-- It seems every day we lose more of our home to the ever-growing infestation of Horde mongrels and Light-forsaken Twilight's Hammer cultists. With those cowards in Stormwind hiding behind their walls, we are forced to bring order to these beasts ourselves.
+--
+-- Perhaps you'd like to put some of those <class> talents to use?
+[2487180995] = [===[А, давненько в цих залах не бувало шукачів пригод. Ласкаво просимо до фортеці Фаргольд. Тішся цими вигодами, поки є змога. Ти, певно, вже {стать:бачив:бачила}, в яких умовах ми змушені жити.
+
+Щодня ми втрачаємо ще шматок рідної землі — дворняги з Орди й покинуті Світлом сектанти Сутінкового Молота розплоджуються, мов пошесть. Поки ті боягузи в Штормовії ховаються за своїми мурами, ми змушені самі приборкувати цих звірів.
+
+Може, захочеш застосувати свої таланти {клас:р}?]===],
+["!code"] = {
+["ahisbnsetesewehdasrmtehswetofekpeytecsweyu"] = 2487180995,
+},
+},
+[257591] = { -- Ashe Amberhall
+-- Greetings, <class>. As advisor to Demar, I would be happy to answer any questions you have about Farholde Keep.
+[3915853096] = [===[Вітаю, {клас:к}. Як радниця Демара, я охоче відповім на будь-які твої запитання про фортецю Фаргольд.]===],
+-- Tell me about Farholde.
+[1452038451] = [===[Розкажи мені про Фаргольд.]===],
+-- When these lands fell to the orcish Horde during the First War, the bulk of the Alliance military moved on to other concerns. They believed the land lost, and that the war efforts were better spent on the home front.  We agree. But the Riverglades are our home, <name>. Without aid from the rest of the army, the cavalry men and women of Farholde mounted a bold campaign to retake our lands. Under the command of Demar, we know that someday these lands will belong to us once again.  This is not just a battle for control, <name>. This is a war for our birthright.
+[3870204892] = [===[Коли під час Першої війни ці землі впали під натиском орківської Орди, більшість війська Альянсу взялася до інших справ. Там вважали цю землю втраченою і вирішили, що сили краще кинути на захист рідних земель. Ми з цим згодні. Але Поріччя — наш дім, {ім'я:к}. Без допомоги решти армії вершники й вершниці Фаргольду вирушили в зухвалий похід, щоб відвоювати наші землі. Під проводом Демара ми певні: колись ці землі знову стануть нашими. Це не просто боротьба за владу, {ім'я:к}. Це війна за те, що належить нам від народження.]===],
+["!code"] = {
+["gs..asartodrwdbehytoarayqsyuheatfekp"] = 3915853096,
+["wntelsfltoteohhedgteftwrtebkofteaemymdonto"] = 3870204892,
+},
+},
+[257595] = { -- Barracks Master Harlan
+-- Blackfathom Deeps can be found at the north end of Zoram Strand along the coast of Ashenvale.
+[2390503543] = [===[Чорноводні глибини розташовані на північному краю Зорамського узбережжя в Ясенедолі.]===],
+-- Situated along the Zoram Strand of Ashenvale, Blackfathom Deeps was once a glorious temple dedicated to the night elves' moon-goddess Elune. However, the great Sundering shattered the temple - sinking it beneath the waves of the Veiled Sea. There it remained untouched - until, drawn by its ancient power - the naga and satyr emerged to plumb its secrets. Legends hold that the ancient beast, Aku'mai, has taken up residence within the temple's ruins.
+[472372239] = [===[Чорноводні глибини на Зорамському узбережжі Ясенедолу колись були величним храмом, присвяченим богині місяця нічних ельфів Елуні. Проте великий Розкол зруйнував храм, і той пішов під хвилі Потайного моря. Там він лежав незайманим, доки його древня сила не привабила наг і сатирів, які прийшли розкрити його таємниці. Легенди кажуть, що в руїнах храму оселилася древня потвора Аку'май.]===],
+-- The Drowned City
+[560273435] = [===[Затоплене місто]===],
+-- The Stockades are a high-security prison complex, hidden beneath the canal district of Stormwind city. Presided over by Warden Thelwater, the Stockades are home to petty crooks, political insurgents, murderers and a score of the most dangerous criminals in the land. Recently, a prisoner-led revolt has resulted in a state of pandemonium within the Stockades - where the guards have been driven out and the convicts roam free.
+[977644445] = [===[В'язниця — це тюремний комплекс суворого режиму, прихований під кварталом каналів у Штормовії. Нею керує наглядач Телвотер, а сидять у ній дрібні шахраї, політичні заколотники, вбивці та зо два десятки найнебезпечніших злочинців королівства. Нещодавно в'язні підняли бунт, і у В'язниці запанував хаос: охоронців вигнали, а каторжники розгулюють на волі.]===],
+-- The Stormwind Stockades are found near the mage quarter in Stormwind.
+[1696818448] = [===[Штормовійська в'язниця розташована біля кварталу магів у Штормовії.]===],
+},
+[257597] = { -- Bruegs Kindleborn
+-- Out of the hottest fire comes the strongest steel.
+[3888954826] = [===[У найгарячішому вогні гартується найміцніша сталь.]===],
+-- To give light, one must burn.
+[1867722104] = [===[Щоб світити, треба горіти.]===],
+},
+[257655] = { -- Deathguard Billmuth
+-- <Deathguard Billmuth absentmindedly fidgets as he looks around nervously. He is clearly very uncomfortable being here.>
+[3056686314] = [===[<Смертестраж Білмут розсіяно переминається з ноги на ногу, нервово озираючись довкола. Видно, що йому тут дуже незатишно.>]===],
+},
+[257753] = { -- Curious Crow
+-- Hello dirtwalker!
+[4058949772] = [===[Привіт, землеходе!]===],
+-- Well, because you walk in the dirt of course! Not to worry, it is a term of endearment for you poor land-bound creatures.  It really is a shame you can't fly. It would make everything a lot easier and faster, no? Walking just seems like such a silly thing.  Imagine being that close to the ground all the time. Why, it would take you ages to get anywhere at all!  Still, you dirtwalkers seem to enjoy taking your time running from here to there, and all around. Perhaps it isn't as bad as it seems.
+[2438420621] = [===[Ну, бо ти ходиш по землі, звісно ж! Не переймайся, так ми лагідно називаємо вас, бідолашних створінь, прикутих до землі. Дуже шкода, що ти не вмієш літати. Усе було б набагато простіше й швидше, хіба ні? Ходьба здається такою безглуздою. Уяви: весь час так близько до землі. Та тобі б цілу вічність знадобилося, щоб хоч кудись дістатися! А втім, вам, землеходам, здається, до вподоби неквапом бігати туди-сюди й навсібіч. Може, це й не так погано, як видається.]===],
+-- Why do you call me 'dirtwalker'?
+[269198266] = [===[Чому ти називаєш мене «землеходом»?]===],
+},
+[257944] = { -- Elegael Thornpaw
+-- I cannot believe we were taken by surprise by the Al'Aketh. They have never been hostile to us before, but with their ambush they injured many of my kin. I swear I will get revenge for the fallen and wounded druids of my den. Mark my words, they will pay.
+[2046854732] = [===[Не можу повірити, що Ал'Акет захопили нас зненацька. Вони ніколи раніше не були до нас ворожі, але в цій засідці поранили багатьох моїх побратимів. Присягаюся, я помщуся за полеглих і поранених друїдів мого лігва. Запам'ятай мої слова: вони заплатять.]===],
+},
+[258023] = { -- Sergeant Riftan
+-- If you want something done right, you send me to do it.
+[1187369869] = [===[Хочеш, щоб усе зробили як слід, — посилай мене.]===],
+},
+[258031] = { -- Neza Bloodsnout
+-- Stay a while. Look out to the plains and take in the land. A good hunter must come to know the home of her prey like it is her own.
+[139457588] = [===[Побудь трохи. Поглянь на рівнини, відчуй цей край. Добра мисливиця мусить знати оселю своєї здобичі, як свою власну.]===],
+},
+[258043] = { -- Norric Lochthane
+-- Ye've come further than many, <name>. Respect the elements around ye and ye shall fare far greater than most.
+[542052296] = [===[Ти {стать:зайшов:зайшла} далі, ніж багато хто, {ім'я:к}. Шануй стихії довкола себе — і досягнеш куди більшого, ніж більшість.]===],
+["!code"] = {
+["yecefrtnmy.-rtteesadyeadyeslfefrgrtnmt"] = 542052296,
+},
+},
+[258130] = { -- Jorel Windsinger
+-- <Before you lies the corpse Jorel Windsinger.  Deep lacerations are cut into his legs, and lightning burns scorch his fur.  It is clear he put up a fight before succombing to his wounds.>
+[1754808982] = [===[<Перед вами лежить тіло Йорела Пісні Вітру. На його ногах глибокі рвані рани, а хутро обпалене блискавками. Очевидно, він чинив опір, перш ніж померти від ран.>]===],
+-- <Before you lies the corpse of Jorel Windsinger.
+--
+-- Deep lacerations are cut into his legs, and lightning burns scorch his fur.
+--
+-- It is clear he put up a fight before succumbing to his wounds.>
+[503802745] = [===[<Перед вами лежить тіло Йорела Пісні Вітру.
+
+На його ногах глибокі рвані рани, а хутро обпалене блискавками.
+
+Очевидно, він чинив опір, перш ніж померти від ран.>]===],
+-- <Leave to tend to the other druids.>
+[3988047172] = [===[<Піти й подбати про інших друїдів.>]===],
+},
+[258139] = { -- Frothrik Saegrund
+-- Water's gift is balance. It cools the burning, softens the hardened, quiets the rattling spirits. When ye can guide that balance in others... ye'll know yer on the true path.
+[1895685700] = [===[Дар води — рівновага. Вона остуджує розпечене, пом'якшує затверділе, вгамовує неспокійних духів. Коли зможеш спрямовувати цю рівновагу в інших... знатимеш, що ти на істинному шляху.]===],
+},
+[258203] = { -- Hervdana Saegrund
+-- Welcome to our humble home. Rest by the fire if ye need to dry off.
+[3894474317] = [===[Ласкаво просимо до нашої скромної оселі. Посидь біля вогнища, якщо треба обсушитися.]===],
+},
+[258317] = { -- Benjy Wheeler
+-- Howdy, <class>!
+[1196095042] = [===[Здоров, {клас:к}!]===],
+["!code"] = {
+["hy.."] = 1196095042,
+},
+},
+[258466] = { -- Boramu
+-- You are truly a determined student. I will be happy to provide you with instruction!
+[1990694928] = [===[Ти справді {стать:наполегливий учень:наполеглива учениця}. Я з радістю навчу тебе!]===],
+},
+[258570] = { -- Da'grosh
+-- My axes thirst for Twilight blood. We must find an opening and strike with vengeance.
+[62293059] = [===[Мої сокири прагнуть крові Сутінкового Молота. Треба знайти слабке місце й помститися їм.]===],
+},
+[258572] = { -- Dani'ill
+-- Many of the supplies that tradesmen need can be found in the world. For those that cannot, I provide a limited selection for fair price.
+[3062192205] = [===[Багато матеріалів, потрібних ремісникам, можна знайти у світі. А для того, чого не знайти, я пропоную невеликий вибір за чесну ціну.]===],
+},
+[258785] = { -- High Priestess Mims
+-- Surrender to the Light, <name>. How can I help you serve today?
+[3519136901] = [===[Віддайся Світлу, {ім'я:к}. Чим я можу допомогти тобі в служінні?]===],
+["!code"] = {
+["srtotelt.-hwcnhpyusety"] = 3519136901,
+},
+},
+[258908] = { -- Noruu
+-- Greetings, traveler. As much as I appreciate good conversation, I must ask that you do not distract me at the moment.
+[449160996] = [===[Вітаю, {стать:мандрівнику:мандрівнице}. Хоч я й ціную добру розмову, мушу попросити тебе зараз мене не відволікати.]===],
+},
+[258912] = { -- Elaren Stargrove
+-- You are welcome here in Moonglade. Take a seat beside me if you like, but please be mindful of the moonwater.
+[1463579641] = [===[Тут, на Місячній галявині, тобі раді. Можеш сісти поруч зі мною, якщо хочеш, тільки, будь ласка, обережно з місячною водою.]===],
+},
+[258930] = { -- Isaac Chan
+-- Ah friend, I only help hunters and their pets.
+[1233051477] = [===[Ох, {стать:друже:подруго}, я допомагаю лише мисливцям і їхнім вихованцям.]===],
+-- You've come for training in order to pass it on to your pets?
+[4135143516] = [===[Ти {стать:прийшов:прийшла} навчитися, щоб передати знання своїм вихованцям?]===],
+},
+[259011] = { -- Ban'aethal Refugee
+-- Unknown
+[3737943840] = [===[Невідомо]===],
+},
+[259012] = { -- Ealaane Nimbuswalker
+-- All of the skyborne islands became destabilized and began to move apart a few years ago. If that wasn't bad enough, now large pieces of Zephras are beginning to fall away. It's hard to imagine your home falling into the sky, but that is my reality now.
+[2329827844] = [===[Кілька років тому всі острови небороджених утратили стійкість і почали віддалятися одне від одного. Мало того, тепер від Зефрасу відколюються великі шматки. Важко уявити, що твій дім падає в небо, але тепер це моя дійсність.]===],
+},
+[259013] = { -- Resaan Nimbuswalker
+-- <Before you lies a skyborne; his body is mangled and bruised but still recognizable. It is clear he met a gruesome end while attempting to flee.
+--
+-- It appears that all of his belongings are still on his body, and a half-filled crate nearby lies spilled on the ground.>
+[2367522998] = [===[<Перед вами лежить небороджений; його тіло понівечене й у синцях, але його ще можна впізнати. Очевидно, він загинув жахливою смертю, намагаючись утекти.
+
+Схоже, всі його речі досі при ньому, а поруч лежить перекинута напівнаповнена скриня, вміст якої розсипався по землі.>]===],
+-- <Before you lies an skyborne; his body is mangled and bruised but still recognizable. It is clear he met a gruesome end while attempting to flee.  It appears that all of his belongings are still on his body, and a half filled crate nearby lays spilled on the ground.>
+[1512631515] = [===[<Перед вами лежить небороджений; його тіло понівечене й у синцях, але його ще можна впізнати. Очевидно, він загинув жахливою смертю, намагаючись утекти. Схоже, всі його речі досі при ньому, а поруч лежить перекинута напівнаповнена скриня, вміст якої розсипався по землі.>]===],
+-- Retrieve the heirloom.
+[4256034046] = [===[Забрати сімейну реліквію.]===],
+},
+[259023] = { -- Veyric Thunderhame
+-- The stones here are carved by ancient hands, shaped by ageless winds.
+[4250501351] = [===[Ці камені тесали древні руки, а обточували одвічні вітри.]===],
+},
+[259084] = { -- Denaaris Stargale
+-- Greetings, <class>.
+[2697147640] = [===[Вітаю, {клас:к}.]===],
+-- Wind's greetings, friend. I've been authorized to offer fellow Skyborne quick passage to the city of Stormwind. Please feel free to utilize this portal at your leisure.
+[3893429880] = [===[Вітри вітають тебе, {стать:друже:подруго}. Мені доручено пропонувати іншим небородженим швидкий шлях до Штормовію. Можеш скористатися цим порталом, коли забажаєш.]===],
+["!code"] = {
+["gs.."] = 2697147640,
+},
+},
+[259118] = { -- Muln Earthfury
+-- I am Muln Earthfury of the Earthen Ring. What brings you before me today?
+[1905159616] = [===[Я Мулн Лють Землі зі Служителів Землі. Що привело тебе до мене?]===],
+},
+[259190] = { -- Ephram Barbaro
+-- Oi, what do you want?
+[1540179372] = [===[Гей, чого тобі треба?]===],
+},
+[259287] = { -- Melanie Sable
+-- Looking to expand your knowledge? I believe I can help.
+[3078389721] = [===[Хочеш розширити свої знання? Гадаю, я можу допомогти.]===],
+},
+[259352] = { -- Watcher Cornelius
+-- Whatever you want, spit it out already. I've got a long shift ahead of me.
+[2819249783] = [===[Кажи вже, чого тобі треба. У мене попереду довга зміна.]===],
+},
+[259353] = { -- Cedric Dalton
+-- Our defenses must never falter.
+[2033028092] = [===[Наша оборона мусить стояти непохитно.]===],
+},
+[259585] = { -- Master Mycologist Shurome
+-- I would like to gain alchemy knowledge from you.
+[2592569692] = [===[Я хочу навчитися в тебе алхімії.]===],
+-- Interesting. I was just musing about how few distractions there are around here. <name>, your timing is impeccable!
+[4065629302] = [===[Цікаво. Мені якраз спало на думку, що тут майже нема чим відволіктися. {Ім'я:к}, ти якраз вчасно!]===],
+["!code"] = {
+["igwsjtmgathwfwdsteaeadhe.-yrtgisie"] = 4065629302,
+},
+},
+[259620] = { -- Lumina Windsinger
+-- <Continue listening.>
+[3847995748] = [===[<Слухати далі.>]===],
+-- As I said, the creature that attacked us fled when I singed its backside with lightning, but not before biting Banon. On our way back to town, the gnolls surrounded us and took us captive.
+--
+-- It wasn't until they started to pull us out of the boat on Fenris Isle that... the change started.
+[165610401] = [===[Як я вже казала, істота, що напала на нас, утекла, коли я підсмалила їй зад блискавкою, але перед тим встигла вкусити Банона. Дорогою назад до містечка нас оточили гноли й узяли в полон.
+
+І лише коли нас почали витягати з човна на острові Фенріса... почалося перетворення.]===],
+-- I am sorry, Lumina. It sounds like he saved you from a terrible fate.
+[3823608961] = [===[Мені шкода, Люміно. Схоже, він урятував тебе від жахливої долі.]===],
+-- Tell me more of what happened on the road, Lumina.
+[734046962] = [===[Розкажи більше про те, що сталося в дорозі, Люміно.]===],
+-- There are no words to describe what happened. Banon twisted and contorted horribly. It sounded like every bone in his body was breaking. His mouth filled with razors and his hands became deadly claws. It took twenty gnolls to fell him, and he killed half of them before it was done.
+[2167333205] = [===[Немає слів, щоб описати, що сталося. Банона жахливо скрутило й викривило. Здавалося, ніби в його тілі ламається кожна кістка. Його рот наповнився зубами, гострими як бритва, а руки перетворилися на смертоносні пазурі. Знадобилося двадцять гнолів, щоб звалити його, і половину з них він устиг убити.]===],
+-- We will see it done.
+[2642873236] = [===[Ми про це подбаємо.]===],
+-- When it was over I was stunned. He knew what would happen and he threw himself in front of that creature anyway to shield me.
+--
+-- We windshapers always pay our debts, and I owe him a debt. We've already avenged his death, but we can still avenge what was done to him by that monster, if you are still willing to lend me aid.
+[2376442008] = [===[Коли все скінчилося, я була приголомшена. Він знав, що станеться, і все одно кинувся на ту істоту, щоб захистити мене.
+
+Ми, Вітротворці, завжди сплачуємо борги, а я в боргу перед ним. За його смерть ми вже помстилися, але ще можемо помститися тому чудовиську за те, що воно з ним зробило, якщо ти досі {стать:готовий:готова} мені допомогти.]===],
+-- Winds blessings, <class>.
+[1366944060] = [===[Хай благословлять тебе вітри, {клас:к}.]===],
+["!code"] = {
+["wsbs.."] = 1366944060,
+},
+},
+[259695] = { -- Renalard
+-- In order to change one's station one must be willing to outwit their opponents! Thankfully in this case, demons aren't nearly as clever as we are so that shouldn't be a problem. They are, however, extremely fun to torment.
+[2996757902] = [===[Щоб змінити своє становище, треба вміти перехитрувати супротивників! На щастя, демони й близько не такі кмітливі, як ми, тож із цим проблем не буде. Зате знущатися з них страшенно весело.]===],
+},
+[259961] = { -- Wharfmaster Whizzbuzz
+-- Lemme tell ya, kid. It ain't easy bein' a wharfmaster. If you heard all the logistics involved in gettin' something as simple as a crate of apples shipped across the sea, it'd make your head spin.
+[3187773693] = [===[Скажу тобі так, {стать:малий:мала}: нелегко бути завідувачем причалу. Ти навіть не уявляєш, скільки там логістики, щоб переправити через море щось таке просте, як ящик яблук. Голова обертом піде!]===],
+},
+[259962] = { -- Fimbo Greasemitz
+-- Please, grab any open chair ya like. I'll come take your order in a sec.
+[1565778305] = [===[Прошу, сідай на будь-який вільний стілець. За секунду підійду й прийму замовлення.]===],
+},
+[259988] = { -- Gorgegut
+-- Me like tiny orcling Nassag. Nuzztok? What his name again? Orcs have funny names.
+[2802429181] = [===[Я любити маленьке орченя Нассаґ. Наззток? Як його там звати? Орки мати смішні імена.]===],
+},
+[260080] = { -- Ember Bladewhisper
+-- Better to be prepared than to be dead.
+[3420110941] = [===[Краще бути готовим, ніж мертвим.]===],
+},
+[260093] = { -- Garen Largo
+-- Do not waste my time, <class>.
+[2464337421] = [===[Не гай мого часу, {клас:к}.]===],
+-- Do you require training in the ways of the light?
+[3510619199] = [===[Бажаєш навчатися шляхів Світла?]===],
+["!code"] = {
+["dontwemyte.."] = 2464337421,
+},
+},
+[260146] = { -- Sully McCleary
+-- <Sully takes a long drink from his mug, but he never takes his eye off of you as he does so.>
+[4122883465] = [===[<Саллі довго п'є зі свого кухля, ні на мить не зводячи з вас ока.>]===],
+},
+[260359] = { -- Sadi
+-- If you're lookin' to catch a ride to Steamwheedle over in Tanaris, you've come to the right place.
+[1786370897] = [===[Якщо хочеш дістатися до порту Паровиманювання в Танарісі, то тобі саме сюди.]===],
+},
+[260383] = { -- Sergeant Ulka
+-- <Keep Listening.>
+[1217604383] = [===[<Слухати далі.>]===],
+-- Kor'kron don't leave our own behind. I need you to get some allies and get into that keep. Find the Commander and get him out of there. The fight was all but over as we made our escape, and I'm sure the humans would have taken him prisoner.
+[2638434174] = [===[Кор'крон своїх не кидає. Збери союзників і пробийся в ту фортецю. Знайди командира й витягни його звідти. Коли ми втікали, бій уже майже скінчився, і я певна, що люди взяли його в полон.]===],
+-- Let's just say that the naga were as surprised to see us as we were to see them. We had no choice but to turn and fight. The remaining guards in the keep noticed the commotion and came out in force.
+--
+-- Before we knew it, we were fighting a three-way battle. It was total chaos. We lost half our number in the first minute or two, so the Commander called a retreat.
+[475474771] = [===[Скажімо так: наги здивувалися, побачивши нас, не менше, ніж ми їх. Нам нічого не лишалося, як розвернутися й битися. Решта вартових у фортеці почули шум і вийшли всією силою.
+
+Не встигли ми й оком змигнути, як уже билися на три фронти. Панував цілковитий хаос. За першу хвилину-дві ми втратили половину загону, тож командир наказав відступати.]===],
+-- Taken prisoner, I think. He was covering our rear while I led the retreat, but I saw him take a war hammer to his axe arm and another to his helm. He went down hard. I'm sure he was badly injured, but he was still moving when I lost track of him.
+--
+-- We made it back to the dock but the naga had sunk our skiff. The other two survivors died shortly after, and until you came along, I suspected I'd not be far behind them.
+[3974024932] = [===[Гадаю, його взяли в полон. Він прикривав наш тил, поки я вела відступ, але я бачила, як він дістав бойовим молотом по руці, якою тримав сокиру, а тоді ще й по шолому. Він важко впав. Я певна, що його тяжко поранено, але він ще ворушився, коли я втратила його з поля зору.
+
+Ми дісталися до причалу, але наги потопили наш ялик. Двоє інших уцілілих невдовзі померли, і якби не ти, я б, мабуть, скоро пішла слідом за ними.]===],
+-- We got caught in a damned battle, that's what happened. We were dispatched here to infiltrate the dungeons beneath the keep on Alcaz Isle and extract a high-value target.
+--
+-- We had just taken out the human guards outside and were about to enter the depths of the keep when we were flanked by a force of naga. Apparently they had their own designs on the place!
+[119673626] = [===[Ми потрапили в кляту битву, ось що сталося. Нас послали сюди, щоб проникнути в підземелля під фортецею на острові Альказ і витягти звідти особливо цінну ціль.
+
+Ми щойно прибрали людських вартових надворі й уже збиралися спуститися в глибини фортеці, коли нас із флангу атакував загін наг. Схоже, вони мали на це місце власні плани!]===],
+-- What do you need from me, Sergeant?
+[2301044917] = [===[Що тобі від мене потрібно, сержантко?]===],
+-- What happened to you?
+[2803639818] = [===[Що з тобою сталося?]===],
+-- What... do you want, <class>?
+[3392574038] = [===[Чого... ти хочеш, {клас:к}?]===],
+-- Where's the commander now?
+[3454649501] = [===[Де зараз командир?]===],
+["!code"] = {
+["wtdoyuwt.."] = 3392574038,
+},
+},
+[260405] = { -- Wharfmaster Steamfizzle
+-- Ain't no better way to get to the Eastern Kingdoms than my ships. This port goes straight to Powderfuse Port on the coast of the Riverglades. Pirate free nearly guaranteed!
+[693658058] = [===[Нема кращого способу дістатися до Східних Королівств, ніж мої кораблі. З цього порту вони йдуть просто до порту Порохового Запалу на узбережжі Поріччя. І майже гарантовано без піратів!]===],
+},
+[260487] = { -- Gritta Chumwater
+-- Hey hey hey! Watch where you're trackin' your shoes.
+--
+-- Tryin' to run a classy establishment here!
+[2948272161] = [===[Гей-гей-гей! Не рознось мені тут бруд своїми черевиками!
+
+У нас тут пристойний заклад!]===],
+},
+[260558] = { -- Krix
+-- You will need to find Nat Pagle in Dustwallow Marsh to get any better than you are currently.
+[54102439] = [===[Щоб удосконалитися ще більше, тобі доведеться знайти Нета Пеґла в Бруднолипкій трясовині.]===],
+},
+[260559] = { -- Gilliwigs
+-- Look at that view, would ya? Don't get much better than this.
+[3758326762] = [===[Ти тільки глянь, який краєвид! Кращого й не буває.]===],
+},
+[260562] = { -- Melbin Powderfuse
+-- This town was a vacant lot before I showed up. Everything you see here was built by me. It belongs to ME!  Question is, what can YOU do for me?
+[3589465272] = [===[Це містечко було пустирем, поки я не з'явився. Усе, що ти тут бачиш, збудував я. Воно належить МЕНІ! Питання в тому, що ТИ можеш зробити для мене?]===],
+},
+[260566] = { -- Fizzix Boomshot
+-- Ain't nothing ever gonna compare to the smell of freshly discharged gunpowder, friend.
+[1423360540] = [===[Ніщо в світі не зрівняється із запахом щойно згорілого пороху, {стать:друже:подруго}.]===],
+},
+[260568] = { -- Jazzle Cheapshot
+-- No fights goin' on today, pal. The Horde and the Alliance are too busy killin' each other out in the fields when there's perfectly good coin to be made doin' that in my arena! Go figure.
+--
+-- Come back when I get this place up and runnin'.
+[3057897257] = [===[Сьогодні боїв нема, {стать:друзяко:подруго}. Орда й Альянс надто зайняті тим, що ріжуть одне одного в полях, хоча на цьому ж можна чудово заробити на моїй арені! От і зрозумій їх.
+
+Приходь, коли я тут усе налагоджу.]===],
+},
+[260570] = { -- Stitch Pinwizzle
+-- Lookin' for some new threads? You came to the right place.
+[3002046624] = [===[Шукаєш нових ниток? Ти за адресою.]===],
+},
+[260628] = { -- Valennia Stormfist
+-- <Valennia winces in pain as she shifts to look at you.>
+--
+-- Don't look at me like that. I'll be fine. Despite the best efforts of the High Elder's fretful healers, I'll be up and ready to fight again in no time.
+--
+-- Now be gone with you... don't let this old soldier hold you up. The winds will bring you good fortune on your journey, I know it.
+[622569180] = [===[<Валенія кривиться від болю, повертаючись, щоб глянути на вас.>
+
+Не дивися на мене так. Зі мною все буде гаразд. Хоч як стараються метушливі цілителі верховного старійшини, я дуже скоро стану на ноги й знову буду готова до бою.
+
+А тепер іди... не дозволяй старій воячці тебе затримувати. Вітри принесуть тобі удачу в дорозі, я знаю.]===],
+},
+[260661] = { -- Suma Mossmane
+-- If you wish to learn, show us how you are here to help.
+[615116830] = [===[Якщо хочеш учитися, доведи нам, що ти тут, аби допомагати.]===],
+},
+[260825] = { -- Phoebe Highfeather
+-- Greetings, friend. It is good to see new faces on the mountain again, though I wish I could say times were less dire. I would be grateful for any help you can lend, if you are offering aid.
+[3953342825] = [===[Вітаю, {стать:друже:подруго}. Приємно знову бачити на горі нові обличчя, хоч і шкода, що часи такі скрутні. Я буду вдячна за будь-яку допомогу, якщо ти хочеш допомогти.]===],
+},
+[260857] = { -- Tazzik
+-- Nothin' like a good view of the port so you can call first dibs on shipments.
+[671939538] = [===[Нема нічого кращого, ніж добрий вид на порт: першим застовпиш собі вантажі.]===],
+-- Where is Friz's money?
+[1002951529] = [===[Де гроші Фріза?]===],
+},
+[260873] = { -- Dudd Fizzlescroll
+-- Bring me some of that magic gobbledygook and I'll make it worth your time, I swear.
+[1412063516] = [===[Принеси мені трохи тієї магічної абракадабри — і, клянуся, не пошкодуєш.]===],
+},
+[260931] = { -- Clubtoe
+-- No talk! Must dig! Twilight say Clubtoe dig. Clubtoe dig.
+[2007135844] = [===[Не балакать! Треба копать! Сутінковий Молот сказать: Клишопал копать. Клишопал копать.]===],
+-- What are you digging for?
+[2277761773] = [===[Що ти хочеш викопати?]===],
+},
+[260995] = { -- Ogre Miner
+-- Clugfist says to join him in Bolder'ok.
+[3429433385] = [===[Дуболуп кличе тебе до себе у Валун'ок.]===],
+-- What you lookin' at?
+[2411114095] = [===[Чого {стать:витріщився:витріщилася}?]===],
+},
+[261366] = { -- Walton
+-- What do you need, <race>?
+[879193056] = [===[Що тобі потрібно, {раса:к}?]===],
+["!code"] = {
+["wtdoyund.."] = 879193056,
+},
+},
+[261371] = { -- Vrang Wildgore
+-- Those humans got what they deserved.
+--
+-- <Vrang spits on the ground.>
+[1438666043] = [===[Ті люди отримали по заслугах.
+
+<Вранґ спльовує на землю.>]===],
+},
+[261485] = { -- Theramore Guard
+-- <The Theramore Marine stands guard in stoic silence.>
+[2266503383] = [===[<Тераморський морський піхотинець мовчки й незворушно стоїть на варті.>]===],
+},
+[261529] = { -- Riding Striped Frostsaber
+-- <The large feline gives you a steady gaze as you approach.
+--
+-- Its piercing eyes feel as if it is evaluating you, both as a person and as a possible companion.
+--
+-- Its claws flex slightly, gripping the soft dirt in anticipation. Its ears flick from side to side, before it inclines its head toward you.
+--
+-- It seems to have found you a worthy companion and rider should you choose it.>
+[2172134463] = [===[<Великий кіт пильно дивиться на вас, коли ви наближаєтеся.
+
+Його пронизливі очі ніби оцінюють вас — і як особу, і як можливого супутника.
+
+Кігті ледь стискаються, нетерпляче вчіплюючись у м'яку землю. Вуха смикаються то в один бік, то в інший, а тоді він схиляє до вас голову.
+
+Схоже, він вважає вас {стать:гідним супутником і вершником:гідною супутницею і вершницею}, якщо ви оберете його.>]===],
+-- <The saber is sleeping soundly.>
+[3040061844] = [===[<Шаблезуб міцно спить.>]===],
+},
+[261578] = { -- Riding Striped Nightsaber
+-- <The saber glances at you for a moment, clearly curious, then puts its head back on its paws.>
+[1523407868] = [===[<Шаблезуб на мить зиркає на вас із явною цікавістю, а тоді знову кладе голову на лапи.>]===],
+-- <This saber perks up as you approach.
+--
+-- Its ears flick back and forth and it seems to straighten in posture, almost as if it is hoping to impress you.
+--
+-- It gently sniffs the air, clearly curious about you and the smells of all the places and things you have seen.
+--
+-- It seems like the idea of a new rider and boundless adventures is enticing to this adventurous saber, should you choose it as your companion.>
+[4232872933] = [===[<Цей шаблезуб пожвавлюється, коли ви наближаєтеся.
+
+Його вуха смикаються туди-сюди, і він ніби випростовується, наче сподівається вас вразити.
+
+Він обережно нюхає повітря: йому явно цікаво, хто ви і чим пахнуть усі місця й речі, які ви бачили.
+
+Схоже, думка про нового вершника й безмежні пригоди вабить цього завзятого шаблезуба, якщо ви оберете його своїм супутником.>]===],
+},
+[261579] = { -- Riding Spotted Frostsaber
+-- <The saber lets out a low grumble as you near it, then returns to its nap with a huff.>
+[3198193740] = [===[<Шаблезуб невдоволено бурчить, коли ви підходите, а тоді, пирхнувши, знову поринає в дрімоту.>]===],
+-- <This saber growls slightly as you near.
+--
+-- In anticipation of your approach it seems to rock back and forth on its feet, its long tail lashing behind it.
+--
+-- When it levels its gaze and bares its fangs, it seems impressed when you don't flee.
+--
+-- With a huff it backs down, watching you and weighing your every move.
+--
+-- It bows its head slightly, accepting you as both a stalwart companion and confident rider should you choose it.>
+[3466721139] = [===[<Цей шаблезуб тихо гарчить, коли ви підходите.
+
+Чекаючи, поки ви наблизитеся, він погойдується з лапи на лапу, а довгий хвіст хльоскає позаду.
+
+Він дивиться вам просто в очі й вишкірює ікла, і, схоже, його вражає, що ви не тікаєте.
+
+Пирхнувши, він відступає, стежачи за вами й зважуючи кожен ваш рух.
+
+Він ледь схиляє голову, приймаючи вас як {стать:надійного супутника і впевненого вершника:надійну супутницю і впевнену вершницю}, якщо ви оберете його.>]===],
+},
+[262399] = { -- Gelinda Coppergleam
+-- There's money to be made in these hills. Just you wait and see!
+[14663674] = [===[У цих пагорбах можна заробити чимало грошей. От побачиш!]===],
+},
+[262492] = { -- Rimblat Earthshatter
+-- I've been expec...
+--
+-- <Rimblat coughs.>
+--
+-- Excuse me, old habit. I am Rimblat of the Earthen Ring.
+[873049008] = [===[Я на тебе чека...
+
+<Рімблат кашляє.>
+
+Пробач, давня звичка. Я Рімблат зі Служителів Землі.]===],
+},
+[262502] = { -- Brix Xizzix
+-- Another fresh face! Welcome to Azeroth, pal. Come back and see me if you need help setting yourself up for success.
+--
+-- Bring money.
+[2231543051] = [===[Ще одне нове обличчя! Ласкаво просимо до Азероту, друзяко. Заходь до мене, якщо треба допомогти з успішним стартом.
+
+І гроші прихопи.]===],
+-- When I heard that there was a whole new gaggle of elves literally fallin' from the sky. I said to myself 'THAT'S where I need to be'.  A whole new society of impressionable, bright eyed suckers... er--customers!
+[1284070291] = [===[Коли я почув, що з неба буквально падає ціла зграйка нових ельфів, то сказав собі: «ОСЬ де мені треба бути». Ціле нове суспільство довірливих, наївних простачків... е-е... клієнтів!]===],
+},
+[262558] = { -- Palah Thunderhoof
+-- Teach me the ways of the spirits.
+[1952180961] = [===[Навчи мене шляхів духів.]===],
+-- What has brought you to the Earthen Ring?
+[1800896082] = [===[Що привело тебе до Служителів Землі?]===],
+},
+[262560] = { -- Hana Lighthoof
+-- <name>, how may I further your training in the eyes of the Earth Mother?
+[1233866156] = [===[{Ім'я:к}, як мені допомогти тобі в навчанні, щоб ти {стать:зріс:зросла} в очах Матері-Землі?]===],
+-- I seek further druidic training to have a closer understanding of the Earth Mother's will.
+[858757805] = [===[Я хочу продовжити друїдське навчання, щоб глибше збагнути волю Матері-Землі.]===],
+-- Many serve the Earth Mother in different ways. The Earthen Ring and the Cenarion Circle share many similarities and are often aligned in goals, if not methods and customs.
+[1182424945] = [===[Багато хто служить Матері-Землі, і кожен по-своєму. Служителі Землі й Кенарійське Коло мають багато спільного і часто прагнуть тих самих цілей, хоч і не завжди мають ті самі методи та звичаї.]===],
+["!code"] = {
+[".-hwmyfryrtginteesofteehmr"] = 1233866156,
+},
+},
+[263113] = { -- Myriaal Mistwake
+-- It can get boring up here, you know. I can only annoy that stuffy wretch Halaan so much before even that gets old.
+[864681595] = [===[Знаєш, тут, нагорі, буває нудно. А дражнити цього пихатого зануду Галаана рано чи пізно теж набридає.]===],
+},
+[263120] = { -- Gray Dawnbright
+-- What the hell do you want? Can't you see I'm busy here?
+--
+-- Why don't you make yourself useful and have Zizplink pour me another drink. Mine's running dry.
+[2325812547] = [===[Якого біса тобі треба? Не бачиш, я зайнятий?
+
+Краще зроби щось корисне: попроси Дзиздзень налити мені ще. Моя чарка вже майже порожня.]===],
+},
+[263190] = { -- Tan'jani
+-- What you need from ol' Tan'jani, mm?
+[1687908679] = [===[Шо треба від старого Тан'джані, м-м?]===],
+},
+[263349] = { -- James Battlewing
+-- Greetings, <name>.  Do you wish to enter a battle at Darkspear Islands?
+[1852953378] = [===[Вітаю, {ім'я:к}. Хочеш вступити в бій на островах Темного Списа?]===],
+["!code"] = {
+["gs.-doyuwhtoerbeatdris"] = 1852953378,
+},
+},
+[263399] = { -- Sam Sarsaparilla
+-- Howdy there, traveler!
+[3475140583] = [===[Здоровенькі були, {стать:мандрівнику:мандрівнице}!]===],
+},
+[263569] = { -- Bryanna Embreeze
+-- Greetings, traveler! I am Bryanna Embreeze. I am the main supplier for the Theramore Expeditionary Force. As you improve your standing with the Theramore Expeditionary Force, I can offer you an additional selection of goods that you can use inside Darkspear Islands.
+[1527871493] = [===[Вітаю, {стать:мандрівнику:мандрівнице}! Я Браянна Жаровій, головна постачальниця тераморського експедиційного загону. Щойно твоя репутація в тераморському експедиційному загоні зросте, я зможу запропонувати тобі ширший вибір товарів для островів Темного Списа.]===],
+},
+[263570] = { -- Creeg Bothunk
+-- Greetings, traveler! I am Creeg Bothunk, the main supplier for the Darkspear Raiders.  As you improve your standing with the  Darkspear Raiders, I will be able to provide a various selection of goods that you can use inside Darkspear Islands.  Should you find yourself in need of item repair, I also provide those services.
+[3787475929] = [===[Вітаю, {стать:мандрівнику:мандрівнице}! Я Кріґ Ботанк, головний постачальник рейдерів Темного Списа. Щойно твоя репутація серед рейдерів Темного Списа зросте, я зможу запропонувати тобі різноманітні товари для островів Темного Списа. А якщо треба полагодити спорядження, я надаю й такі послуги.]===],
+-- Greetings, traveler! I am Creeg Bothunk, the main supplier for the Darkspear Raiders. As you improve your standing with the Darkspear Raiders, I will be able to provide a variety of goods that you can use inside Darkspear Islands. Should you find yourself in need of item repair, I also provide those services.
+[3147332867] = [===[Вітаю, {стать:мандрівнику:мандрівнице}! Я Кріґ Ботанк, головний постачальник рейдерів Темного Списа. Щойно твоя репутація серед рейдерів Темного Списа зросте, я зможу запропонувати тобі різні товари для островів Темного Списа. А якщо треба полагодити спорядження, я надаю й такі послуги.]===],
+-- What goods have I earned the right to purchase for use in Darkspear Islands?
+[3342893783] = [===[Які товари я вже {стать:заслужив:заслужила} право купувати для островів Темного Списа?]===],
+},
+[263643] = { -- Sean Guardoff
+-- Greetings, <name>.  Do you wish to enter a battle at Darkspear Islands?
+[1852953378] = [===[Вітаю, {ім'я:к}. Хочеш вступити в бій на островах Темного Списа?]===],
+["!code"] = {
+["gs.-doyuwhtoerbeatdris"] = 1852953378,
+},
+},
+[263645] = { -- Gruga Bloodblade
+-- Well, well... are you ready to fight for the Horde in Darkspear Islands?
+[1531005238] = [===[Так-так... ти {стать:готовий:готова} битися за Орду на островах Темного Списа?]===],
+},
+[263646] = { -- Rugbul Boomfirst
+-- Well, well... are you ready to fight for the Horde in Darkspear Islands?
+[1531005238] = [===[Так-так... ти {стать:готовий:готова} битися за Орду на островах Темного Списа?]===],
+},
+[263647] = { -- Borook Gallfist
+-- Well, well...are you ready to fight for the Horde in Darkspear Islands?
+[2384497285] = [===[Так-так... ти {стать:готовий:готова} битися за Орду на островах Темного Списа?]===],
+},
+[263757] = { -- Felflick
+-- <Don't give Felflick the key.>
+[2409987913] = [===[<Не віддавати ключ Скверноблискові.>]===],
+-- <Felflick's eyes bore into you, an oily grin plastered over sharp teeth.>
+[3779418034] = [===[<Скверноблиск свердлить вас поглядом, вишкіривши гострі зуби в слизькій усмішці.>]===],
+-- <Give Felflick the iron key.>
+[1255726828] = [===[<Віддати Скверноблискові залізний ключ.>]===],
+-- I want to know more about the Ashen Reign's experimental houses.
+[1772804114] = [===[Я хочу дізнатися більше про експериментальні будинки Попелястої Влади.]===],
+-- Look, if you want me to talk then you gotta do something for me, yeah?
+[3666236043] = [===[Слухай, хочеш, щоб я заговорив, — то зроби дещо для мене, ага?]===],
+-- Why are you in a cage? Four wards and a key seem excessive.
+[673585456] = [===[Чому ти в клітці? Чотири обереги й ключ — це вже занадто.]===],
+-- YOU!! Where did you get that key?!
+--
+-- <The imp narrows his eyes and growls.>
+--
+-- I don't suppose you'd let me out for free. From the goodness of your wretched mortal heart? No?
+--
+-- What do you want, fleshbag? Come to gloat at the captured demon?
+[306473154] = [===[ТИ!! Звідки в тебе цей ключ?!
+
+<Біс мружиться й гарчить.>
+
+Ти ж, мабуть, не випустиш мене просто так. З доброти свого жалюгідного смертного серця? Ні?
+
+Чого тобі треба, мішку з м'ясом? {стать:Прийшов:Прийшла} позловтішатися з полоненого демона?]===],
+},
+[263930] = { -- Peacekeeper
+-- Is there something I can help you find?
+[1279587293] = [===[Допомогти тобі щось знайти?]===],
+-- May I help you locate something, citizen?
+[225120756] = [===[Допомогти тобі щось відшукати, {стать:громадянине:громадянко}?]===],
+-- That trainer can be found in a house near the High Order dock, on the southeastern edge of town.
+[396780502] = [===[Цього тренера можна знайти в будинку біля доку Вищого ордену, на південно-східній околиці міста.]===],
+-- The bank and auction house can be found on the western side of Valanaar, near the Windshapers' skycutter dock.
+[435677631] = [===[Банк і аукціон розташовані в західній частині Валанаара, біля доку неборізів Вітротворців.]===],
+-- The town medic can be found inside the tower on the northeast edge of Valanaar.
+[4059770266] = [===[Міського медика можна знайти у вежі на північно-східній околиці Валанаара.]===],
+-- What are you looking for, citizen?
+[3771719458] = [===[Чого ти шукаєш, {стать:громадянине:громадянко}?]===],
+-- You can find the cooking trainer in a small house on the north end of town.
+[753705410] = [===[Тренера куховарства можна знайти в невеликому будиночку на півночі міста.]===],
+-- You can find the fishing trainer near the pond at the base of the waterfall on the eastern edge of town.
+[1055602667] = [===[Тренера рибальства можна знайти біля ставка під водоспадом на східній околиці міста.]===],
+-- You'll want to head over to the Hall of Arms on the north side of Valanaar.
+[3430813226] = [===[Тобі варто піти до Військового залу в північній частині Валанаара.]===],
+},
+[264074] = { -- Mazu'kon
+-- What'ya need from ol' Mazu'kon, <class>?
+[3211141216] = [===[Шо треба від старого Мазу'кона, {клас:к}?]===],
+["!code"] = {
+["wandfmolmn.."] = 3211141216,
+},
+},
+[264078] = { -- Sutara Plainstalker
+-- It is my honor to handle supply and provisioning for the Earthen Ring.
+--
+-- My stock is limited at present, but check back with me often and I may have new equipment and supplies available for purchase.
+[3718630288] = [===[Для мене честь забезпечувати Служителів Землі припасами та провіантом.
+
+Зараз товарів у мене небагато, але навідуйся частіше: можливо, з'явиться нове спорядження й припаси на продаж.]===],
+-- Show me what's for sale.
+[375886067] = [===[Покажи, що в тебе на продаж.]===],
+},
+[264089] = { -- Eluneth
+-- For years our allies fought against the Scourge and demonic presence threatening the mountain. Though the days of battle have passed, Grimroot and I swore to protect against any remaining threats. With a small scourge presence just ahead, we'll remain here until they are no more.
+--
+-- When entering the nearby camp, do keep an eye out for Grim. He means well, but he's quite stubborn. Though the infection took most of his sight and strength he refuses to stop his patrols. Thick bark hides scars well.
+--
+-- I worry for him so.
+[4255117748] = [===[Роками наші союзники боролися зі Скарою та демонами, що загрожували горі. Хоч часи битв минули, ми з Хмурокоренем присяглися захищати гору від загроз, що ще лишилися. Неподалік досі тримається невеликий загін Скари, тож ми будемо тут, доки від нього нічого не залишиться.
+
+Коли зайдеш до табору поблизу, приглянь за Хмуром. Він хоче як краще, але дуже впертий. Хоч зараза відібрала в нього майже весь зір і сили, він не кидає патрулювати. Товста кора добре ховає шрами.
+
+Я так за нього хвилююся.]===],
+},
+[264428] = { -- Doraan
+-- It's a beautiful day, is it not?
+[2634197634] = [===[Чудовий день, чи не так?]===],
+},
+[264795] = { -- Marn Euhorn
+-- The work to rebuild and heal Hyjal begins inside of us. We cannot walk through this summit with poison in the heart, or vengeance on the mind.
+--
+-- Much energy is spent trying to match the fury of an enemy.
+--
+-- What can we do to unwind old injuries, to help restore this land?
+[2144464233] = [===[Відбудова і зцілення Гіджалу починаються всередині нас. Не можна ходити цією вершиною з отрутою в серці чи помстою в думках.
+
+Чимало сил марнується на спроби зрівнятися з люттю ворога.
+
+Що ми можемо зробити, щоб загоїти старі рани й допомогти відновити цю землю?]===],
+},
+[264797] = { -- Aisarra Nightmeadow
+-- <Aisarra looks you over with a subtle nod of her head, but says nothing.>
+[2770299881] = [===[<Айсарра оглядає вас, ледь помітно киває, але нічого не каже.>]===],
+},
+[264936] = { -- Earthseer Farsen
+-- Earthseer, please share your far sight with me.
+[2398074195] = [===[Провидцю землі, будь ласка, поділися зі мною своєю далекозорістю.]===],
+-- On a clear day, you can even see Blackrock Mountain from here. It's both beautiful and terrifying at the same time.
+[43764315] = [===[У ясну днину звідси видно навіть Чорноскельну гору. Це водночас прекрасно й моторошно.]===],
+},
+[265346] = { -- Aurian Highgrove
+-- Care to try some of our house specialties? Aetherstill Spirits are complimentary, courtesy of the Firebrews.
+[2882494527] = [===[Не хочеш скуштувати нашого фірмового? Ефірогін — безкоштовно, пригощають Вогневари.]===],
+},
+[265347] = { -- Bhalir Firebrew
+-- Well, what can I do fer ye?
+[1276478988] = [===[Ну, шо я можу для тя зробити?]===],
+},
+[265348] = { -- Agriel Firebrew
+-- It's not about the coin. We converted an outlook the kingdom was tired of maintaining, and it's easily been over a year now.  'Course now that word is spreadin', traders and merchants have been itchin' to make deals. They want to get their brews on our shelf, or their jerky on our plates.  We're happy mindin' our own business and lettin' the folk come as they may.
+[19537453] = [===[Справа не в грошах. Ми переробили сторожову вежу, яку королівство вже втомилося утримувати, і відтоді минуло вже понад рік. Звісно, тепер, коли чутки розходяться, торговці й купці аж рвуться укладати угоди. Хочуть, шоб їхнє пиво стояло на наших полицях, а їхня в'ялятина — на наших тарілках. А нам і так добре: займаємося своїми справами, а люд нехай приходить, як схоче.]===],
+-- Welcome. Sit anywhere ye like, but don't be blockin' our way.
+[2403075769] = [===[Ласкаво просимо. Сідай де хоч, тільки не заступай нам дорогу.]===],
+},
+[265472] = { -- Riding Striped Dawnsaber
+-- <The saber lifts it's head to sniff you, then lays it's head on it's paws watching you with interest.>
+[3138124154] = [===[<Шаблезуб підводить голову, щоб обнюхати вас, а тоді кладе її на лапи й з цікавістю стежить за вами.>]===],
+-- <The saber lifts its head to sniff you, then lays its head on its paws watching you with interest.>
+[2578648516] = [===[<Шаблезуб підводить голову, щоб обнюхати вас, а тоді кладе її на лапи й з цікавістю стежить за вами.>]===],
+-- <This saber lets out a long, indifferent yawn as you near.
+--
+-- Its eyes follow you; though it is relaxed, its gaze is sharp and alert. The saber peers at you, seemingly curious.
+--
+-- It stretches its long legs, displaying deadly sharp claws, and seems to watch for your reaction. With one last great yawn, it lets out a chuff of acknowledgement.
+--
+-- It seems this saber senses your determination and approves. It will accept you as a worthy rider, should you choose it.>
+[855221768] = [===[<Коли ви підходите, шаблезуб довго й байдуже позіхає.
+
+Його очі стежать за вами; хоч він і розслаблений, погляд у нього гострий і пильний. Шаблезуб придивляється до вас, наче з цікавістю.
+
+Він потягується, випростовуючи довгі лапи й показуючи смертельно гострі кігті, і ніби чекає, як ви на це відреагуєте. Востаннє широко позіхнувши, він приязно пирхає.
+
+Схоже, шаблезуб відчуває вашу рішучість і схвалює її. Він прийме вас як {стать:гідного вершника:гідну вершницю}, якщо ви оберете його.>]===],
+},
+[265654] = { -- Faladriaal Featherfall
+-- Welcome to the guild registrar of Valanaar. How may I assist you today?
+[1941062314] = [===[Ласкаво просимо до реєстратури гільдій Валанаара. Чим можу допомогти?]===],
+},
+[265756] = { -- Genn Fairweather
+-- I'd like to purchase a Galestrider.
+[81374786] = [===[Я хочу купити буреступа.]===],
+-- I'd like to train to ride a Galestrider.
+[1908581378] = [===[Я хочу навчитися їздити на буреступі.]===],
+-- Welcome to Fairweather Stables!
+[583316968] = [===[Ласкаво просимо до стаєнь Ясного Неба!]===],
+-- Welcome to Fairweather Stables! I would love to provide you with one of our fine galestriders, but it seems like you may not yet have enough experience to ride one.
+--
+-- They are temperamental at times and are prone to toss newer riders if not handled correctly. I would be more than happy to provide the training for you once you are a more seasoned adventurer and have enough coin!
+[2066059307] = [===[Ласкаво просимо до стаєнь Ясного Неба! Я б залюбки запропонував тобі одного з наших чудових буреступів, але, схоже, тобі ще бракує досвіду, щоб на ньому їздити.
+
+Вони часом бувають норовливі й можуть скинути недосвідченого вершника, якщо з ними неправильно поводитися. Я з радістю навчу тебе, щойно ти {стать:станеш досвідченішим шукачем:станеш досвідченішою шукачкою} пригод і матимеш досить грошей!]===],
+},
+[265760] = { -- Swift Umber Galestrider
+-- <The strider stills its agitated movements and fixes you with its golden eyes.>
+[863831864] = [===[<Буреступ перестає неспокійно метушитися й втуплюється у вас золотими очима.>]===],
+},
+[265761] = { -- Swift Stormy Galestrider
+-- <The strider taps its talons on the moist soil.>
+[4016018701] = [===[<Буреступ постукує пазурями по вологій землі.>]===],
+},
+[265762] = { -- Swift Empyrean Galestrider
+-- <The strider preens its feathers and looks at you quizzically.>
+[531866550] = [===[<Буреступ чистить пір'я й запитально дивиться на вас.>]===],
+},
+[265862] = { -- Enho Runehoof
+-- <Enho looks to be sleeping, but his eyes crack open a fraction as you approach.>
+[487353503] = [===[<Енго, схоже, спить, але коли ви підходите, він ледь розплющує очі.>]===],
+-- <Enho reaches out a slow, shaky hand to try to take the poultice. He wheezes with the effort and grits his teeth. It is clear he is in immense pain.
+--
+-- He does his best to drink the poultice. After a few small gulps, his features relax slightly as he sighs in relief.
+--
+-- He gives you a weak grunt of thanks, then returns to sleep.>
+[3848970968] = [===[<Енго повільно простягає тремтливу руку, щоб узяти припарку. Він хрипить від зусилля і стискає зуби. Видно, що йому нестерпно боляче.
+
+Він щосили намагається випити припарку. Після кількох невеликих ковтків його риси трохи пом'якшуються, і він полегшено зітхає.
+
+Він слабко буркає на подяку і знову засинає.>]===],
+-- I have brought a poultice from Ortak for you.
+[3121679526] = [===[Я {стать:приніс:принесла} тобі припарку від Ортака.]===],
+},
+[265866] = { -- Trigg Ironhand
+-- Och, now I know how the dwarves of old must've felt, working with just rocks and sticks!
+[1864714870] = [===[Ох, тепер я розумію, як почувалися дворфи давнини, коли мали під рукою лише каміння й палиці!]===],
+},
+[265883] = { -- Chagrak Hammerstrike
+-- Every day it's the same thing: Pound this bar, grind this metal. One of these days I'd like a chance to use these axes and hammers in combat! Blacksmithing may be an honorable profession, but there's nothing to get the blood pumping like a real fight.
+[3898879829] = [===[Щодня те саме: клепай цей злиток, точи цей метал. Колись хочу спробувати ці сокири й молоти в бою! Ковальство — може, й почесне ремесло, але ніщо так не розганяє кров, як справжня бійка.]===],
+-- I could use some repairs.
+[2342912325] = [===[Мені треба дещо полагодити.]===],
+},
+[265895] = { -- Maruke
+-- <Maruke runs a gentle hand through Dendarro's black fur, and looks up to regard you with curious and defensive eyes.>
+--
+-- Can I help you?
+[803605873] = [===[<Маруке ніжно гладить чорне хутро Дендарро й підводить на вас допитливий і насторожений погляд.>
+
+Чим можу допомогти?]===],
+-- I have brought a poultice from Ortak for you.
+[3121679526] = [===[Я {стать:приніс:принесла} тобі припарку від Ортака.]===],
+-- Thank you, stranger. I would not want Dendarro's last moments to be in pain.
+--
+-- <Maruke's voice wavers slightly.>
+--
+-- Dendarro will...likely not last the night. He is all I have left to remember my mate by.
+-- With his passing, only memories will remain.
+--
+-- <Maruke places a gentle hand on Dendarro. She bows her head, and she blinks back tears.>
+--
+-- Oh, Dazgrul. I am so sorry I could not protect our small family.
+[1493192859] = [===[Дякую, {стать:незнайомцю:незнайомко}. Я не хочу, щоб Дендарро мучився в останні хвилини.
+
+<Голос Маруке ледь тремтить.>
+
+Дендарро... мабуть, не доживе до ранку. Він — усе, що лишилося мені на згадку про мого чоловіка.
+Коли його не стане, залишаться тільки спогади.
+
+<Маруке ніжно кладе руку на Дендарро. Вона схиляє голову, стримуючи сльози.>
+
+Ох, Дазґруле. Мені так шкода, що я не вберегла нашу маленьку родину.]===],
+},
+[265944] = { -- William Pickman
+-- Wulan in Shadowprey Village can sell you the 'Expert Cookbook'.  You will need that if you are to better yourself.
+[914249800] = [===[Вулан у селищі Тінездобич може продати тобі «Кулінарну книгу експерта». Вона тобі знадобиться, якщо хочеш удосконалюватися.]===],
+},
+[266484] = { -- Morbin Lightbane
+-- We paladins must earn our place amongst our Forsaken kin each day, lest we be judged as fanatics like the Scarlet Crusade. The light is not simply a tool of our foes, but a conduit for our righteous fury! It is in our devotion to the Dark Lady and the love of our home that we may channel the light to bring justice to our enemies.
+--
+-- The Banshee Queen keeps a close eye on us. Let her. She will see that our resolve shall never waver. We are Forsaken!
+[103734731] = [===[Ми, паладини, щодня мусимо заслуговувати своє місце серед побратимів-відречених, аби нас не вважали фанатиками на кшталт Багряного Походу. Світло — не просто знаряддя наших ворогів, а провідник нашої праведної люті! Саме відданість Темній Леді та любов до рідного дому дають нам змогу спрямовувати Світло, щоб вершити правосуддя над ворогами.
+
+Королева-Банші пильно стежить за нами. Нехай стежить. Вона побачить, що наша рішучість ніколи не похитнеться. Ми — відречені!]===],
+},
+[266802] = { -- Thark Gorax
+-- Honor is all we have left when there's blood already on the battlefield.
+[547888646] = [===[Коли поле бою вже залите кров'ю, нам лишається тільки честь.]===],
+},
+[266881] = { -- Pa'zula
+-- What business do you have in the Echo Isles, <class>?
+[4178309634] = [===[Яка в тебе справа на островах Ехо, {клас:к}?]===],
+["!code"] = {
+["wtbsdoyuheinteeois.."] = 4178309634,
+},
+},
+[267007] = { -- Stormwind Harbor Guard
+-- A child of nature are we? Then you need look no further then the moonwell in the Park.
+[3503633581] = [===[Дитя природи, так? Тоді вам прямо до місячного колодязя в Парку.]===],
+-- Go to the Mage Quarter and seek out Fyrenz Stargazer, just northwest of the mage tower.
+[2519246229] = [===[Ідіть до кварталу Магів і знайдіть Фіренц Вішонар — вона на північний захід від вежі магів.]===],
+-- Lookin' to take a gryphon ride, eh? Dungar keeps his birds up on the rampart in the Trade District. Just remember to hold on tight!
+[3245877913] = [===[Хочете політати на грифоні, ге? Дунґар тримає своїх птахів на стіні в Торговому районі. Тільки тримайтеся міцно!]===],
+-- Shamanism? We don't do that here. Try Ironforge.
+[2762385339] = [===[Шаманізм? Тут цим не займаються. Спробуйте в Залізогарті.]===],
+-- Stormwind Harbor houses our mighty fleet. You can find it between the Cathedral District and the Park.  Were you looking for a specific destination?
+[241346454] = [===[У гавані Штормовію стоїть наш могутній флот. Її можна знайти між Соборним районом і Парком. Вам треба кудись конкретно?]===],
+-- Stormwind Harbor is bustling right now. You can find it between the Cathedral District and the Park.  Were you looking for a specific destination?
+[1271932379] = [===[У гавані Штормовію зараз вирує життя. Її можна знайти між Соборним районом і Парком. Вам треба кудись конкретно?]===],
+-- You can find Stormwind Harbor if you head through the Canals, between the Cathedral District and the Park.  Were you looking for a specific destination?
+[2444337069] = [===[Щоб потрапити до гавані Штормовію, ідіть через Канали — вона між Соборним районом і Парком. Вам треба кудись конкретно?]===],
+},
+[267008] = { -- Leonid Barthalomew the Revered
+-- <Listen to Leonid and Danitha's conversation.>
+[3481585196] = [===[<Послухати розмову Леоніда й Даніти.>]===],
+-- They named it Bandarion Keep. I wonder what Garek would make of that?
+[1754165366] = [===[Її назвали фортецею Бандаріона. Цікаво, що б на це сказав Ґарек?]===],
+},
+[267009] = { -- Hadric Harlson
+-- Be careful, <class>. There are cultists nearby.
+[1878909959] = [===[Стережися, {клас:к}. Поблизу культисти.]===],
+["!code"] = {
+["becl..teaecsny"] = 1878909959,
+},
+},
+[267097] = { -- Maerion Thaelemaches
+-- If this is what we call a victory, it would consume you to know the possible breadth of defeat...
+[111829639] = [===[Якщо це ми звемо перемогою, то сама думка про те, якою страшною могла бути поразка, з'їла б тебе зсередини...]===],
+},
+[267113] = { -- Marrosis
+-- These undead are a blight on the cycle of nature and I would be happy to see them put to rest so healing and rebirth can begin.  It is also a bit annoying to have my food move in such a manner. I am not in the habit of chasing down my meals.
+[2777530631] = [===[Ці невмерлі отруюють коло природи, і я був би радий, якби вони спочили, щоб почалися зцілення й відродження. А ще трохи дратує, коли моя їжа отак ворушиться. Я не звик наздоганяти свій обід.]===],
+},
+[267121] = { -- Yashiro
+-- The remains of a clan should be honored, not trodden upon by demons.
+[3032094636] = [===[Останки клану треба шанувати, а не дозволяти демонам їх топтати.]===],
+},
+[267158] = { -- Jereman
+-- If it isn't my--I mean, my follower's underwing! What can the 'Queen of Corvids' do for you, hmm?
+[963114094] = [===[Та це ж моє... тобто пташеня мого послідовника! Що «Королева воронів» може для тебе зробити, гм?]===],
+-- Jereman, what do you think of the other Wild Gods?
+[162623701] = [===[Єреман, що ти думаєш про інших Диких Богів?]===],
+-- My, my, my. If it isn't a mortal! It is good to see new faces on the mountain once again. What brings you to Hyjal?
+[2985030551] = [===[Ну-ну-ну. Та це ж {стать:смертний:смертна}! Як добре знову бачити на горі нові обличчя. Що привело тебе на Гіджал?]===],
+-- Why are you called the 'Queen of Corvids'?
+[1142335594] = [===[Чому тебе називають «Королевою воронів»?]===],
+},
+[267216] = { -- White Riding Kodo
+-- <This kodo watches you with sharp, intelligent eyes.>
+[2487489263] = [===[<Цей кодо дивиться на вас гострим, розумним поглядом.>]===],
+},
+[267226] = { -- Grey Riding Kodo
+-- <The kodo lets out a happy grunt as you approach.>
+[2460393938] = [===[<Кодо радісно рохкає, коли ви підходите.>]===],
+},
+[267227] = { -- Brown Riding Kodo
+-- <The kodo appears to be a bit nervous. It looks younger than the others.>
+[2098066074] = [===[<Кодо, здається, трохи нервує. На вигляд він молодший за інших.>]===],
+},
+[267291] = { -- Emerald Riding Raptor
+-- <It sways back and forth, clearly brimming with energy.>
+[4268134236] = [===[<Він погойдується туди-сюди, аж пашить енергією.>]===],
+-- <Upon walking up to this raptor, it turns to regard you. This one seems younger than the other two, and does not have scars and scratched scales like its two counterparts. It holds itself a bit higher, perhaps to look more fearsome.
+--
+-- It sways back and forth, clearly brimming with energy and ready to be released into the world. It seems excited about the prospect of having a companion that has an adventurous spirit.
+--
+-- Your adventurous spirit seems to have impressed this raptor, and it will accept you as both a friend and rider.>
+[1644285442] = [===[<Коли ви підходите до цього раптора, він повертається й розглядає вас. Цей здається молодшим за двох інших: на ньому немає ні шрамів, ні подряпаної луски, як у його товаришів. Він тримає голову трохи вище, можливо, щоб здаватися грізнішим.
+
+Раптор погойдується туди-сюди, аж переповнений енергією, і рветься на волю, у світ. Здається, його тішить думка про супутника з духом шукача пригод.
+
+Схоже, ваш дух шукача пригод вразив цього раптора, і він готовий стати вам другом і носити вас верхи.>]===],
+},
+[267297] = { -- Turquoise Riding Raptor
+-- <As you approach, the golden eyes of this raptor follow you with a wicked glint. Its nostrils flare and it lets out a grumble.
+--
+-- Without a second of warning, it lashes out its great tail and smacks the raptor next to it, causing the other creature to roar in displeasure and snap its teeth. The raptor before you looks entirely amused as the one beside it is reprimanded by the handlers. It is clear that this raptor will need a firm hand and a confident rider with its rebellious nature.
+--
+-- It seems pleased when its mischievous personality does not immediately turn you away. It inclines its head toward you, a sign that it will happily bear you as both a friend and a rider.>
+[2464534673] = [===[<Коли ви підходите, золоті очі цього раптора стежать за вами з лихим блиском. Його ніздрі роздуваються, і він бурчить.
+
+Без жодного попередження він змахує величезним хвостом і б'є сусіднього раптора, а той невдоволено реве й клацає зубами. Раптор перед вами вочевидь тішиться, поки його сусід дістає прочухана від доглядачів. Ясно, що з такою бунтівною вдачею цьому рапторові потрібні тверда рука й упевнений вершник.
+
+Здається, він задоволений, що його пустотлива вдача не відлякала вас одразу. Він схиляє до вас голову — знак того, що він радо стане вам другом і носитиме вас верхи.>]===],
+-- <The raptor lets out a mischievous chitter as it watches you.>
+[2066472893] = [===[<Раптор пустотливо стрекоче, спостерігаючи за вами.>]===],
+},
+[267298] = { -- Violet Riding Raptor
+-- <As you approach, this raptor snaps its jaws at you, revealing its long and incredibly sharp teeth. It then growls at you with a challenging gleam in its intelligent eyes. When you do not immediately turn and flee, it looks pleased.
+--
+-- It fixes you with its great golden eyes, and it feels as if it is evaluating you. The raptor taps its long scythe-like talons on the ground in a strange rhythm. With a snort, the raptor lowers its head towards you and clicks its teeth together.
+--
+-- It seems this raptor is impressed by your ferocity and will accept you as both a friend and rider.>
+[3800484466] = [===[<Коли ви підходите, цей раптор клацає на вас щелепами, показуючи довгі й неймовірно гострі зуби. Потім він гарчить на вас, і в його розумних очах спалахує виклик. Коли ви не кидаєтеся тікати, він, схоже, задоволений.
+
+Раптор втуплюється у вас великими золотими очима, і здається, ніби він вас оцінює. Довгими, мов коси, пазурами він вистукує по землі дивний ритм. Пирхнувши, раптор схиляє до вас голову й клацає зубами.
+
+Схоже, ваша лютість вразила цього раптора, і він готовий стати вам другом і носити вас верхи.>]===],
+-- <It fixes you with its great golden eyes, and watches you intently.>
+[3823733643] = [===[<Він зупиняє на вас погляд великих золотих очей і пильно спостерігає.>]===],
+},
+[267304] = { -- Empyrean Galestrider
+-- <As you near this strider, it fixes you with golden eyes. The long wispy feathers that stretch over its body have an almost misty quality to them, and it seems like little currents of air are trapped within.
+--
+-- This strider has a few scars on its legs and was likely originally part of the Peacekeepers. It clacks its beak gently at you, curious about you and what lies beyond the bounds of Zephras.
+--
+-- It would seem this adventurous strider approves of you and would delight in traveling to new worlds with you as its companion and rider.>
+[1515934822] = [===[<Коли ви наближаєтеся до цього буреступа, він втуплюється у вас золотими очима. Довге легке пір'я, що вкриває його тіло, ніби зіткане з туману, і здається, ніби в ньому заплуталися маленькі вихорці повітря.
+
+На ногах цього буреступа кілька шрамів — мабуть, колись він належав миротворцям. Він лагідно клацає на вас дзьобом: йому цікаві ви й те, що лежить за межами Зефрасу.
+
+Схоже, цей буреступ, жадібний до пригод, схвалює вас і радо мандруватиме до нових світів із вами — {стать:своїм товаришем і вершником:своєю товаришкою і вершницею}.>]===],
+-- <It clacks its beak gently at you.>
+[2889799635] = [===[<Він лагідно клацає на вас дзьобом.>]===],
+},
+[267305] = { -- Stormy Galestrider
+-- <Nearing this strider, you notice the bird tapping its talons against the moist soil. Its soft, misty feathers sparkle with water droplets reminiscent of rain.
+--
+-- It lets out a soft warble as it regards you, clearly curious about you and the things you have seen. After a moment, the strider inclines its head.
+--
+-- This gentle-natured strider seems fond of you and will happily bear you as its friend and rider.>
+[2684350436] = [===[<Наблизившись до цього буреступа, ви помічаєте, як птах постукує кігтями по вологій землі. Його м'яке, наче туманне, пір'я виблискує краплинками води, немов після дощу.
+
+Він тихо щебече, розглядаючи вас, — йому явно цікаві ви й те, що ви бачили. За мить буреступ схиляє голову.
+
+Цей лагідний буреступ, схоже, прихильний до вас і радо носитиме вас як {стать:свого друга й вершника:свою подругу й вершницю}.>]===],
+},
+[267306] = { -- Umber Galestrider
+-- <As you approach this strider, the creature lets out a warble and almost seems to bounce with excitement. It is clear from its brown feathers that it is still quite young, but also seems quite spirited.
+--
+-- It preens its tan and timber-colored wing feathers impatiently and rakes its long claws in the soft dirt. The strider gazes at you, almost as if it is evaluating you. It would seem this young strider is anxious to prove itself and would benefit from an understanding and equally spirited rider.
+--
+-- After a moment it gently clacks its beak at you, letting out a few more soft warbles. It seems this strider is impressed by your determination and will bear you as its companion and rider.>
+[1121432931] = [===[<Коли ви підходите до цього буреступа, він видає трель і мало не підстрибує від збудження. З бурого пір'я видно, що він ще зовсім молодий, але, схоже, дуже жвавий.
+
+Він нетерпляче чистить світло-коричневі й темні, як деревина, пера на крилах і шкребе довгими кігтями м'яку землю. Буреступ дивиться на вас, ніби оцінює. Здається, цей молодий буреступ прагне показати себе, і йому потрібен вершник, який його розумітиме й матиме такий самий запал.
+
+За мить він лагідно клацає на вас дзьобом і ще кілька разів тихо щебече. Схоже, ваша рішучість вразила буреступа, і він охоче стане вашим товаришем і носитиме вас на собі.>]===],
+-- <The strider peers at you; its gaze is impatient and it almost seems to bounce with excitement.>
+[4001472899] = [===[<Буреступ нетерпляче вдивляється у вас і мало не підстрибує від збудження.>]===],
+},
+[267309] = { -- Bainham
+-- I don't have time for idle chatter, <class>.
+[2006136649] = [===[У мене немає часу на пусті балачки, {клас:к}.]===],
+["!code"] = {
+["dthetefriecr.."] = 2006136649,
+},
+},
+[267323] = { -- Clarence Gillian
+-- I would like to ask for directions to a local profession trainer.
+[2659754844] = [===[Я хочу дізнатися, де знайти місцевого тренера професії.]===],
+-- What are professions?
+[1402955844] = [===[Що таке професії?]===],
+-- What types of professions are there?
+[4053781960] = [===[Які бувають професії?]===],
+},
+[267328] = { -- Norzsh
+-- You think you got what it takes to mine ore?
+[2561418696] = [===[Думаєш, у тебе вистачить снаги добувати руду?]===],
+},
+[267354] = { -- Black Skeletal Horse
+-- <As you near this steed it is clear that it has been covered in ash, and soot has stained its bones a bluish-grey. Scorch marks can be seen on parts of its body, and it was likely in a fire of some kind. It is unclear if the fire was what claimed its life, but it does not seem to shy away from the nearby torches.
+--
+-- Its ears are folded back against its bare skull, and it cranes its neck to peer at you. It snaps its teeth together, chomping at its bit. When you don't back away it lets out a snort of approval.
+--
+-- It would seem you have impressed this undead steed with your determination and it would bear you as a rider and friend.>
+[3732558216] = [===[<Коли ви наближаєтеся до цього скакуна, стає ясно, що він увесь у попелі, а кіптява забарвила його кістки в синювато-сірий колір. Подекуди на тілі видно сліди опіків — певно, колись він потрапив у пожежу. Невідомо, чи саме вогонь забрав його життя, але смолоскипів поряд він, схоже, не боїться.
+
+Кінь притискає вуха до голого черепа й витягає шию, щоб роздивитися вас. Він клацає зубами, гризучи вудила. Коли ви не відступаєте, він схвально пирхає.
+
+Схоже, ваша рішучість вразила цього невмерлого скакуна, і він готовий стати вам другом і носити вас верхи.>]===],
+-- <It snaps its teeth together, chomping at its bit.>
+[2401989793] = [===[<Він нетерпляче клацає зубами й гризе вудила.>]===],
+},
+[267357] = { -- Red Skeletal Horse
+-- <As you near this unholy steed, it stands proudly, its tall neck raised high and broad chest suggesting it may have once been a warhorse of some kind. The atrophied muscles of the legs stamp hard, cracked hooves against the ground of the stable.
+--
+-- The tattered remains of its mane blow slightly in the damp Tirisfal air. Its deep empty sockets seem to bore into you, as if it could see the very nature of your person.
+--
+-- With one more stomp the horse inclines its head down in a bow of sorts. It would seem this steed is impressed by your resolve and it would proudly bear you as its companion and rider.>
+[4252264027] = [===[<Цей нечестивий скакун гордо стоїть, коли ви наближаєтеся, високо піднявши довгу шию; широкі груди підказують, що колись це, мабуть, був бойовий кінь. Ноги з висохлими м'язами сильно б'ють потрісканими копитами в долівку стайні.
+
+Пошарпані рештки гриви ледь ворушаться у вологому повітрі Тірісфалю. Глибокі порожні очниці ніби пронизують вас наскрізь, наче кінь бачить саму вашу суть.
+
+Ще раз тупнувши, кінь схиляє голову в подобі поклону. Схоже, ваша рішучість вразила цього скакуна, і він з гордістю стане вам супутником і носитиме вас верхи.>]===],
+-- <Its deep empty sockets seem to bore into you.>
+[1074052008] = [===[<Його глибокі порожні очниці ніби пронизують вас наскрізь.>]===],
+},
+[267358] = { -- Blue Skeletal Horse
+-- <As you approach, you hear an echoing whinny. The horse seems to stare at you from empty eye sockets. It nickers softly, even though its vocal cords have long since decayed.
+--
+-- The fleshy ears perched atop its skull swivel slightly with atrophied muscles. It nickers again softly and bows its head towards you. It seems to be hoping for ear scratches. Perhaps being dead hasn't changed this steed too much after all.
+--
+-- It is clear this undead horse is fond of you and would happily bear you as its rider and companion.>
+[25389674] = [===[<Коли ви підходите, ви чуєте іржання, що відлунює довкола. Кінь ніби дивиться на вас порожніми очницями. Він тихенько ірже, хоча його голосові зв'язки давно зотліли.
+
+М'ясисті вуха на маківці черепа ледь повертаються на висохлих м'язах. Кінь знову тихенько ірже й схиляє до вас голову. Здається, він сподівається, що ви почухаєте йому за вухами. Мабуть, смерть не так уже й сильно змінила цього скакуна.
+
+Ясно, що цей невмерлий кінь вас уподобав і радо стане вам супутником і носитиме вас верхи.>]===],
+-- <The fleshy ears perched atop its skull swivel slightly with atrophied muscles.>
+[2952339184] = [===[<М'ясисті вуха на верхівці його черепа ледь помітно повертаються — їх ворушать атрофовані м'язи.>]===],
+},
+[267364] = { -- Brown Skeletal Horse
+-- <It paws at the ground with a chipped hoof.>
+[1906475207] = [===[<Він риє землю щербатим копитом.>]===],
+-- <This Forsaken steed begins to paw at the ground with a chipped hoof as you near. It would seem this steed is feeling a bit cooped up.
+--
+-- It shakes what remains of its neck, its vertebrae clacking together softly with the movement. The lean build of its body suggests this horse may once have been used as a courier in its previous life and is already accustomed to adventures.
+--
+-- This impatient steed seems to sense your adventurous spirit and is eager to bear you as its companion and rider on any adventure, should you choose it.>
+[1204681236] = [===[<Коли ви наближаєтеся, цей скакун відречених починає бити об землю щербатим копитом. Здається, йому тісно в стійлі.
+
+Він трусить тим, що лишилося від його шиї, і хребці тихо клацають від руху. Худорляве тіло підказує, що за життя цей кінь, можливо, возив кур'єрів і вже звик до пригод.
+
+Цей нетерплячий скакун, схоже, відчуває ваш дух шукача пригод і рветься стати вам супутником і носити вас верхи в будь-яких пригодах, якщо ви його оберете.>]===],
+},
+[267473] = { -- Brown Ram
+-- <The ram lets out a small snort.>
+[1985003692] = [===[<Баран тихенько пирхає.>]===],
+},
+[267474] = { -- White Ram
+-- <The ram calmly gazes at you as you approach it.>
+[48869893] = [===[<Коли ви підходите, баран спокійно дивиться на вас.>]===],
+},
+[267475] = { -- Gray Ram
+-- <It gazes steadily at you for a long moment with a challenging snort.>
+[2509147238] = [===[<Він довго й пильно дивиться на вас і зухвало пирхає.>]===],
+},
+[267674] = { -- Brown Horse
+-- <The horse paws at the ground with one hoof and watches you.>
+[3381237075] = [===[<Кінь риє копитом землю й стежить за вами.>]===],
+},
+[267677] = { -- Chestnut Mare
+-- <The horse watches you calmly and swishes its long tail to shoo away some flies.>
+[3094712488] = [===[<Кобила спокійно дивиться на вас і помахує довгим хвостом, відганяючи мух.>]===],
+},
+[267678] = { -- Pinto
+-- <The horse whinnies softly as you approach it.>
+[2493819181] = [===[<Коли ви підходите, кінь тихо ірже.>]===],
+},
+[267683] = { -- Red Mechanostrider
+-- <The tag on the mechanostrider reads:  Crimson-Blastdasher XL 300. Now with extra terrain grips and a sleek new color!>
+[4080593361] = [===[<На бирці механобігу написано: Багряний Турбобіг XL 300. Тепер із додатковими ґрунтозачепами та в новому стильному кольорі!>]===],
+},
+[267684] = { -- Green Mechanostrider
+-- <The tag on the mechanostrider reads:  Nitro-Green-Hyperlighter 2000, now with twice the bulb brightness and dynamic photo-sensors!>
+[3239994216] = [===[<На бирці механобігу написано: «Нітро-Зелений Гіперліхтар 2000», тепер із удвічі яскравішими лампами та динамічними фотосенсорами!>]===],
+},
+[267687] = { -- Blue Mechanostrider
+-- <The tag on the mechanostrider reads:  Electric Blue Mecha-turbo Runner 5000, now with extra movement tracking and terrain damping for a smooth ride!>
+[1602999219] = [===[<На ярлику механобіга написано: «Електросиній Меха-турбобігун 5000», тепер із додатковим відстеженням руху та гасінням нерівностей для плавної їзди!>]===],
+},
+[267688] = { -- Unpainted Mechanostrider
+-- <The tag on the mechanostrider reads:  The Chromo-Classic Mechanostrider! Now with hydraulic equilibrium enhancers and mithril tailpipe dampers.>
+[4030793706] = [===[<На ярлику механобіга написано: «Хромокласичний механобіг»! Тепер із гідравлічними підсилювачами рівноваги та мітриловими глушниками вихлопу.>]===],
+},
+[267806] = { -- "Flipfin"
+-- Psst! Hey, you! Yeah, you! You caught one of those rare tournament fish, didn't you? Don't be shy, I can smell it from here!
+--
+-- Listen, I know what it's like to reel in your last line, thinking you're about to claim your prize... only to catch the most amazing, gorgeous, WORTHLESS lunker known to goblin kind! Yeah, been there, lost my shot at the title three weeks in a row to that! Learned pretty darn quick they taste better than the tastyfish, though.
+--
+-- Now, I just participate for fun. That means I've got a few tastyfish on hand... and I am willing to trade for the vastly superior rare fish.
+--
+-- Seems like a win-win for you, huh?
+[3551138498] = [===[Пс-с! Агов, ти! Так-так, ти! Ти ж {стать:спіймав:спіймала} одну з тих рідкісних турнірних риб, правда? Не соромся, я звідси чую запах!
+
+Слухай, я знаю, як воно: витягаєш останню снасть, думаєш, що от-от забереш приз... а там найдивовижніша, найкрасивіша і НІКЧЕМНА рибина, яку тільки бачив гоблінський рід! Ага, сам таке пережив — три тижні поспіль через неї втрачав шанс на титул! Зате швидко второпав, що на смак вони кращі за смачнориб.
+
+Тепер я беру участь просто для розваги. Тож маю під рукою кілька смачнориб... і охоче обміняю їх на незрівнянно кращу рідкісну рибу.
+
+Ти ж у виграші при будь-якому розкладі, га?]===],
+},
+[268] = { -- Sirra Von'Indi
+-- Greetings, <class>! I have but one goal: the cataloging and recording of all knowledge related to the history of Duskwood and Darkshire. Perhaps you could help me in my endeavor?
+[3495492639] = [===[Вітаю, {клас:к}! У мене лише одна мета: зібрати й записати всі знання, пов'язані з історією Смерколісся та Темнодолу. Може, ти допоможеш мені в цій справі?]===],
+-- Tell me more about the Valor family.
+[2322922954] = [===[Розкажи мені більше про родину Доблесних.]===],
+["!code"] = {
+["gs..hebtoegltecgadrgofalkerdtotehyofddadde"] = 3495492639,
+},
+},
+[268044] = { -- Loren Ravenlock
+-- I have neither the desire nor the patience for idle chatter, <class>. If you cannot be of service to me, you may run along now.
+[3509701488] = [===[У мене немає ні бажання, ні терпіння на пусті балачки, {клас:к}. Якщо ти нічим не можеш мені прислужитися, то йди собі.]===],
+["!code"] = {
+["henrtedenrtepefriecr..ifyuctbeofsetomeyumy"] = 3509701488,
+},
+},
+[268047] = { -- Theramore Emissary
+-- <class>, come help out at Darkspear Islands against the Darkspear Raiders. We really could use more troops out there.
+[3593253314] = [===[{Клас:к}, приходь на острови Темного Списа допомогти нам проти рейдерів Темного Списа. Нам там дуже бракує бійців.]===],
+-- <name>, the Stormpike Guard is in need of your aid in the battle against the Frostwolf Clan in Alterac Valley, now more than ever.  The opportunities for honor and repute are greater than ever as well! Will you join the battle?
+[2011323022] = [===[{Ім'я:к}, варта Бурешпиля як ніколи потребує твоєї допомоги в битві проти клану Морозних Вовків в Альтерацькій долині. І здобути честь і славу там зараз можна як ніколи! Ти приєднаєшся до битви?]===],
+["!code"] = {
+["..cehpotatdrisattedrrswerycduemetsotte"] = 3593253314,
+[".-tesegdisinndofyradintebeatteffcninacvynw"] = 2011323022,
+},
+},
+[268048] = { -- Darkspear Emissary
+-- <class>, we could use more help out at Darkspear Islands against the Theramore Expeditionary Force. Are you willing to join in?
+[2595104627] = [===[{Клас:к}, нам не завадила б допомога на островах Темного Списа проти тераморського експедиційного загону. Приєднаєшся до нас?]===],
+-- Hail, <class>.  There is a great need and even greater honor and renown to be had in Alterac Valley at this time. Will you join our fight against the Stormpike Guard?
+[461004434] = [===[Вітаю, {клас:к}. В Альтерацькій долині зараз дуже потрібні бійці, а честі й слави там можна здобути ще більше. Ти приєднаєшся до нашої боротьби проти варти Бурешпиля?]===],
+-- I wish to join the battle!
+[1506121875] = [===[Я хочу вступити в бій!]===],
+["!code"] = {
+["..wecduemehpotatdrisatteteeyfeaeyuwgtojnin"] = 2595104627,
+["hl..teisgtndadengrhradrntobehdinacvyattste"] = 461004434,
+},
+},
+[268511] = { -- Manifest Clerk Philmor
+-- Harbor work is open to everyone, but your personal safety is your own responsibility.
+[1227636104] = [===[Працювати в гавані може будь-хто, але за свою безпеку кожен відповідає сам.]===],
+},
+[268568] = { -- Roy Lewells
+-- Literacy should be celebrated and shared.
+[3593250989] = [===[Грамотність варто шанувати й поширювати.]===],
+},
+[268679] = { -- Brazier of Eternal Flame
+-- <The Brazier of Eternal Flame awaits your offering.>
+[2771498549] = [===[<Жаровня вічного полум'я чекає на ваше підношення.>]===],
+},
+[268925] = { -- Night Elf Courier
+-- The <race> is motionless, with multiple wounds and discoloration emblematic of suffering from poison.
+[2228856998] = [===[{Раса:н} лежить нерухомо; численні рани й посиніла шкіра свідчать про отруєння.]===],
+["!code"] = {
+["te..ismswhmewsaddnecofsgfmpn"] = 2228856998,
+},
+},
+[269127] = { -- Image of Archmage Modera
+-- If you've tried to enter Dalaran, you've likely met with the Kirin Tor guards. They are under strict orders not to let outsiders into the city while this disruption runs rampant. The council has decreed that keeping up appearances is more important than preventing a catastrophe.
+--
+-- I suffer no such delusions.
+[2048195597] = [===[Якщо ти {стать:пробував:пробувала} потрапити до Даларана, то, певно, {стать:натрапив:натрапила} на вартових Кірін-Тору. Вони мають суворий наказ не пускати до міста чужинців, доки вирує це збурення. Рада постановила, що вдавати, ніби все гаразд, важливіше, ніж відвернути катастрофу.
+
+Я ж такими ілюзіями себе не тішу.]===],
+-- You've likely heard that Dalaran is suffering from a magical outbreak, and all of our mages are too preoccupied maintaining the city's wards to effectively contain it.
+--
+-- I'd do anything to protect my city, <race>. Even consorting with the likes of you.
+[3605682446] = [===[Ти, мабуть, {стать:чув:чула}, що в Даларані стався магічний спалах, а всі наші маги надто зайняті підтримкою захисних чар міста, щоб його стримати.
+
+Я зроблю все, щоб захистити своє місто, {раса:к}. Навіть якщо доведеться водитися з такими, як ти.]===],
+["!code"] = {
+["yelyhdttdnissgfmmlokadaloformsaetopdmgtecs"] = 3605682446,
+},
+},
+[269141] = { -- Lavender Riding Kodo
+-- <The kodo seems determined to eat all of the dark purple berries that have been mixed into their feed.>
+[3859874304] = [===[<Кодо, схоже, твердо вирішив з'їсти всі темно-фіолетові ягоди, підмішані до корму.>]===],
+},
+[269152] = { -- Tylana Clawhoof
+-- Greetings, <class>. I am happy Anshe has guided you to me today. I would be proud to sell you one of our finest kodos once you have trained with Kar.  The kodo is a noble beast, but is prone to its own behaviors that make it different than most steeds. Once you learn from Kar you will have no issues traversing the world with one at your side.
+[2603337317] = [===[Вітаю, {клас:к}. Я рада, що Ан'ше привів тебе до мене. Я з гордістю продам тобі одного з наших найкращих кодо, щойно ти пройдеш навчання в Кара. Кодо — шляхетний звір, але має свої звички, якими відрізняється від більшості скакунів. Повчившись у Кара, ти без жодних труднощів мандруватимеш світом верхи на ньому.]===],
+-- You are not known to my people.  A kodo is a mighty steed, and it is the product of love and care by my people; such is not given onto strangers.  Until the elders of Thunder Bluff consider you to be exalted, I cannot offer you the sale of a kodo.
+[85257722] = [===[Мій народ тебе не знає. Кодо — могутній скакун, якого мій народ вирощує з любов'ю та турботою, і таких не віддають чужинцям. Доки старійшини Громового Бескиду не визнають тебе {стать:возвеличеним:возвеличеною}, я не можу продати тобі кодо.]===],
+["!code"] = {
+["gs..amhyaehsgdyutometywdbepdtoslyuoeoforft"] = 2603337317,
+},
+},
+[269153] = { -- Mountaineer Ylva
+-- <The mountaineer clearly fought bravely before meeting her end at the weapons of the troggs.>
+[1235908080] = [===[<Горянка явно хоробро билася, перш ніж загинула від зброї трогів.>]===],
+},
+[269647] = { -- Mus'hale
+-- Greetings, <name>. You will have to forgive me for not being able to rise and introduce myself properly. I am still recovering from a recent encounter.
+--
+-- I am Mus'hale, an adventurer much like yourself, with a desire to learn of all the various cultures I encounter on my travels.
+[2124765025] = [===[Вітаю, {ім'я:к}. Вибач, що не можу підвестися й належно відрекомендуватися: я досі оговтуюся після недавньої сутички.
+
+Я Мус'гейл, шукач пригод, як і ти. Я прагну пізнати всі культури, які трапляються мені в мандрах.]===],
+["!code"] = {
+["gs.-yuwlhetofemefrntbgaetoreadiemfpyamslrg"] = 2124765025,
+},
+},
+[270054] = { -- Tove Redstone
+-- There is still much work to be done to strengthen ties between the Wildhammers and the dwarves of Ironforge, but I am honored to be a part of that process.
+[2748225380] = [===[Ще багато треба зробити, щоб зміцнити зв'язки між Дикими Молотами й дворфами Залізогарта, але для мене честь долучитися до цієї справи.]===],
+},
+[270191] = { -- Fallen Skyborne
+-- <The woman on the riverbank is lifeless, soaked in blood from many visible wounds.>
+[3544149503] = [===[<Жінка на березі річки бездиханна, вся в крові від численних ран.>]===],
+},
+[270192] = { -- Drowned Skyborne
+-- <This woman must have been forcefully drowned in the shallows of the riverbank.>
+[2277703764] = [===[<Цю жінку, певно, силоміць утопили на мілині біля берега.>]===],
+},
+[2704] = { -- Hanashi
+-- Here to learn how to wield a new weapon, or just to waste my time?
+[2335732006] = [===[Ти тут, щоб навчитися володіти новою зброєю, чи просто марнуєш мій час?]===],
+},
+[270459] = { -- Alfina Nightgaze
+-- I was invited to visit Dalaran on behalf of the Cenarion Circle. I find this place equal parts wondrous... and unsettling.  As for you, young <class>--If you have not yet done so, seek out Sheldras Moontree in Stormwind. He will teach you to reach the Cenarion Circle enclave at Moonglade.
+[784584330] = [===[Мене запросили до Даларана як представницю Кенарійського Кола. Це місце здається мені водночас дивовижним... і тривожним. А ти, {стать:юний:юна} {клас:к}, якщо ще цього не {стать:зробив:зробила}, знайди Шелдраса Місячного Дерева у Штормовії. Він навчить тебе дістатися до анклаву Кенарійського Кола на Місячній галявині.]===],
+-- This city is a wondrous place, but I also find it unsettling. Concentrating as much magic in one place carries many dangers, as my own people well know.
+[2796553097] = [===[Це місто дивовижне, але водночас мене тривожить. Стільки магії в одному місці — це велика небезпека, і мій народ знає це як ніхто.]===],
+["!code"] = {
+["wsidtovtdnonbfoftecncefdtspeelpswsadugasfr"] = 784584330,
+},
+},
+[270513] = { -- Spellweaver Thaldris
+-- Greetings, <class>.
+--
+-- I can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. Do you wish to utilize my services?
+[422051741] = [===[Вітаю, {клас:к}.
+
+Я можу навчити тебе вплітати в предмети магію, щоб змінювати вигляд спорядження. Хочеш скористатися моїми послугами?]===],
+["!code"] = {
+["gs..cnswyuhwtowemcatyftoceteaeofyretifyuso"] = 422051741,
+},
+},
+[270542] = { -- Brown Horse
+-- <The horse paws at the ground with one hoof and watches you.>
+[3381237075] = [===[<Кінь риє копитом землю й стежить за вами.>]===],
+},
+[270545] = { -- Kenneth "Kirby" Millstead
+-- Nothing like a soft breeze and good company for fishing.
+[839060279] = [===[Для рибалки нема нічого кращого за легенький вітерець і добру компанію.]===],
+},
+[270581] = { -- Fyrenz Vishonar
+-- Greetings, <class>.
+--
+-- I can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. Do you wish to utilize my services?
+[422051741] = [===[Вітаю, {клас:к}.
+
+Я можу навчити тебе вплітати в предмети магію, щоб змінювати вигляд спорядження. Хочеш скористатися моїми послугами?]===],
+-- I'd like to change the appearance of my equipment.
+[2802366333] = [===[Я хочу змінити вигляд свого спорядження.]===],
+-- I'd like to disable transmogrification.
+[1124974792] = [===[Я хочу вимкнути трансмогрифікацію.]===],
+["!code"] = {
+["gs..cnswyuhwtowemcatyftoceteaeofyretifyuso"] = 422051741,
+},
+},
+[270582] = { -- Mon'ye
+-- I'd like to enable transmogrification.
+[2605423752] = [===[Я хочу ввімкнути трансмогрифікацію.]===],
+},
+[270723] = { -- Drazzit Dripvalve
+-- Heya, pal! Good to see a friendly face in all this swampy mess. Anyhow, you look like you could use some extra coin. Whaddya say?
+[1896889732] = [===[Здоров, друзяко! Приємно бачити дружнє обличчя посеред цього болотяного багна. Хай там як, тобі, схоже, не завадять кілька зайвих монет. Шо скажеш?]===],
+},
+[271322] = { -- Essene Villard
+-- Are the Dark Irons gone?
+[982843778] = [===[Дворфи Темного Заліза пішли?]===],
+},
+[271465] = { -- Falfaan Halfwind
+-- Greetings, <class>. Are you in need of arms?
+--
+-- I was trained by Antarion of Ban'aethal, using secrets handed down from the ancient master magesmiths of Kalimdor.
+--
+-- You'll find no finer weapons on Zephras Isle than mine.
+[3495443581] = [===[Вітаю, {клас:к}. Потребуєш зброї?
+
+Мене навчав Антаріон із Бан'етала: він передав мені таємниці, що дісталися нам від древніх майстрів-магоковалів Калімдору.
+
+Кращої зброї, ніж моя, на острові Зефрас не знайдеш.]===],
+["!code"] = {
+["gs..aeyuinndofaswstdbyanofblugsshddnfmteat"] = 3495443581,
+},
+},
+[271481] = { -- Captive Fire Elemental
+-- Free me!
+[1640050002] = [===[Звільни мене!]===],
+},
+[271546] = { -- Mountaineer Gretchen
+-- Lookin' fer the courier? Just flew off like a wee bird.  Can't say I blame the poor sod. These wendigos are nasty business.
+[996864093] = [===[Шукаєш гінця? Щойно пурхнув геть, мов пташка. Та я бідолаху й не виню. З цими вендиго жарти погані.]===],
+},
+[271613] = { -- Unfinished Abomination
+-- <Othmar's head looks at you from nearby.>
+--
+-- What... You... Want...
+--
+-- Filthy... <race>...
+[481714497] = [===[<Голова Отмара дивиться на вас збоку.>
+
+Чого... Тобі... Треба...
+
+{стать:Мерзенний:Мерзенна}... {раса:к}...]===],
+-- <The body looks incomplete and appears to be awaiting a head.>
+[4188414875] = [===[<Тіло здається недоробленим, наче чекає на голову.>]===],
+-- <The body looks incomplete and awaiting a head.>
+[3251467972] = [===[<Тіло здається недоробленим: йому бракує голови.>]===],
+["!code"] = {
+["oshdlsatyufmnywtyuwtfy.."] = 481714497,
+},
+},
+[272045] = { -- Brother Zendraas
+-- Not much story to tell. I lived in Falaath Village and when the cult moved in, I saw the winds turning. I shaved my head, donned the grey robes, and said the words they wanted to hear.  Now I'm just trying to survive. Mostly I keep my head down and ply my trade for that crackpot, Lorthuna.
+[1677727399] = [===[Нема чого особливо розповідати. Я жив у селищі Фалаат, і коли туди прийшов культ, я відчув, куди повертають вітри. Поголив голову, вдягнув сіру рясу й казав те, що вони хотіли почути. Тепер просто намагаюся вижити. Здебільшого не висовуюся й роблю свою роботу для цієї навіженої Лортуни.]===],
+-- Tailor, by trade.  Here, stranger, I'll tell you what. Bring me any spare windstones you come across and I'll share my wares with you. I've got quite the stockpile of Al'Aketh garments here. Say what you will about the insanity of the cult, you've got to admit, they have some sense of style.  Or rather, I do, considering I designed most of their attire.
+[3730682551] = [===[За фахом я кравець. Знаєш що, {стать:незнайомцю:незнайомко}? Приноси мені всі зайві вітрокамені, які знайдеш, і я поділюся з тобою своїм товаром. У мене тут чималий запас одягу культу Ал'Акет. Що не кажи про їхнє божевілля, але мусиш визнати: смак у них є. Точніше, у мене, бо більшість їхнього вбрання придумав я.]===],
+-- Why are you looking at me like that? Do you expect me to shoot bolts of lightning at you, or threaten you with the wrath of the Windlord?  It's fair enough if you do. However, not all of us are quite so... zealous.
+[909113919] = [===[Чого ти так на мене дивишся? Думаєш, я метатиму в тебе блискавки чи погрожуватиму гнівом володаря вітрів? Що ж, маєш право так думати. Але не всі ми аж такі... ревні.]===],
+},
+[272049] = { -- Saeyleenan
+-- Your spirit must learn ferocity and stealth before you can take my shape, young one. You are not quite there on your journeys yet, but we will meet again when you are ready.
+[2121108508] = [===[Твій дух має пізнати лють і непомітність, перш ніж ти зможеш прибрати мою подобу, дитя. Твої мандри ще не завели тебе так далеко, але ми зустрінемося знову, коли будеш {стать:готовий:готова}.]===],
+},
+[272101] = { -- Deathguard Lizabetha
+-- Yeah, you'll always find Clyde Kellen fishing on the bank of Brightwater Lake just east of Brill.  Just watch out for psychos wearing masks while you're out there.  We had to shut down the kids' summer camp last year.
+[3008632341] = [===[Атож, Клайда Келлена завжди можна знайти на березі Ясноводного озера, трохи на схід від Брілля, — він там рибалить. Тільки стережися психів у масках, поки будеш там. Торік нам довелося закрити дитячий літній табір.]===],
+},
+[272437] = { -- Marla Bell
+-- Beautiful here, don't you think? It's taken some time, but we've made quite the home for ourselves.
+[2934168701] = [===[Гарно тут, правда? На це пішов час, але ми таки облаштували собі справжній дім.]===],
+},
+[272450] = { -- Ol' Sandy
+-- My darlings... my darlings...
+[1837721387] = [===[Мої дорогенькі... мої дорогенькі...]===],
+},
+[272526] = { -- Glix Xizzix
+-- Yes, I am the renowned trader who magnanimously fed the uh, starving... children...? ...of the Undercity during the recent war with the Scourge. Yes, I am the visionary businessgob and logistical genius who single-handedly armed the resistance and allowed our Dark Lady to found her nation of smelly corpses... um, I mean, "Forsaken."
+--
+-- Yep, I'm him. Glix Xizzix. I'd be happy to sign an autograph. For a small fee, of course.
+--
+-- What am I doing here running a barbershop, you ask? Well I got one word for you, bub--diversification. You've got to keep your revenue streams diversified!
+[1415428152] = [===[Так, я той самий знаменитий торговець, який великодушно годував, е-е, голодних... дітей...? ...Підмістя під час нещодавньої війни зі Скарою. Так, я той самий бізнесгоб-візіонер і геній логістики, який самотужки озброїв спротив і допоміг нашій Темній Леді заснувати її націю смердючих трупів... тобто, е-е, "відречених".
+
+Еге ж, це я. Ґлікс Ксіззікс. Охоче дам автограф. За невелику плату, звісно.
+
+Питаєш, чого я тут тримаю перукарню? Скажу тобі одне слово, друзяко: диверсифікація! Треба диверсифікувати джерела прибутку!]===],
+},
+[272633] = { -- Nuara Tremorhoof
+-- The ebb and flow of magic has been disrupted, of late. I hear that even the mages of Dalaran are perplexed. Is this disturbance arcane in nature, or are the elements themselves in unrest?
+[3502273689] = [===[Останнім часом звичний плин магії порушився. Чула, що навіть маги Даларана спантеличені. Чи це збурення арканічної природи, чи неспокій охопив самі стихії?]===],
+},
+[272646] = { -- Miranda Turner
+-- Can I help you find something?
+[7377286] = [===[Допомогти тобі щось знайти?]===],
+},
+[273] = { -- Tavernkeep Smitts
+-- Keep the door closed, <class>.  Never know when the Dark Riders will be passing through again.
+[1642621550] = [===[Зачиняй за собою двері, {клас:к}. Хтозна, коли темні вершники знову тут проїжджатимуть.]===],
+["!code"] = {
+["kptedrcd..nrkwwntedkrswlbepgthan"] = 1642621550,
+},
+},
+[27305] = { -- Argent Healer
+-- Do not lose hope, my daughter.  With faith, we will march through this darkness and once again see the dawn.
+[560760894] = [===[Не втрачай надії, дочко моя. З вірою ми пройдемо крізь цю темряву і знову побачимо світанок.]===],
+-- Do not lose hope, my son.  With faith, we will march  through this darkness and once again see the dawn.
+[236532659] = [===[Не втрачай надії, сину мій. З вірою ми пройдемо крізь цю темряву і знову побачимо світанок.]===],
+},
+[2733] = { -- Apothecary Jorell
+-- Are you here to make a contribution to research?
+--
+-- Do you have any limbs you're willing to part with?
+[3563584756] = [===[Хочеш зробити внесок у дослідження?
+
+Може, маєш якісь кінцівки, з якими не шкода розлучитися?]===],
+},
+[273642] = { -- Highborne Spirit
+-- I... I was on my way into Lathar'Lazal to deliver supplies for the magesmith's latest work when--when everything went dark. I remember a bridge overhead cracking... water spilling out from the hanging gardens...  Where--where am I? Who are you?
+[54987658] = [===[Я... Я віз припаси до Латар'Лазала для нової роботи магоковаля, коли... коли все потемніло. Пам'ятаю, як угорі тріснув міст... як вода линула з висячих садів... Де... де я? Хто ти?]===],
+},
+[274757] = { -- Temple Highguard
+-- A time consuming, yet rewarding skill.  Speak with Astaia in the Tradesman's Terrace and maybe you'll learn something useful.
+[2050758947] = [===[Ця навичка забирає багато часу, але віддячує сторицею. Поговори з Астаєю на терасі Торговців — можливо, навчишся чогось корисного.]===],
+-- An alchemist?  No trouble at all <class>.  Ainethil, in all her labor and toil, has become the most accomplished alchemist in the Craftsmen's Terrace.  I would head over there on the double if I were you. On the double!  Now off with you!
+[3084850862] = [===[Алхімік? Жодних проблем, {клас:к}. Ейнетіль своєю важкою та наполегливою працею стала найвправнішим алхіміком на терасі Ремісників. Раджу тобі вирушати туди бігом. Бігом! А тепер рушай!]===],
+-- Astaia has fished up some curious treasures over the ages she has spent fishing.  Why don't you go see her over in the Tradesman's terrace and have her show you some of them.
+[92687708] = [===[За століття, проведені за рибалкою, Астая виловила чимало дивовижних скарбів. Навідайся до неї на терасу Торговців і попроси показати деякі з них.]===],
+-- Ever vigilant in their protection of the natural world, the druids are guided by Arch Druid Fandral Staghelm who resides in the Cenarion Enclave.  You will find him and the other Druid trainers in the northern section of Darnassus.
+[4114419527] = [===[Друїдів, що невсипно оберігають світ природи, очолює верховний друїд Фендрал Оленеріг, який мешкає в Кенарійському Анклаві. Ти знайдеш його та інших тренерів друїдів у північній частині Дарнаса.]===],
+-- Here among the craftsmen of Darnassus, there is a millenium of knowledge for the benefit of your chosen craft.  Now tell me, which craft do you find the most intriguing?
+[946948681] = [===[Ремісники Дарнаса накопичили тисячолітні знання, які стануть тобі в пригоді в обраному ремеслі. Тож скажи, яке ремесло тебе найбільше цікавить?]===],
+-- Here in Darnassus you will find skilled trainers who have perfected the skills of their chosen class through ages of training and dedication.  I will guide you to one who can become your mentor, you have but to name your chosen path.
+[1424397648] = [===[У Дарнасі ти знайдеш умілих тренерів, які віками віддано вдосконалювали майстерність свого класу. Я підкажу, хто може стати твоїм наставником, — тобі лише треба назвати обраний шлях.]===],
+-- I received the majority of my weapons training from Ilyenia Moonfire in the Warrior's Terrace.  You would do well to seek her out if you desire to learn the use of a new weapon.
+[3028650578] = [===[Володіти зброєю мене здебільшого навчила Іленія Місяцежар із тераси Воїнів. Якщо хочеш опанувати нову зброю, тобі варто її розшукати.]===],
+-- If you desire to form a fellowship then it is the guild master, Lysheana, that you must see.  You will find her in the Craftsmen's Terrace in the northeastern section of Darnassus.
+[2191308663] = [===[Якщо хочеш заснувати товариство, тобі потрібна розпорядниця гільдій Лишеана. Ти знайдеш її на терасі Ремісників, у північно-східній частині Дарнаса.]===],
+-- If you truly have the desire to learn this profession, then I would point you in the direction of Ainethil, a skilled alchemist at the Craftsmen's Terrace in northern Darnassus.
+[3675342959] = [===[Якщо справді прагнеш опанувати цю професію, раджу звернутися до Ейнетіль — вона вправний алхімік і працює на терасі Ремісників у північній частині Дарнаса.]===],
+-- In death, the animals of the world bestow both life and protection unto us.  If you feel that you can offer the appropriate respect for their sacrifice, then the skinner's profession may suit you.  Speak with Eladriel in the Craftsman's Terrace in northern Darnassus to learn more.
+[1256744429] = [===[Своєю смертю тварини цього світу дарують нам і життя, і захист. Якщо відчуваєш, що зможеш належно шанувати їхню жертву, тобі може підійти професія шкуродера. Щоб дізнатися більше, поговори з Еладріель на терасі Ремісників у північній частині Дарнаса.]===],
+-- Jocaste was the greatest of Hunters of her time.  These days you can find her over in the Cenarion Enclave where she teaches those who are just starting down the Hunter's path.
+[4056252680] = [===[Свого часу Йокаста була найвидатнішою мисливицею. Нині ти знайдеш її в Кенарійському Анклаві, де вона навчає тих, хто лише ступає на шлях мисливця.]===],
+-- Of all the wondrous places within Darnassus, which would you have me direct you to?
+[2519473404] = [===[У Дарнасі чимало дивовижних місць. Куди тебе скерувати?]===],
+-- One has opened up on the Tradesman's Terrace.  If you take the path leading Southeast from the bank, it should be easy to find.
+[1034743655] = [===[Перукарня відкрилася на терасі Торговців. Піди стежкою від банку на південний схід — і легко її знайдеш.]===],
+-- One must take care of themselves before entering the temple. Do stop by the barber, you will find them at the Tradesman's Terrace.
+[615021731] = [===[Перш ніж увійти до храму, слід подбати про свій вигляд. Неодмінно завітай до перукарні на терасі Торговців.]===],
+-- There are those that attempt to follow the path of the Rogue, but only the night elves are truly embraced by the night.  If you seek to walk the shaded path then find Syurna in the Cenarion Enclave.
+[272342334] = [===[Дехто намагається піти шляхом пройдисвіта, але по-справжньому ніч обіймає лише нічних ельфів. Якщо прагнеш ступити на тіньовий шлях, знайди Сіарну в Кенарійському Анклаві.]===],
+-- There is a mailbox outside of the Bank which you'll find in the center of Darnassus.
+[2732069603] = [===[Поштова скринька стоїть біля банку, у центрі Дарнаса.]===],
+-- Though I find the cool grass which covers Teldrassil as good a bed as any, the beds which Saelienne keeps at the Inn in Craftsman's Terrace are quite suitable for those with a taste for luxury.
+[3984480538] = [===[Як на мене, прохолодна трава Тельдрассіля — постіль не гірша за будь-яку, але тим, хто любить розкіш, цілком підійдуть ліжка Саліенни в таверні на терасі Ремісників.]===],
+-- Vesprystus' hippogryphs will bear you swiftly to your destination.  Seek him out in Rut'theran Village, through the portal which lies in the western section of Darnassus.
+[1158830430] = [===[Гіпогрифи Весприста швидко домчать тебе куди треба. Шукай його в селищі Рут'Теран — туди веде портал у західній частині Дарнаса.]===],
+["!code"] = {
+["anatnoteatal..alinalhrlradtlhsbetemtadatin"] = 3084850862,
+},
+},
+[274770] = { -- Slizzy Kreeg
+-- Watch your step. This little beast has been through enough.  It may have been left for dead, but soon it will begin its training. Once it is broken and battle-hardened, we will ride into battles as one, striking fear into the hearts of our enemies.
+[562277981] = [===[Обережніше. Цей малий звір і так багато пережив. Його кинули помирати, але скоро почнеться його вишкіл. Щойно його об'їздять і загартують у боях, ми разом мчатимемо в бій, сіючи страх у серцях ворогів.]===],
+},
+[274781] = { -- Iron Kingsguard
+-- A warlock, eh...  Well, if you've got a mind to be doing that sort of thing around here then ye best keep yer demons on a leash <boyo/girlie>.  I don't like demons, but I love putting mah axe to them.  Ye get me?
+--
+-- Now you just leave me be and go get lost in The Forlorn Cavern.  That's where you'll find that warlock, Thistleheart.
+[169579761] = [===[Чорнокнижника шукаєш, еге ж... Ну, якщо вже ти {стать:надумав:надумала} займатися тут такими речами, то краще тримай своїх демонів на повідку, {стать:хлопче:дівчино}. Не люблю я демонів, зате страшенно люблю рубати їх своєю сокирою. Ясно тобі?
+
+А тепер дай мені спокій і йди заблукай у Закинутій Печері. Там ти й знайдеш того чорнокнижника, Шипосерда.]===],
+-- Ah, nothing better than a priest to cure what ails ye.  Of course a nice tall pint cures a lot of what ails ye too, but I don't think Braenna Flintcrag teaches brewing.  I guess ye'll have to settle for some priest training over in the Hall of Mysteries instead.
+[3846790138] = [===[А, ніщо так не лікує від усіх болячок, як жрець. Звісно, добрячий кухоль пива теж чимало болячок лікує, але, здається, Брієнна Кремнескельна пивоварства не навчає. Тож доведеться тобі задовольнитися жрецьким навчанням у залі Таємниць.]===],
+-- Ah, nothing quite like a ride on a gryphon, is there?  The night elves can keep those hippo's of theirs, just give me a gryphon and the wind in me hair!
+--
+-- Well now, I won't keep ye any longer, just head over to Gryth Thurden on the east side of The Great Forge and he'll get ye on yer way.
+[1655994106] = [===[Ах, ніщо не зрівняється з польотом на грифоні, правда ж? Нічні ельфи хай собі лишають своїх гіпогрифів, а мені дайте грифона й вітер у волоссі!
+
+Ну, не затримуватиму тебе більше: йди до Ґріта Турдена на східному боці Великої Кузні, і він відправить тебе в дорогу.]===],
+-- An Alchemy trainer is what you need?  Well, I just came from there, I did.  Ye'll find Ms. Berryfizz over in Tinker Town where the gnomes gather.
+[1036662120] = [===[Тобі потрібен тренер алхімії? Та я якраз звідти. Пані Шипоягідку знайдеш у Штукарівці, де збираються ґноми.]===],
+-- Are ye really askin' me where the Blacksmith is?  Have ye not heard of The Great Forge!?  All our best blacksmiths gather there to craft their weapons and armor!
+--
+-- It's dead smack in the middle of Ironforge, and that's where you'll find one of our most brilliant blacksmiths, Bengus Deepforge.
+[3399010924] = [===[Ти що, справді питаєш мене, де знайти коваля? Ти хіба не {стать:чув:чула} про Велику Кузню!? Усі наші найкращі ковалі збираються там кувати зброю та обладунки!
+
+Вона просто посеред Залізогарта, і саме там ти знайдеш одного з наших найвидатніших ковалів, Бенґа Ковоглиба.]===],
+-- Balthus Stoneflayer is the one to see about Skinning.  If it can be skinned, he can teach ye how.  Just walk yerself over to Finespindle's Leather Goods on the northern side of The Great Forge.
+[4034865330] = [===[Щодо шкуродерства — тобі до Балтуса Камнедера. Якщо з чогось можна зняти шкуру, він навчить тебе, як це зробити. Просто пройдися до крамниці «Шкіряні товари Гострошпилька» на північному боці Великої Кузні.]===],
+-- Between Bixi and Buliwyf, there ain't many weapons they haven't had the pleasure of slashing or smashing an orc with.  You can find them hanging out at the Timberline Arms weapon shop if ye need some training.
+[1363658865] = [===[Мало знайдеться такої зброї, якою Біксі з Бульвайфом ще не мали втіхи рубати чи трощити орків. Якщо тобі треба повчитися, знайдеш їх у крамниці зброї «Верхолісся».]===],
+-- Brandur Ironhammer would be the one ye'd want to see.  Ye can find him in the Hall of Mysteries north of the gates of Ironforge.
+[1274675590] = [===[Тобі треба до Брандура Залізомолота. Знайдеш його в залі Таємниць, на північ від брами Залізогарта.]===],
+-- Do we have Mining trainers here?  Where do ye think ye are!?
+--
+-- Why you'll find one o' the best miners in all Dun Morogh at the Deepmountain Mining Guild on the northern side of The Great Forge.  There, Geofram Bouldertoe will show ye the true art of mining.
+[336177056] = [===[Чи є тут тренери гірництва? Ти взагалі знаєш, куди {стать:потрапив:потрапила}!?
+
+Та в гірничій гільдії «Глибогір'я» на північному боці Великої Кузні ти знайдеш одного з найкращих шахтарів на весь Дун-Морог. Там Ґеофрам Камнепалий покаже тобі справжнє мистецтво гірництва.]===],
+-- Do ye have the potential to be a skilled hunter?  Well <laddie/lassie>, only time will tell.  Just don't ye go shooting at apples atop peoples' heads till ye've spoken with Regnus o'er in the Hall of Arms.
+[2839484506] = [===[Чи вийде з тебе {стать:вправний мисливець:вправна мисливиця}? Що ж, {стать:хлопчику:дівчинко}, час покаже. Тільки не здумай стріляти по яблуках на чужих головах, доки не поговориш із Регнусом у Військовому залі.]===],
+-- First Aid?  Well ye don't look hurt to me.  If yer really interested in learning First Aid, then Nissa Firestone is the one to learn from.  Go see her over by The Great Forge in her shop, The Ironforge Physician.
+[2707566082] = [===[Перша допомога? Та ти начебто не {стать:поранений:поранена}. Якщо тобі справді цікаво навчитися першої допомоги, то найкраще вчитися в Нісси Вогневик. Знайдеш її біля Великої Кузні, у її крамниці «Залізогартський лікар».]===],
+-- Flowers and seeds and such?  That would be Reyna Stonebranch's area of expertise.  Ye can find her tending to her plants over at the Ironforge Physician on the southern side of The Great Forge.
+[4017546562] = [===[Квіти, насіння і таке інше? У цьому найкраще тямить Рейна Кам'яне Гілля. Знайдеш її в крамниці «Залізогартський лікар» на південному боці Великої Кузні — вона там доглядає свої рослини.]===],
+-- Grimnur Stonebrand will tell ye some whoppers about the one that got away, but he's still one o' the best fishermen around.  He's got a shop set up in The Forlorn Cavern called the Traveling Fisherman.
+[1281567362] = [===[Хмурун Кам'яне Тавро наплете тобі небилиць про рибу, що зірвалася з гачка, але він однаково один із найкращих рибалок у наших краях. У нього крамниця в Закинутій Печері, «Мандрівний рибалка».]===],
+-- I once heard ol' Grimnur say he fished up a sword.  Or was it a swordfish?  Damn that Grimnur, he's told so many fish tales I can't remember which is which.  Well, why don't you go see him over in The Forlorn Cavern and have him tell you what it was.
+[1050380845] = [===[Якось старий Хмурун хвалився, що виловив меч. Чи то була риба-меч? Хай йому грець, тому Хмурунові, стільки рибальських байок наплів, що вже й не згадаю, котра яка. То чом би тобі не сходити до нього в Закинуту Печеру — хай сам розкаже, що там було.]===],
+-- I overheard Regnus Thundergranite in the Hall of Arms bragging about a new trophy for his den the other day.  If yer looking for training from a skilled hunter, Regnus is the one to see.
+[4128692926] = [===[Нещодавно Регнус Громограніт хвалився у Військовому залі новим трофеєм для свого лігва, аж на весь зал було чути. Якщо шукаєш вправного мисливця, щоб навчитися в нього, тобі до Регнуса.]===],
+-- If yer of need of an Inn, The Stonefire Inn is where ye should be.  Ye'll find it just to the left of the entrance to Ironforge if ye be coming, or to the right if ye be going.
+--
+-- Oh, and if yer going that way, then tell them to have a tankard ready for me.
+[2818596847] = [===[Якщо треба таверна — тобі до таверни «Кресало». Знайдеш її одразу ліворуч від входу в Залізогарт, якщо заходиш, або праворуч, якщо виходиш.
+
+О, і як будеш там, перекажи, хай наготують для мене кухоль.]===],
+-- Not to worry, the barbershop just northwest from the entrance to Ironforge.  They'll have ye looking sharp in no time!
+[1292557193] = [===[Не журись, перукарня — одразу на північний захід від входу в Залізогарт. Там тебе вмить причепурять!]===],
+-- Och!  Ye should be careful what ye get enchanted lad.  I had me mug enchanted so it wouldn't spill a drop, but now I can't drink from it!  Such a tragedy.  You be sure to heed me advice when ye see Gimble.  He'll be in his shop right by the Gryphon Master at The Great Forge.
+[4224047901] = [===[Ох! Обережніше з тим, що зачаровуєш, {стать:хлопче:дівчино}. Мені от зачарували кухоль, щоб не проливав ані краплі, а тепер я не можу з нього пити! Отака трагедія. Тож неодмінно згадай мою пораду, коли побачиш Ґімбля. Він у своїй крамниці, просто біля приборкувача грифонів при Великій Кузні.]===],
+-- Sure ye don't want to be a Blacksmith?  Well, if yer heart is set on Leatherworking, then you best talk to Fimble Finespindle over at his shop on the northwest side of The Great Forge.
+[3941022678] = [===[Точно не хочеш піти в ковалі? Ну, якщо вже серце лежить до шкірництва, то краще поговори з Фімблем Гострошпильком у його крамниці на північно-західному боці Великої Кузні.]===],
+-- That Jormund Stonebrow has a knack for the needle, he does.  Should you be needing some training, then you'll find him at Stonebrow's Clothier on the northern side of The Great Forge.
+[1685550884] = [===[Той Йормунд Камнебров вправно орудує голкою, ще й як. Якщо тобі треба повчитися, знайдеш його в крамниці «Одяг Камнеброва» на північному боці Великої Кузні.]===],
+-- The Inn?  Ah, ye looking to toss back some of the best ales Ironforge has to offer?  The Stonefire Tavern is where ye'll want to go.
+--
+-- Ye'll find it just to the left of the entrance to Ironforge if ye be coming, or to the right if ye be going.
+[430081555] = [===[Таверна? Ага, хочеш перехилити кілька кухлів найкращого елю, який тільки є в Залізогарті? Тоді тобі до таверни «Кресало».
+
+Знайдеш її одразу ліворуч від входу в Залізогарт, якщо заходиш, або праворуч, якщо виходиш.]===],
+-- The seers of the old ways, aye I know 'em. The waters of The Forlorn Cavern are where ye can find Eldrun Stormbreaker, <class> trainer fer the kin o' the elements.
+[423205440] = [===[Провидці давніх звичаїв? Еге ж, знаю таких. Біля води в Закинутій Печері знайдеш Ельдруна Бурелама, тренера {клас:мр}, тих, хто споріднений зі стихіями.]===],
+-- Well well!  You've come to the right place to learn Mining, boyo!  Geofram Bouldertoe himself resides at the Deepmountain Mining Guild.  Ye couldn't ask for a better instructor than him.
+[4102368783] = [===[Ого! Ти там, де треба, щоб навчитися гірництва, хлопче! У гірничій гільдії «Глибогір'я» живе сам Ґеофрам Камнепалий. Кращого наставника годі й шукати.]===],
+-- Well well!  You've come to the right place to learn Mining, girlie!  Geofram Bouldertoe himself resides at the Deepmountain Mining Guild.  Ye couldn't ask for a better instructor than him.
+[1913587862] = [===[Ого! Ти там, де треба, щоб навчитися гірництва, дівчинко! У гірничій гільдії «Глибогір'я» живе сам Ґеофрам Камнепалий. Кращого наставника годі й шукати.]===],
+-- Well ye'd be sure to find some training in the magical arts over in the Hall of Mysteries, north of the gates of Ironforge.  Juli Stormkettle can always be found there with her nose in a book.
+[4121613350] = [===[Ну, магічних мистецтв ти напевно навчишся в залі Таємниць, на північ від брами Залізогарта. Там завжди сидить Джулі Штормовар, уткнувшись носом у книжку.]===],
+-- What do ye need directions to?
+[2435559780] = [===[Що тобі треба знайти?]===],
+-- Where better to look for a dark and brooding lot, than the dark section of Ironforge, aptly named The Forlorn Cavern.  Thistleheart is sure to be found there, likely summoning some manner of vile creature to do his bidding.
+[3775474245] = [===[Де ж іще шукати похмурих відлюдників, як не в темній частині Залізогарта, що недарма зветься Закинутою Печерою? Шипосерд напевно там — мабуть, викликає якусь мерзенну тварюку собі на службу.]===],
+-- Where is the Auction House?  Why it's right by the gates of Ironforge as you enter our fine city.  Ye'll find it just across from The Vault.
+[3908124906] = [===[Де аукціон? Та ж одразу біля брами Залізогарта, як заходиш до нашого славного міста. Він просто навпроти сховища.]===],
+-- Which class trainer might ye be looking for?
+[3545441291] = [===[Тренера якого класу ти шукаєш?]===],
+-- Which profession trainer would ye be looking for?
+[1488050284] = [===[Тренера якої професії ти шукаєш?]===],
+-- Ye might not know it, but in addition to being a skilled tailor, Jormund is also a slayer of giants!  Why he must have overheard a few of us sharing stories when he shouted that he'd killed seven with one blow!
+--
+-- Ye should pay him a visit at his store on the north side of The Great Forge an' see if he'll tell ye the tale!
+[583260952] = [===[Ти, може, й не знаєш, але Йормунд не лише вправний кравець, а й убивця велетнів! Він, мабуть, підслухав, як ми тут травили байки, бо раптом як гукне, що вбив сімох одним махом!
+
+Зайди до нього в крамницю на північному боці Великої Кузні та спитай, чи розповість він тобі цю історію!]===],
+-- Ye've come to the right place lad!  People come here from all o'er the world to train to be a blacksmith.  Ye'll find Bengus Deepforge hammering away at an anvil in the middle of our fine city by The Great Forge itself.
+[3312519760] = [===[Ти {стать:прийшов:прийшла} куди треба, {стать:хлопче:дівчино}! Люди з усього світу приходять сюди вчитися ковальства. Бенґ Ковоглиб гатить молотом по ковадлу посеред нашого славного міста, біля самої Великої Кузні.]===],
+-- Yer looking for an Alchemy trainer are ye?  Just came from there, I did.  Ye'll find Ms. Berryfizz over in Tinker Town where the gnomes gather.
+--
+-- ::sigh:: ...why o' why didn't I take the blue potion.
+[2346049175] = [===[Шукаєш тренера алхімії, еге ж? Я оце саме звідти. Пані Шипоягідку знайдеш у Штукарівці, де збираються ґноми.
+
+::зітхає:: ...ну чому, чому було не випити синє зілля.]===],
+-- Yer looking to learn how to use a new weapon are ye?  Well, ye should be talking to Bixi or Buliwyf over at the Timberline Arms weapon shop then lad.  They know their weapons from axes to... uh... zweihanders.
+[1302486722] = [===[Хочеш навчитися володіти новою зброєю, еге ж? Тоді, {стать:хлопче:дівчино}, поговори з Біксі чи Бульвайфом у крамниці зброї «Верхолісся». Вони знаються на всій зброї — від сокир до... е-е... цвайгендерів.]===],
+-- Yer looking to learn how to use a new weapon are ye?  Well, ye should be talking to Bixi or Buliwyf over at the Timberline Arms weapon shop then lass.  They know their weapons from axes to... uh... zweihanders.
+[4115274694] = [===[Хочеш навчитися володіти новою зброєю, еге ж? Тоді, {стать:хлопче:дівчино}, поговори з Біксі чи Бульвайфом у крамниці зброї «Верхолісся». Вони знаються на всій зброї — від сокир до... е-е... цвайгендерів.]===],
+["!code"] = {
+["wkehwlifyegtmdtobedgttstoftgadhetnyebtkpyr"] = 169579761,
+["doyehetepltobesdhrwlleoytewltljtdtyegosgat"] = 2839484506,
+["tessofteodwsaekwemtewsoftefncnaeweyecnfden"] = 423205440,
+},
+},
+[274942] = { -- Bob McNaught
+-- Used to have a shop in Strahnbrad. Good little place. Had customers. Had walls. Had a roof.
+[503666039] = [===[Колись у мене була крамниця в Странбраді. Гарненька така. Були покупці. Були стіни. Був дах.]===],
+},
+[275210] = { -- Teller Rames
+-- I hope we can open up soon. The city needs us!
+[4104614304] = [===[Сподіваюся, ми скоро відкриємося. Ми потрібні місту!]===],
+},
+[275212] = { -- Teller Hanners
+-- Balancing our books is impossible with all of this construction! We'll never open at this rate.
+[3925517490] = [===[Із цим будівництвом неможливо звести баланс! Такими темпами ми ніколи не відкриємося.]===],
+-- I'm afraid we're not up and running just yet. Please do check back later!
+[561051923] = [===[Боюся, ми ще не працюємо. Будь ласка, зазирніть пізніше!]===],
+},
+[275243] = { -- Teller Gee
+-- Apologies, <sir/madam>. The bank isn't open yet. Please come back later, if you don't mind.
+[1072588106] = [===[Перепрошую, {стать:пане:пані}. Банк ще не відчинено. Будьте ласкаві, завітайте пізніше.]===],
+-- No matter how many times I tell them the bank isn't open yet, they continue to wait and complain. It's almost like that's what they came here to do.
+[391593007] = [===[Скільки разів я їм казав, що банк ще зачинений, а вони все одно чекають і скаржаться. Наче саме для цього сюди й прийшли.]===],
+["!code"] = {
+["as..tebkitonytpecebklrifyudtmd"] = 1072588106,
+},
+},
+[275269] = { -- High Order Dockmaster
+-- Board here for transport to Dalaran City, nestled in the Alterac Mountains.
+[992734000] = [===[Тут можна сісти на неборіз до Даларана, що серед Альтерацьких гір.]===],
+-- The skycutter that arrives here will take you right to Dalaran City.
+[3467906104] = [===[Неборіз, що прибуває сюди, доправить тебе просто до Даларана.]===],
+},
+[275270] = { -- Windshapers Dockmaster
+-- All travelers bound for Mulgore should depart here.
+[2491417715] = [===[Усі мандрівники до Мулґору вирушають звідси.]===],
+-- This skycutter will take you right to the wondrous open plains of Mulgore.
+[1765616366] = [===[Цей неборіз доправить тебе просто на дивовижні неосяжні рівнини Мулґору.]===],
+},
+[275350] = { -- Timothy Jones
+-- Sorry, <class>. I have nothing to teach you. I'm still learning myself!
+[1308317704] = [===[Вибач, {клас:к}. Мені нема чого тебе навчити. Я й сам ще вчуся!]===],
+-- When you can tell the difference between all these cuts, come back to me and let's talk.
+[965974179] = [===[Коли зможеш розрізнити всі ці огранки, повертайся, тоді й поговоримо.]===],
+["!code"] = {
+["sy..hengtothyuimsllgmf"] = 1308317704,
+},
+},
+[275491] = { -- Randal Emerson
+-- Ah yes, he mentioned that an agent of the High Order would be arriving in Stormwind soon. He asked me to draft instructions for you.
+--
+-- <Randal hands you a neatly sealed note.>
+--
+-- This should give you all the information you need. You are in for quite the journey, <name>. I wish you luck on behalf of Stormwind and the Alliance.
+[2455718225] = [===[Ах так, він казав, що незабаром до Штормовію прибуде агент Вищого ордену. Він попросив мене скласти для тебе вказівки.
+
+<Рендал передає вам акуратно запечатану записку.>
+
+Тут усе, що тобі потрібно знати. На тебе чекає неабияка мандрівка, {ім'я:к}. Від імені Штормовію та Альянсу бажаю тобі удачі.]===],
+-- Greetings, citizen. How may I help you today?
+[1111151850] = [===[Вітаю, {стать:громадянине:громадянко}. Чим можу допомогти?]===],
+-- Lord Fordragon instructed me to speak with you.
+[586890623] = [===[Лорд Фордраґон доручив мені поговорити з вами.]===],
+["!code"] = {
+["ahyshemdttanatoftehhorwdbeaginsdsnheadmeto"] = 2455718225,
+},
+},
+[276067] = { -- Angus Hammerhand
+-- It's my job to get the Paladins of Bandarion Keep set up with proper arms and armor. It's not much, but it's honest work.
+--
+-- I've got a thing or two for sale as well, should you need gear.
+[3762900994] = [===[Моя робота — забезпечувати паладинів фортеці Бандаріона належною зброєю та обладунками. Робота невелика, але чесна.
+
+Маю дещо й на продаж, якщо тобі потрібне спорядження.]===],
+},
+[276110] = { -- Knight of Mourning
+-- My oath binds me to this place. What brings you here, to this light-forsaken place?
+[2627647491] = [===[Моя клятва прикувала мене до цього місця. А що привело тебе сюди, у це забуте Світлом місце?]===],
+},
+[276170] = { -- Belanaa Windveil
+-- I am Belanaa Windveil and I am an agent of the High Order here on Azeroth. If you'd like to make a donation of cloth to our organization, we would be most grateful.
+[2432094348] = [===[Я Белана Вітряна Вуаль, агентка Вищого ордену тут, в Азероті. Якщо хочеш пожертвувати нашому орденові тканину, ми будемо дуже вдячні.]===],
+},
+[276171] = { -- Oura Stormspinner
+-- We shen'dorei have need of additional cloth to replenish our supplies. Any donations you make would be put to good use, and surely raise your esteem with the Windshapers.
+[2365937719] = [===[Ми, шен'дорай, потребуємо більше тканини, щоб поповнити запаси. Кожну твою пожертву ми використаємо з користю, і Вітротворці неодмінно оцінять тебе ще вище.]===],
+},
+[276235] = { -- Archmage Modera
+-- Ah, <name>. It's good to see you. After all your help, you're a welcome guest in our halls.  Please, make yourself at home. Dalaran owes you at least that much.
+[2767320690] = [===[А, {ім'я:к}. Рада тебе бачити. Після всього, що ти для нас {стать:зробив:зробила}, ти завжди бажаний гість у наших залах. Будь ласка, почувайся як удома. Це найменше, чим Даларан може тобі віддячити.]===],
+["!code"] = {
+["ah.-isgdtoseyuaralyrhpyewegtinorhspemeyfat"] = 2767320690,
+},
+},
+[276316] = { -- Raul Sweete
+-- If ye want to see the elven port of Auberdine and all its mysterious mist, you've come to the right dock. If ye also want to see the beauty and glory of Menethil Harbor, even better--same ship'll take ye there, too!
+--
+-- It ain't a journey for the weak, but if you've got the spirit of adventure in yer gullet then yer in luck!
+[2657800869] = [===[Якщо хочеш побачити ельфійський порт Аубердін і його таємничий туман — тобі сюди! А якщо хочеш ще й помилуватися красою та величчю гавані Менетілів — ще краще, той самий корабель довезе тебе й туди!
+
+Подорож не для слабаків, але якщо в тобі аж клекоче дух пригод, то тобі пощастило!]===],
+-- Looking for adventure, are ye? Well, look no further!  This here dock serves the one an' only boat that'll take ye to the distant elven lands of Darkshore, and Menethil Harbor without even leaving yer stateroom! How's that for adventure?!
+[3954754493] = [===[Шукаєш пригод, еге ж? То більше не шукай! До оцього доку пристає один-єдиний корабель, який довезе тебе до далеких ельфійських земель Темнобережжя і до гавані Менетілів, а ти навіть не вийдеш із каюти! Ну як тобі така пригода?!]===],
+},
+[276318] = { -- Idrieth Mossgrove
+-- If you seek travel to Auberdine in Darkshore, you have come to the right place. Our people welcome any Alliance members who wish to trade, travel, or aid others in our lands.
+[1607746626] = [===[Якщо тобі треба до Аубердіна в Темнобережжі, то тобі сюди. Наш народ радо вітає всіх з Альянсу, хто хоче торгувати, подорожувати чи допомагати іншим на наших землях.]===],
+-- This dock connects Stormwind to the lands of the kaldorei via Auberdine, the port town of Darkshore. If you wish to travel there, the boat arrives frequently.
+[3698266440] = [===[Цей причал з'єднує Штормовій із землями калдорай через Аубердін, портове місто Темнобережжя. Якщо хочеш туди вирушити, корабель прибуває часто.]===],
+},
+[276730] = { -- Swift Stormsaber
+-- <The saber lets out a low grumble, clearly not pleased at being woken from its nap.>
+[553321605] = [===[<Штормозуб глухо бурчить — його явно не тішить, що його розбудили.>]===],
+},
+[276731] = { -- Swift Mistsaber
+-- <The great cat stretches its long nimble legs as you approach, making no sound with the motion.>
+[3426960607] = [===[<Коли ви наближаєтеся, велика кішка безшумно потягується, випростовуючи довгі гнучкі лапи.>]===],
+-- <The great cat stretches its long, nimble legs as you approach, making no sound with the motion.>
+[629773234] = [===[<Коли ви наближаєтеся, велика кішка безшумно потягується, випростовуючи довгі гнучкі лапи.>]===],
+},
+[276732] = { -- Swift Frostsaber
+-- <The great cat lets out a small huff as you near it.>
+[1995074327] = [===[<Коли ви підходите, велика кішка тихенько пирхає.>]===],
+},
+[276734] = { -- Swift White Mechanostrider
+-- <The tag on the mechanostrider reads:  Mecha-Titanium Eco-strider 9000! Now with elongated wing shields and eco-friendly tailpipe dampers.>
+[3126942843] = [===[<На ярлику механобігу написано: «Меха-Титановий Екохід 9000»! Тепер із подовженими щитками-крилами та екологічними глушниками вихлопу.>]===],
+},
+[276735] = { -- Swift Yellow Mechanostrider
+-- <The tag on the mechanostrider reads:  H4z4rd Flashdasher 3X 4000. Now with new radiation sensors, and decontamination misters!>
+[2662003228] = [===[<На ярлику механобіга написано: «Блискобіг 3X 4000 Н3Б3ЗП3К4». Тепер із новими датчиками радіації та розпилювачами для дезактивації!>]===],
+},
+[276736] = { -- Swift Green Mechanostrider
+-- <The tag on the mechanostrider reads:  Hyper-lite Veridian Fuseblazer 800, now faster and furiouser, with dynamic photo-sensors!>
+[2199914473] = [===[<На ярлику механобігу написано: «Гіперлегкий Малахітовий Вогнезапал 800» — тепер ще швидкіший і ще більш шаленіший, із динамічними фотосенсорами!>]===],
+},
+[276737] = { -- Swift Gray Ram
+-- <This ram watches you with interest before lowering its head.>
+[902407272] = [===[<Баран зацікавлено дивиться на вас, а тоді схиляє голову.>]===],
+},
+[276779] = { -- Swift Brown Ram
+-- <The ram lets out a snort, its frosty breath visible in the chill Dun Morogh air.>
+[2879314187] = [===[<Баран пирхає, і в холодному повітрі Дун-Морогу видно пару від його дихання.>]===],
+},
+[276783] = { -- Swift White Ram
+-- <The ram elongates its neck towards you, looking for scratches.>
+[3374199858] = [===[<Баран тягне до вас шию, сподіваючись, що ви його почухаєте.>]===],
+},
+[276785] = { -- Swift Brown Steed
+-- <The horse's ears swivel towards you and it looks alert.>
+[2285845121] = [===[<Кінь насторожено повертає до вас вуха.>]===],
+},
+[276786] = { -- Swift Palomino
+-- <The horse's calm demeanor and even-keeled temperament evident in its stance.>
+[1358207132] = [===[<З постави коня видно його спокійну й урівноважену вдачу.>]===],
+},
+[276787] = { -- Swift White Steed
+-- <The steed eyes follow your movements from under its heavily armored helm.>
+[524159456] = [===[<З-під важкого бойового шолома скакун стежить очима за кожним вашим рухом.>]===],
+},
+[276800] = { -- Swift Olive Raptor
+-- <The raptor turns to fix you with two vibrant orange eyes.>
+[2319367568] = [===[<Раптор обертається й утуплюється у вас двома яскраво-помаранчевими очима.>]===],
+},
+[276801] = { -- Swift Orange Raptor
+-- <The raptor bares its teeth at you.>
+[2584921100] = [===[<Раптор вишкіряє на вас зуби.>]===],
+},
+[276803] = { -- Swift Blue Raptor
+-- <The golden eyes of this raptor follow you with a wicked glint.>
+[1540750338] = [===[<Золоті очі раптора стежать за вами з лиховісним блиском.>]===],
+},
+[276876] = { -- Great Brown Kodo
+-- <The kodo stands tall and proud, even with the added weight of the armor.>
+[2220604802] = [===[<Кодо стоїть гордо й рівно, попри вагу обладунку.>]===],
+},
+[276877] = { -- Great Gray Kodo
+-- <As you approach the kodo it looks up from its grass with interest.>
+[448295597] = [===[<Коли ви підходите, кодо з цікавістю відривається від трави й підводить голову.>]===],
+},
+[276879] = { -- Great White Kodo
+-- <The kodo stares you down with keen eyes from under its helmet.>
+[401201543] = [===[<Кодо з-під шолома пронизує вас пильним поглядом.>]===],
+},
+[277024] = { -- Jelinek Sharpshear
+-- Welcome to my barbershop! We offer cuts, colorings, and more.
+--
+-- We can groom facial hair, perform piercings, ink night elf tattoos, anything you might need.
+--
+-- Have a seat and we'll get to work.
+[916835433] = [===[Ласкаво просимо до моєї перукарні! Ми стрижемо, фарбуємо і не тільки.
+
+Можемо доглянути бороду й вуса, зробити пірсинг, набити татуювання нічних ельфів — усе, що забажаєш.
+
+Сідай, і ми візьмемося до роботи.]===],
+-- Welcome, friend, to the barbershop! Come for a cut? A coloring? Something else, perhaps?  We can groom facial hair, perform piercings, ink <race> tattoos, anything you might need!  Have a seat and we'll get right to work. You're only moments away from a new, more attractive you...
+[3835408823] = [===[Ласкаво просимо до перукарні, {стать:друже:подруго}! Підстригтися? Пофарбуватися? Чи, може, щось інше? Можемо доглянути бороду й вуса, зробити пірсинг, набити татуювання {раса:мр} — усе, що забажаєш! Сідай, і ми одразу візьмемося до роботи. Ще кілька митей — і з дзеркала на тебе гляне нова, привабливіша версія тебе...]===],
+["!code"] = {
+["wefdtotebpcefrctcgsgeepswecngmflhrpmpsik.."] = 3835408823,
+},
+},
+[277042] = { -- Teuren Vineshade
+-- Welcome to my barbershop! We offer cuts, colorings, and more.  We can groom facial hair, perform piercings, ink <race> tattoos, anything you might need.  Have a seat and we'll get to work.
+[3825889572] = [===[Ласкаво просимо до моєї перукарні! Ми стрижемо, фарбуємо і не тільки. Можемо доглянути бороду й вуса, зробити пірсинг, набити татуювання {раса:мр} — усе, що забажаєш. Сідай, і ми візьмемося до роботи.]===],
+-- Welcome, friend, to the barbershop! Come for a cut? A coloring? Something else, perhaps?  We can groom facial hair, perform piercings, ink <race> tattoos, anything you might need!  Have a seat and we'll get right to work. You're only moments away from a new, more attractive you...
+[3835408823] = [===[Ласкаво просимо до перукарні, {стать:друже:подруго}! Підстригтися? Пофарбуватися? Чи, може, щось інше? Можемо доглянути бороду й вуса, зробити пірсинг, набити татуювання {раса:мр} — усе, що забажаєш! Сідай, і ми одразу візьмемося до роботи. Ще кілька митей — і з дзеркала на тебе гляне нова, привабливіша версія тебе...]===],
+["!code"] = {
+["wetomybpweorcscsadmewecngmflhrpmpsik..tsag"] = 3825889572,
+["wefdtotebpcefrctcgsgeepswecngmflhrpmpsik.."] = 3835408823,
+},
+},
+[277055] = { -- Edine Sharphorn
+-- Welcome to my barbershop! We offer cuts, colorings, and more.  We can groom facial hair, perform piercings, reshape tusks and horns, and even modify undead features!  Have a seat and we'll get to work.
+[1619875929] = [===[Ласкаво просимо до моєї перукарні! Ми стрижемо, фарбуємо і не тільки. Можемо доглянути бороду й вуса, зробити пірсинг, підправити ікла й роги і навіть змінити риси невмерлих! Сідай, і ми візьмемося до роботи.]===],
+-- Welcome, friend, to the barbershop! Come for a cut? A coloring? Something else, perhaps?
+--
+-- We can groom facial hair, perform piercings, reshape tusks and horns, and even modify undead features!
+--
+-- Have a seat and we'll get right to work. You're only moments away from a new, more attractive you...
+[708465785] = [===[Ласкаво просимо до перукарні, {стать:друже:подруго}! Підстригтися? Пофарбуватися? Чи, може, щось інше?
+
+Можемо доглянути бороду й вуса, зробити пірсинг, підправити ікла й роги і навіть змінити риси невмерлих!
+
+Сідай, і ми одразу візьмемося до роботи. Ще кілька митей — і з дзеркала на тебе гляне нова, привабливіша версія тебе...]===],
+},
+[277311] = { -- Haggard-Looking Man
+-- <The haggard-looking man mutters to himself incoherently.>
+[960941135] = [===[<Змарнілий чоловік щось незв'язно бурмоче собі під ніс.>]===],
+},
+[278305] = { -- Velician
+-- <The Wild God lying motionless before you is transparent and incorporeal, as if he is simply... fading away. He shifts slightly as you approach, its glassy eyes following your movement weakly.>
+[4079234932] = [===[<Дика Богиня, що нерухомо лежить перед вами, прозора й безтілесна, ніби просто... згасає. Коли ви наближаєтеся, вона ледь ворушиться, і її скляні очі кволо стежать за вашими рухами.>]===],
+},
+[2784] = { -- King Magni Bronzebeard
+-- Welcome to Ironforge, <class>.
+[3451469230] = [===[Ласкаво просимо до Залізогарта, {клас:к}.]===],
+["!code"] = {
+["wetoie.."] = 3451469230,
+},
+},
+[2832] = { -- Nixxrax Fillamug
+-- First drink's on me! The coin to pay for it, that is. On my hand. From you.
+[2910532713] = [===[Перша чарка — за мій рахунок! Ну, тобто монета за неї — на мій рахунок. З твоєї кишені.]===],
+},
+[2879] = { -- Karrina Mekenda
+-- Yes, please do.
+[3442252820] = [===[Так, будь ласка.]===],
+},
+[2888] = { -- Garek
+-- Yes?
+[366464791] = [===[Так?]===],
+},
+[28989] = { -- Aemara
+-- I'm hoping to open my very own shop soon! In the meantime, would you like to buy anything?  Every bit counts towards funding my dream!
+[1744284132] = [===[Я сподіваюся незабаром відкрити власну крамницю! А поки що — може, щось купиш? Кожна монетка наближає мою мрію!]===],
+},
+[29049] = { -- Arille Azuregaze
+-- Fancy a drink, adventurer? I have the finest selection from around the world.
+[1427779886] = [===[Бажаєш випити, {стать:шукачу:шукачко} пригод? У мене найкращі напої з усього світу.]===],
+-- You look like a <class> who could use a drink and an ear.
+[138764699] = [===[Ти {стать:схожий:схожа} на {клас:з}, {стать:якому:якій} не завадило б випити й виговоритися.]===],
+["!code"] = {
+["yulkle..wocduedkadaner"] = 138764699,
+},
+},
+[2913] = { -- Archaeologist Hollee
+-- Who would have guessed the excavation would have uncovered such findings!
+[2721763360] = [===[Хто б міг подумати, що розкопки принесуть такі знахідки!]===],
+},
+[29534] = { -- "Baroness" Llana
+-- <name>, ready to join the big battle at Alterac Valley?
+[3194098077] = [===[{Ім'я:к}, {стать:готовий:готова} долучитися до великої битви в Альтерацькій долині?]===],
+-- I am sorry <class>, but you need to be more experienced before you can survive in Alterac Valley.
+[3788258945] = [===[Вибач, {клас:к}, але тобі бракує досвіду, щоб вижити в Альтерацькій долині.]===],
+["!code"] = {
+[".-rytojntebgbeatacvy"] = 3194098077,
+["amsy..btyundtobemeedbeyucnseinacvy"] = 3788258945,
+},
+},
+[29568] = { -- "Techs" Rickard Rustbolt
+-- Greetings, <class>.  Do you wish to join the fight at Warsong Gulch?
+[540811516] = [===[Вітаю, {клас:к}. Бажаєш приєднатися до бою в тіснині Пісні Війни?]===],
+["!code"] = {
+["gs..doyuwhtojnteftatwggh"] = 540811516,
+},
+},
+[3050] = { -- Veren Tallstrider
+-- No part of the animals we hunt is wasted.
+[2554326595] = [===[Від тварин, на яких ми полюємо, ніщо не пропадає марно.]===],
+},
+[3057] = { -- Cairne Bloodhoof
+-- Greetings, Chieftain Bloodhoof. I am a member of the Windshapers and I've been sent by Thrall to speak with you.
+[1950736537] = [===[Вітаю, ватаже Криваве Копито. Я {стать:вітротворець:вітротвориця}, і Тралл послав мене поговорити з вами.]===],
+-- Muln Earthfury has told me much of the Windshapers and I am proud to open the lands--and skies--of Mulgore to your people.
+--
+-- The tauren and the Skyborne are both children of this land. Kalimdor.
+--
+-- I hope that your people are able to find what they are looking for here and that you are able to save your homeland. In the meantime, it is my hope that you are able to learn more of the land that your ancestors used to call home.
+--
+-- Please make yourself at home here in Thunder Bluff, and may the Earth Mother bless your journey.
+[3527521966] = [===[Мулн Лють Землі багато розповідав мені про Вітротворців, і я з гордістю відкриваю землі — і небеса — Мулґору для твого народу.
+
+І таурени, і небороджені — діти цієї землі. Калімдору.
+
+Сподіваюся, твій народ знайде тут те, що шукає, і ти зможеш урятувати свою батьківщину. А тим часом я сподіваюся, що ти більше дізнаєшся про край, який твої предки колись називали домом.
+
+Будь ласка, почувайся як удома тут, у Громовому Бескиді, і нехай Матір-Земля благословить твою подорож.]===],
+},
+[3084] = { -- Bluffwatcher
+-- Look on the lower rise opposite the auctioneers if you would like to get your mane trimmed.
+[1287489879] = [===[Хочеш підстригти гриву — шукай на нижньому ярусі навпроти аукціоністів.]===],
+},
+[31282] = { -- Argent Healer
+-- Do not lose hope, my daughter.  With faith, we will march through this darkness and once again see the dawn.
+[560760894] = [===[Не втрачай надії, дочко моя. З вірою ми пройдемо крізь цю темряву і знову побачимо світанок.]===],
+},
+[3142] = { -- Orgnil Soulscar
+-- Hail.  Be brief, for we both have much to do.
+[2175695806] = [===[Вітаю. Кажи коротко, бо в нас обох багато справ.]===],
+},
+[3194] = { -- Vel'rin Fang
+-- I make sure Sen'jin is supplied with materials from the local beasts. It is an honorable role.
+[149757609] = [===[Я дбаю, щоб Сен'джин не мав нестачі в матеріалах із місцевих звірів. Це почесна справа.]===],
+},
+[32287] = { -- Archmage Alvareaux
+-- Greetings, I am Archmage Alvereaux and I manage supply and logistics for the Kirin Tor.  Unfortunately, we have relatively few useful items available for disbursement to our friends and allies at present.  I suggest checking back often, as available stock may change from time to time.
+[2021947592] = [===[Вітаю, я архімаг Альваро, відповідаю за постачання і логістику Кірін-Тору. На жаль, наразі ми маємо небагато корисних речей, які можемо видати нашим друзям і союзникам. Раджу навідуватися частіше, бо асортимент час від часу змінюється.]===],
+},
+[3230] = { -- Nazgrel
+-- <Nazgrel grunts as he sizes you up.>
+--
+-- High elves, here in Orgrimmar. I'd never bet on such a thing happening in my lifetime, but at this point nothing is surprising to me.
+--
+-- Yes, the Warchief instructed me to draft up instructions for you. Take this letter and follow the instructions within. Conduct yourself with honor and show due deference when you meet with our leaders, elf.
+--
+-- Once you've finished your journey, return to the Warchief.
+[2339862642] = [===[<Назґрел хмикає, міряючи вас поглядом.>
+
+Вищі ельфи в Орґріммарі. Ніколи б не подумав, що доживу до такого, але тепер мене вже ніщо не дивує.
+
+Так, воєвождь доручив мені скласти для тебе вказівки. Візьми цей лист і дій, як у ньому написано. Поводься гідно й виявляй належну шану, коли зустрінешся з нашими ватажками, {стать:ельфе:ельфо}.
+
+Коли завершиш подорож, повертайся до воєвождя.]===],
+-- Mind yourself in the presence of the Warchief, <class>. The Kor'kron will suffer no insolence or insult here.
+[370615939] = [===[Пильнуй свою поведінку в присутності воєвождя, {клас:к}. Кор'крон не потерпить тут ні зухвалості, ні образ.]===],
+-- Thrall instructed me to speak with you.
+[2545980832] = [===[Тралл доручив мені поговорити з тобою.]===],
+["!code"] = {
+["mdyfintepeoftewf..teknwlsrnoieorithe"] = 370615939,
+},
+},
+[32330] = { -- Minzi the Minx
+-- Will you join us in the battle at Arathi Basin, <class>?
+[1697073935] = [===[Приєднаєшся до нас у битві в низині Араті, {клас:к}?]===],
+["!code"] = {
+["wlyujnusintebeataibn.."] = 1697073935,
+},
+},
+[32748] = { -- Bimble Sparkfingers
+-- Greetings, <name>.  Do you wish to join a battle out in Darkspear Islands?
+[3394704034] = [===[Вітаю, {ім'я:к}. Бажаєш узяти участь у битві на островах Темного Списа?]===],
+["!code"] = {
+["gs.-doyuwhtojnbeotindris"] = 3394704034,
+},
+},
+[3293] = { -- Rezlak
+-- I'm happy Gazlowe gave me the opportunity to be here and all, but this place is more dangerous than I thought it'd be. It's also really hot. And dusty. And it smells kinda weird. Ah, well! Hopefully it will be good for business.
+[2119090986] = [===[Я, звісно, радий, що Ґазлоу дав мені змогу тут бути і все таке, але тут небезпечніше, ніж я думав. А ще дуже спекотно. І курно. І пахне якось дивно. Ну, нічого! Сподіваюся, хоч торгівля піде добре.]===],
+},
+[3296] = { -- Orgrimmar Grunt
+-- Go to the cleft of shadow and seek out Spellweaver Mon'ye there, near the center of the district.
+[1814026298] = [===[Іди до Розколини Тіні й знайди там чароплетку Мон'є, ближче до центру району.]===],
+-- In the Cleft of Shadow Kor'ghan is waiting with shears sharper than a guard's sword.
+[689066449] = [===[У Розколині Тіні на тебе чекає Кор'ґхан із ножицями, гострішими за меч вартового.]===],
+-- The transmogrifier
+[2128041039] = [===[Трансмогрифікатор]===],
+},
+[3304] = { -- Master Vornal
+-- The sands of Durotar are tough and dry compared to the tropical and lush lands we're from, but we Darkspear persevere. Where chief Vol'jin leads, we will follow.
+[2343845337] = [===[Піски Дуротару суворі й сухі порівняно з пишними тропічними землями, звідки ми родом, але ми, тролі Темного Списа, не здаємося. Куди веде вождь Вол'джин, туди підемо й ми.]===],
+},
+[3326] = { -- Zevrost
+-- I am interested in warlock training.
+[2913445615] = [===[Мене цікавить вивчення чорнокнижжя.]===],
+},
+[3348] = { -- Kor'geld
+-- Hmm...
+[4062123664] = [===[Хм...]===],
+},
+[3368] = { -- Borstan
+-- I have the finest meats in Orgrimmar.
+[478969787] = [===[У мене найкраще м'ясо в Орґріммарі.]===],
+},
+[3390] = { -- Apothecary Helbrim
+-- Even within cold, stone walls such as the ones that shelter this town, one may find tranquility and peace.  In fact, you may find them everywhere you are... simply look inside yourself for such balance.
+[1918898971] = [===[Навіть у холодних кам'яних стінах, як ті, що захищають це містечко, можна знайти спокій і мир. Власне, їх можна знайти будь-де... просто пошукай цієї рівноваги в собі.]===],
+},
+[3399] = { -- Zamja
+-- Wulan in Shadowprey Village can sell you the "Expert Cookbook".  You will need that if you are to better yourself.
+[4196828820] = [===[Вулан у селищі Тінездобич може продати тобі «Кулінарну книгу експерта». Вона тобі знадобиться, якщо хочеш удосконалюватися.]===],
+},
+[342] = { -- Martie Jainrose
+-- Hail, <name>!  Welcome to my humble garden.  The weather has been perfect lately.  Let us hope it holds steady for a ripe harvest.
+[2676538704] = [===[Вітаю, {ім'я:к}! Ласкаво просимо до мого скромного саду. Погода останнім часом чудова. Сподіваймося, що вона протримається і врожай буде щедрий.]===],
+["!code"] = {
+["hl.-wetomyhegntewrhsbnptlyltusheithssyfrre"] = 2676538704,
+},
+},
+[3523] = { -- Bowen Brisboise
+-- Pleased to make your acquaintance. May I help you?
+[1118239188] = [===[Радий знайомству. Чим можу допомогти?]===],
+},
+[3539] = { -- Ott
+-- My blades don't glisten, glitter, or gleam, and they'll sing no epic songs about my creations when I'm gone.
+--
+-- One thing you can be sure of though is that my weapons will cut down all the knights in Stormwind before losing their honed edge.
+[3236692625] = [===[Мої клинки не виблискують, не мерехтять і не сяють, і коли мене не стане, ніхто не складатиме епічних пісень про мої витвори.
+
+Але в одному можеш не сумніватися: моя зброя порубає всіх лицарів Штормовію, перш ніж затупиться.]===],
+},
+[3605] = { -- Nadyia Maneweaver
+-- Welcome to our home, <name>. Radnaal and I have little to offer, but you are welcome to what hospitality we can provide.
+[256373719] = [===[Ласкаво просимо до нашої оселі, {ім'я:к}. Ми з Раднаалом не багаті, та чим багаті, тим і раді.]===],
+["!code"] = {
+["wetoorhe.-rladheletoorbtyuaewetowthywecnpe"] = 256373719,
+},
+},
+[3621] = { -- Kurll
+-- Blood elves aside, these wilds are a fine place for an old orc to rest his bones. The hunting is good, and the meat is fresh.
+[2658376098] = [===[Ельфи крові не в рахунок, а так ці дикі краї — гарне місце, де старий орк може погріти кості. Полювання тут добре, а м'ясо свіже.]===],
+-- Got room in the tent, bunkie?
+[2571380961] = [===[Знайдеться місце в наметі, сусіде?]===],
+},
+[3682] = { -- Vrang Wildgore
+-- Are you in need of a weapon, traveler? You'll not find a finer blade anywhere, I assure you.
+[147968573] = [===[Тобі потрібна зброя, {стать:мандрівнику:мандрівнице}? Запевняю, кращого клинка ти ніде не знайдеш.]===],
+},
+[3685] = { -- Harb Clawhoof
+-- Greetings, <class>. I am happy Anshe has guided you to me today. I would be proud to sell you one of our finest kodos once you have trained with Kar.  The kodo is a noble beast, but is prone to its own behaviors that make it different than most steeds. Once you learn from Kar you will have no issues traversing the world with one at your side.
+[2603337317] = [===[Вітаю, {клас:к}. Я рада, що Ан'ше привів тебе до мене. Я з гордістю продам тобі одного з наших найкращих кодо, щойно ти пройдеш навчання в Кара. Кодо — шляхетний звір, але має свої звички, якими відрізняється від більшості скакунів. Повчившись у Кара, ти без жодних труднощів мандруватимеш світом верхи на ньому.]===],
+["!code"] = {
+["gs..amhyaehsgdyutometywdbepdtoslyuoeoforft"] = 2603337317,
+},
+},
+[381] = { -- Dockmaster Baren
+-- Well met, <class>.  If you're here for business, then get yourself a brew and we'll have ourselves a talk.
+[909306866] = [===[Радий зустрічі, {клас:к}. Якщо ти у справах, бери собі кухоль пива — і поговоримо.]===],
+["!code"] = {
+["wlmt..ifyehefrbstngtyfbwadwlheostk"] = 909306866,
+},
+},
+[382] = { -- Marshal Marris
+-- I don't have time to chat, citizen, but if you're willing to give us a hand against the orcs, then I'll find a use for you.
+[1269947365] = [===[Мені ніколи балачки розводити, {стать:містянине:містянко}, але якщо ти {стать:готовий:готова} допомогти нам проти орків, я знайду для тебе роботу.]===],
+},
+[3848] = { -- Kayneth Stillwind
+-- The balance of nature is a delicate one, and easily tipped.  Are you brave enough to make things right?
+[2969083125] = [===[Рівновага природи тендітна, її легко порушити. Чи вистачить тобі сміливості все виправити?]===],
+},
+[3934] = { -- Innkeeper Boorand Plainswind
+-- Our ancient lands in the north east of the Eastern Kingdom. Named after Lordain himself, it was once a proud and powerful kingdom. Its history is rich and serves as many lessons to upstart nobles and kings. One of its defining moments was assisting in the foundation of the Alliance that we know today.
+--
+-- Unfortunately its history is also dark, and its current inhabitants defile its lands day by day. There is still much of significance in the ruins that now rest above the Undercity but it is folly to attempt that journey and expect to return still among the living.
+[3205458237] = [===[Це наші древні землі на північному сході Східних Королівств. Колись це було горде й могутнє королівство, назване на честь самого Лордейна. Його історія багата і дає чимало уроків вельможам і королям-вискочкам. Одним із її визначальних моментів стала участь у заснуванні Альянса, який ми знаємо сьогодні.
+
+На жаль, його історія також темна, а нинішні мешканці щодня оскверняють його землі. У руїнах над Підмістям досі є багато важливого, але вирушати туди й сподіватися повернутися живим — безумство.]===],
+-- The old kingdom of Lordaeron is perilous. We urge caution for anyone who dares to venture into the now decaying lands of Tirisfal Glades. If you must, find the Undercity and the upper courtyards are what you seek.
+[1800934419] = [===[Старе королівство Лордерон небезпечне. Закликаємо до обережності всіх, хто наважиться вирушити в нині занепалі землі Тірісфальського перелісся. Якщо мусиш іти, шукай Підмістя: тобі потрібні верхні подвір'я.]===],
+},
+[40833] = { -- Tiala Whitemane
+-- All of Kalimdor gazes upon the peaks of Hyjal. With our guiding hands, we must ensure nature has these pristine snow-packed mountains to drink from for our future, as well.
+[2094296905] = [===[Увесь Калімдор споглядає вершини Гіджалу. Ми маємо дбайливо оберігати ці незаймані засніжені гори, щоб і в майбутньому природа могла живитися їхніми водами.]===],
+},
+[4184] = { -- Geenia Sunshadow
+-- Ishnu-alah, traveler, and welcome to Nighthaven.
+--
+-- Would you like to browse my selection of fine dresses?
+[602526046] = [===[Ішну-ала, {стать:мандрівнику:мандрівнице}, ласкаво просимо до Нічної Гавані.
+
+Хочеш поглянути на мої вишукані плаття?]===],
+},
+[41861] = { -- Fayran Elthas
+-- I require flight services out of Hyjal.
+[1325207404] = [===[Мені потрібно вилетіти з Гіджалу.]===],
+-- It takes a well-trained mount to navigate Mount Hyjal's squalls.
+[1316583453] = [===[Щоб літати серед шквалів гори Гіджал, потрібен добре вишколений скакун.]===],
+},
+[4262] = { -- Darnassus Sentinel
+-- Ah, are you looking perhaps to change your markings, or prepare for a hunt? There is no better place.
+--
+-- You will find the barber in the Tradesman's Terrace, near the auction house.
+[2722452233] = [===[О, хочеш, мабуть, змінити татуювання чи підготуватися до полювання? Кращого місця не знайти.
+
+Перукаря знайдеш на терасі Торговців, біля аукціону.]===],
+},
+[4453] = { -- Wizzle Brassbolts
+-- Be careful where you put that foot of yours, <mister/ma'am>. We're not all blessed with the lofty height of a <race>.
+[3324572924] = [===[Обережніше, куди ставите ногу, {стать:пане:пані}. Не всім нам пощастило бути такими високими, як {раса:мн}.]===],
+["!code"] = {
+["beclweyuptttftofysm.wentalbdwhtelyhtof.."] = 3324572924,
+},
+},
+[4596] = { -- James Van Brunt
+-- Very fine equipment you make, very fine indeed. Go to the Orc's home of Orgrimmar and seek out a smith named Saru Steelfury. One thing you must give the Orcs, they make beautiful instruments of death.
+[4010235038] = [===[Гарне спорядження ти робиш, дуже гарне. Вирушай до Орґріммара, домівки орків, і знайди коваля на ім'я Сару Сталелють. Треба віддати оркам належне: знаряддя смерті в них виходять чудові.]===],
+},
+[4604] = { -- Abigail Sawyer
+-- Words are like arrows. Once loosed, you cannot call them back.
+[3166747623] = [===[Слова — мов стріли. Випущених назад не повернеш.]===],
+},
+[4605] = { -- Basil Frye
+-- You are not trying to kill the anvil with your hammer, you are trying to create a weapon to kill your foes with. Let me show you what you are doing wrong.
+[1882525212] = [===[Ти не ковадло молотом убити намагаєшся, а викувати зброю, щоб убивати ворогів. Дай-но покажу, що ти робиш не так.]===],
+},
+[4611] = { -- Doctor Herbert Halsey
+-- The liquids and mixtures all bubble and spasm as you approach. Next to the equipment lies a large pair of tongs that look as though they would be adequate for dropping in samples of ooze.
+--
+-- There is safety gear present, but it appears to be dusty and well-ignored.
+--
+-- You don't think touching anything would be wise.
+[1086616536] = [===[Щойно ви підходите, усі рідини й суміші починають булькотіти й здригатися. Біля обладнання лежать великі щипці, які, здається, призначені для утримання зразків слизу.
+
+Тут є і захисне спорядження, але ним, схоже, давно ніхто не користується.
+
+Здається, краще тут нічого не чіпати.]===],
+},
+[4612] = { -- Boyle
+-- Show me what you have for sale.
+[2018511467] = [===[Покажи, що в тебе є на продаж.]===],
+-- ssSSLIMES!! Rrraagh...
+[812086427] = [===[ссССЛИЗ!! Ррраах...]===],
+},
+[4722] = { -- Rau Cliffrunner
+-- What do you know about this note?
+[40139449] = [===[Що ти знаєш про цю записку?]===],
+-- Yes? What is it?
+[4069866685] = [===[Так? Що таке?]===],
+},
+[4731] = { -- Zachariah Post
+-- I have little time to sit and have idle banter with you. If you desire one of my steeds, seek Velma over there, and she will teach you how to ride a skeletal steed.
+--
+-- I would not have you harming one of my beautiful horses with your ignorance.
+[1940974750] = [===[У мене немає часу на пусті балачки з тобою. Якщо хочеш одного з моїх скакунів, знайди он там Велму — вона навчить тебе їздити на скакуні-скелеті.
+
+Не хочу, щоб через твоє невігластво постраждав хоч один із моїх прекрасних коней.]===],
+},
+[4877] = { -- Jandia
+-- Hail, friend. Can I interest you in any of my trade supplies?
+[867411237] = [===[Вітаю, {стать:друже:подруго}. Може, тебе зацікавлять мої торговельні принади?]===],
+},
+[49808] = { -- Grenhild Darktalon
+-- Great ta meet ya.
+[2870122925] = [===[Рада з тобою познайомитися!]===],
+},
+[5052] = { -- Edward Remington
+-- Welcome to the Undercity Guild Registry. What do you want?
+[4040294617] = [===[Ласкаво просимо до реєстру гільдій Підмістя. Чого тобі?]===],
+},
+[514] = { -- Smith Argus
+-- If you'd like to learn how to blacksmith your own weapons and armor, I'd be happy to help.
+[1013758241] = [===[Якщо хочеш навчитися кувати власну зброю та обладунки, я радо допоможу.]===],
+},
+[523] = { -- Thor
+-- I need a ride, fast!  I have an important message to deliver!
+[1493117574] = [===[Мені треба летіти, і швидко! Я маю доставити важливе повідомлення!]===],
+},
+[5353] = { -- Itharius
+-- You know I do, mortal; I am abandoning a fair number of pretenses here, and I recommend you do the same.
+--
+-- You have come here clearly because you know that what you possess, garnered from your actions within the Sunken Temple of the Atal'Hakkar, has brought you to me for a purpose.  This purpose is to put my associate... my brother, to rest.  He is trapped within a nightmare within the Dream itself.  He cannot break free alone.
+[2375374543] = [===[Ти ж знаєш, що так, смертний. Я тут відкидаю чимало умовностей і раджу тобі зробити так само.
+
+Ти тут, бо, певно, розумієш: те, що в тебе є, здобуте в Затонулому храмі Атал'Гаккар, привело тебе до мене не випадково. Твоя мета — принести спокій моєму соратникові... моєму братові. Він ув'язнений у кошмарі всередині самого Сну. Сам він вирватися не може.]===],
+},
+[5398] = { -- Warug
+-- If you are here to fight, then good! You will see that the Magram are the strongest!
+[389698573] = [===[Якщо ти тут, щоб битися, — чудово! Ти побачиш, що Маґрами найсильніші!]===],
+},
+[5493] = { -- Arnold Leland
+-- You will need to find Nat Pagle in Dustwallow Marsh to get any better than you are currently.
+[54102439] = [===[Щоб удосконалитися ще більше, тобі доведеться знайти Нета Пеґла в Бруднолипкій трясовині.]===],
+},
+[5518] = { -- Lilliam Sparkspindle
+-- Quid pro quo! I'll teach you what I know, but first I want you to perform a small task...
+[1754238639] = [===[Послуга за послугу! Я навчу тебе всього, що знаю, але спершу виконай для мене невеличке завдання...]===],
+},
+[5591] = { -- Dar
+-- This sty's a little shy of comfy, but it has history, so Stonard must be important to someone. I'd wager that's why we stay here. It sure isn't for the view--it doesn't even look like home.
+[1233450836] = [===[Цей свинарник не надто затишний, зате має історію, тож, видно, Камінард для когось важливий. Б'юся об заклад, саме тому ми тут і сидимо. Вже точно не заради краєвидів — тут навіть на дім не схоже.]===],
+},
+[5595] = { -- Ironforge Guard
+-- Ah, need a wee trim do ye? It's been a bit fer me as well. I might head that way after my shift!
+--
+-- Ye can find the barber northwest from the entrance to Ironforge.
+[2948591242] = [===[Ага, підстригтися трошки треба, га? Мені теж давненько пора. Може, й загляну туди після зміни!
+
+Перукаря знайдеш на північний захід від входу в Залізогарт.]===],
+},
+[5624] = { -- Undercity Guardian
+-- Paladins in War Quarter on outer ring. You find them at main building.
+[2467150551] = [===[Паладини в кварталі Війни на Зовнішньому кільці. Знайдеш їх у головній будівлі.]===],
+-- We not so sure paladins safe to touch, but they at War Quarter in big building.
+[3741922672] = [===[Не знаєм, чи паладинів безпечно чіпати, але вони в кварталі Війни, у великій будівлі.]===],
+-- Which trainer you seek?
+[1507387898] = [===[Якого тренера шукаєш?]===],
+},
+[5694] = { -- High Sorcerer Andromath
+-- The flow of magic is unpredictable and chaotic, of late. What, I wonder, could be the cause of this?
+[1367306647] = [===[Останнім часом плин магії став непередбачуваним і хаотичним. Цікаво, що ж могло це спричинити?]===],
+},
+[5770] = { -- Nara Wildmane
+-- Even within cold, stone walls such as the ones that shelter this town, one may find tranquility and peace.  In fact, you may find them everywhere you are... simply look inside yourself for such balance.
+[1918898971] = [===[Навіть у холодних кам'яних стінах, як ті, що захищають це містечко, можна знайти спокій і мир. Власне, їх можна знайти будь-де... просто пошукай цієї рівноваги в собі.]===],
+},
+[5784] = { -- Waldor
+-- Even here in the wilds, you seek out learning. Your drive for knowledge is an admirable trait.
+[1225137465] = [===[Навіть тут, у диких краях, ти прагнеш навчатися. Твоя жага знань гідна захоплення.]===],
+},
+[5819] = { -- Mirelle Tremayne
+-- If you're looking for plate armor, mail armor or shields, I've got the finest in all of Undercity. Most of these pieces are made and repaired here locally, though some are scavenged.
+--
+-- Feel free to browse.
+[304538689] = [===[Якщо шукаєш латні чи кольчужні обладунки або щити, то в мене найкращі в усьому Підмісті. Більшість цих речей виготовлено й полагоджено тут, на місці, хоча дещо ми просто підібрали.
+
+Не соромся, роздивляйся.]===],
+-- Show me what you have for sale.
+[2018511467] = [===[Покажи, що в тебе є на продаж.]===],
+},
+[5878] = { -- Thun'grim Firegaze
+-- My vision has darkened, but there are many kinds of sight...
+[4148503057] = [===[Мій зір потьмянів, але бачити можна по-різному...]===],
+},
+[6019] = { -- Hornizz Brimbuzzle
+-- Why is it that small creatures such as goblins are always fascinated with larger creatures?
+[148779502] = [===[Чому це малі створіння, як-от гобліни, завжди захоплюються більшими?]===],
+},
+[6300] = { -- Elisa Steelhand
+-- How can I help you, friend?
+[1486605456] = [===[Чим можу допомогти, {стать:друже:подруго}?]===],
+},
+[6496] = { -- Brivelthwerp
+-- Can I interest you in some ice-cold ice cream?
+[2189896531] = [===[Холодного-прехолодного морозива не бажаєш?]===],
+},
+[6579] = { -- Shoni the Shilent
+-- For Gnomeregan!
+[4001441390] = [===[За Гномреґан!]===],
+},
+[6868] = { -- Jarkal Mossmeld
+-- Whatcha need, <class>?  I trust that you've come out to this wasteland for a reason other than idle chit chat.
+[2758002074] = [===[Шо тобі треба, {клас:к}? Думаю, ти {стать:прибився:прибилася} в цю пустку не для того, шоб просто потеревенити.]===],
+["!code"] = {
+["wand..ttttyeceottotswdfrrnortniectct"] = 2758002074,
+},
+},
+[7683] = { -- Alessandro Luca
+-- <Alessandro lets out a frustrated sigh and pinches the bridge of his nose with boney fingers.>
+--
+-- Fine. Yes, give it here. At least I can reuse the glass vial.
+[337891907] = [===[<Алессандро роздратовано зітхає й стискає перенісся кістлявими пальцями.>
+
+Гаразд. Так, давай сюди. Принаймні скляну пляшечку можна буде використати ще раз.]===],
+-- Do you want this potion back?
+[664648632] = [===[Хочеш забрати це зілля назад?]===],
+-- I failed to get to Doctor Martin in time and the potion destabilized.
+[3235840513] = [===[Я не {стать:встиг:встигла} вчасно дістатися до доктора Мартіна, і зілля втратило стабільність.]===],
+-- Yes, I see that. I can't say I'm pleased yet another one of my brilliant concoctions has been wasted.
+[3681235383] = [===[Так, бачу. Не скажу, що я в захваті: ще одна моя геніальна суміш пропала марно.]===],
+},
+[7802] = { -- Galvan the Ancient
+-- So few make it this far, even fewer make it past. Do not become a statistic, <name>.
+[3365730818] = [===[Мало хто заходить так далеко, а далі проходять одиниці. Не стань черговою жертвою, {ім'я:к}.]===],
+["!code"] = {
+["sofwmeittsfrenfrmeitptdontbesc.-"] = 3365730818,
+},
+},
+[7854] = { -- Jangdor Swiftstrider
+-- Hey Jangdor - can you teach me how to make Wild Leather Boots again?
+[3125805894] = [===[Гей, Джанґдоре, можеш ще раз навчити мене робити чоботи з дикої шкіри?]===],
+-- Hey Jangdor - can you teach me how to make Wild Leather Leggings again?
+[3987234317] = [===[Гей, Джанґдоре, можеш ще раз навчити мене робити штани з дикої шкіри?]===],
+-- Hey Jangdor - can you teach me how to make Wild Leather Shoulders again?
+[2551133714] = [===[Гей, Джанґдоре, можеш ще раз навчити мене робити наплічники з дикої шкіри?]===],
+-- Hey Jangdor - can you teach me how to make a Wild Leather Helmet again?
+[1345537092] = [===[Гей, Джанґдоре, можеш ще раз навчити мене робити шолом з дикої шкіри?]===],
+-- Hey Jangdor - can you teach me how to make a Wild Leather Vest again?
+[3805961803] = [===[Гей, Джанґдоре, можеш ще раз навчити мене робити жилет з дикої шкіри?]===],
+},
+[7937] = { -- High Tinker Mekkatorque
+-- Hello there, <class>. I am High Tinker Mekkatorque of the exiles of Gnomeregan.
+[1927966835] = [===[Вітаю, {клас:к}. Я Меккакруть, верховний штукар гномреґанських вигнанців.]===],
+["!code"] = {
+["hote..amhhtrmeofteesofgn"] = 1927966835,
+},
+},
+[7999] = { -- Tyrande Whisperwind
+-- Greetings, <class>. I am Tyrande Whisperwind, High Priestess of Elune.
+[79199320] = [===[Вітаю, {клас:к}. Я Тіранда Шелест Вітру, верховна жриця Елуни.]===],
+["!code"] = {
+["gs..amtewdhhpsofee"] = 79199320,
+},
+},
+[8576] = { -- Ag'tor Bloodfist
+-- Belgrom sent us here from Orgrimmar to aid him in an unwise alliance, but if his gamble pays off it will be to the great benefit of all the Horde.
+--
+-- Many orcs have perished due to his lust for riches and women. Still, he commands us, and our honor dictates we make the best of this situation.
+[2796121340] = [===[Белґром прислав нас сюди з Орґріммара, щоб ми допомогли йому в нерозважливому союзі. Але якщо його ризикована гра окупиться, уся Орда матиме з цього велику користь.
+
+Багато орків загинуло через його жагу до багатства й жінок. Та все ж він наш командир, і честь велить нам якнайкраще впоратися з цим становищем.]===],
+},
+[8587] = { -- Jediga
+-- I am not here because of honor, <name>. I am here because of one orc's pride.
+--
+-- If I had not rejected Belgrom's offers, then I'm sure I'd still be in Orgrimmar taking care of real business.
+--
+-- His debauchery is no secret to the female warriors in Durotar, but that certainly doesn't stop him from being his charming self.
+--
+-- He's lucky he didn't pursue his desire for me much longer though--he'd be short more than just the digits on his hands.
+[3664765151] = [===[Я тут не через честь, {ім'я:к}. Я тут через гординю одного орка.
+
+Якби я не відкинула залицянь Белґрома, то напевно й досі була б в Орґріммарі й займалася справжніми справами.
+
+Про його розпусту знає кожна воїтелька в Дуротарі, але йому це анітрохи не заважає й далі розсипати свої чари.
+
+Щастя його, що він недовго за мною впадав, — інакше втратив би дещо більше, ніж пальці на руках.]===],
+["!code"] = {
+["amnthebeofhr.-amhebeofoeospeifhdntrdbsostn"] = 3664765151,
+},
+},
+[900100] = {
+-- Greetings, <name>.
+[2239105831] = [===[Вітаю, {ім'я:к}.]===],
+["!code"] = {
+["gs.-"] = 2239105831,
+},
+},
+["o138492"] = { -- Shards of Myzrael
+-- These shards glint with an unnatural sheen.  It is clear that they hide a deep power within.
+[2259253591] = [===[Ці уламки виблискують неприродним полиском. Вочевидь, у них таїться глибинна сила.]===],
+},
+["o2076"] = { -- Bubbling Cauldron
+-- This cauldron churns with thick, green bubbles.  Skulls, bones and organs of unknown creatures swim within its viscous broth...
+--
+-- And rising lazily to the surface are the skulls of two, once mighty trolls:
+--
+-- Gan'zulah and Nezzliok.
+[2389132981] = [===[У цьому казані вирують густі зелені бульбашки. Черепи, кістки й нутрощі невідомих істот плавають у його в'язкій юшці...
+
+А на поверхню ліниво спливають черепи двох колись могутніх тролів:
+
+Ґан'зули та Неззліока.]===],
+},
+["o2713"] = { -- Wanted Board
+-- This wooden board holds roughly-made wanted posters.
+[3178375607] = [===[На цій дерев'яній дошці висять грубо зроблені оголошення про розшук.]===],
+},
+["o581822"] = { -- Bloodstained Satchel
+-- <A dusty but high quality satchel lies in the dirt.>
+[2923831579] = [===[<На землі лежить запилена, але добротна сумка.>]===],
+-- <A dusty but high-quality satchel lies in the dirt.>
+[2510105736] = [===[<На землі лежить запилена, але добротна сумка.>]===],
+},
+["o619896"] = { -- Forgotten Shrine
+-- Carved by mysterious means into an unknown material, this stone's prominent mark is the element of water.
+[2138966638] = [===[Цей камінь із невідомого матеріалу вирізьблено в загадковий спосіб, а найпомітніший знак на ньому — символ стихії води.]===],
+},
+["o631197"] = { -- Well
+-- <The well is crude but functional. The axle squeaks while it's turned, and the rope tends to catch. It could definitely do with an upgrade.>
+[3728575150] = [===[<Криниця грубо зроблена, але справна. Вал рипить, коли його крутять, а мотузка часто чіпляється. Її явно не завадило б поліпшити.>]===],
+},
+["o654121"] = { -- Embroidered Scabbard
+-- <Pick up the empty leather scabbard.>
+[306676257] = [===[<Підняти порожні шкіряні піхви.>]===],
+-- An aging, finely detailed leather scabbard rests on the stone.
+[483397471] = [===[На камені лежать старі, тонко оздоблені шкіряні піхви.]===],
+},
+}
+
+if addonTable.gossip_ai then
+    for k, v in pairs(gossip_ai) do
+        if type(addonTable.gossip_ai[k]) == "table" and type(v) == "table" then
+            for vk, vv in pairs(v) do
+                if type(vv) == "table" and type(addonTable.gossip_ai[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip_ai[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip_ai[k][vk] = vv
+                end
+            end
+        else
+            addonTable.gossip_ai[k] = v
+        end
+    end
+else
+    addonTable.gossip_ai = gossip_ai
 end

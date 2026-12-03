@@ -17,7 +17,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- How embarrassing to be taken as a pet by a hunter!
 --
 -- I owe you my life, but please, trouble yourself no longer with my welfare. Now that you've freed me from Musel'ek, I'll be able to find my way out. Maybe I'll pick up Rayge along the way.
-[3146544543] = [===[Як принизливо бути ручною твариною якогось мисливця!
+[2334466534] = [===[Як принизливо бути ручною твариною якогось мисливця!
 
 Я завдячую тобі життям, але не переймайся за мене. Тепер, коли ти звільнив мене від Мусел'ека, я й сам знайду дорогу назад. Може, ще й підхоплю Райджа по дорозі.]===],
 },
@@ -69,7 +69,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Unfortunately, Claw was caught in bear form at the time, and is now the swamplord's pet. I don't dare change into cat form or he'll get me too!
 --
 -- I'm afraid you'll have to fight Claw in order to save him. Just keep heading west; you can't miss him.
-[471357637] = [===[Яке щастя, що ти тут! Ми з Кігтем досліджували це місце, коли на нас накинувся володар боліт Мусел'ек. Він уміє підкоряти тварин, навіть друїдів!
+[282045689] = [===[Яке щастя, що ти тут! Ми з Кігтем досліджували це місце, коли на нас накинувся володар боліт Мусел'ек. Він уміє підкоряти тварин, навіть друїдів!
 
 На жаль, Кіготь саме тоді був у подобі ведмедя, і тепер він — ручний звір володаря боліт. Я не ризикну битися в подобі кота, бо тоді він і мене підкорить!
 
@@ -87,7 +87,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I came in here to prove the existence of Quagmirran, that most mythical of fungal giants. I got my wish, sort of.
 --
 -- You must let me free! In return I will grant you a boon to help you to deal with Quagmirran.
-[2884663809] = [===[Мені майже вдалось!
+[2491235434] = [===[Мені майже вдалось!
 
 Я прийшов сюди, щоб довести існування Трясовуна, найміфічнішого з грибних велетнів. Моє бажання здійснилося... Ну, певною мірою.
 
@@ -97,7 +97,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Now that the rude interruption is over, as I was saying, Quagmirran is nearby!
 --
 -- As promised, I can fortify you with a magical boon that should aid you in your fight with him.
-[3186562443] = [===[Як я вже казав, Трясовун десь неподалік!
+[1885078460] = [===[Як я вже казав, Трясовун десь неподалік!
 
 Я можу надати тобі магічне благословення, яке допоможе в бою з ним.]===],
 },
@@ -114,7 +114,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Of course not, dear. But it's not me that has to believe...
 --
 -- Garrosh can lead the Mag'har. He is strong and wise. All of the spirits approve of him. He just needs to believe in himself. He fears so much... He fears so deeply that if he lets himself go, his rage will consume him and all that would be near him.
-[601419251] = [===[<Праматір Ґейя знесилено сміється.>
+[1517591045] = [===[<Праматір Ґейя знесилено сміється.>
 
 Звісно ж ні, {стать:любий:люба}. Але це не я маю вірити...
 
@@ -122,13 +122,13 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Greatmother Geyah nods, accepting your answer.>
 --
 -- I can no longer fight the spirits, <name>. My time has long since passed. Once again, I must thank you for all that you have done. While Garrosh may be unmovable, many of my people have been lifted by your accomplishments. They are now willing to fight for our rights as a united clan.
-[2473103482] = [===[<Праматір Ґейя киває вам у відповідь.>
+[735482335] = [===[<Праматір Ґейя киває вам у відповідь.>
 
 Я більше не можу боротися з духами, {ім'я:к}. Мій час давно минув. Ще раз дякую тобі за все, що ти {стать:зробив:зробила}. Хоча Ґаррош, можливо, і непохитний, багато хто з мого народу надихнувся твоїми досягненнями. Тепер вони готові боротися за наш клан.]===],
 -- <Greatmother Geyah nods.>
 --
 -- Did you know my son?
-[1408561307] = [===[<Праматір Гейя киває.>
+[2565004595] = [===[<Праматір Гейя киває.>
 
 Ти {стать:знав:знала} мого сина?]===],
 -- <Greatmother Geyah smiles at you.>
@@ -144,7 +144,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Geyah stares into the distance, lost in thought.>
 --
 -- Oh Durotan, how I wish you could be here. Your people so desperately need you...
-[3359971584] = [===[<Праматір Ґейя усміхається вам.>
+[3068075582] = [===[<Праматір Ґейя усміхається вам.>
 
 Ти нагадуєш мені мого сина, {ім'я:к}.
 
@@ -162,7 +162,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I am old. It is my time. When I pass, my spirit will move on to the spirit realm. It is there that I will stand with my ancestors. It is there that we will watch over our people.
 --
 -- When Garad was alive Mother Kashur's duty was the same as my duty now.
-[1401478464] = [===[<Праматір Ґейя усміхається.>
+[4202562208] = [===[<Праматір Ґейя усміхається.>
 
 Я уже стара. Мій час прийшов. Коли я помру, моя душа перейде в царство духів. Там я буду разом із предками. Там ми будемо пильнувати за нашим народом.
 
@@ -172,7 +172,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I am old. When I pass, my spirit will move on to the spirit realm. It is there that I will stand with my ancestors. It is there that we will watch over our people.
 --
 -- When Garad was alive, Mother Kashur's duty was the same as my duty now.
-[2993124967] = [===[<Праматір Ґейя усміхається.>
+[3869693975] = [===[<Праматір Ґейя усміхається.>
 
 Я уже стара. Коли я помру, моя душа перейде в царство духів. Там я буду разом із предками. Там ми будемо пильнувати за нашим народом.
 
@@ -180,7 +180,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Greatmother Geyah's violet eyes lock onto yours.>
 --
 -- Yes...
-[2802313280] = [===[<Праматір Ґейя пильно дивиться вам у вічі.>
+[3581021417] = [===[<Праматір Ґейя пильно дивиться вам у вічі.>
 
 Так?..]===],
 -- <Tears stream down Greatmother Geyah's face.>
@@ -188,7 +188,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I... I... Durotan survived to have a child? The child Draka told me of before they left... It was their greatest fear... To raise a child in this world. On the other side of that gate was their only hope. I dared not tell Durotan, but secretly, I begged the spirits to watch over them - to protect their child and to give them strength.
 --
 -- I... I must see my grandchild. I must see him. Please, I am too weak. You must tell him. Before I leave this world...
-[963507686] = [===[<По щоках праматері Ґейї течуть сльози.>
+[3820136426] = [===[<По щоках праматері Ґейї течуть сльози.>
 
 Я... Я... Дуротан вижив, і в нього народилася дитина? Дитина, про яку мені казала Драка перед тим, як вони пішли... То був їхній найбільший страх... Виховувати дитину в цьому світі. По інший бік брами була їхня єдина надія. Я не наважилась сказати про це Дуротану, але потайки я благала духів наглядати за ними... захищати їхню дитину і дарувати їй силу.
 
@@ -212,7 +212,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Greatmother Geyah points to the orcs around her.>
 --
 -- Many of them were orphans or would soon become orphans. Aye, Blackhand would have it no other way. Keep the sick from the healthy. Only the strong would survive... Or so they say.
-[668698122] = [===[Привіт, {стать:любий:люба}. Я — Ґейя, матрона Маг'харів.
+[3516654141] = [===[Привіт, {стать:любий:люба}. Я — Ґейя, матрона Маг'харів.
 
 <Праматір Ґейя кашляє.>
 
@@ -240,7 +240,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- The duty of a clan mother is to listen. To listen to the wind and the water and the fire and the earth. To gather information for her clan in the way others gather furs to stay warm. It is the spirits that I commune with... In my dreams, Mother Kashur speaks to me like the spirits that spoke to her once... When I pass, I will speak to Drakia and Celestine in this manner.
 --
 -- <Greatmother Geyah smiles.>
-[2266065314] = [===[Обов'язок матері клану — слухати. Слухати вітер, воду, вогонь і землю. Збирати інформацію для свого клану так, як інші збирають хутра, щоб зігрітися. Я спілкуюся з духами... У моїх снах мати Кашур розмовляє зі мною так само як колись з нею розмовляли духи… Коли я помру, я буду таким же чином розмовляти з Дракією і Целестіною.
+[3711804753] = [===[Обов'язок матері клану — слухати. Слухати вітер, воду, вогонь і землю. Збирати інформацію для свого клану так, як інші збирають хутра, щоб зігрітися. Я спілкуюся з духами... У моїх снах мати Кашур розмовляє зі мною так само як колись з нею розмовляли духи… Коли я помру, я буду таким же чином розмовляти з Дракією і Целестіною.
 
 <Праматір Ґейя усміхається.>]===],
 -- They have grown up here. We kept them safe from harm. We did the best that we could in nursing them back to health. Many perished but many, many more grew strong. Like Garrosh...
@@ -248,7 +248,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Greatmother Geyah sighs.>
 --
 -- He has lost his heart, you know. He tells me that I am his balance. That without me, the blood lust that consumed his father and ultimately cursed our people would take him over.
-[524179417] = [===[Вони виросли тут. Ми оберігали їх від небезпеки. Ми робили все, що могли, аби вилікувати їх. Багато хто загинув, але ще більше стали сильними. Як Ґаррош...
+[2575324174] = [===[Вони виросли тут. Ми оберігали їх від небезпеки. Ми робили все, що могли, аби вилікувати їх. Багато хто загинув, але ще більше стали сильними. Як Ґаррош...
 
 <Праматір Ґейя зітхає.>
 
@@ -258,7 +258,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Greatmother Geyah sighs.>
 --
 -- He has lost his heart, you know. He tells me that I am his balance. That without me, the bloodlust that consumed his father and ultimately cursed our people would take him over.
-[1736851125] = [===[Вони виросли тут. Ми оберігали їх від небезпеки. Ми робили все, що могли, аби вилікувати їх. Багато хто загинув, але ще більше стали сильними. Як Ґаррош...
+[2574610568] = [===[Вони виросли тут. Ми оберігали їх від небезпеки. Ми робили все, що могли, аби вилікувати їх. Багато хто загинув, але ще більше стали сильними. Як Ґаррош...
 
 <Праматір Ґейя зітхає.>
 
@@ -274,8 +274,8 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- You raised all the orcs here, Greatmother?
 [3380192431] = [===[Ви виростили всіх тутешніх орків?]===],
 ["!code"] = {
-["grghnsagyrarcnnolrfttess.-mytehslgsepdoean"] = 2473103482,
-["grghssatyuyurdmeofmysn.-hewsaniemnprofshad"] = 3359971584,
+["grghnsagyrarcnnolrfttess.-mytehslgsepdoean"] = 735482335,
+["grghssatyuyurdmeofmysn.-hewsaniemnprofshad"] = 3068075582,
 ["hoyg.."] = 3054648004,
 ["wtddghtlyu.-"] = 2954981535,
 },
@@ -286,7 +286,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I convinced A'dal and his brethren to return here with me. I believe that only their power can drive the Legion from this universe. But as you will no doubt find - their power must first live in our hearts.
 --
 -- To combat the darkness, we must become beacons of their eternal Light.
-[237784392] = [===[<Кадґар усміхається сам до себе.>
+[4059154422] = [===[<Кадґар усміхається сам до себе.>
 
 Я переконав А'дала та інших наару повернутися сюди зі мною. Я вірю, що лише їхня сила здатна вигнати Легіон із цього світу. Та, як ти й {стать:сам:сама} переконаєшся, — їхня сила спершу має оселитися в наших серцях.
 
@@ -296,13 +296,13 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I am Khadgar, former apprentice to the fallen Guardian, Medivh. I'm sure you've heard his name before.
 --
 -- It was I who discovered that Medivh had been possessed by the Evil One, Sargeras - and that he had opened the Dark Portal between this world and Azeroth. Though I honored my Master, I was forced to slay him and put his tortured soul to rest.
-[1192462097] = [===[Я Кадґар, колишній учень сумнозвісного Вартівника, Медіва. Певен, ти вже {стать:чув:чула} це ім'я.
+[2054996458] = [===[Я Кадґар, колишній учень сумнозвісного Вартівника, Медіва. Певен, ти вже {стать:чув:чула} це ім'я.
 
 Це я виявив, що Медівом заволоділо зло, Сарґерас, і що саме він відкрив Темний Портал між цим світом та Азеротом. Хоч я й шанував свого наставника, мені довелося вбити його й принести спокій його змученій душі.]===],
 -- I fought alongside Lord Anduin Lothar as we drove the Horde from our lands on Azeroth. As the heir of Medivh's legacy, I could do no less.
 --
 -- When the call finally came to invade this grim world - and put an end to the orcs' evil forever - I stepped forward along with my friends Turalyon, Alleria, Danath and Kurdran.
-[3592739027] = [===[Я бився пліч-о-пліч із лордом Андуїном Лотаром, коли ми виганяли Орду з наших земель на Азероті. Як спадкоємець справи Медіва, я не міг чинити інакше.
+[3217301497] = [===[Я бився пліч-о-пліч із лордом Андуїном Лотаром, коли ми виганяли Орду з наших земель на Азероті. Як спадкоємець справи Медіва, я не міг чинити інакше.
 
 Коли нарешті пролунав заклик вторгнутися в цей похмурий світ — і назавжди покласти край злу орків, — я виступив уперед разом зі своїми друзями Тураліоном, Аллерією, Данатом і Курдраном.]===],
 -- I see.
@@ -312,7 +312,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- My comrades and I called ourselves the Sons of Lothar - in honor of the greatest, most selfless man we ever knew. We gave our all to defeat Ner'zhul and end his madness.
 --
 -- As this doomed world fell apart around us, we shattered the Dark Portal to prevent any further harm befalling our beloved Azeroth.
-[1635771567] = [===[Ми назвали себе Синами Лотара — на честь найвеличнішої, найшляхетнішої людини, яку ми знали. Ми відчайдушно билися, щоб здолати Нер'зула й покласти край його безумству.
+[116518899] = [===[Ми назвали себе Синами Лотара — на честь найвеличнішої, найшляхетнішої людини, яку ми знали. Ми відчайдушно билися, щоб здолати Нер'зула й покласти край його безумству.
 
 Коли цей приречений світ почав руйнуватись, ми знищили Темний Портал, щоб запобігти подальшій шкоді Азероту.]===],
 -- The naaru are wise beyond our understanding. I've learned more from A'dal in the last five months than all the years I spent in the libraries of Dalaran.
@@ -328,7 +328,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- While my comrades held the line against the encroaching darkness, I used my magic to reach out into the Great Dark Beyond. There, I sensed beings of immense Light - of unfathomable purity.
 --
 -- It was A'dal and his naaru I had found. It was nothing short of a... miracle.
-[2758076725] = [===[Поки мої побратими стримували наступ темряви, я спрямував свою магію у Велику Позамежну Темряву. Там я відчув присутність істот безмежного Світла — незбагненної чистоти.
+[349329065] = [===[Поки мої побратими стримували наступ темряви, я спрямував свою магію у Велику Позамежну Темряву. Там я відчув присутність істот безмежного Світла — незбагненної чистоти.
 
 Я знайшов А'дала і його наару. Це було справжнє... диво.]===],
 },
@@ -342,7 +342,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- And have you seen the size of the beasties here?!
 --
 -- I'm here hunting the most dangerous prey you'll ever lay your eyes on. I mean to bag myself Tusker and take her heart as my trophy!
-[2713948826] = [===[Слухай, {стать:приятелю:приятелько}. Я залишив експедицію в надійних руках свого сина, Гемета молодшенького. Коли ти полював на найкращу дичину по всьому Азероту, починаєш прагнути чогось більшого.
+[3555966557] = [===[Слухай, {стать:приятелю:приятелько}. Я залишив експедицію в надійних руках свого сина, Гемета молодшенького. Коли ти полював на найкращу дичину по всьому Азероту, починаєш прагнути чогось більшого.
 
 А ти {стать:бачив:бачила} розміри цих звірів?!
 
@@ -355,11 +355,11 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Greetings, <class>. You seek to push yourself to the limits of your hunting prowess? Look no further.
 --
 -- Hemet Nesingwary has assembled the finest expedition the remnant of this world has ever known. Join us on safari if you dare.
-[212988032] = [===[Вітаю, {клас:к}. Ти прагнеш випробувати межі своїх мисливських здібностей? Тоді ти {стать:прийшов:прийшла} куди треба.
+[2257781769] = [===[Вітаю, {клас:к}. Ти прагнеш випробувати межі своїх мисливських здібностей? Тоді ти {стать:прийшов:прийшла} куди треба.
 
 Гемет Ернінґвей зібрав найкращу експедицію, яку коли-небудь бачив цей світ. Приєднуйся до нас на сафарі, якщо наважишся.]===],
 ["!code"] = {
-["gs..yusktophyftotelsofyrhgpslknofrhtnyhsad"] = 212988032,
+["gs..yusktophyftotelsofyrhgpslknofrhtnyhsad"] = 2257781769,
 },
 },
 [18218] = { -- Harold Lane
@@ -368,7 +368,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- All of a sudden I'm jumped by a pair of fierce windroc hunters that came at me from the skies! Their cowardly attack...<cough>... didn't help them any though.
 --
 -- And while I have their beaks as trophies, I received an infected scratch out of the ordeal. Kind of nasty, and I'm in a lot of pain, but I'm sure it'll heal up in a day or two.
-[452630244] = [===[Я опинився в колючих хащах, борючись з величезним талбуком, маючи при собі лише ніж... <кашель>... і гострий мисливський розум.
+[1247514995] = [===[Я опинився в колючих хащах, борючись з величезним талбуком, маючи при собі лише ніж... <кашель>... і гострий мисливський розум.
 
 Раптом на мене прямо з неба накинулася пара лютих вітрухів-мисливців! Та їх підступний напад... <кашель>... їм не допоміг.
 
@@ -378,7 +378,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- We wouldn't have crashed if Hemet could learn how to avoid shooting through the ailerons when he's trying to bag game on the ground!
 --
 -- No worries though, I'll have her fixed up quick enough.
-[381728108] = [===[Ми б не розбилися, якби Гемет навчився не стріляти через елерони, намагаючись вполювати щось на землі!
+[1211976381] = [===[Ми б не розбилися, якби Гемет навчився не стріляти через елерони, намагаючись вполювати щось на землі!
 
 Але не біда, я швидко все полагоджу.]===],
 },
@@ -386,7 +386,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Hey! Didn't I give you a bundle of skins before?
 --
 -- Either way, I'm glad to be saved from the ruthless clutches of that evil Gankly Rottenfist!
-[3329490652] = [===[Гей! Хіба я вже не давала тобі в'язку шкур?
+[4043358059] = [===[Гей! Хіба я вже не давала тобі в'язку шкур?
 
 У будь-якому разі, я вдячна за порятунок від безжальних лап того мерзотного Ґанклі Гнилорука!]===],
 -- I am SO glad that evil Gankly Rottenfist got his just desserts! I have lots of skins if you want some to give to Harold.
@@ -396,7 +396,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Lump shrugs.>
 --
 -- You bring da war to da Boulderfist. We put it in da stew.
-[2681114732] = [===[<Брил знизує плечима.>
+[3968923562] = [===[<Брил знизує плечима.>
 
 Ти приносити війну до Брилоруких, ми робити з цього юшка.]===],
 -- And you think you can just eat anything you want? You're obviously trying to eat the Broken of Telaar.
@@ -406,7 +406,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Dat not true. Me just want to nibble. I don't eat all. Ok, maybe I eat da little ones.
 --
 -- Dey so delicious!
-[2179892798] = [===[Це не правда. Я просто хочу куснути. Я не їсти все. Добре, може, я їсти маленькі.
+[1224155963] = [===[Це не правда. Я просто хочу куснути. Я не їсти все. Добре, може, я їсти маленькі.
 
 Вони такі смачні!]===],
 -- I need answers, ogre!
@@ -432,7 +432,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Altruis points to his steed, Nethrandamus.>
 --
 -- We must stop them before these forge camps are able to complete whatever it is that they are building.
-[4218248463] = [===[<Альтруіс обертається до вас і усміхається.>
+[1423921815] = [===[<Альтруіс обертається до вас і усміхається.>
 
 Я їх не бачу.
 
@@ -448,7 +448,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Three of Kael's elves died in training - another went mad.
 --
 -- One succeeded.
-[2138459205] = [===[В нагороду за багаторічну службу Іллідан дозволив Кель'тасу відправити до нього п'ятьох воїнів на навчання. Це був перший випадок, коли ельфам крові дозволили пройти тренування мисливців на демонів.
+[2693960605] = [===[В нагороду за багаторічну службу Іллідан дозволив Кель'тасу відправити до нього п'ятьох воїнів на навчання. Це був перший випадок, коли ельфам крові дозволили пройти тренування мисливців на демонів.
 
 Навчання було жорстоким. Іллідан піддав воїнів Келя випробуванням, які були б непростими навіть для найдосвідченіших мисливців на демонів.
 
@@ -460,7 +460,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Aye, the master was wise in sealing the portals but has since lost his... how shall I put this? The master has lost his focus. Yes... Focus.
 --
 -- With this loss, the Legion has seized opportunity. They seep out now, growing in number day by day.
-[2303884909] = [===[Знаєш, що я бачу? Провісник вторгнення.
+[421219619] = [===[Знаєш, що я бачу? Провісник вторгнення.
 
 Так, майстер вчинив розумно, запечатуючи портали, але відтоді він втратив... як би це сказати? Майстер втратив пильність. Так... Пильність.
 
@@ -480,7 +480,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- It is not surprising that a blood elf's potential for power as a demon hunter is so high. After all, the sin'dorei do not have the natural aversion to demonic magic that night elves do.
 --
 -- However, I do not expect many to succeed. Most of them, Varedis included, pursue power for its own sake. That power will consume them, for they are not driven by the pure fire that burns inside a true demon hunter's heart.
-[2252191110] = [===[Не дивно, що потенціал ельфів крові як мисливців на демонів настільки високий. Адже сін'дорай не мають тієї природної відрази до демонічної магії, яка притаманна нічним ельфам.
+[3972474789] = [===[Не дивно, що потенціал ельфів крові як мисливців на демонів настільки високий. Адже сін'дорай не мають тієї природної відрази до демонічної магії, яка притаманна нічним ельфам.
 
 Однак я не думаю, що це вдасться багатьом. Більшість з них, включаючи Варедіса, прагне сили заради самої сили. І ця сила поглине їх, адже їх не живить той чистий вогонь, що палає в серці справжнього мисливця на демонів.]===],
 -- Knowledge of a demon's true name is rumored to give a certain amount of power over that demon.
@@ -488,7 +488,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- The Book of Fel names is said to contain the true name of every demon ever to have existed. By memorizing the passages in the book, Varedis had found a source of power to rival Illidan's own drinking from the Skull of Gul'dan.
 --
 -- At Illidan's request, Varedis now runs the training grounds at the Ruins of Karabor - along with the three masters that mentored Varedis.
-[2348518445] = [===[Кажуть, що знання справжнього імені демона надає певну владу над ним.
+[401751262] = [===[Кажуть, що знання справжнього імені демона надає певну владу над ним.
 
 Вважається, що "Книга імен Скверни" містить справжні імена кожного демона, який коли-небудь існував. Запам'ятавши уривки цієї книги, Варедіс знайшов джерело сили, що може зрівнятися з силою самого Іллідана, яку той черпає з черепа Ґул'дана.
 
@@ -500,7 +500,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- That is what these structures that litter the landscape are called. The Legion have employed the mo'arg and gan'arg to build weapons of mass destruction at these mobile forge camps. Let us not find out what it is that they intend to build here in Nagrand!
 --
 -- You will be my eyes. Your weapons will be my fury.
-[1532062468] = [===[Це те, як називаються ці споруди, що розкидані по світу. Легіон використовує мо'арґів і ґан'арґів, щоб зводити зброю масового знищення в цих таборах. Не будемо з'ясовувати, що вони мають намір тут будувати!
+[3552739205] = [===[Це те, як називаються ці споруди, що розкидані по світу. Легіон використовує мо'арґів і ґан'арґів, щоб зводити зброю масового знищення в цих таборах. Не будемо з'ясовувати, що вони мають намір тут будувати!
 
 Ти будеш моїми очима. А твоя зброя — моєю люттю.]===],
 -- That's quite a story.
@@ -510,7 +510,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- With the Legion's return come new machinations. Under normal circumstances, I am able to sense the presence of a demon from a thousand paces.
 --
 -- <Altruis grimaces.>
-[434634972] = [===[Палаючий Легіон. Демони. Я бачу їх так само чітко, як ти можеш бачити власну руку. Тобто, раніше я міг їх бачити.
+[1172322039] = [===[Палаючий Легіон. Демони. Я бачу їх так само чітко, як ти можеш бачити власну руку. Тобто, раніше я міг їх бачити.
 
 У Легіону з'являються нові хитрощі. Зазвичай я здатен відчути демона з тисячі кроків.
 
@@ -522,7 +522,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Altruis points westward.>
 --
 -- They fear us because they know that we fear nothing. The cost for such power is great, the sacrifices many.
-[2874419594] = [===[Вони уникають мене. Я не можу проникнути крізь їхні захисти. Вони встановили бар'єри, щоб запобігти виявленню.
+[471954394] = [===[Вони уникають мене. Я не можу проникнути крізь їхні захисти. Вони встановили бар'єри, щоб запобігти виявленню.
 
 <Альтруїс вказує на захід.>
 
@@ -534,7 +534,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Right then, this should be no problem at all...
 --
 -- <Altruis laughs.>
-[4215656436] = [===[Ось що я дізнався із інформації, яку ви зібрали з опитування.
+[3217945120] = [===[Ось що я дізнався із інформації, яку ви зібрали з опитування.
 
 Є два основні табори Легіону: "Ненависть" знаходиться прямо на захід від нас, а "Страх" прямо на південний захід. Кожен табір має транспортер Легіону, одну кузню та кілька башт захисту. Крім того, табори охороняються вартовими гніву, які керують гарматами Скверни. Також у кожному таборі є розпорядник — володар безодні.
 
@@ -544,7 +544,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Varedis was his name. To Illidan's surprise, not only did he succeed in the excruciating rites of passage that are part of the training; Varedis was already displaying better command over his powers than many veteran demon hunters.
 --
 -- Illidan sensed the potential in Varedis and assigned three master demon hunters to train him further in their ways.
-[3631389462] = [===[Його ім'я — Варедіс. На подив Іллідана, він не лише успішно пройшов виснажливі обряди ініціації, що є частиною тренувань, а й проявив кращий контроль над своїми силами, ніж багато досвідчених мисливців на демонів.
+[4129663853] = [===[Його ім'я — Варедіс. На подив Іллідана, він не лише успішно пройшов виснажливі обряди ініціації, що є частиною тренувань, а й проявив кращий контроль над своїми силами, ніж багато досвідчених мисливців на демонів.
 
 Іллідан відчував потенціал Варедіса і доручив трьом майстрам-мисливцям на демонів продовжити його навчання.]===],
 -- What do you see when you look to the west, mortal?
@@ -552,7 +552,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Within a year of training under Illidan's best three demon hunters, Varedis had surpassed them.
 --
 -- No longer content with the training they had to offer, Varedis infiltrated the Shadow Council where he learned of a powerful relic known as the Book of Fel Names. He secretly read from this book, committing each passage to memory.
-[1675158572] = [===[Вже через рік навчання під керівництвом трьох найкращих мисливців на демонів Іллідана Варедіс перевершив їх.
+[3508741635] = [===[Вже через рік навчання під керівництвом трьох найкращих мисливців на демонів Іллідана Варедіс перевершив їх.
 
 Невдоволений тим, що вони могли йому запропонувати, Варедіс проник до Тіньової Ради, де дізнався про потужний артефакт, відомий як "Книга імен Скверни". Він таємно читав цю книгу, запам'ятовуючи кожний уривок.]===],
 },
@@ -597,7 +597,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Practicing! Soon I'll be good enough to join the other summoners and take my turn inside the Shadow Labyrinth at Auchindoun.
 --
 -- I hope that I'll get the chance to summon something big! Maybe something as big as Murmur, though I wouldn't lose control of him!
-[619465792] = [===[Практикуюсь! Скоро мені вистачить вправності, щоб приєднатися до інших закликачів і зайняти своє місце в Тіньовому лабіринті Акіндуну.
+[3742868122] = [===[Практикуюсь! Скоро мені вистачить вправності, щоб приєднатися до інших закликачів і зайняти своє місце в Тіньовому лабіринті Акіндуну.
 
 Сподіваюся, що мені випаде шанс викликати щось велике! Можливо, щось таке ж велике, як Бурмотун! Хоч би не втратити контроль над ним.]===],
 -- What are you doing there?
@@ -611,7 +611,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- With a base of operations out here in the forest, it'll be easier to keep track of what Shattrath, Allerian, Stonebreaker and the Cenarion druids are all up to. Our base in Auchindoun is just too inconvenient for that.
 --
 -- Wait a minute, do I know you?
-[3558096234] = [===[А як ти думаєш, що я роблю? Я відновлюю це місце — самотужки, до речі — щоб ми могли тут оселитися!
+[1242925495] = [===[А як ти думаєш, що я роблю? Я відновлюю це місце — самотужки, до речі — щоб ми могли тут оселитися!
 
 З базою у цьому лісі нам буде легше стежити за тим, що роблять в Шаттраті, бастіоні Аллерії, форті Каменеломів та Кенарійській гущавині. З нашої бази в Акіндуні просто незручно це робити.
 
@@ -627,7 +627,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- And what is it exactly that you think I can do for you? Can't you see that I'm very busy here discussing matters of import with our illustrious leader?
 --
 -- Be quick about your business or I'll have you beaten, dog!
-[3309910560] = [===[І що, по-твоєму, я можу для тебе зробити? Ти не бачиш, що я тут обговорюю важливі питання з нашим видатним лідером?
+[137149825] = [===[І що, по-твоєму, я можу для тебе зробити? Ти не бачиш, що я тут обговорюю важливі питання з нашим видатним лідером?
 
 Давай, скоріше, кажи, що хочеш, а то накажу спустити на тебе собак!]===],
 -- Well, I was just giving our leader here a progress report on how everything is proceeding according to plan. It should only be a few more weeks and we'll have this place back in shape.
@@ -635,7 +635,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- We may want the Shadow Council to only staff the village with orcs, however. That way we can make an ancestral claim and work undercover.
 --
 -- Wait a minute. Do I know you? What's your name?
-[2796726707] = [===[Ну, я просто звітую нашому лідеру, що все йде за планом. Ще кілька тижнів, і ми приведемо це місце до ладу.
+[2039556863] = [===[Ну, я просто звітую нашому лідеру, що все йде за планом. Ще кілька тижнів, і ми приведемо це місце до ладу.
 
 Однак, можливо, нам варто попросити Тіньову Раду заселити селище лише орками. Так це все буде менш підозрілим, і ми зможемо працювати під прикриттям.
 
@@ -655,7 +655,9 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- You must use the incendiary bombs at the barrels inside the internment lodges of Durnholde Keep. Once five bombs have been ignited and the diversion has been set, find Thrall in the basement prison of Durnholde and set him free. Follow him and make sure that he does not die!
 --
 -- Brazen will fly you to Durnholde when you are ready.
-[3981485894] = [===[Ти маєш скористатися запальними бомбами на бочках усередині бараків фортеці Дарнгольд. Щойно п'ять бомб буде запалено для диверсії, знайди Тралла в підвальній в'язниці Дарнгольда й звільни його. Іди за ним і подбай, щоб він не загинув!]===],
+[3820921379] = [===[Ти маєш скористатися запальними бомбами на бочках усередині бараків фортеці Дарнгольд. Щойно п'ять бомб буде запалено для диверсії, знайди Тралла в підвальній в'язниці Дарнгольда й звільни його. Іди за ним і подбай, щоб він не загинув!
+
+Бразен віднесе тебе до Дарнгольда, коли будеш {стать:готовий:готова}.]===],
 ["!code"] = {
 ["heaemeofteiyds.-beclwhtetycncegtdlofdntote"] = 2153778303,
 },
@@ -686,7 +688,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- 'Netherstorm' was not always as you see it now.
 --
 -- There was a time when this crumbling land was known as the Plains of Farahlon. Little of those days has survived the evil that has taken hold here.
-[3468761880] = [===["Низошторм" колись був інакшим.
+[3750511941] = [===["Низошторм" колись був інакшим.
 
 Колись ця розтрощена земля була відома як Фаралон. Мало що з тих часів вціліло після того, як тут запанувало зло.]===],
 -- Archmage Vargoth enstrusted me with his staff when he told me to flee from the blood elf attack on Violet Tower. I did as he told me, hoping to take refuge in the old draenei settlement of Arklon.
@@ -694,7 +696,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- There was to be no respite. I had walked right into the leading edge of a Burning Legion force. The demons wrested the staff from me, but I managed to escape with my life.
 --
 -- Though my master knows nothing of my failure, it still shames me.
-[2402943177] = [===[Архімаг Варґот довірив мені свій посох, коли наказав тікати від нападу ельфів крові на Лілову вежу. Я виконав його наказ, сподіваючись знайти притулок у старому поселенні дренеїв — Арклоні.
+[133453244] = [===[Архімаг Варґот довірив мені свій посох, коли наказав тікати від нападу ельфів крові на Лілову вежу. Я виконав його наказ, сподіваючись знайти притулок у старому поселенні дренеїв — Арклоні.
 
 Проте перепочинку не було. Я натрапив на війська Палаючого Легіону. Демони вирвали у мене посох, але мені вдалося врятуватися.
 
@@ -714,7 +716,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Plenty of room at the cursed Violet Tower.
 --
 -- Any time of year, you can find me here.
-[1115965386] = [===[<Архімаг Варґот вітає вас гіркою посмішкою.>
+[52175756] = [===[<Архімаг Варґот вітає вас гіркою посмішкою.>
 
 У проклятій Ліловій Вежі багато місця.
 
@@ -722,7 +724,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- The night Kael'thas leveled the village, I could do nothing to help. His magic had already sealed me in the tower, exacerbating my torment by forcing me to witness the deaths of my fellows.
 --
 -- And still their voices are calling from far away, waking me up in the middle of the night.
-[2268615858] = [===[Тієї ночі, коли Кель'тас зруйнував селище, я нічого не міг вдіяти. Його магія ув'язнила мене у вежі, змусивши спостерігати за смертю моїх побратимів.
+[1725944832] = [===[Тієї ночі, коли Кель'тас зруйнував селище, я нічого не міг вдіяти. Його магія ув'язнила мене у вежі, змусивши спостерігати за смертю моїх побратимів.
 
 Я досі чую відлуння їхніх голосів...]===],
 -- The orb behind me was once capable of glimpsing into the happenings on Azeroth.
@@ -730,7 +732,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Kael'thas's curse changed all that, of course, but during our years of isolation many of the mages found solace in its images.
 --
 -- Some scried to remember; some scried to forget.
-[1473239074] = [===[Куля, що знаходиться за моєю спиною, колись давала змогу спостерігати за подіями в Азероті.
+[383250321] = [===[Куля, що знаходиться за моєю спиною, колись давала змогу спостерігати за подіями в Азероті.
 
 Звісно, прокляття Кель'таса все це змінило, але за роки нашої ізоляції багато магів знаходили розраду в її образах.
 
@@ -740,7 +742,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Kirin'Var survived 20 long years and countless orc assaults, but it could not withstand the forces of Kael'thas. A man who once called himself a member of the Kirin Tor murdered all of us, save one.
 --
 -- Archmage Vargoth survived the attack, so Kael'thas imprisoned him within the Violet Tower, warding it with a magic that forbids the passage of any of the Kirin Tor.
-[1563703295] = [===[Кірін'Вар пережив 20 довгих років і незліченні напади орків, але не зміг протистояти силам Кель'таса. Той, хто колись називав себе членом Кірін-Тору, вбив усіх нас, крім одного.
+[2922544540] = [===[Кірін'Вар пережив 20 довгих років і незліченні напади орків, але не зміг протистояти силам Кель'таса. Той, хто колись називав себе членом Кірін-Тору, вбив усіх нас, крім одного.
 
 Архімаг Варґот пережив напад, тому Кель'тас ув'язнив його в Ліловій вежі, запечатавши її магією, що забороняє прохід будь-кому з Кірін-Тору.]===],
 },
@@ -750,7 +752,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- You read wanted poster to Grek?
 --
 -- Grek want to help!
-[2550973210] = [===[Можеш прочитать оголошення для Ґрека?
+[943608394] = [===[Можеш прочитать оголошення для Ґрека?
 
 Грек хоче помогти!]===],
 },
@@ -758,7 +760,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <The archmage's image seems to look through you, rather than at you.>
 --
 -- Ribbons and currents of arcane energy ebb and flow here as if the area is awash in a sea of magical power. Not even the first cataclysm caused this kind of damage.
-[3687134808] = [===[<Здається, погляд проєкції архімага спрямований крізь вас.>
+[235518649] = [===[<Здається, погляд проєкції архімага спрямований крізь вас.>
 
 Течії арканічної енергії звиваються та пульсують, ніби ця місцевість просякнута магічною силою. Навіть перший катаклізм не завдав таких руйнувань.]===],
 -- <The image's head blurs as it turns to take in its surroundings.>
@@ -766,7 +768,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- If you had seen the Plains of Farahlon, you wouldn't believe this is the same place. Mere months ago, these fields would not have looked out of place in Westfall.
 --
 -- All that is gone now, but how and why?
-[959281096] = [===[<Голова проєкції розмивається, коли вона повертається, щоб оглянути околиці.>
+[2244335721] = [===[<Голова проєкції розмивається, коли вона повертається, щоб оглянути околиці.>
 
 Якби ти {стать:бачив:бачила} рівнини Фаралону, ти б не {стать:повірив:повірила}, що це те саме місце. Лише кілька місяців тому ці поля нічим не відрізнялися від полів Західного краю.
 
@@ -778,7 +780,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <The archmage nods grimly, not relishing the prospect.>
 --
 -- Kael'thas is more than a mere rogue mage. Once I am free from my tower, Ravandwyr and I will assist anyone who opposes him.
-[3289102633] = [===[Я помщуся Кель'тасу за цей злочин проти Кірін-Тора! Колись він нам як брат, але більше він не один з нас.
+[710934022] = [===[Я помщуся Кель'тасу за цей злочин проти Кірін-Тора! Колись він нам як брат, але більше він не один з нас.
 
 Настане час розплати.
 
@@ -788,7 +790,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- The land is in worse shape than I could've imagined. If the damage continues at this rate, Farahlon -- err, Netherstorm will be nothing but cosmic gravel very soon.
 --
 -- Where will it stop, I wonder? Perhaps the better question is, 'will it stop?'
-[2359521288] = [===[Ці землі в гіршому стані, ніж я міг уявити. Якщо руйнування триватимуть такими темпами, Фаралон... тобто, Низошторм дуже скоро перетвориться на космічний щебінь.
+[1470176084] = [===[Ці землі в гіршому стані, ніж я міг уявити. Якщо руйнування триватимуть такими темпами, Фаралон... тобто, Низошторм дуже скоро перетвориться на космічний щебінь.
 
 Цікаво, де це зупиниться? Хоча, мабуть, краще запитати: «Чи зупиниться це взагалі?»]===],
 },
@@ -802,7 +804,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- There are only 3 kinds of people in this world: competitors, customers, and employees. Competitors are to be crushed ruthlessly, customers indulged, and employees strictly supervised.
 --
 -- Independent contractors are a myth.They want to be paid better than employees, but treated like customers. Never trust one who calls himself by that title.
-[1134518756] = [===[У цьому світі є лише 3 типи істот: конкуренти, клієнти та працівники. Конкурентів треба нещадно знищувати, клієнтів — балувати, а працівників — суворо контролювати.
+[1188369587] = [===[У цьому світі є лише 3 типи істот: конкуренти, клієнти та працівники. Конкурентів треба нещадно знищувати, клієнтів — балувати, а працівників — суворо контролювати.
 
 Незалежні підрядники — це міф. Вони хочуть отримувати вищу оплату, ніж працівники, але вимагають ставлення як до клієнтів. Ніколи не довіряй тим, хто так себе називає.]===],
 -- Wind Trader Marid, I've returned with more information on the nether drakes. I'm prepared to be your business partner, and for an extra sum, I'll take care of that troublesome elf and her human friend.
@@ -829,7 +831,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- There are only 3 kinds of people in this world: competitors, customers, and employees. Competitors are to be crushed ruthlessly, customers indulged, and employees strictly supervised.
 --
 -- Independent contractors are a myth.They want to be paid better than employees, but treated like customers. Never trust one who calls himself by that title.
-[1134518756] = [===[У цьому світі є лише 3 типи істот: конкуренти, клієнти та працівники. Конкурентів треба нещадно знищувати, клієнтів — балувати, а працівників — суворо контролювати.
+[1188369587] = [===[У цьому світі є лише 3 типи істот: конкуренти, клієнти та працівники. Конкурентів треба нещадно знищувати, клієнтів — балувати, а працівників — суворо контролювати.
 
 Незалежні підрядники — це міф. Вони хочуть отримувати вищу оплату, ніж працівники, але вимагають ставлення як до клієнтів. Ніколи не довіряй тим, хто так себе називає.]===],
 },
@@ -857,7 +859,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I will dispatch Ruul the Darkener to personally deliver the fragment!
 --
 -- You heard me right - Ruul...
-[1054729187] = [===[Зачекай. Куди ти? Ми маємо перевезти шифр, так? То ми й перевеземо, гаразд? Зулугед з Драконової Пащі? Все буде зроблено. Будь ласка, передай володарю Іллідану, що табір Затемнення виконає його накази.
+[2924665565] = [===[Зачекай. Куди ти? Ми маємо перевезти шифр, так? То ми й перевеземо, гаразд? Зулугед з Драконової Пащі? Все буде зроблено. Будь ласка, передай володарю Іллідану, що табір Затемнення виконає його накази.
 
 Я відправлю Руула Затьмарювача, щоб він особисто передав фрагмент!
 
@@ -871,7 +873,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Fleshling, I am Captain Saeed of the Protectorate and these soldiers that stand by me are my avengers. We await orders from the fleshling who destroyed the void conduit. On that fleshling's word, we will make our way up to Dimensius's lair and wait for the word to make a final strike!
 --
 -- Too long it has been... The void lord will soon face our combined might!
-[1244134717] = [===[Створіння з плоті, я капітан Саїд з Протекторату, а ці солдати, що стоять поруч зі мною, — мої месники. Ми чекаємо наказів від створіння з плоті, що знищило провідник порожнечі. За його наказом ми вирушимо до лігва Вимірія і чекатимемо на команду, щоб завдати остаточного удару!
+[3866868044] = [===[Створіння з плоті, я капітан Саїд з Протекторату, а ці солдати, що стоять поруч зі мною, — мої месники. Ми чекаємо наказів від створіння з плоті, що знищило провідник порожнечі. За його наказом ми вирушимо до лігва Вимірія і чекатимемо на команду, щоб завдати остаточного удару!
 
 Занадто довго це тривало... Скоро повелитель порожнечі відчує нашу силу!]===],
 -- I am ready. Let's make history!
@@ -898,24 +900,24 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- And we, in turn, must make the necessary sacrifices so that our descendants will have a future.
 --
 -- What brings you to me, <class>?
-[2377211256] = [===[Я вшановую своїх предків згідно з давніми шаманськими традиціями. Ми ніколи не маємо забувати жертви, які вони принесли, щоб ми могли бути тут.
+[3553469817] = [===[Я вшановую своїх предків згідно з давніми шаманськими традиціями. Ми ніколи не маємо забувати жертви, які вони принесли, щоб ми могли бути тут.
 
 І ми, своєю чергою, повинні принести необхідні жертви, щоб наші нащадки мали майбутнє.
 
 Що привело тебе до мене, {клас:к}?]===],
 ["!code"] = {
-["hrmyasintetdsctnwemtnrfttesstttyhemesottwe"] = 2377211256,
+["hrmyasintetdsctnwemtnrfttesstttyhemesottwe"] = 3553469817,
 },
 },
 [21118] = { -- Razak Ironsides
 -- <Son/Young lady>, I'm not going to lie to you; things aren't pretty around here. We're under constant assault by the bugs and our very way of life, our freedom, is at stake!
 --
 -- Are you going to be a responsible citizen and help out?
-[3835136981] = [===[{стать:Синку:Юна леді}, чесно кажучи, ситуація тут не з найкращих. Ми постійно зазнаємо нападів жуків, і наша свобода, наш спосіб життя опинилися під загрозою!
+[595533679] = [===[{стать:Синку:Юна леді}, чесно кажучи, ситуація тут не з найкращих. Ми постійно зазнаємо нападів жуків, і наша свобода, наш спосіб життя опинилися під загрозою!
 
 Чи будеш ти {стать:відповідальним громадянином:відповідальною громадянкою} і допоможеш нам?]===],
 ["!code"] = {
-[".-imntggtoletoyutsatpyadheweurctatbytebsad"] = 3835136981,
+[".-imntggtoletoyutsatpyadheweurctatbytebsad"] = 595533679,
 },
 },
 [21147] = { -- Torchunk Twoclaws
@@ -924,7 +926,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Do I?
 --
 -- Be quick about your business. There are ogres to be killed!
-[19858903] = [===[Тьху! По твоєму, в мене є час на пусті балачки?
+[1759856277] = [===[Тьху! По твоєму, в мене є час на пусті балачки?
 
 Чи, може, є?
 
@@ -934,7 +936,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- As representatives of the Explorers' League, Bronwyn and I are here at the Alliance's behest to study these mountains.
 --
 -- But between you and me, after an extended stay in Silithus, we just needed a vacation. This seems like a nice enough spot.
-[3088750655] = [===[Як представники Ліги дослідників, ми з Бронвін досліджуємо ці гори за дорученням Альянсу.
+[3584772592] = [===[Як представники Ліги дослідників, ми з Бронвін досліджуємо ці гори за дорученням Альянсу.
 
 Але чесно кажучи, після тої виснажливої кампанії в Силітусі нам просто необхідна була відпустка. А це місце здається досить приємним.]===],
 },
@@ -942,18 +944,18 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- It's good to see a <race>, such as yourself, contributing to the well-bring of Sylvanaar. We've done a lot here in the very short time, but the forces that surround us threaten our way of life.
 --
 -- I would hear what you have to say. Speak your mind, <class>.
-[3363798807] = [===[Приємно бачити {раса:мр}, як ти, що сприяють процвітанню Сильванаара. Ми вже багато чого досягли за дуже короткий час, але нас оточує ще багато загроз.
+[2016415385] = [===[Приємно бачити {раса:мр}, як ти, що сприяють процвітанню Сильванаара. Ми вже багато чого досягли за дуже короткий час, але нас оточує ще багато загроз.
 
 Цікаво, що ти про це думаєш. Говори, {клас:к}.]===],
 ["!code"] = {
-["isgdtose..shasyfcgtotewgofsrwedeltheintevy"] = 3363798807,
+["isgdtose..shasyfcgtotewgofsrwedeltheintevy"] = 2016415385,
 },
 },
 [21183] = { -- Oronok Torn-heart
 -- A wave of sickness rushed through me. After the ritual was over, I ran home to my children. I gathered what belongings I could carry in my arms and left with my boys. We ran to the hills and hid. There really was no other option...
 --
 -- Not a day goes by that I don't think of the cut. It has taken 20 years to reconnect with the elements. It has taken 20 years for the elements to even begin to heal.
-[1262789141] = [===[Мене охопила хвиля нудоти. Після завершення ритуалу я побіг додому, до своїх дітей. Я зібрав все, що міг узяти з собою, і пішов разом із хлопцями. Ми побігли до пагорбів і сховалися. Іншого виходу просто не було...
+[383342953] = [===[Мене охопила хвиля нудоти. Після завершення ритуалу я побіг додому, до своїх дітей. Я зібрав все, що міг узяти з собою, і пішов разом із хлопцями. Ми побігли до пагорбів і сховалися. Іншого виходу просто не було...
 
 Не минає й дня, щоб я не згадувала про той день. Минуло 20 років, перш ніж стихії хоча б почали загоювати рани.]===],
 -- Are you ready to hear the story of the Cipher of Damnation, <name>?
@@ -963,7 +965,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- My boys... My boys are grown now. When I got word of what Illidan had done with the cipher, I sent my boys to recover the pieces.
 --
 -- You must find my boys, <name>. You must find them and recover the Cipher of Damnation.
-[1567010756] = [===[Як я вже сказав, шифр знайшов Іллідан, коли захопив Чорний храм. Він розділив фоліант на три частини й доручив їх охорону своїм підлеглим.
+[244029289] = [===[Як я вже сказав, шифр знайшов Іллідан, коли захопив Чорний храм. Він розділив фоліант на три частини й доручив їх охорону своїм підлеглим.
 
 Мої хлопці... Мої хлопці вже дорослі. Коли я дізнався, що Іллідан зробив із шифром, я відправив їх, щоб вони повернули частини.
 
@@ -973,7 +975,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Greetings, traveler. I am Oronok. Please, sit by my fire and warm yourself.
 --
 -- Beware the ravenous beasts of the shattered shelf below us!
-[3552809186] = [===[Вітаю, {стать:мандрівнику:мандрівнице}. Я Оронок. Сідай біля мого вогнища та зігрійся.
+[2598122739] = [===[Вітаю, {стать:мандрівнику:мандрівнице}. Я Оронок. Сідай біля мого вогнища та зігрійся.
 
 І стережися ненажерливих звірів на розтрощеному виступі під нами!]===],
 -- How do I find the cipher?
@@ -987,7 +989,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I will never forget that day, <race>. Never. Even though I had long since abandoned shamanism in favor of shadow magic, I felt the cut. A sense of loss so profound... I could not explain it to you with mere words.
 --
 -- When the tie to the elements was severed, all orcs on Draenor changed. If there was ever any doubt in the power of the shadows, it was washed away with the cresting of the molten lava over the shattered earth.
-[222077772] = [===[Я ніколи не забуду того дня, {раса:к}. Ніколи. Хоча я вже давно відмовився від шаманізму на користь магії тіней, я відчув цей удар. Таке глибоке відчуття втрати… Я не зможу пояснити тобі це простими словами.
+[1484533576] = [===[Я ніколи не забуду того дня, {раса:к}. Ніколи. Хоча я вже давно відмовився від шаманізму на користь магії тіней, я відчув цей удар. Таке глибоке відчуття втрати… Я не зможу пояснити тобі це простими словами.
 
 Коли зв'язок із стихіями було розірвано, усі орки на Дренорі змінилися. Якщо й були колись якісь сумніви щодо сили тіней, то їх змила хвиля розпеченої лави, що хлинула по розтрощеній землі.]===],
 -- So what of the cipher now? And your boys?
@@ -999,7 +1001,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Aye, now home to Illidan Stormrage.
 --
 -- When Illidan took control of the Black Temple, he discovered the cipher. He recognized that the damage to this world had already been done but thought it wise to keep the cipher secure for later use.
-[1024181640] = [===[Шифр Прокляття протягом двадцяти років зберігався в особистих покоях Ґул'дана в Караборі. А, так, ти ж навіть не уявляєш, що таке Карабор, чи не так?
+[3979817971] = [===[Шифр Прокляття протягом двадцяти років зберігався в особистих покоях Ґул'дана в Караборі. А, так, ти ж навіть не уявляєш, що таке Карабор, чи не так?
 
 Чорний Храм…
 
@@ -1011,7 +1013,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Oronok nods.>
 --
 -- Aye, it is the cipher that you must reconstruct and ultimately the words of the cipher that you must call.
-[1466092207] = [===[Дуже добре. Слова, які ти шукаєш, мають назву, {ім'я:к}. Вони відомі як "Шифр Прокляття": слова, вимовлені самим Ґул'даном, щоб зруйнувати цю землю. Саме ці слова розірвали останні зв'язки орків із стихіями Дренора.
+[2663856666] = [===[Дуже добре. Слова, які ти шукаєш, мають назву, {ім'я:к}. Вони відомі як "Шифр Прокляття": слова, вимовлені самим Ґул'даном, щоб зруйнувати цю землю. Саме ці слова розірвали останні зв'язки орків із стихіями Дренора.
 
 <Оронок киває.>
 
@@ -1027,7 +1029,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I have done many terrible things in my life. I have slaughtered man, woman, and child alike. Danced in the blood of innocent draenei... yet...
 --
 -- <Oronok chokes on his words.>
-[258260300] = [===[Коли ти стоїш біля Вівтаря Прокляття й бачиш духів проклятих, що стоять на колінах у молитві, ти не бачиш поруч із Ґул'даном мене.
+[2571356135] = [===[Коли ти стоїш біля Вівтаря Прокляття й бачиш духів проклятих, що стоять на колінах у молитві, ти не бачиш поруч із Ґул'даном мене.
 
 <Оронок киває.>
 
@@ -1040,16 +1042,16 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 [586609441] = [===[Та все ж що, Ороноку?]===],
 ["!code"] = {
 ["aeyurytohrtesyoftecrofdn.-"] = 4261382346,
-["assdtecrwsfdbyinwnhetkortebkteheddteteiote"] = 1567010756,
-["wlnrftttdy..nrenthhdlgseadsminfrofswmcftte"] = 222077772,
-["vywltewsyuskhene.-tyaeknastecrofdntewsudby"] = 1466092207,
+["assdtecrwsfdbyinwnhetkortebkteheddteteiote"] = 244029289,
+["wlnrftttdy..nrenthhdlgseadsminfrofswmcftte"] = 1484533576,
+["vywltewsyuskhene.-tyaeknastecrofdntewsudby"] = 2663856666,
 },
 },
 [21197] = { -- Bronwyn Stouthammer
 -- Borgrim might be correct. Maybe we do need to take a break.
 --
 -- But now that we're here, I'm eager to get my hands dirty and study what this land has to offer.
-[2846851945] = [===[Думаю, Борґрім має рацію. Нам дійсно не завадить перерва.
+[404261036] = [===[Думаю, Борґрім має рацію. Нам дійсно не завадить перерва.
 
 Але раз ми вже тут, я збираюся вздовж і впоперек дослідити ці землі.]===],
 },
@@ -1057,7 +1059,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Hey, don't open the cage! Okay?
 --
 -- These ogres have got me right where I want them.
-[2803492868] = [===[Ей, не відкривай клітку! Добре?
+[2957382329] = [===[Ей, не відкривай клітку! Добре?
 
 Ці огри тримають мене саме там, де мені потрібно.]===],
 },
@@ -1082,7 +1084,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- They were weak and succumbed to the lure of power that came with being transformed into fel orcs through Mannoroth's blood.
 --
 -- I have read all of their texts. I am particularly interested in the recovery of an artifact, a drum, an arrow and a tablet that were lost when we crushed the Bladespire ogres and pushed them back down into their hold.
-[4077517098] = [===[Я прибула сюди, щоб досліджувати стародавню культуру клану Громовержців.
+[2621206477] = [===[Я прибула сюди, щоб досліджувати стародавню культуру клану Громовержців.
 
 Вони були слабкими та піддалися спокусі сили, яку давало перетворення на орків Скверни через кров Маннорота.
 
@@ -1098,7 +1100,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Why am I still here? Is there no great hunting ground that I ascend to?
 --
 -- No... I must first complete my task. Before I can leave this world, the second part of the Cipher of Damnation must be recovered.
-[207569283] = [===[Я... помер.
+[2906514676] = [===[Я... помер.
 
 Чому я досі тут? Невже немає тих величних мисливських угідь, до яких я маю відійти?
 
@@ -1112,11 +1114,10 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 --
 -- Yah, mon, funny. Laugh it up. Disembodied ghost head here.
 --
--- Of course, if you want to help me out, I might be able to make it worth your
--- while.
+-- Of course, if you want to help me out, I might be able to make it worth your while.
 --
 -- But no, keep laughing.
-[1252172942] = [===[Кляті огри, закопують мене тут по шию, а потім забувають повернутися.
+[2579106127] = [===[Кляті огри, закопують мене тут по шию, а потім забувають повернутися.
 
 Ага, {стать:чувак:мала}, смішно. Смійся-смійся. Це ж привид без тіла.
 
@@ -1128,7 +1129,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Hello, <name>! How goes your adventures? My experiments are progressing nicely...
 --
 -- Be sure to check back with me later! I might have more test flight opportunities for you!
-[1386887282] = [===[Привіт, {ім'я:к}! Як твої пригоди? Мої експерименти проходять чудово...
+[1973514416] = [===[Привіт, {ім'я:к}! Як твої пригоди? Мої експерименти проходять чудово...
 
 Обов'язково зазирни до мене пізніше! Я збираюся провести кілька випробувальних польотів!]===],
 -- I need another waiver!
@@ -1136,7 +1137,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Toshley's Station is the best! The solitude and supply of strange, Outland power sources is an ideal setting for extreme experiments!
 [2690376095] = [===[Станція Тошлі - найкраща! Усамітнення і доступ до дивних енергетичних джерел Позамежжя — ідеальні умови для екстремальних експериментів!]===],
 ["!code"] = {
-["ho.-hwgsyrasmyesaepgnybesetockbkwhmelrmthe"] = 1386887282,
+["ho.-hwgsyrasmyesaepgnybesetockbkwhmelrmthe"] = 1973514416,
 },
 },
 [21461] = { -- Rally Zapnabber
@@ -1161,7 +1162,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- It's hard to explain, but I don't feel like I'm meant to be at Honor Hold right now, is all.
 --
 -- Perhaps I'm meant to be part of something larger.
-[1612219531] = [===[Можна забрати людину з Синів Лотара, але не можна забрати в неї дух Синів.
+[1566147159] = [===[Можна забрати людину з Синів Лотара, але не можна забрати в неї дух Синів.
 
 <Коваль знизує плечима.>
 
@@ -1173,7 +1174,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Neltharaku nods.>
 --
 -- Karynaku... She is held prisoner atop Dragonmaw Fortress. I have made many attempts to free her. All have failed... You have battled these beasts before, have you not?
-[1373915578] = [===[<Нелтараку киває.>
+[1500541552] = [===[<Нелтараку киває.>
 
 Каринаку... Її тримають у полоні на вершині фортеці Драконової Пащі. Я багато разів намагався визволити її, та всі спроби були марні... Ти ж уже {стать:бився:билася} з цими чудовиськами, чи не так?]===],
 -- But you are dragons! How could orcs do this to you?
@@ -1187,7 +1188,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I... We are powerless. Illidan found and delivered unto the Dragonmaw their leader - Zuluhed. This orc was the one responsible for the capture and incarceration of Alexstrasza. How could we fight against such power? He captured an Aspect!
 --
 -- And just as easily, he took my mate.
-[2005207542] = [===[Я... Ми безсилі. Іллідан розшукав і привів до Драконової Пащі їхнього ватажка — Зулугеда. Саме цей орк колись полонив і ув'язнив Алекстразу. Як нам боротися з такою силою? Він захопив Аспекта!
+[2742158904] = [===[Я... Ми безсилі. Іллідан розшукав і привів до Драконової Пащі їхнього ватажка — Зулугеда. Саме цей орк колись полонив і ув'язнив Алекстразу. Як нам боротися з такою силою? Він захопив Аспекта!
 
 І так само легко він забрав мою дружину.]===],
 -- In the eastern reaches of the Netherwing Fields lies Dragonmaw Fortress. It is there that the cruel Dragonmaw orc clan tortures the drakes that they capture in an attempt to bend them to their will. Many have given up hope, choosing instead to do the bidding of Dragonmaw. The others... They refuse to land for fear of Dragonmaw war parties capturing them and taking them back to the fortress.
@@ -1208,7 +1209,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I AM FLUENT IN OVER TWO LANGUAGES: DWARVISH, GNOMISH AND THE VERY COMMON TONGUE OF HUMANS. BUT I HAVE NO IDEA WHAT YOU ARE SAYING!
 --
 -- SPEAK UP; I CANNOT HEAR YOU OVER THE GRINDING OF MY GEARS!
-[3518579447] = [===[Я ВІЛЬНО ВОЛОДІЮ БІЛЬШ НІЖ ДВОМА МОВАМИ: ДВОРФІЙСЬКОЮ, ГНОМСЬКОЮ ТА МОВОЮ ЛЮДЕЙ. АЛЕ Я НЕ РОЗУМІЮ, ЩО ВИ ГОВОРИТЕ!
+[884810269] = [===[Я ВІЛЬНО ВОЛОДІЮ БІЛЬШ НІЖ ДВОМА МОВАМИ: ДВОРФІЙСЬКОЮ, ГНОМСЬКОЮ ТА МОВОЮ ЛЮДЕЙ. АЛЕ Я НЕ РОЗУМІЮ, ЩО ВИ ГОВОРИТЕ!
 
 ГОВОРІТЬ ГОЛОСНІШЕ; Я НЕ ЧУЮ ВАС ЧЕРЕЗ СКРЕГІТ ШЕСТЕРЕНЬ!]===],
 },
@@ -1220,7 +1221,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Makes me glad to be rid of those stuffy elves at Sylvanaar anyway.
 --
 -- Make yourself useful around here: there're plenty of experiments and whatnot to help out with.
-[1715045547] = [===[Так, так... ласкаво просимо до моєї станції.
+[1624302668] = [===[Так, так... ласкаво просимо до моєї станції.
 
 То що скажеш? Ми тут непогано попрацювали, чи не так?
 
@@ -1250,7 +1251,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Why can't these fools go blow themselves up somewhere else?
 --
 -- Ah well, at least I look good. Say, boy, have I seen you around here before?
-[3191688486] = [===[Я вчений, який вивчає час та звук, і я поняття не маю, як я маю думати серед цього галасу!
+[2476087535] = [===[Я вчений, який вивчає час та звук, і я поняття не маю, як я маю думати серед цього галасу!
 
 Чому ці дурні не можуть підірвати себе деінде?
 
@@ -1262,11 +1263,11 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I'm extremely busy, <race>.
 --
 -- We have a terrible problem on our hands that must be dealt with at once!
-[864142418] = [===[Я дуже зайнята, {раса:к}.
+[2174865178] = [===[Я дуже зайнята, {раса:к}.
 
 У нас є серйозна проблема, яку потрібно вирішити негайно!]===],
 ["!code"] = {
-["imeyby..wehetepmonorhsttmtbedtwhatoe"] = 864142418,
+["imeyby..wehetepmonorhsttmtbedtwhatoe"] = 2174865178,
 },
 },
 [21774] = { -- Zorus the Judicator
@@ -1283,7 +1284,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- When you run with Razak's Roughriders you learn a thing or two about following orders.
 --
 -- The first thing is that you fight until you die. The second thing is, see the first thing.
-[3188800174] = [===[З Шибайголовами Ращака, ти швидко засвоюєш дві речі.
+[1709519934] = [===[З Шибайголовами Ращака, ти швидко засвоюєш дві речі.
 
 Перша — бийся до смерті. Друга — не забувай першу.]===],
 },
@@ -1295,7 +1296,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Haha, you're back? You don't seriously expect me to change my mind do you?
 --
 -- Get lost.
-[2495552328] = [===[Ха-ха, ти {стать:повернувся:повернулася}? Ти справді очікуєш, що я передумаю?
+[3609284120] = [===[Ха-ха, ти {стать:повернувся:повернулася}? Ти справді очікуєш, що я передумаю?
 
 Згинь.]===],
 -- Negotiations? NEGOTIATIONS!
@@ -1303,7 +1304,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Allow me to make our stance perfectly clear. We are a free people, able to do whatever we want and come and go as we please. The Cenarion Expedition does not own this mountain range.
 --
 -- There will be no negotiations! Now, go back to the druids and tell them that we will continue to do as we please.
-[2243175923] = [===[Переговори? ПЕРЕГОВОРИ?!
+[997326783] = [===[Переговори? ПЕРЕГОВОРИ?!
 
 Дозволь мені чітко висловити нашу позицію. Ми — вільний народ, здатний робити все, що забажаємо, і приходити та йти, коли забажаємо. Кенарійська експедиція не володіє цими горами.
 
@@ -1313,7 +1314,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- The Blade's Edge Mountains are a place of great opportunity. How unfortunate that some deem themselves above all others on matters that pertain to taking advantage of such opportunities.
 --
 -- Who do the Cenarion Expedition think they are to tell us what we can and cannot do here?
-[3495446751] = [===[Лезокраї гори — місце великих можливостей. Як прикро, що деякі вважають себе вищими за інших у питаннях, що стосуються використання таких можливостей.
+[2942041579] = [===[Лезокраї гори — місце великих можливостей. Як прикро, що деякі вважають себе вищими за інших у питаннях, що стосуються використання таких можливостей.
 
 Ким себе вважає Кенарійська експедиція, щоб вказувати нам, що ми можемо і не можемо тут робити?]===],
 },
@@ -1323,13 +1324,13 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- All of these things weigh heavy upon my shoulders, <class>.
 --
 -- Even I can use some help from time to time.
-[2576647219] = [===[Пошуки мого народу. Боротьба проти Альянсу. Війна з ограми та ґроннами.
+[1876869973] = [===[Пошуки мого народу. Боротьба проти Альянсу. Війна з ограми та ґроннами.
 
 Усе це — тяжкий тягар, {клас:к}.
 
 Навіть мені іноді потрібна допомога.]===],
 ["!code"] = {
-["teshfrmypeorseatteaetewrwhteosadtrgnmsalof"] = 2576647219,
+["teshfrmypeorseatteaetewrwhteosadtrgnmsalof"] = 1876869973,
 },
 },
 [22019] = { -- Kolphis Darkscale
@@ -1338,7 +1339,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Begone, overseer! We've already spoken.
 --
 -- Stop dragging your feet and execute your orders at Ruuan Weald!
-[3463708202] = [===[Йди вже звідси! Ми все обговорили.
+[2591979643] = [===[Йди вже звідси! Ми все обговорили.
 
 Припини плентатись тут і виконуй свої накази на галявині Рууан!]===],
 -- I don't want excuses, I demand results!
@@ -1346,7 +1347,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- You think what we're doing here is a joke? If we don't do this right, then not only will the so-called do-gooders come calling, but we'll be found unworthy for elevation within the ranks of the Blackwing.
 --
 -- Is that what you want?
-[1462776484] = [===[Мені не потрібні виправдання. Я вимагаю результатів!
+[3171482972] = [===[Мені не потрібні виправдання. Я вимагаю результатів!
 
 Думаєш, те, що ми тут робимо, це жарт? Якщо ми не зробимо все як слід, то мало того, що тут з'являть непрохані гості, але й нас визнають негідними підвищення в рядах Чорного Крила.
 
@@ -1364,7 +1365,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- The fact is that the lumber and livestock being gathered from the Ruuan Weald, which you're responsible for, has slowed to a trickle.
 --
 -- We need those resources, but you've allowed the druids of the Cenarion Expedition to get in the way!
-[1144148704] = [===[Так, зустріч. Ну, до справи.
+[2560051168] = [===[Так, зустріч. Ну, до справи.
 
 Річ у тім, що постачання деревини та худоби з галявини Рууан, за яку ви відповідаєте, майже зупинилося.
 
@@ -1374,7 +1375,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I'm glad that we had this little meeting. I feel much better about the attack now. With leaders like you on the front, how can we lose?
 --
 -- Alright, you have your marching orders. Now get back to the Ruuan Weald and make it happen!
-[3486023571] = [===[Оце вже краще!
+[2963678332] = [===[Оце вже краще!
 
 Я радий, що ми провели цю невелику нараду. Тепер я почуваюся значно впевненіше щодо атаки. Як ми можемо програти з такими лідерами, як ти?
 
@@ -1384,7 +1385,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- We're putting the final preparations together even as we speak. The rest will depend upon how quickly you can organize your forces at Ruuan Weald.
 --
 -- Do you think that you can handle that and get it done quickly?
-[2871955566] = [===[Ми саме зараз завершуємо останні приготування. Решта буде залежати від того, як швидко ви зможете висунути свої сили на галявину Рууан.
+[2577732050] = [===[Ми саме зараз завершуємо останні приготування. Решта буде залежати від того, як швидко ви зможете висунути свої сили на галявину Рууан.
 
 Як думаєш, зможете швидко з цим впоартись?]===],
 -- You could at least try to sound a little bit convincing.
@@ -1394,7 +1395,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- It's bad enough that we've been fighting with the Boulder'mok ogres, so we can't afford another front to deal with. I've arranged for a temporary truce with the arakkoa.
 --
 -- Well, what do you think?
-[3018526955] = [===[Ти міг би хоча б спробувати говорити трохи переконливіше.
+[1485848208] = [===[Ти міг би хоча б спробувати говорити трохи переконливіше.
 
 Послухай, Нуааре, я не збирався тобі це казати, але, мабуть, варто, бо це стосується і тебе. Макснар планує повномасштабну атаку на друїдів на галявині Рууан. І він має намір знищити їх.
 
@@ -1406,7 +1407,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- These druids have tapped a tremendous source of power! They can turn into animals... project lightning and intense moonlight... I must discover how they do it!
 --
 -- Perhaps they're wearing batteries underneath those robes...
-[884326883] = [===[Ці друїди віднайшли неабияке джерело сили! Вони можуть перетворюватися на тварин... створювати блискавки та яскраве місячне сяйво... Я мушу дізнатися, як вони це роблять!
+[1876692445] = [===[Ці друїди віднайшли неабияке джерело сили! Вони можуть перетворюватися на тварин... створювати блискавки та яскраве місячне сяйво... Я мушу дізнатися, як вони це роблять!
 
 Можливо, вони носять батареї під мантіями...]===],
 },
@@ -1414,7 +1415,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <The arakkoa favors you with a haunted gaze and alternates between looking at you and looking through you.>
 --
 -- What have our efforts wrought, but a greater abomination than we sought to prevent?
-[2091568907] = [===[<Аракоа окидає вас мертвим поглядом, дивлячись то на вас, то повз вас.>
+[1717819132] = [===[<Аракоа окидає вас мертвим поглядом, дивлячись то на вас, то повз вас.>
 
 Все, чого ми досягли, — ще більше зло, ніж те, що ми намагалися зупинити.]===],
 },
@@ -1478,7 +1479,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Overseer?
 --
 -- You are no more an overseer than I am the king of Stormwind. Yes... You are the one they speak of.
-[4869486] = [===[{стать:Розпоряднику:Розпорядниці}?
+[246795597] = [===[{стать:Розпоряднику:Розпорядниці}?
 
 Ти {стать:такий самий розпорядник:така сама розпорядниця}, як я — король Штормовія. Так... Це про тебе вони казали.]===],
 -- The Dragonmaw are corrupt. They are strip-mining this island of all natural resources and using those resources to supply Illidan's armies out of the Black Temple. They take much for themselves, however, and sell whatever they have hidden away to the highest bidder.
@@ -1488,13 +1489,13 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- They sent you to kill me, eh? So predictable... Creatures ruled by terror are all the same.
 --
 -- But you... You are not one of them...
-[3025185913] = [===[Тебе послали вбити мене, так? Як передбачувано... Істоти, керовані жахом, усі однакові.
+[1329698400] = [===[Тебе послали вбити мене, так? Як передбачувано... Істоти, керовані жахом, усі однакові.
 
 Але ти... ти не {стать:один:одна} з них...]===],
 -- We do not know. We believe that the Black dragonflight is involved as are some independent third parties. That is why you are here, <race>. You will unravel this mystery from the inside and bring redemption to Netherwing.
 --
 -- And now... I can only assume she asked you to bring back my hand.
-[3961281813] = [===[Нам невідомо. Ми вважаємо, що тут замішані чорні дракони, а також ще хтось. Саме тому ти тут, {раса:к}. Ти розгадаєш цю таємницю й принесеш Підсвітнім Крилам перемогу.
+[4210469851] = [===[Нам невідомо. Ми вважаємо, що тут замішані чорні дракони, а також ще хтось. Саме тому ти тут, {раса:к}. Ти розгадаєш цю таємницю й принесеш Підсвітнім Крилам перемогу.
 
 А тепер... припускаю, що вона попросила тебе принести мою руку.]===],
 -- Well... yes.
@@ -1504,7 +1505,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Who speaks of me? What are you talking about, broken?
 [2045499698] = [===[Хто казав про мене? Про що ти говориш, зломлений?]===],
 ["!code"] = {
-["wedontkwwebetttebkdtisidasaeseittdpsttiswy"] = 3961281813,
+["wedontkwwebetttebkdtisidasaeseittdpsttiswy"] = 4210469851,
 },
 },
 [23473] = { -- Aether-tech Apprentice
@@ -1522,26 +1523,26 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- You could be the one to bring them to me, <class>. In return I offer that which you covet.
 --
 -- Shall we speak more on that which I look to procure today?
-[1606279403] = [===[Чимало рідкісних і цінних речей шукає моя клієнтура.
+[654714502] = [===[Чимало рідкісних і цінних речей шукає моя клієнтура.
 
 Ти {стать:міг би:могла б} принести їх мені, {клас:к}. Натомість я запропоную тобі те, чого ти жадаєш.
 
 Обговорімо детальніше те, що я хочу роздобути сьогодні?]===],
 ["!code"] = {
-["myaetereadpsosttmyceskyucdbeteoetobgtmtome"] = 1606279403,
+["myaetereadpsosttmyceskyucdbeteoetobgtmtome"] = 654714502,
 },
 },
 [24370] = { -- Nether-Stalker Mahduun
 -- An order is whispered upon the nether winds and Mah'duun hears.
 --
 -- A <man/woman> comes before Mah'duun, and they speak of those which the winds demand be slain today.
-[2502814741] = [===[Наказ шепочуть вітри Підсвіття, і Ма'дуун чує.
+[1750013639] = [===[Наказ шепочуть вітри Підсвіття, і Ма'дуун чує.
 
 {Раса:н} постає перед Ма'дууном, і вони говорять про тих, кого вітри вимагають убити сьогодні.]===],
 -- Do you question your master? Neither does Mah'duun.
 [3252297004] = [===[Ти сумніваєшся у своєму хазяїні? Ма'дуун теж ні.]===],
 ["!code"] = {
-["anoriswduntenrwsadmnhs.ncsbemnadtyskoftewh"] = 2502814741,
+["anoriswduntenrwsadmnhs.ncsbemnadtyskoftewh"] = 1750013639,
 },
 },
 [28126] = { -- Don Carlos
@@ -1554,7 +1555,14 @@ if addonTable.gossip then
     for k, v in pairs(gossip) do
         if type(addonTable.gossip[k]) == "table" and type(v) == "table" then
             for vk, vv in pairs(v) do
-                addonTable.gossip[k][vk] = vv
+                if type(vv) == "table" and type(addonTable.gossip[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip[k][vk] = vv
+                end
             end
         else
             addonTable.gossip[k] = v
@@ -1562,4 +1570,28 @@ if addonTable.gossip then
     end
 else
     addonTable.gossip = gossip
+end
+
+local gossip_ai = { -- the same for the texts AI has translated, not approved yet, an object's own under ["o<id>"]
+}
+
+if addonTable.gossip_ai then
+    for k, v in pairs(gossip_ai) do
+        if type(addonTable.gossip_ai[k]) == "table" and type(v) == "table" then
+            for vk, vv in pairs(v) do
+                if type(vv) == "table" and type(addonTable.gossip_ai[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip_ai[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip_ai[k][vk] = vv
+                end
+            end
+        else
+            addonTable.gossip_ai[k] = v
+        end
+    end
+else
+    addonTable.gossip_ai = gossip_ai
 end

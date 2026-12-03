@@ -4,7 +4,7 @@
 
 local _, addonTable = ...
 
-local object_text = { -- [name] = { page1, page2 (optional), ... }, or a list of namesakes { { pages..., h1=hash of the english page 1 }, ... }
+local object_text = { -- [name] = { page1, page2 (optional), ... }, a page the game shows one text or another in being { [hash of the english]=text, ... }, or a list of namesakes { { pages..., h1=hash of the english page 1 }, ... }
 ["Altar of Reverence"] = { -- object #456674 (1 page)
 [===[Уславлений воїн — він бився і впав,
 
@@ -20,12 +20,12 @@ local object_text = { -- [name] = { page1, page2 (optional), ... }, or a list of
 Незримо ходить він між деревами Сяючого гаю.
 
 Очі сови покажуть тобі його.]===],
-h1=3045572164 },
+h1=3424484892 },
 { -- object #410082 (1 page)
 [===[Доторкнися до сови, щоб викликати світлика.
 
 Захисти древнього духа, щоб знайти те, що шукаєш.]===],
-h1=2341452107 },
+h1=2022224402 },
 },
 ["Etched Carving"] = { -- namesakes, told apart by the first page
 { -- object #407505 (1 page)
@@ -39,7 +39,7 @@ h1=1574027341 },
 [===[Вполюй білого оленя своїми іклами й кігтями.]===],
 },
 ["Shrine of the Moon"] = { -- object #441946 (1 page)
-[===[Спокій рятує життя.]===],
+[===[Затишшя перед бурею.]===],
 },
 ["Torn Scroll"] = { -- object #447821 (1 page)
 [===[<На столі розкладено кілька листів.>
@@ -54,4 +54,13 @@ if addonTable.object_text then
     for k, v in pairs(object_text) do addonTable.object_text[k] = v end
 else
     addonTable.object_text = object_text
+end
+
+local object_text_ai = { -- the same for the texts AI has translated, not approved yet
+}
+
+if addonTable.object_text_ai then
+    for k, v in pairs(object_text_ai) do addonTable.object_text_ai[k] = v end
+else
+    addonTable.object_text_ai = object_text_ai
 end

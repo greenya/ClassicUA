@@ -5,6 +5,7 @@
 local _, addonTable = ...
 
 local npc = { -- [id] = { title, description (optional), feminine=title and feminine_tag=description of a female model (optional) }
+[150] = { "брат Мілій", "пекар", en="Brother Milius" }, -- Brother Milius <Baker>
 [219] = { "наглядач Ломар", en="Groundskeeper Lomar" }, -- Groundskeeper Lomar
 [2614] = { "медик Сріблястого Світанку", en="Argent Medic" }, -- Argent Medic
 [2615] = { "стромвартський вершник", en="Stromgarde Roughrider" }, -- Stromgarde Roughrider
@@ -17,6 +18,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [5858] = { "опаляючий лавовий павук", en="Searing Lava Spider" }, -- Searing Lava Spider
 [6046] = { "Ґозвін Півзубчик", en="Gozwin Halfsprocket" }, -- Gozwin Halfsprocket
 [6777] = { "Зан Різтриб", "інженер-спеціаліст", en="Zan Shivsproket" }, -- Zan Shivsproket
+[9458] = { "мисливець Темного Списа", en="Darkspear Hunter" }, -- Darkspear Hunter
 [11560] = { "привид кентавра", en="Centaur Spectre" }, -- Centaur Spectre
 [11718] = { "Сарна Бурий Ріг", en="Sarna Brownhorn" }, -- Sarna Brownhorn
 [12736] = { "Дже'неу Санкрі", "Служителі Землі", en="Je'neu Sancrea" }, -- Je'neu Sancrea <Earthen Ring>
@@ -27,12 +29,19 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [15078] = { "Чанґ", "нагороди риболовного турніру", en="Jang" }, -- Jang
 [16134] = { "Рімблат Землетрощитель", "Служителі Землі", en="Rimblat Earthshatter" }, -- Rimblat Earthshatter <Earthen Ring>
 [20735] = { "архімаг Лан'далок", en="Archmage Lan'dalock" }, -- Archmage Lan'dalock
+[27305] = { "цілитель Сріблястого Світанку", en="Argent Healer", feminine="цілителька Сріблястого Світанку" }, -- Argent Healer
+[28989] = { "Емара", "майстриня луків", en="Aemara" }, -- Aemara <Bowyer>
 [29049] = { "Арілл Лазурозорий", "бармен", en="Arille Azuregaze" }, -- Arille Azuregaze <Bartender>
 [29512] = { "Айндеру Літнє Листя", en="Ainderu Summerleaf" }, -- Ainderu Summerleaf
+[29534] = { "\"баронеса\" Ллана", "воєначальниця Альтерацької долини", en="\"Baroness\" Llana" }, -- "Baroness" Llana <Alterac Valley Battlemaster>
 [29538] = { "Гексіль Гаррот", en="Hexil Garrot" }, -- Hexil Garrot
+[29568] = { "\"Технар\" Рікард Іржоболт", "воєначальник тіснини Пісні Війни", en="\"Techs\" Rickard Rustbolt" }, -- "Techs" Rickard Rustbolt <Warsong Gulch Battlemaster>
 [30104] = { "Адамман-Торговець", en="Adamman the Trader" }, -- Adamman the Trader
 [30137] = { "Слизький Вікерс", en="Shifty Vickers" }, -- Shifty Vickers
+[31282] = { "цілитель Сріблястого Світанку", en="Argent Healer", feminine="цілителька Сріблястого Світанку" }, -- Argent Healer
 [31439] = { "архімаг Часовух", en="Archmage Timear" }, -- Archmage Timear
+[32287] = { "архімаг Альваро", "квартирмейстер", en="Archmage Alvareaux" }, -- Archmage Alvareaux <Quartermaster>
+[32330] = { "Мінзі-Пустунка", "воєначальниця низини Араті", en="Minzi the Minx" }, -- Minzi the Minx <Arathi Basin Battlemaster>
 [32451] = { "житель Даларана", en="Dalaran Citizen", feminine="жителька Даларана" }, -- Dalaran Citizen
 [32453] = { "житель Даларана", en="Dalaran Citizen", feminine="жителька Даларана" }, -- Dalaran Citizen
 [32454] = { "житель Даларана", en="Dalaran Citizen", feminine="жителька Даларана" }, -- Dalaran Citizen
@@ -49,6 +58,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [32744] = { "Бакор Довготелесий", en="Bakor the Gangly" }, -- Bakor the Gangly
 [32746] = { "Ґеффон Непокірний", en="Geffon the Unruly" }, -- Geffon the Unruly
 [32747] = { "Мендез Нічна Тінь", en="Mendez Nightshadow" }, -- Mendez Nightshadow
+[32748] = { "Бімбль Іскрорукий", "воєначальник островів Темного Списа", en="Bimble Sparkfingers" }, -- Bimble Sparkfingers <Darkspear Islands Battlemaster>
 [34365] = { "опікунка сиротинця Арія", en="Orphan Matron Aria" }, -- Orphan Matron Aria
 [35826] = { "Кей Туґі", en="Kaye Toogie" }, -- Kaye Toogie
 [36856] = { "Шенді Лискоблиск", en="Shandy Glossgleam" }, -- Shandy Glossgleam
@@ -120,6 +130,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [243090] = { "ельфійський кролик", en="Elfin Rabbit" }, -- Elfin Rabbit
 [243509] = { "отруйний слиз", en="Noxious Slime" }, -- Noxious Slime
 [243815] = { "Себелія", "корчмарка", en="Sebelia" }, -- Sebelia <Innkeeper>
+[243855] = { "Торон Кам'яне Копито", "ковальські припаси", en="Toron Rockhoof" }, -- Toron Rockhoof <Blacksmithing Supplies>
 [244129] = { "пройдисвіт Леґаші", en="Legashi Rogue" }, -- Legashi Rogue
 [244130] = { "сатир Леґаші", en="Legashi Satyr" }, -- Legashi Satyr
 [244188] = { "Лускобород", en="Scalebeard" }, -- Scalebeard
@@ -138,6 +149,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [246252] = { "кобольд-шкідник", en="Kobold Vermin" }, -- Kobold Vermin
 [246258] = { "кобольд-робітник", en="Kobold Worker" }, -- Kobold Worker
 [246263] = { "розбійник Непокірних", en="Defias Thug", feminine="розбійниця Непокірних" }, -- Defias Thug
+[246344] = { "Алодан Обнадієний", "тренер паладинів", en="Alodan the Hopeful" }, -- Alodan the Hopeful <Paladin Trainer>
 [246349] = { "Бретон Самуельс", en="Breton Samuels" }, -- Breton Samuels
 [246378] = { "Даніта Мор", en="Danitha Morr" }, -- Danitha Morr
 [246389] = { "Гільда Руйнівниця", "тренерка паладинів", en="Hilda the Breaker" }, -- Hilda the Breaker <Paladin Trainer>
@@ -161,6 +173,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [246752] = { "арканіст Семенко", en="Arcanist Ginsberg" }, -- Arcanist Ginsberg
 [246753] = { "заклинателька Вайнгаус", en="Conjurer Weinhaus" }, -- Conjurer Weinhaus
 [246755] = { "писар Куліш", en="Scribe Whitman" }, -- Scribe Whitman
+[246756] = { "Тімоті Джонс", "учень ювеліра", en="Timothy Jones" }, -- Timothy Jones <Apprentice Jeweler>
 [246762] = { "Баріан Марила", en="Barian Maryla" }, -- Barian Maryla
 [246790] = { "Бреанні", en="Breanni" }, -- Breanni
 [246794] = { "Дороті Іґан", en="Dorothy Egan" }, -- Dorothy Egan
@@ -176,6 +189,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [247006] = { "лейтенант Сонячний Гребінь", en="Lieutenant Suncrest" }, -- Lieutenant Suncrest
 [247013] = { "слідопит Лідрея", en="Ranger Lydrea" }, -- Ranger Lydrea
 [247015] = { "Век'зол", en="Vek'zol" }, -- Vek'zol
+[247032] = { "Лін Забутий", en="Lyn the Ignored" }, -- Lyn the Ignored
 [247047] = { "безтямний скелет", en="Mindless Skeleton" }, -- Mindless Skeleton
 [247126] = { "Атрексіс Могильний Лицар", en="Atrexis the Grave Knight" }, -- Atrexis the Grave Knight
 [247195] = { "Тлінопащ", en="Withermaw" }, -- Withermaw
@@ -183,6 +197,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [247206] = { "Імпаан Ув'язнювач", en="Impaan the Imprisoner" }, -- Impaan the Imprisoner
 [247207] = { "чорнопаще чудовисько", en="Blackmaw Behemoth" }, -- Blackmaw Behemoth
 [247226] = { "Келсі Фарго", "молодша тренерка гірництва", en="Kelsey Fargo" }, -- Kelsey Fargo <Junior Mining Trainer>
+[247227] = { "Райлі Гарбар", "молодша тренерка шкуродерства", en="Riley Peltskinner" }, -- Riley Peltskinner <Junior Skinning Trainer>
 [247229] = { "Деніел", "помічник бібліотекаря", en="Daniel" }, -- Daniel
 [247231] = { "розкутий дух", en="Unbound Spirit" }, -- Unbound Spirit
 [247234] = { "Варрокс Похмуре Копито", en="Varrox Bleakhoof" }, -- Varrox Bleakhoof
@@ -197,7 +212,12 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [247984] = { "розлом лей-лінії", en="Leyline Rift" }, -- Leyline Rift
 [248041] = { "гіджальський олень", en="Hyjal Stag" }, -- Hyjal Stag
 [248192] = { "великий отруйний слиз", en="Large Noxious Slime" }, -- Large Noxious Slime
+[248196] = { "аптекарка Дюрелл", "алхімік", en="Apothecary Durelle" }, -- Apothecary Durelle <Alchemist>
+[248197] = { "Ґор'мак", "коваль", en="Gor'mak" }, -- Gor'mak <Blacksmith>
+[248199] = { "Бенеріс", "чародій", en="Beneris" }, -- Beneris <Enchanter>
 [248200] = { "Шипоплав", "кмітливий інженер", en="Fizzlefuse" }, -- Fizzlefuse
+[248201] = { "Павані", "шкірниця", en="Pawani" }, -- Pawani <Leatherworker>
+[248202] = { "Джим'бек", "кравець", en="Jim'bek" }, -- Jim'bek <Tailor>
 [248242] = { "Гаміш Горотрав", en="Hamish Bergwort" }, -- Hamish Bergwort
 [248248] = { "Бліксі Підморгайка", en="Blixie Fitzwink" }, -- Blixie Fitzwink
 [248265] = { "Ормін Пелфорд", en="Ormin Pelford" }, -- Ormin Pelford
@@ -346,6 +366,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [251437] = { "світлячки", en="Fireflies" }, -- Fireflies
 [251448] = { "неофіт Ал'Акету", en="Al'Aketh Neophyte", feminine="неофітка Ал'Акету" }, -- Al'Aketh Neophyte
 [251451] = { "душитель Ал'Акету", en="Al'Aketh Ambusher", feminine="душителька Ал'Акету" }, -- Al'Aketh Ambusher
+[251461] = { "Альтаїрус", "закликач північного вітру", en="Altairus" }, -- Altairus
 [251487] = { "Вентаарі Ясне Бажання", "Вітротворці", en="Ventaari Brightwish" }, -- Ventaari Brightwish <Windshapers>
 [251488] = { "Ґансурок", "пошесть пагорбів", en="Ghansurok" }, -- Ghansurok
 [251493] = { "капітан Макманус", en="Captain McManus" }, -- Captain McManus
@@ -386,7 +407,9 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [251966] = { "командир Циклас", en="Commander Cyclas" }, -- Commander Cyclas
 [251968] = { "Аєсса Світанкова Пісня", "верховна небесна провидиця Вітротворців", en="Ayessa Dawnsinger" }, -- Ayessa Dawnsinger
 [251970] = { "глефомет", en="Glaive Thrower" }, -- Glaive Thrower
+[251972] = { "Чарльз Варт", "кравець-експерт", en="Charles Worth" }, -- Charles Worth <Expert Tailor>
 [251974] = { "Лінна Брудер", en="Linna Bruder" }, -- Linna Bruder
+[251981] = { "Шедл Лискоблиск", "чоботар", en="Sheddle Glossgleam" }, -- Sheddle Glossgleam
 [251991] = { "Талін Мерехтлива Нитка", "кравчиня", en="Taleen Shimmerthread" }, -- Taleen Shimmerthread <Tailor>
 [251992] = { "Фенн Ясне Небо", "рибалка", en="Fenn Fairweather" }, -- Fenn Fairweather <Fisherman>
 [251993] = { "Індарі Сонячний Шов", "шкірник", en="Indari Sunseam" }, -- Indari Sunseam <Leatherworker>
@@ -423,11 +446,16 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [252362] = { "Тобі", en="Toby" }, -- Toby
 [252364] = { "Млинчик", en="Pancakes" }, -- Pancakes
 [252373] = { "Анатамаас Ефірний Вітер", "тренер магів", en="Anathamaas Aetherwind" }, -- Anathamaas Aetherwind <Mage Trainer>
+[252376] = { "Емерії Високопорив", "шкірник", en="Emerii Tallgust" }, -- Emerii Tallgust <Leatherworker>
 [252377] = { "Сіна Неболом", "тренерка воїнів", en="Seena Skybreaker" }, -- Seena Skybreaker <Warrior Trainer>
 [252378] = { "Йорана Вітряний Очерет", "миротвориця", en="Yorana Windyreed" }, -- Yorana Windyreed <Peacekeeper>
+[252379] = { "Елтін Ночебриз", "тренерка пройдисвітів", en="Eltheen Nightbreeze" }, -- Eltheen Nightbreeze <Rogue Trainer>
+[252380] = { "Отезія Вечірній Вітер", "кравчиня", en="Othesia Evengale" }, -- Othesia Evengale <Tailor>
 [252382] = { "Сессарія Небоступ", "тренерка шаманів", en="Sessaria Skystride" }, -- Sessaria Skystride <Shaman Trainer>
 [252383] = { "Валенія Кулак Бурі", "капітан миротворців", en="Valennia Stormfist" }, -- Valennia Stormfist <Peacekeeper Captain>
+[252388] = { "Галавуул Скелевій", "тренер гірництва", en="Halavuul Cragwind" }, -- Halavuul Cragwind <Mining Trainer>
 [252389] = { "Квел'ана Стрімкий Шквал", "тренер мисливців", en="Quel'ana Quickgale" }, -- Quel'ana Quickgale <Hunter Trainer>
+[252392] = { "Орсаан Доловій", "адміністратор зали ремісників", en="Orsaan Dalewind" }, -- Orsaan Dalewind
 [252425] = { "Друзяка", en="Buddy" }, -- Buddy
 [252428] = { "Хрумчик", en="Munchies" }, -- Munchies
 [252429] = { "лугова собачка", en="Prairie Dog" }, -- Prairie Dog
@@ -444,6 +472,8 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [252475] = { "Елаадрін Вечірній Вітер", "верховний магістр Вищого ордену", en="Elaadrin Evengale" }, -- Elaadrin Evengale
 [252476] = { "Талааніс Пісня Тіней", "верховний старійшина острова Зефрас", en="Talaanis Shadowsong" }, -- Talaanis Shadowsong
 [252477] = { "миротворець-гвардієць", en="Peacekeeper Elite", feminine="миротвориця-гвардійка" }, -- Peacekeeper Elite
+[252478] = { "Ксі'арія Плинобіг", "заморські товари", en="Xy'aaria Streamrunner" }, -- Xy'aaria Streamrunner
+[252479] = { "Даеанн Сталевій", "коваль", en="Daeann Steelwind" }, -- Daeann Steelwind <Blacksmith>
 [252481] = { "вітряний дух", en="Wind Sprite" }, -- Wind Sprite
 [252489] = { "Тигр", en="Tiger" }, -- Tiger
 [252501] = { "Сонечко", en="Sunny" }, -- Sunny
@@ -467,6 +497,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [252800] = { "Амелія Перекотиполе", en="Aamelia Windfield" }, -- Aamelia Windfield
 [252802] = { "голодний бандит", en="Hungry Bandit", feminine="голодна бандитка" }, -- Hungry Bandit
 [252820] = { "бандит-нальотник", en="Bandit Highwayman", feminine="бандитка-нальотниця" }, -- Bandit Highwayman
+[252863] = { "Ферау Довбня", "ватажок бандитів", en="Ferauu the Bludgeon" }, -- Ferauu the Bludgeon
 [252864] = { "рудолиста лисиця", en="Rustleaf Fox" }, -- Rustleaf Fox
 [252869] = { "Ремі", en="Remi" }, -- Remi
 [252875] = { "поплічник бандитів", en="Bandit Henchman", feminine="поплічниця бандитів" }, -- Bandit Henchman
@@ -531,11 +562,16 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [253958] = { "архімаг Ансірем Рунопис", "Кірін-Тор", en="Archmage Ansirem Runeweaver" }, -- Ansirem Runeweaver <Kirin Tor>
 [254040] = { "Рокрен", en="Rokren" }, -- Rokren
 [254078] = { "Том \"Півриба\" Вілсон", en="Tom \"Half-fish\" Wilson" }, -- Tom "Half-fish" Wilson
+[254081] = { "Наелуна Життєцвіт", "тренерка друїдів", en="Naeluna Swiftmend" }, -- Naeluna Swiftmend <Druid Trainer>
 [254082] = { "Аарнор Шквальний Удар", "тренер шаманів", en="Aarnor Galestrike" }, -- Aarnor Galestrike <Shaman Trainer>
 [254083] = { "корова", en="Cow" }, -- Cow
 [254084] = { "Елая Легковій", "тренерка мисливців", en="Elayaa Easewind" }, -- Elayaa Easewind <Hunter Trainer>
+[254086] = { "Шенаан Чаровій", "тренер магів", en="Shenaan Spellwind" }, -- Shenaan Spellwind <Mage Trainer>
+[254087] = { "Міріаан Імлистий Клинок", "тренерка пройдисвітів", en="Miriaan Mistblade" }, -- Miriaan Mistblade <Rogue Trainer>
+[254088] = { "Корсан Землетрощ", "тренер воїнів", en="Corsan Earthrazer" }, -- Corsan Earthrazer <Warrior Trainer>
 [254089] = { "Коріелла Тихий Бриз", "корчмарка", en="Coriella Calmbreeze" }, -- Coriella Calmbreeze <Innkeeper>
 [254100] = { "житель острова Зефрас", en="Zephras Citizen", feminine="жителька острова Зефрас" }, -- Zephras Citizen
+[254128] = { "шафа", "дуже зручна перешкода", en="Wardrobe" }, -- Wardrobe
 [254131] = { "володар неба Омнурон", "друїд Кігтя", en="Skylord Omnuron" }, -- Skylord Omnuron <Druid of the Talon>
 [254149] = { "Сірокка \"Плавець\" Зоряне Перо", en="Sirocca \"Swimmers\" Starfeather" }, -- Sirocca "Swimmers" Starfeather
 [254151] = { "Вайн Місячний Погляд", en="Vayn Moongaze" }, -- Vayn Moongaze
@@ -631,15 +667,18 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [255775] = { "метелик", en="Butterfly" }, -- Butterfly
 [255829] = { "Дуболуп", en="Clugfist" }, -- Clugfist
 [255830] = { "злісний шторм", en="Malevolent Storm" }, -- Malevolent Storm
+[255833] = { "Рохаш", "володар східного вітру", en="Rohash" }, -- Rohash
 [255849] = { "чаклун Валун'ока", en="Bolder'ok Magus" }, -- Bolder'ok Magus
 [255850] = { "моцак Валун'ока", en="Bolder'ok Brute" }, -- Bolder'ok Brute
 [255851] = { "дорослий блідоіклий кнур", en="Mature Paletusk" }, -- Mature Paletusk
 [255853] = { "Урс'ендріс", "дух великого вітрородного ведмедя", en="Urs'endris" }, -- Urs'endris
 [255864] = { "провидець Онку", en="Seer Onku" }, -- Seer Onku
+[255877] = { "Гантер Мур", "рибалка", en="Hunter Moore" }, -- Hunter Moore <Fisherman>
 [255887] = { "Хитрідріс", en="Slydris" }, -- Slydris
 [255890] = { "забіяка Порохового Запалу", en="Powderfuse Bruiser" }, -- Powderfuse Bruiser
 [255892] = { "Кісткогриз", "жах пагорбів", en="Bonegnaw" }, -- Bonegnaw
 [255894] = { "корчмарка Дзиздзень", "корчмарка", en="Innkeeper Zizplink" }, -- Innkeeper Zizplink <Innkeeper>
+[255895] = { "Ґріззек", "товари загального вжитку", en="Grizzek" }, -- Grizzek <General Goods>
 [255897] = { "Фріз Іскротріск", "особливі товари", en="Friz Frazzlespark" }, -- Friz Frazzlespark
 [255898] = { "мурлок-оракул", en="Murloc Oracle" }, -- Murloc Oracle
 [255899] = { "мурлок-хвилебіг", en="Murloc Tideskimmer" }, -- Murloc Tideskimmer
@@ -648,9 +687,11 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [255903] = { "мурлок-мисливець", en="Murloc Hunter" }, -- Murloc Hunter
 [255904] = { "мурлок-припливник", en="Murloc Tidebringer" }, -- Murloc Tidebringer
 [255906] = { "Гарч", en="Snargl" }, -- Snargl
+[255940] = { "Донаал Долобриз", "корчмар", en="Donaal Downbreeze" }, -- Donaal Downbreeze <Innkeeper>
 [255951] = { "гном-інженер", en="Gnome Engineer", feminine="гномка-інженерка" }, -- Gnome Engineer
 [255964] = { "полеглий некромант", en="Fallen Necromancer" }, -- Fallen Necromancer
 [255979] = { "слідопит гаю Тендала", en="Thendal Grove Ranger", feminine="слідопитка гаю Тендала" }, -- Thendal Grove Ranger
+[255993] = { "Ґракна", "приборкувачка виверн", en="Grakna" }, -- Grakna <Wind Rider Master>
 [255995] = { "солдат Страшаз", en="Strashaz Soldier" }, -- Strashaz Soldier
 [255996] = { "рубайло Роґ'мара", en="Rog'mar Grunt" }, -- Rog'mar Grunt
 [255997] = { "володарка припливів Ка'зас", en="Tidemistress Ca'zass" }, -- Tidemistress Ca'zass
@@ -703,6 +744,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [256621] = { "архімаг Ансірем Рунопис", "Кірін-Тор", en="Archmage Ansirem Runeweaver" }, -- Ansirem Runeweaver <Kirin Tor>
 [256626] = { "Феннар Моховогривий", en="Fennar Mossmane" }, -- Fennar Mossmane
 [256627] = { "старійшина Туманна Лапа", "мудра", en="Elder Mistpaw" }, -- Elder Mistpaw
+[256628] = { "Талрук Густохутрий", "вартовий скарбниці", en="Thalruk Thickfur" }, -- Thalruk Thickfur
 [256629] = { "Дала Добропаща", "квартирмейстер", en="Dala Fairmaw" }, -- Dala Fairmaw <Quartermaster>
 [256635] = { "миротворець", en="Peacekeeper", feminine="миротвориця" }, -- peacekeeper
 [256646] = { "Осі Туманна Лапа", en="Osi Mistpaw" }, -- Osi Mistpaw
@@ -711,9 +753,18 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [256657] = { "Креза Темношип", "зброя та обладунки", en="Kreza Darkthorn" }, -- Kreza Darkthorn
 [256658] = { "Ґур'док", "коваль-підмайстер", en="Gur'dok" }, -- Gur'dok <Journeyman Blacksmith>
 [256660] = { "Тобон Живичний Пазур", en="Thobon Sapclaw" }, -- Thobon Sapclaw
+[256672] = { "Курвелк Темне Копито", "несертифікований писар", en="Kurvelk Shadowhoof" }, -- Kurvelk Shadowhoof
+[256675] = { "корчмарка Тока", "корчмарка", en="Innkeeper Toka" }, -- Innkeeper Toka <Innkeeper>
 [256710] = { "Тран'ґул", en="Tran'gul" }, -- Tran'gul
 [256714] = { "норний жук", en="Burrow Beetle" }, -- Burrow Beetle
 [256728] = { "На'зок", en="Na'zok" }, -- Na'zok
+[256729] = { "Ніна Влучна", "алхімік", en="Nina Surefire" }, -- Nina Surefire <Alchemist>
+[256730] = { "Стондрі Темномолот", "коваль", en="Stondry Darkhammer" }, -- Stondry Darkhammer <Blacksmith>
+[256732] = { "Алінсія", "чародій", en="Alynsia" }, -- Alynsia <Enchanter>
+[256733] = { "Фріз Пшик", "інженерка", en="Fritz Fizzle" }, -- Fritz Fizzle <Engineer>
+[256734] = { "Деніел Стібоспів", "шкірник", en="Daniel Stitchsong" }, -- Daniel Stitchsong <Leatherworker>
+[256735] = { "Мівін Тінеплет", "кравець", en="Mivin Shadowweave" }, -- Mivin Shadowweave <Tailor>
+[256742] = { "Діанна Тихоступ", "несертифікована писарка", en="Dianne Softstep" }, -- Dianne Softstep
 [256749] = { "новобранець Роґ'мара", en="Rog'mar Trainee", feminine="новобранка Роґ'мара" }, -- Rog'mar Trainee
 [256795] = { "сутінковий фанатик", en="Twilight Fanatic", feminine="сутінкова фанатичка" }, -- Twilight Fanatic
 [256797] = { "сутінковий осквернитель", en="Twilight Corrupter", feminine="сутінкова осквернителька" }, -- Twilight Corrupter
@@ -726,6 +777,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [256840] = { "лейтенант Преніш", en="Lieutenant Prenish" }, -- Lieutenant Prenish
 [256881] = { "властитель Кілґар", en="Overlord Kilgar" }, -- Overlord Kilgar
 [256891] = { "кат Морґ", en="Executioner Morg" }, -- Executioner Morg
+[256892] = { "Карґра Сліпа", "владарка Стародавніх", en="Kargra the Blind" }, -- Kargra the Blind
 [256899] = { "Чоґ'Зак", en="Chogg'Zac" }, -- Chogg'Zac
 [256904] = { "розвідник Фаргольда", en="Farholde Scout", feminine="розвідниця Фаргольда" }, -- Farholde Scout
 [256930] = { "полонений бандит", en="Captured Bandit" }, -- Captured Bandit
@@ -736,13 +788,21 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [256996] = { "воїн Ал'Акету", en="Al'Aketh Warrior", feminine="воїтелька Ал'Акету" }, -- Al'Aketh Warrior
 [256997] = { "невидимий кролик", en="Invisible Bunny" }, -- Invisible Bunny
 [257001] = { "старий Гнилоплав", en="Old Rot-Chum" }, -- Old Rot-Chum
+[257003] = { "Ішлі Шепіт Вітру", "шкуродерка", en="Ishlee Breezewhisper" }, -- Ishlee Breezewhisper <Skinner>
+[257004] = { "Ейсаа Ясношквал", "чародій", en="Eaysaa Brightgust" }, -- Eaysaa Brightgust <Enchanter>
+[257005] = { "Валієна Прудковій", "алхімік", en="Valiena Swiftgale" }, -- Valiena Swiftgale <Alchemist>
 [257006] = { "Ніала Ясне Полум'я", "кухарка", en="Nyalah Brightfire" }, -- Nyalah Brightfire <Cook>
+[257007] = { "Меласа Добролад", "медик", en="Melasa Fairmend" }, -- Melasa Fairmend <Medic>
+[257008] = { "Белан Стрімка Течія", "рибалка", en="Baelann Swiftcurrent" }, -- Baelann Swiftcurrent
 [257017] = { "сутінковий ворг", en="Twilight Worg" }, -- Twilight Worg
 [257018] = { "Налія Латкошив", "медик", en="Naleeia Tattermend" }, -- Naleeia Tattermend <Medic>
 [257019] = { "Ніасса Прудке Зілля", "алхімік", en="Nyassa Swiftdraught" }, -- Nyassa Swiftdraught <Alchemist>
 [257020] = { "Насаланна Пісня Вітру", "чародій", en="Nasalanna Windsinger" }, -- Nasalanna Windsinger <Enchanter>
+[257021] = { "Галасса Папоротевій", "травниця", en="Halassa Fernbreeze" }, -- Halassa Fernbreeze <Herbalist>
 [257022] = { "Мессана Верховій", "шахтарка", en="Messana Crestwind" }, -- Messana Crestwind <Miner>
 [257024] = { "Мендалас Латкошив", "шкуродер", en="Mendalass Tattermend" }, -- Mendalass Tattermend <Skinner>
+[257034] = { "Божевільний Марріус", en="Mad Marrius" }, -- Mad Marrius
+[257036] = { "Белан Попутний Бриз", "банкір", en="Baelann Favorbreeze" }, -- Baelann Favorbreeze <Banker>
 [257055] = { "Лупрок", en="Clobrok" }, -- Clobrok
 [257056] = { "Гудодзьоб", en="Buzzbeak" }, -- Buzzbeak
 [257057] = { "Хлюп", en="Glop" }, -- Glop
@@ -755,6 +815,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [257077] = { "забутий солдат", en="Forgotten Soldier" }, -- Forgotten Soldier
 [257079] = { "кінний розвідник Альтурін", en="Cavalry Scout Alturin" }, -- Cavalry Scout Alturin
 [257080] = { "кінний вартовий", en="Cavalry Guard", feminine="кінна вартова" }, -- Cavalry Guard
+[257087] = { "Ґретхен Мейбері", "приборкувачка грифонів", en="Gretchen Mayberry" }, -- Gretchen Mayberry <Gryphon Master>
 [257196] = { "Заал Щит Бурі", en="Zaal Stormshield" }, -- Zaal Stormshield
 [257250] = { "маршал Раян", en="Marshal Ryan" }, -- Marshal Ryan
 [257281] = { "Ма'люк", "коротун Скелеламів", en="Sos'mol" }, -- Sos'mol
@@ -765,6 +826,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [257316] = { "боягузливий батрак", "самопроголошений хоробрий батрак", en="Cowardly Peon" }, -- Cowardly Peon
 [257317] = { "Ґремблі", en="Grembly" }, -- Grembly
 [257322] = { "Мураче", en="Murache" }, -- Murache
+[257429] = { "розлючений землекоп Тінегарту", en="Furious Shadowforge Digger" }, -- Shadowforge Digger
 [257437] = { "Ґаріанна Шипотюк", en="Garyanne Fleezlebop" }, -- Garyanne Fleezlebop
 [257446] = { "Тео Буремолот", "тренер шаманів", en="Teo Hammerstorm" }, -- Teo Hammerstorm <Shaman Trainer>
 [257450] = { "розвідник Роґ'мара", en="Rog'mar Scout", feminine="розвідниця Роґ'мара" }, -- Rog'mar Scout
@@ -775,12 +837,16 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [257554] = { "Галаан Соколине Око", "слідопити гаю Тендала", en="Halaan Hawk-Eye" }, -- Halaan Hawk-Eye <Rangers of Thendal Grove>
 [257558] = { "Демар Брант", "лицар-командир", en="Demar Brant" }, -- Demar Brant
 [257591] = { "Еш Ембергол", en="Ashe Amberhall" }, -- Ashe Amberhall
+[257595] = { "начальник казарм Гарлан", "корчмар", en="Barracks Master Harlan" }, -- Barracks Master Harlan <Innkeeper>
 [257597] = { "Бруеґс Вогнеродний", en="Bruegs Kindleborn" }, -- Bruegs Kindleborn
 [257641] = { "Гемет Ернінґвей-молодший", "мисливець на велику здобич", en="Hemet Nesingwary Jr." }, -- Hemet Nesingwary Jr.
 [257648] = { "Таніс Олдервуд", en="Tanis Alderwood" }, -- Tanis Alderwood
 [257655] = { "смертестраж Білмут", en="Deathguard Billmuth" }, -- Deathguard Billmuth
 [257663] = { "смертестраж Фалґан", en="Deathguard Falgan" }, -- Deathguard Falgan
+[257673] = { "Уґкраґ", "принижений солдат Чорнокаменю", en="Ugkragg" }, -- Ugkragg
 [257699] = { "скакун", en="Steed" }, -- Steed
+[257743] = { "Гастінґс", "доглядач", en="Hastings" }, -- Hastings <The Caretaker>
+[257750] = { "Каліард", "нічний сторож", en="Calliard" }, -- Calliard
 [257753] = { "допитлива ворона", en="Curious Crow" }, -- Curious Crow
 [257754] = { "примарний скакун", en="Spectral Charger" }, -- Spectral Charger
 [257808] = { "Бралдір Попелоплащ", en="Braldir Ashmantle" }, -- Braldir Ashmantle
@@ -806,6 +872,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [258100] = { "сутінковий чорнокнижник", en="Twilight Warlock", feminine="сутінкова чорнокнижниця" }, -- Twilight Warlock
 [258102] = { "сутінковий вершник", en="Twilight Outrider", feminine="сутінкова вершниця" }, -- Twilight Outrider
 [258104] = { "сутінковий лейтенант", en="Twilight Lieutenant" }, -- Twilight Lieutenant
+[258113] = { "Інґрід Дунвальд", "тренерка шаманів", en="Ingrid Dunwald" }, -- Ingrid Dunwald <Shaman Trainer>
 [258130] = { "Йорел Пісня Вітру", "друїд Нічного Пазура", en="Jorel Windsinger" }, -- Jorel Windsinger <Nightclaw Druid>
 [258134] = { "Наалеос Шепіт Листя", "друїд Нічного Пазура", en="Naaleos Leafwhisper" }, -- Naaleos Leafwhisper <Nightclaw Druid>
 [258137] = { "Теленос Шепіт Листя", "друїд Нічного Пазура", en="Telenos Leafwhisper" }, -- Telenos Leafwhisper <Nightclaw Druid>
@@ -824,12 +891,14 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [258326] = { "миротворець-гвардієць", en="Peacekeeper Elite", feminine="миротвориця-гвардійка" }, -- Peacekeeper Elite
 [258331] = { "молодий блідоіклий кнур", en="Young Paletusk" }, -- Young Paletusk
 [258443] = { "Ур'ендра", "самка Урс'ендріса", en="Ur'endra" }, -- Ur'endra
-[258491] = { "Кронк", "мисливець на велику здобич", en="Kronk" }, -- Kronk
+[258466] = { "Бораму", "рецепти кравецтва", en="Boramu" }, -- Boramu <Tailoring Recipes>
+[258491] = { "Кронк", "спеціаліст з лупцювання", en="Kronk" }, -- Kronk
 [258508] = { "чорнопащий шаман", en="Blackmaw Shaman" }, -- Blackmaw Shaman
 [258516] = { "чорнопащий друїд", en="Blackmaw Druid" }, -- Blackmaw Druid
 [258522] = { "Сажошерст", en="Sootfur" }, -- Sootfur
 [258548] = { "Еллі Камнебров", "рецепти кравецтва", en="Ellie Stonebrow" }, -- Ellie Stonebrow <Tailoring Recipes>
 [258570] = { "Да'ґрош", en="Da'grosh" }, -- Da'grosh
+[258572] = { "Дані'іл", "рецепти кравецтва", en="Dani'ill" }, -- Dani'ill <Tailoring Recipes>
 [258573] = { "мулохвостий оракул", en="Mudfin Oracle" }, -- Mudfin Oracle
 [258574] = { "мулохвостий воїн", en="Mudfin Warrior" }, -- Mudfin Warrior
 [258588] = { "величезний рак", en="Jumbo Crawfish" }, -- Jumbo Crawfish
@@ -845,6 +914,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [258792] = { "воскреслий караульний", en="Risen Sentry", feminine="воскресла караульна" }, -- Risen Sentry
 [258821] = { "вигнанець Кривавого Вітрила", en="Bloodsail Castaway" }, -- Bloodsail Castaway
 [258822] = { "чаклун Кривавого Вітрила", en="Bloodsail Sorcerer", feminine="чаклунка Кривавого Вітрила" }, -- Bloodsail Sorcerer
+[258908] = { "Норуу", "кенарійський друїд", en="Noruu" }, -- Noruu <Cenarion Druid>
 [258912] = { "Еларен Зоряний Гай", en="Elaren Stargrove" }, -- Elaren Stargrove
 [258924] = { "Вар'Така", en="Var'Taka" }, -- Var'Taka
 [258930] = { "Айзек Чан", "дресирувальник", en="Isaac Chan" }, -- Isaac Chan <Pet Trainer>
@@ -998,14 +1068,18 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [260487] = { "Ґрітта Прикормка", "рибалка", en="Gritta Chumwater" }, -- Gritta Chumwater <Fisherman>
 [260494] = { "караульний Фаргольда", en="Farholde Sentry", feminine="караульна Фаргольда" }, -- Farholde Sentry
 [260540] = { "Джаспер Шестиклац", en="Jasper Geartoggle" }, -- Jasper Geartoggle
+[260558] = { "Крікс", "досвідчений рибалка", en="Krix" }, -- Krix <Superior Fisherman>
+[260559] = { "Ґіллівіґс", "товари для ремесел", en="Gilliwigs" }, -- Gilliwigs <Trade Goods>
 [260560] = { "Штрикайло", "продавчиня отрут", en="Krikshank" }, -- Krikshank <Poison Vendor>
 [260561] = { "Дина Міт", en="Dina Mite" }, -- Dina Mite
 [260562] = { "Мелбін Пороховий Запал", "майстер гоблінської інженерії", en="Melbin Powderfuse" }, -- Melbin Powderfuse <Master Goblin Engineer>
 [260563] = { "Мія Плутоключ", en="Mia Tanglewrench" }, -- Mia Tanglewrench
 [260564] = { "Рекс Твердодріт", en="Rex Hardwire" }, -- Rex Hardwire
 [260565] = { "Кор'ґар", "інженерні припаси", en="Kor'gar" }, -- Kor'gar <Engineering Supplies>
+[260566] = { "Фіззікс Бахостріл", "вогнепальна зброя", en="Fizzix Boomshot" }, -- Fizzix Boomshot <Gunsmith>
 [260568] = { "Джаззл Підлобій", en="Jazzle Cheapshot" }, -- Jazzle Cheapshot
 [260569] = { "сумнівний контрабандист", en="Shady Smuggler", feminine="сумнівна контрабандистка" }, -- Shady Smuggler
+[260570] = { "Стібок Шпильковерт", "кравецькі припаси", en="Stitch Pinwizzle" }, -- Stitch Pinwizzle <Tailoring Supplies>
 [260628] = { "Валенія Кулак Бурі", "капітан миротворців", en="Valennia Stormfist" }, -- Valennia Stormfist <Peacekeeper Captain>
 [260661] = { "Сума Моховогрива", en="Suma Mossmane" }, -- Suma Mossmane
 [260674] = { "Ве'хан Кігтехват", "послідовник Дикого Короля", en="Ve'han Talongrasp" }, -- Ve'han Talongrasp
@@ -1044,8 +1118,10 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [261485] = { "тераморський вартовий", en="Theramore Guard", feminine="тераморська вартова" }, -- Theramore Guard
 [261497] = { "сутінковий вогнезов", en="Twilight Firecaller" }, -- Twilight Firecaller
 [261529] = { "верховий смугастий кригозуб", en="Riding Striped Frostsaber" }, -- Riding Striped Frostsaber
+[261566] = { "Норуу", "кенарійський друїд", en="Noruu" }, -- Noruu <Cenarion Druid>
 [261578] = { "верховий смугастий ночезуб", en="Riding Striped Nightsaber" }, -- Riding Striped Nightsaber
 [261579] = { "верховий плямистий кригозуб", en="Riding Spotted Frostsaber" }, -- Riding Spotted Frostsaber
+[261593] = { "Норуу", "кенарійський друїд", en="Noruu" }, -- Noruu <Cenarion Druid>
 [261689] = { "хворий лісовий деревань", en="Diseased Forest Walker" }, -- Diseased Forest Walker
 [261710] = { "сутінковий моцак", en="Twilight Brute" }, -- Twilight Brute
 [261711] = { "наснажений моцак", en="Empowered Brute" }, -- Empowered Brute
@@ -1074,28 +1150,38 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [262000] = { "жаходактиль", en="Pterrordax" }, -- Pterrordax
 [262006] = { "ритуальне коло Сутінкового Молота", en="Twilight Ritual Circle" }, -- Twilight Ritual Circle
 [262016] = { "полегла шукачка пригод", en="Fallen Adventurer" }, -- Fallen Adventurer
+[262024] = { "Кірала Ясна Трава", "Сріблястий Світанок", en="Kirala Fairgrass" }, -- Kirala Fairgrass <The Argent Dawn>
 [262027] = { "смоляник", en="Tar Beast" }, -- Tar Beast
 [262031] = { "сестра Роуленд", en="Sister Rowland" }, -- Sister Rowland
 [262032] = { "кам'яний вартовий", en="Stone Guardian" }, -- Stone Guardian
 [262033] = { "підозрілий шукач пригод", en="Suspicious Adventurer" }, -- Suspicious Adventurer
 [262036] = { "зруйнована баліста", en="Ruined Ballista" }, -- Ruined Ballista
 [262037] = { "сонний сутінковий кажан", en="Roosting Duskbat" }, -- Roosting Duskbat
+[262041] = { "Бор'дорк", en="Bor'dorc" }, -- Bor'dorc
 [262044] = { "Зелізакс", en="Zelizax" }, -- Zelizax
 [262065] = { "верховий вовк", en="Riding Wolf" }, -- Riding Wolf
+[262072] = { "Ненажера", en="The Ravenous" }, -- The Ravenous
 [262114] = { "равазавр-ловець", en="Ravasaur Trapper" }, -- Ravasaur Trapper
 [262119] = { "капрал Адамор", en="Corporal Adamore" }, -- Corporal Adamore
 [262143] = { "розвідник Раруль", en="Scout Raroul" }, -- Scout Raroul
 [262169] = { "сутінковий ритуаліст", en="Twilight Ritualist", feminine="сутінкова ритуалістка" }, -- Twilight Ritualist
 [262284] = { "Спек", en="Spek" }, -- Spek
+[262294] = { "Дурґанон", "лавовий коваль Темного Заліза", en="Durganon" }, -- Durganon
+[262306] = { "Мукомонджі", en="Mukomonji" }, -- Mukomonji
+[262379] = { "Набій Бадабум", "Будівельна компанія Паровиманювання", en="Bullets Bigblast" }, -- Bullets Bigblast
+[262388] = { "Джуо", "вигнанка Зів'ялої Кори", en="Juo" }, -- Juo
 [262397] = { "солонолуский застрільник", en="Brinescale Skirmisher" }, -- Brinescale Skirmisher
 [262399] = { "Ґелінда Мідноблиск", en="Gelinda Coppergleam" }, -- Gelinda Coppergleam
 [262471] = { "Зафод Біззнокс", en="Xaphod Bizznox" }, -- Xaphod Bizznox
 [262473] = { "попелолуске драконеня", en="Cinderscale Whelp" }, -- Cinderscale Whelp
 [262477] = { "попелолуский воїн", en="Cinderscale Warrior" }, -- Cinderscale Warrior
 [262492] = { "Рімблат Землетрощитель", "Служителі Землі", en="Rimblat Earthshatter" }, -- Rimblat Earthshatter <Earthen Ring>
+[262502] = { "Брікс Ксіззікс", "підприємець", en="Brix Xizzix" }, -- Brix Xizzix
 [262504] = { "шаман Служителів Землі", en="Earthen Ring Shaman", feminine="шаманка Служителів Землі" }, -- Earthen Ring Shaman
 [262520] = { "в'ючний кодо", en="Pack Kodo" }, -- Pack Kodo
 [262523] = { "буреступ", en="Galestrider" }, -- Galestrider
+[262558] = { "Пала Громове Копито", "тренер шаманів", en="Palah Thunderhoof" }, -- Palah Thunderhoof <Shaman Trainer>
+[262560] = { "Гана Легке Копито", "тренерка друїдів", en="Hana Lighthoof" }, -- Hana Lighthoof <Druid Trainer>
 [262681] = { "Ардін Трав'яний", en="Ardin Grassman" }, -- Ardin Grassman
 [262682] = { "повзучий шлам", en="Creeping Sludge" }, -- Creeping Sludge
 [262684] = { "просочливий слиз", en="Seeping Slime" }, -- Seeping Slime
@@ -1122,6 +1208,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [263316] = { "обгризений труп", en="Picked Carcass" }, -- Picked Carcass
 [263343] = { "низинний канюк", en="Low Plains Buzzard" }, -- Low Plains Buzzard
 [263348] = { "мандрівний довгоніг", en="Roving Tallstrider" }, -- Roving Tallstrider
+[263349] = { "Джеймс Боєкрил", "воєначальник островів Темного Списа", en="James Battlewing" }, -- James Battlewing <Darkspear Islands Battlemaster>
 [263367] = { "Слібо Шипоструй", en="Sleebo Fizzlespout" }, -- Sleebo Fizzlespout
 [263369] = { "Г4З-М1Х", en="G45-B4G" }, -- G45-B4G
 [263380] = { "Примарна Паща", en="Ghostmaw" }, -- Ghostmaw
@@ -1133,10 +1220,17 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [263440] = { "Гамур", en="Hamur" }, -- Hamur
 [263445] = { "Маєна Шукачка Землі", "Служителі Землі", en="Mayena Earthseeker" }, -- Mayena Earthseeker <Earthen Ring>
 [263455] = { "Бал'моґ", en="Bal'mog" }, -- Bal'mog
+[263569] = { "Браянна Жаровій", "квартирмейстерка тераморського експедиційного загону", en="Bryanna Embreeze" }, -- Bryanna Embreeze
+[263570] = { "Кріґ Ботанк", "квартирмейстер рейдерів Темного Списа", en="Creeg Bothunk" }, -- Creeg Bothunk
 [263611] = { "хворий солдат", en="Diseased Soldier", feminine="хвора солдатка" }, -- Diseased Soldier
 [263612] = { "невидимий ловець", en="Invisible Stalker" }, -- Invisible Stalker
 [263613] = { "брат Лоулі", en="Brother Lowley" }, -- Brother Lowley
 [263614] = { "поранений солдат", en="Wounded Soldier", feminine="поранена солдатка" }, -- Wounded Soldier
+[263643] = { "Шон Вартоф", "воєначальник островів Темного Списа", en="Sean Guardoff" }, -- Sean Guardoff <Darkspear Islands Battlemaster>
+[263644] = { "Феррі Лівиця", "воєначальник островів Темного Списа", en="Pherry Leftee" }, -- Pherry Leftee <Darkspear Islands Battlemaster>
+[263645] = { "Ґруґа Кровоклин", "воєначальник островів Темного Списа", en="Gruga Bloodblade" }, -- Gruga Bloodblade <Darkspear Islands Battlemaster>
+[263646] = { "Руґбул Першостріл", "воєначальник островів Темного Списа", en="Rugbul Boomfirst" }, -- Rugbul Boomfirst <Darkspear Islands Battlemaster>
+[263647] = { "Борук Гіркий Кулак", "воєначальник островів Темного Списа", en="Borook Gallfist" }, -- Borook Gallfist <Darkspear Islands Battlemaster>
 [263664] = { "Раан Дикий Вітер", "шукач пригод", en="Raan Wildwind" }, -- Raan Wildwind <Adventurer>
 [263681] = { "ведмідь", en="Bear" }, -- Bear
 [263714] = { "невидимий ловець", en="Invisible Stalker" }, -- Invisible Stalker
@@ -1176,18 +1270,22 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [264715] = { "світлик", en="Wisp" }, -- wisp
 [264770] = { "Мейсон Коннері", en="Mason Connery" }, -- Mason Connery
 [264795] = { "Марн Добрий Ріг", "Кенарійське Коло", en="Marn Euhorn" }, -- Marn Euhorn <Cenarion Circle>
+[264797] = { "Айсарра Нічна Левада", "хранителька знань", en="Aisarra Nightmeadow" }, -- Aisarra Nightmeadow
 [264845] = { "Мейсон Коннері", en="Mason Connery" }, -- Mason Connery
 [264867] = { "Ґансурок", "пошесть пагорбів", en="Ghansurok" }, -- Ghansurok
 [264936] = { "провидець землі Фарсен", en="Earthseer Farsen" }, -- Earthseer Farsen
-[264943] = { "Афадра Дунмур", "хранителька знань Залізогарту", en="Afadra Dunwall" }, -- Afadra Dunwall
+[264943] = { "Афадра Дунмур", "хранителька знань Залізогарта", en="Afadra Dunwall" }, -- Afadra Dunwall
 [265002] = { "примарна служниця", en="Ghostly Attendant" }, -- Ghostly Attendant
 [265003] = { "Том Цупко", en="Thom Filch" }, -- Thom Filch
 [265220] = { "оберіг Зум'ри", en="Ward of Zum'rah" }, -- Witch Doctor Zum'rah
+[265346] = { "Ауріан Високий Гай", "барменка", en="Aurian Highgrove" }, -- Aurian Highgrove <Bartender>
+[265347] = { "Балір Вогневар", "шеф-кухар", en="Bhalir Firebrew" }, -- Bhalir Firebrew <Chef>
 [265348] = { "Аґріель Вогневар", en="Agriel Firebrew" }, -- Agriel Firebrew
 [265375] = { "ветеран Третьої війни", en="Veteran of the Third War" }, -- Veteran of the Third War
 [265472] = { "верховий смугастий зорезуб", en="Riding Striped Dawnsaber" }, -- Riding Striped Dawnsaber
 [265586] = { "Тилаєн", en="Thylaen" }, -- Thylaen
 [265653] = { "охристий бойовий кінь-скелет", en="Ochre Skeletal Warhorse" }, -- Ochre Skeletal Warhorse
+[265654] = { "Фаладріал Легке Пір'я", "розпорядник гільдій", en="Faladriaal Featherfall" }, -- Faladriaal Featherfall <Guild Master>
 [265675] = { "маг Вищого ордену", en="High Order Mage", feminine="магиня Вищого ордену" }, -- High Order Mage
 [265701] = { "капітан Трумен", en="Captain Truman" }, -- Captain Truman
 [265727] = { "досвідчений шукач пригод", en="Seasoned Adventurer" }, -- Seasoned Adventurer
@@ -1198,6 +1296,8 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [265761] = { "стрімкий грозовий буреступ", en="Swift Stormy Galestrider" }, -- Swift Stormy Galestrider
 [265762] = { "стрімкий небесний буреступ", en="Swift Empyrean Galestrider" }, -- Swift Empyrean Galestrider
 [265788] = { "Кал'тінзан", en="Kal'tinzan" }, -- Kal'tinzan
+[265796] = { "дика курка", en="Wild Chicken" }, -- Wild Chicken
+[265797] = { "дика курка", en="Wild Chicken" }, -- Wild Chicken
 [265804] = { "Елаадрін Вечірній Вітер", "верховний магістр Вищого ордену", en="Elaadrin Evengale" }, -- Elaadrin Evengale
 [265809] = { "Бракк", "шукач пригод", en="Brakk" }, -- Brakk <Adventurer>
 [265810] = { "Каґа Дике Копито", "шукачка пригод", en="Kaga Wildhoof" }, -- Kaga Wildhoof <Adventurer>
@@ -1237,6 +1337,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [266940] = { "Туррок", en="Turroc" }, -- Turroc
 [266956] = { "невидимий кролик", en="Invisible Bunny" }, -- Invisible Bunny
 [266999] = { "Ліам", en="Liam" }, -- Liam
+[267000] = { "Пейдж", "шеф-кухар", en="Paige" }, -- Paige <Chef>
 [267002] = { "Луна", en="Luna" }, -- Luna
 [267006] = { "темний неофіт", "культ Проклятих", en="Dark Neophyte", feminine="темна неофітка" }, -- Dark Neophyte <Cult of the Damned>
 [267007] = { "вартовий гавані Штормовію", en="Stormwind Harbor Guard", feminine="вартова гавані Штормовію" }, -- Stormwind Harbor Guard
@@ -1255,6 +1356,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [267216] = { "білий верховий кодо", en="White Riding Kodo" }, -- White Riding Kodo
 [267226] = { "сірий верховий кодо", en="Grey Riding Kodo" }, -- Grey Riding Kodo
 [267227] = { "бурий верховий кодо", en="Brown Riding Kodo" }, -- Brown Riding Kodo
+[267279] = { "Кадок Зимосерд", "помічник горянина", en="Cadoc Winterheart" }, -- Cadoc Winterheart
 [267287] = { "Сіласса Місячне Сяйво", en="Sylassa Moonglow" }, -- Sylassa Moonglow
 [267291] = { "смарагдовий верховий раптор", en="Emerald Riding Raptor" }, -- Emerald Raptor
 [267297] = { "бірюзовий верховий раптор", en="Turquoise Riding Raptor" }, -- Riding Raptor (Turquoise)
@@ -1274,6 +1376,16 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [267321] = { "Карн Сиве Копито", en="Karne Grayhoof" }, -- Karne Grayhoof
 [267322] = { "Тедда", en="Thedda" }, -- Thedda
 [267323] = { "Кларенс Джилліан", en="Clarence Gillian" }, -- Clarence Gillian
+[267324] = { "Маргарет Ткач", "молодша тренерка шкуродерства", en="Margaret Weaver" }, -- Margaret Weaver <Junior Skinning Trainer>
+[267325] = { "Волтер Каменяр", "молодший тренер гірництва", en="Walter Mason" }, -- Walter Mason <Junior Mining Trainer>
+[267327] = { "Каґіл", "молодший тренер шкуродерства", en="Kagil" }, -- Kagil <Junior Skinning Trainer>
+[267328] = { "Норж", "молодший тренер гірництва", en="Norzsh" }, -- Norzsh <Junior Mining Trainer>
+[267330] = { "Навка Дика Пісня", "молодша тренерка шкуродерства", en="Nawka Wildsong" }, -- Nawka Wildsong <Junior Skinning Trainer>
+[267331] = { "Варта Кам'яна Грива", "молодша тренерка гірництва", en="Vartha Rockmane" }, -- Vartha Rockmane <Junior Mining Trainer>
+[267333] = { "Терунн Ведмежа Шкура", "молодший тренер шкуродерства", en="Terunne Bearshaper" }, -- Terunne Bearshaper <Junior Skinning Trainer>
+[267334] = { "Фанорран Тихий Дуб", "молодший тренер гірництва", en="Fanorran Stilloak" }, -- Fanorran Stilloak <Junior Mining Trainer>
+[267336] = { "Бріґід Бурездер", "молодша тренерка шкуродерства", en="Brighid Stormflayer" }, -- Brighid Stormflayer <Junior Skinning Trainer>
+[267337] = { "Саллі Спритноключ", "молодша тренерка гірництва", en="Sally Swiftwrench" }, -- Sally Swiftwrench <Junior Mining Trainer>
 [267354] = { "чорний кінь-скелет", en="Black Skeletal Horse" }, -- Riding Skeletal Horse (Black)
 [267357] = { "червоний кінь-скелет", en="Red Skeletal Horse" }, -- Red Skeletal Horse
 [267358] = { "блакитний кінь-скелет", en="Blue Skeletal Horse" }, -- Blue Skeletal Horse
@@ -1293,6 +1405,8 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [267806] = { "Ляпоплав", en="\"Flipfin\"" }, -- "Flipfin"
 [267936] = { "дитина-біженка", en="Refugee Child" }, -- Refugee Child
 [268044] = { "Лорен Вороночуб", en="Loren Ravenlock" }, -- Loren Ravenlock
+[268047] = { "емісар Терамору", en="Theramore Emissary" }, -- Theramore Emissary
+[268048] = { "емісар Темного Списа", en="Darkspear Emissary" }, -- Darkspear Emissary
 [268168] = { "Лісбаель Високопера", en="Lisbael Highfeather" }, -- Lisbael Highfeather
 [268313] = { "вороний жеребець", en="Black Stallion" }, -- Black Stallion
 [268314] = { "гнідий кінь", en="Brown Horse" }, -- Brown Horse
@@ -1308,6 +1422,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [268517] = { "нечестивий некромант", en="Profane Necromancer", feminine="нечестива некромантка" }, -- Profane Necromancer
 [268519] = { "вартовий Кірін-Тору", en="Kirin Tor Guard", feminine="вартова Кірін-Тору" }, -- Kirin Tor Guard
 [268530] = { "матріарх кровопазурових", en="Bloodtalon Matriarch" }, -- Bloodtalon Matriarch
+[268557] = { "Олана Ясне Копито", "жриця сонця Ан'ше", en="Olana Brighthoof" }, -- Olana Brighthoof
 [268558] = { "Чакуяк", en="Chakuyak" }, -- Chakuyak
 [268568] = { "Рой Льюелз", en="Roy Lewells" }, -- Roy Lewells
 [268592] = { "Оларіан Прудкий Жар", "Вітротворці", en="Olariaan Swiftburn" }, -- Olariaan Swiftburn <Windshapers>
@@ -1339,7 +1454,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [268992] = { "Зіммікс Іскрочих", en="Zimmix Sputterspark" }, -- Zimmix Sputterspark
 [269003] = { "чароїд", en="Spell Eater" }, -- Spell Eater
 [269057] = { "Блисколуска", en="Mirrorscale" }, -- Mirrorscale
-[269068] = { "Ейла Сонячний Ріг", "сонячна жриця Ан'ше", en="Eylah Sunhorn" }, -- Eylah Sunhorn
+[269068] = { "Ейла Сонячний Ріг", "жриця сонця Ан'ше", en="Eylah Sunhorn" }, -- Eylah Sunhorn
 [269075] = { "сніжний леопард-скрадач", en="Snow Leopard Prowler" }, -- Snow Leopard Prowler
 [269104] = { "осяяний місяцем блукач", en="Moontouched Wanderer" }, -- Moontouched Wanderer
 [269127] = { "проєкція архімагині Модери", en="Image of Archmage Modera" }, -- Archmage Modera
@@ -1348,6 +1463,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [269139] = { "сірий верховий кодо", en="Grey Riding Kodo" }, -- Grey Riding Kodo
 [269140] = { "бурий верховий кодо", en="Brown Riding Kodo" }, -- Brown Riding Kodo
 [269141] = { "лавандовий верховий кодо", en="Lavender Riding Kodo" }, -- Lavender Riding Kodo
+[269152] = { "Тілана Гостре Копито", "верхові кодо", en="Tylana Clawhoof" }, -- Tylana Clawhoof
 [269153] = { "горянка Ільва", en="Mountaineer Ylva" }, -- Mountaineer Ylva
 [269166] = { "Ґеміл", en="Gemmil" }, -- Gemmil
 [269175] = { "хижий бур'ян", en="Carnivorous Weed" }, -- Carnivorous Weed
@@ -1385,6 +1501,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [270094] = { "Буресерд", en="Stormheart" }, -- Stormheart
 [270112] = { "Саера Вірравей", "магістр", en="Saera Wirraway" }, -- Saera Wirraway
 [270191] = { "полегла небороджена", en="Fallen Skyborne" }, -- Fallen Skyborne
+[270192] = { "утоплена небороджена", en="Drowned Skyborne" }, -- Drowned Skyborne
 [270196] = { "Джай'ванел", en="Jai'vhanel" }, -- Jai'vhanel
 [270201] = { "боєць Ал'Акету", en="Al'Aketh Brawler", feminine="бійчиня Ал'Акету" }, -- Al'Aketh Brawler
 [270214] = { "миротворець", en="Peacekeeper", feminine="миротвориця" }, -- peacekeeper
@@ -1394,11 +1511,15 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [270298] = { "пташеня Джай'ванел", en="Child of Jai'vhanel" }, -- Jai'vhanel
 [270310] = { "скакун Фаргольда", en="Farholde Steed" }, -- Farholde Steed
 [270438] = { "смертолов Масой", en="Deathstalker Masoj" }, -- Deathstalker Masoj
+[270451] = { "каратель Попелар", en="Executor Asharell" }, -- Executor Asharell
+[270459] = { "Альфіна Ночезора", "тренерка друїдів", en="Alfina Nightgaze" }, -- Alfina Nightgaze <Druid Trainer>
+[270513] = { "чароплет Талдріс", "трансмогрифікатор", en="Spellweaver Thaldris" }, -- Spellweaver Thaldris <Transmogrifier>
 [270542] = { "гнідий кінь", en="Brown Horse" }, -- Brown Horse
 [270543] = { "каштанова кобила", en="Chestnut Mare" }, -- Chestnut Mare
 [270544] = { "рябий кінь", en="Pinto" }, -- Pinto
 [270545] = { "Кеннет \"Кірбі\" Мілстед", en="Kenneth \"Kirby\" Millstead" }, -- Kenneth "Kirby" Millstead
 [270572] = { "Емілі", en="Emily" }, -- Emily
+[270581] = { "Фіренц Вішонар", "трансмогрифікаторка", en="Fyrenz Vishonar" }, -- Fyrenz Vishonar <Transmogrifier>
 [270589] = { "оповита ніччю купа гнилі", en="Nightveiled Rotheap" }, -- Nightveiled Rotheap
 [270637] = { "Говін Доброперий", en="Howin Kindfeather" }, -- Howin Kindfeather
 [270667] = { "жрець Фаргольда", en="Farholde Priest", feminine="жриця Фаргольда" }, -- Farholde Priest
@@ -1415,9 +1536,10 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [270892] = { "чатовий Ґоаза", en="Goaz Warder" }, -- Goaz Warder
 [270912] = { "людолов Солоновидців", en="Saltseer Manhunter", feminine="людоловка Солоновидців" }, -- Saltseer Manhunter
 [270915] = { "змія", en="Snake" }, -- Snake
+[270919] = { "Уґберт", en="Ugbert" }, -- Ugbert
 [271007] = { "допитувач Воронокрил", en="Interrogator Ravenwing" }, -- Interrogator Ravenwing
 [271008] = { "шаман-посвячений Роґ'мара", en="Rog'mar Shaman Initiate", feminine="шаманка-посвячена Роґ'мара" }, -- Rog'mar Shaman Initiate
-[271012] = { "Рибодзьоб", en="Bassbeak" }, -- Bassbeak
+[271012] = { "Рибодзьобка", en="Bassbeak" }, -- Bassbeak
 [271034] = { "Ґраґтар", en="Gragtharr" }, -- Gragtharr
 [271035] = { "Налрекк Пшикоключ", en="Nalrekk Fizzlewrench" }, -- Nalrekk Fizzlewrench
 [271036] = { "Роршак", en="Rorschak" }, -- Rorschak
@@ -1438,11 +1560,12 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [271458] = { "Неру", en="Neru" }, -- Neru
 [271460] = { "Модр", en="Modr" }, -- Modr
 [271462] = { "Ґолм", en="Golm" }, -- Golm
+[271465] = { "Фалфаан Піввітер", "зброяр-ремісник", en="Falfaan Halfwind" }, -- Falfaan Halfwind
 [271481] = { "полонений вогняний елементаль", en="Captive Fire Elemental" }, -- Captive Fire Elemental
 [271486] = { "вендиго-шаман", en="Wendigo Shaman" }, -- Wendigo Shaman
 [271530] = { "старий вендиго", en="Elder Wendigo" }, -- Elder Wendigo
 [271546] = { "горянка Ґретхен", en="Mountaineer Gretchen" }, -- Mountaineer Gretchen
-[271587] = { "Криговий", en="Frosthowl" }, -- Frosthowl
+[271587] = { "Кригорев", en="Frosthowl" }, -- Frosthowl
 [271613] = { "недошита потвора", en="Unfinished Abomination" }, -- Unfinished Abomination
 [271707] = { "молодий хмаробіг", en="Juvenile Cloudrunner" }, -- Juvenile Cloudrunner
 [271710] = { "матріарх хмаробігів", en="Cloudrunner Matriarch" }, -- Cloudrunner Matriarch
@@ -1468,6 +1591,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [271968] = { "відречений-шукач пригод", en="Forsaken Adventurer", feminine="відречена-шукачка пригод" }, -- Forsaken Adventurer
 [271972] = { "бура лугова собачка", en="Brown Prairie Dog" }, -- Prairie Dog
 [271988] = { "великий тарантул", en="Greater Tarantula" }, -- Greater Tarantula
+[272020] = { "паровий танк", en="Steam Tonk" }, -- Steam Tonk
 [272034] = { "Лютовереск", en="Hatescreech" }, -- Hatescreech
 [272044] = { "володарка вітру Ґедрес", en="Windmistress Gaedress" }, -- Windmistress Gaedress
 [272045] = { "брат Зендраас", en="Brother Zendraas" }, -- Brother Zendraas
@@ -1498,14 +1622,17 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [272330] = { "дитинча панди", en="Panda Cub" }, -- Panda Cub
 [272368] = { "невидимий ловець", en="Invisible Stalker" }, -- Invisible Stalker
 [272420] = { "Ґал'нок", en="Gal'nok" }, -- Gal'nok
+[272437] = { "Марла Дзвін", "продавчиня реагентів", en="Marla Bell" }, -- Marla Bell <Reagent Vendor>
 [272450] = { "стара Сенді", en="Ol' Sandy" }, -- Ol' Sandy
 [272497] = { "поранений розвідник Фаргольда", en="Wounded Farholde Scout", feminine="поранена розвідниця Фаргольда" }, -- Wounded Farholde Scout
 [272520] = { "плоскогірна черепаха", en="Highland Tortoise" }, -- Highland Tortoise
 [272521] = { "ловець хащів", en="Thicket Stalker" }, -- Thicket Stalker
 [272526] = { "Ґлікс Ксіззікс", "візіонер, підприємець, перукар", en="Glix Xizzix" }, -- Glix Xizzix
 [272527] = { "вартовий Залізогарта", en="Ironforge Guard" }, -- Ironforge Guard
+[272612] = { "артист", "Відчайдушні танцюристи", en="Performer", feminine="артистка" }, -- Performer
 [272633] = { "Нуара Гулке Копито", "старійшина-провидиця", en="Nuara Tremorhoof" }, -- Nuara Tremorhoof
 [272641] = { "Саманта Колісник", en="Samantha Wheeler" }, -- Samantha Wheeler
+[272646] = { "Міранда Тернер", "товари для куховарства", en="Miranda Turner" }, -- Miranda Turner <Cooking Supplier>
 [272914] = { "кішка", en="Cat" }, -- Cat
 [272944] = { "пес", en="Dog" }, -- Dog
 [272957] = { "Адельберт Едмундс", en="Adelbert Edmunds" }, -- Adelbert Edmunds
@@ -1526,6 +1653,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [273531] = { "скелетний маг", en="Skeletal Mage" }, -- Skeletal Mage
 [273532] = { "скелетний маг", en="Skeletal Mage" }, -- Skeletal Mage
 [273533] = { "скелетний маг", en="Skeletal Mage" }, -- Skeletal Mage
+[273642] = { "дух високородного", en="Highborne Spirit" }, -- Highborne Spirit
 [273967] = { "посланець Вищого ордену", en="High Order Messenger" }, -- High Order Messenger
 [273968] = { "посланець Вищого ордену", en="High Order Messenger" }, -- High Order Messenger
 [274081] = { "Принцеса", en="Princess" }, -- Princess
@@ -1536,7 +1664,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [274298] = { "Рак'Зор", "десятник", en="Rhahk'Zor" }, -- Rhahk'Zor <The Foreman>
 [274300] = { "Морозохрип", en="Coldrasp" }, -- Coldrasp
 [274340] = { "бурий буреступ", en="Umber Galestrider" }, -- Umber Galestrider
-[274403] = { "гнівна стражниця Гіджала", en="Furious Hyjal Sentinel" }, -- Furious Hyjal Sentinel
+[274403] = { "гнівна стражниця Гіджалу", en="Furious Hyjal Sentinel" }, -- Furious Hyjal Sentinel
 [274669] = { "графиня Кроледикта", en="Countess Bunidict" }, -- Countess Bunidict
 [274671] = { "граф Еш Зайчингтон", en="Count Ash Bunnington" }, -- Count Ash Bunnington
 [274672] = { "герцогиня Кролизавета", en="Duchess Elisabun" }, -- Duchess Elisabun
@@ -1619,11 +1747,15 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [275173] = { "вістовий Чорного Терену", "Пакт Чорного Терну", en="Blackthorne Outrunner", feminine="вістова Чорного Терену" }, -- Blackthorne Outrunner <Blackthorne Pact>
 [275174] = { "жрець Чорного Терену", "Пакт Чорного Терну", en="Blackthorne Priest", feminine="жриця Чорного Терену" }, -- Blackthorne Priest <Blackthorne Pact>
 [275186] = { "буреступ", en="Galestrider" }, -- Galestrider
+[275210] = { "рахівник Реймс", "банкір", en="Teller Rames" }, -- Teller Rames <Banker>
+[275212] = { "рахівниця Ганнерс", "банкір", en="Teller Hanners" }, -- Teller Hanners <Banker>
+[275243] = { "рахівник Джі", "банкір", en="Teller Gee" }, -- Teller Gee <Banker>
 [275269] = { "начальник доку Вищого ордену", en="High Order Dockmaster" }, -- High Order Dockmaster
 [275270] = { "начальник доку Вітротворців", en="Windshapers Dockmaster" }, -- Windshapers Dockmaster
 [275273] = { "Брелінда Макфаррі", en="Brelinda McFarry" }, -- Brelinda McFarry
 [275276] = { "Нізук Буф", en="Nizook Boof" }, -- Nizook Boof
 [275283] = { "Бреанні", en="Breanni" }, -- Breanni
+[275350] = { "Тімоті Джонс", "учень ювеліра", en="Timothy Jones" }, -- Timothy Jones <Apprentice Jeweler>
 [275351] = { "Адореан Лью", en="Adorean Lew" }, -- Adorean Lew
 [275352] = { "відьма Ґрезла", en="Grezla the Hag" }, -- Grezla the Hag
 [275353] = { "Мерло", en="Merleaux" }, -- Merleaux
@@ -1654,6 +1786,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [276009] = { "Лавин", "загублена паморозь", en="Avala" }, -- Avala
 [276020] = { "Рвидер", en="Riptear" }, -- Riptear
 [276061] = { "дряхлий жнець", en="Decrepit Harvester" }, -- Decrepit Harvester
+[276067] = { "Анґус Молоторукий", "коваль", en="Angus Hammerhand" }, -- Angus Hammerhand <Blacksmith>
 [276080] = { "горянин Вуглебородий", en="Mountaineer Coalbeard" }, -- Mountaineer Coalbeard
 [276082] = { "горянка Сонцемолот", en="Mountaineer Sunhammer" }, -- Mountaineer Sunhammer
 [276083] = { "горянин Кам'яне Ковадло", en="Mountaineer Stoneanvil" }, -- Mountaineer Stoneanvil
@@ -1673,6 +1806,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [276198] = { "Шал'ма", en="Shal'ma" }, -- Shal'ma
 [276215] = { "громило Кірін-Тору", en="Kirin Tor Enforcer" }, -- Kirin Tor Enforcer
 [276235] = { "архімагиня Модера", en="Archmage Modera" }, -- Archmage Modera
+[276316] = { "Рауль Солодко", "начальник доку", en="Raul Sweete" }, -- Raul Sweete
 [276318] = { "Ідрієт Моховий Гай", en="Idrieth Mossgrove" }, -- Idrieth Mossgrove
 [276401] = { "новопосталий захисник пілона", en="Nascent Pylon Protector" }, -- Nascent Pylon Protector
 [276415] = { "вартовий Вітротворців", en="Windshaper Guardian", feminine="вартова Вітротворців" }, -- Windshaper Guardian
@@ -1713,11 +1847,17 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [276891] = { "стрімкий гнідий кінь", en="Swift Brown Steed" }, -- Swift Brown Steed
 [276892] = { "стрімкий білий кінь", en="Swift White Steed" }, -- Swift White Steed
 [276893] = { "стрімкий соловий кінь", en="Swift Palomino" }, -- Swift Palomino
+[277024] = { "Єлінек Гостростриг", "перукар", en="Jelinek Sharpshear" }, -- Jelinek Sharpshear <Barber>
+[277037] = { "Донован Сталебородий", "перукар", en="Donovan Steelbeard" }, -- Donovan Steelbeard <Barber>
+[277042] = { "Теурен Тінь Лози", "перукар", en="Teuren Vineshade" }, -- Teuren Vineshade <Barber>
+[277055] = { "Едіна Гострий Ріг", "перукарка", en="Edine Sharphorn" }, -- Edine Sharphorn <Barber>
 [277132] = { "манекен", en="Dummy" }, -- Dummy
+[277151] = { "Кайл Привітний", en="Kyle the Friendly" }, -- Kyle the Friendly
 [277154] = { "Кайл Несамовитий", en="Kyle the Frenzied" }, -- Kyle the Frenzied
 [277182] = { "Агаб Пшеничне Копито", "Старий фермер", en="Ahab Wheathoof" }, -- Ahab Wheathoof
 [277185] = { "агент Смертоловів", en="Deathstalker Agent", feminine="агентка Смертоловів" }, -- Deathstalker Agent
 [277186] = { "агент Смертоловів", en="Deathstalker Agent", feminine="агентка Смертоловів" }, -- Deathstalker Agent
+[277311] = { "змарнілий чоловік", en="Haggard-Looking Man" }, -- Haggard-Looking Man
 [277474] = { "чорнопащий адепт", en="Blackmaw Devotee" }, -- Blackmaw Devotee
 [277700] = { "невидимий ловець", en="Invisible Stalker" }, -- Invisible Stalker
 [277868] = { "розповсюдник чуми", en="Plague Spreader" }, -- Plague Spreader
@@ -1739,8 +1879,8 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [278209] = { "шаман Вітротворців", en="Windshaper Shaman", feminine="шаманка Вітротворців" }, -- Windshaper Shaman
 [278210] = { "Вішальд Іржавий Чобіт", "дешеві феєрверки", en="Weeshald Rustboot" }, -- Weeshald Rustboot
 [278222] = { "Гінкль", en="Geenkle" }, -- Geenkle
-[278305] = { "Веліціан", "Дикий Бог", en="Velician" }, -- Velician
-[278307] = { "Веліціан", "Дикий Бог", en="Velician" }, -- Velician
+[278305] = { "Веліціана", "Дика Богиня", en="Velician" }, -- Velician
+[278307] = { "Веліціана", "Дика Богиня", en="Velician" }, -- Velician
 [278308] = { "Ве'хан Кігтехват", "послідовник Дикого Короля", en="Ve'han Talongrasp" }, -- Ve'han Talongrasp
 [278310] = { "центуріон Крол'дока", en="Krol'dok Centurion" }, -- Krol'dok Centurion
 [278330] = { "вівця", en="Sheep" }, -- Sheep

@@ -4,11 +4,43 @@
 
 local _, addonTable = ...
 
-local object_text = { -- [name] = { page1, page2 (optional), ... }, or a list of namesakes { { pages..., h1=hash of the english page 1 }, ... }
+local object_text = { -- [name] = { page1, page2 (optional), ... }, a page the game shows one text or another in being { [hash of the english]=text, ... }, or a list of namesakes { { pages..., h1=hash of the english page 1 }, ... }
+["Horde Military Ranks"] = { -- object #179741 (1 page)
+[===[<html>
+<body>
+<h1 align="center">ВІЙСЬКОВІ ЗВАННЯ ОРДИ</h1><br />
+<p align="center">ОФІЦЕРИ</p><br />
+<p align="center">Верховний воєвода</p>
+<p align="center">Воєвода</p>
+<p align="center">Генерал</p>
+<p align="center">Генерал-лейтенант</p>
+<p align="center">Чемпіон</p>
+<p align="center">Центуріон</p>
+<p align="center">Легіонер</p>
+<p align="center">Кривавий вартовий</p>
+<p align="center">Кам'яний вартовий</p><br />
+<p align="center">РЯДОВІ</p><br />
+<p align="center">Головний сержант</p>
+<p align="center">Старший сержант</p>
+<p align="center">Сержант</p>
+<p align="center">Рубайло</p>
+<p align="center">Розвідник</p>
+</body>
+</html>]===],
+},
 }
 
 if addonTable.object_text then
     for k, v in pairs(object_text) do addonTable.object_text[k] = v end
 else
     addonTable.object_text = object_text
+end
+
+local object_text_ai = { -- the same for the texts AI has translated, not approved yet
+}
+
+if addonTable.object_text_ai then
+    for k, v in pairs(object_text_ai) do addonTable.object_text_ai[k] = v end
+else
+    addonTable.object_text_ai = object_text_ai
 end

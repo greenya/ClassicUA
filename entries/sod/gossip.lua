@@ -56,7 +56,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Yes, we do. Caldoran cost me... everything. My home, my family, and ultimately my life.
 --
 -- I... cannot speak more on this. It fills me with too much pain.
-[64032486] = [===[Так і є. Калдоран забрав у мене... все. Мій дім, мою родину, і зрештою моє життя.
+[2565953010] = [===[Так і є. Калдоран забрав у мене... все. Мій дім, мою родину, і зрештою моє життя.
 
 Я... не хочу більше говорити про нього. Це завдає мені надто великого болю.]===],
 ["!code"] = {
@@ -69,7 +69,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- I can empower the creatures within Naxxramas, if you wish. The greater the risk, the greater the reward, as they say.
 --
 -- Push yourself as far as you can, <class>, and remember that power begets power.
-[2029078787] = [===[Збираєш рештки для М'якощелепого, так?
+[364216450] = [===[Збираєш рештки для М'якощелепого, так?
 
 Я можу посилити істот всередині Наксрамаса, якщо бажаєш. Як то кажуть, що більший ризик, то більша нагорода.
 
@@ -81,12 +81,12 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- What!? What is it?
 --
 -- It's tremendously hard to maintain this spell, <class>. Speak quickly.
-[3791411870] = [===[Що!? Що сталося?
+[3559601809] = [===[Що!? Що сталося?
 
 Це закляття вкрай важко підтримувати, {клас:к}. Говори швидше.]===],
 ["!code"] = {
-["cgrsfrswaeyucnertecswnnsifyuwhtegrterktegr"] = 2029078787,
-["wtwtisitistyhdtomntssl..skqy"] = 3791411870,
+["cgrsfrswaeyucnertecswnnsifyuwhtegrterktegr"] = 364216450,
+["wtwtisitistyhdtomntssl..skqy"] = 3559601809,
 },
 },
 [239031] = { -- Scarlet Inquisitor Caldoran
@@ -95,7 +95,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Weapons are tools. A resource. Nothing more and nothing less. That tool served its purpose, and has been replaced.
 --
 -- This is a pointless triviality, <class>. Mind your own concerns.
-[3166117158] = [===[<Погляд Калдорана видає ледве стриману ворожість.>
+[4098301710] = [===[<Погляд Калдорана видає ледве стриману ворожість.>
 
 Зброя — це лиш інструмент. Ресурс. Ні більше, ні менше. Цей інструмент виконав свою функцію і був замінений.
 
@@ -105,12 +105,12 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Tell me, <class>, have you come to gloat at our misfortune on behalf of the Argent Dawn? While we bled for you in Naxxramas, a most insidious evil has infiltrated our sacred enclave.
 --
 -- Arm yourself and help us, or be gone with you.
-[607260865] = [===[Скажи мені, {клас:к}, ти {стать:прийшов:прийшла} позловтішатися над нашою бідою від імені Сріблястого Світанку? Поки ми проливали за вас кров у Наксрамасі, у наш священний анклав проникло найпідступніше зло.
+[13178345] = [===[Скажи мені, {клас:к}, ти {стать:прийшов:прийшла} позловтішатися над нашою бідою від імені Сріблястого Світанку? Поки ми проливали за вас кров у Наксрамасі, у наш священний анклав проникло найпідступніше зло.
 
 Озбройся і допоможи нам або йди геть!]===],
 ["!code"] = {
-["cnesyuwhbycdhywsaetsrengmeadnglstttlsdispe"] = 3166117158,
-["tlme..heyucetogtatormeonbfofteatdnwewebdfr"] = 607260865,
+["cnesyuwhbycdhywsaetsrengmeadnglstttlsdispe"] = 4098301710,
+["tlme..heyucetogtatormeonbfofteatdnwewebdfr"] = 13178345,
 },
 },
 [239032] = { -- Commander Beatrix
@@ -136,7 +136,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- <Viznit looks up from the floor>
 --
 -- Ah, a witness to my disgrace. That's just peachy!
-[297861573] = [===[<Візніт підводить погляд від підлоги>
+[520016684] = [===[<Візніт підводить погляд від підлоги>
 
 О, свідок мого сорому. Просто чудово!]===],
 -- <Viznit rolls his eyes>
@@ -144,7 +144,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- You're one of those "selective hearing" types, aren't ya?
 --
 -- Listen, I'll cut you a deal. You bust me out of here, and I'll tell you where the admiral keeps his stash. Sound good?
-[117805645] = [===[<Візніт закочує очі>
+[3887602383] = [===[<Візніт закочує очі>
 
 А тобі лиш скажи про скарби, ге?
 
@@ -154,7 +154,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Mason keeps his treasure in the ship with red and black sails, closest to the lighthouse. Below deck, but above the cargo hold, there'll be a chest and a ship's wheel. Turn the wheel twice to the left, three times to the right, and left once more to unlock the chest.
 --
 -- Much as I'd love to have it for myself, I'm not pushing my luck twice!
-[1123582043] = [===[Угода є угода, а я ─ гном слова.
+[1052499961] = [===[Угода є угода, а я ─ гном слова.
 
 Мейсон зберігає свій скарб на кораблі з червоними та чорними вітрилами, котрий ближче до маяка. Під палубою, але вище вантажного трюму, ти знайдеш скриню і штурвал. Поверни кермо двічі вліво, тричі вправо і ще раз вліво, щоб відкрити скриню.
 
@@ -168,7 +168,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Once the ship had docked, I assumed we were somewhere like Booty Bay, and I'd be able to slip off the boat unnoticed. Imagine my surprise when I stepped out here!
 --
 -- Needless to say, I was arrested on the spot and dumped in prison. So ends the illustrious career of Viznit the Scoundrel!
-[4267793834] = [===[Можливо, в це важко повірити, враховуючи те, що я сиджу в цих кайданах і все таке, але я — досвідчений злодій.
+[3576955759] = [===[Можливо, в це важко повірити, враховуючи те, що я сиджу в цих кайданах і все таке, але я — досвідчений злодій.
 
 Я проник на корабель Східних морів після того, як почув, що старий Мейсон здобув скарб, який мене цікавив. Заховавшись у вантажі, я прокрався на корабель вночі.
 
@@ -188,7 +188,7 @@ local gossip = { -- [npc_id] = { [hash]=translation, ..., [!code]={...} (optiona
 -- Indeed.
 --
 -- I can cast a spell on you for a very short time that will disguise you as a New Avalon citizen. Take care however as not all personnel within the enclave will be fooled by this disguise, and it only lasts a short time. Conduct your business and return.
-[369125443] = [===[Саме так.
+[2779474729] = [===[Саме так.
 
 Я можу накласти на тебе короткочасне заклинання, що замаскує тебе під мешканця Нового Авалону. Однак будь {стать:обережний:обережна}, оскільки не всіх в анклаві можна обдурити таким маскуванням, і воно триває недовго. Виконай усе необхідне і повертайся.]===],
 -- It is done. Now go, complete your mission.
@@ -204,7 +204,14 @@ if addonTable.gossip then
     for k, v in pairs(gossip) do
         if type(addonTable.gossip[k]) == "table" and type(v) == "table" then
             for vk, vv in pairs(v) do
-                addonTable.gossip[k][vk] = vv
+                if type(vv) == "table" and type(addonTable.gossip[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip[k][vk] = vv
+                end
             end
         else
             addonTable.gossip[k] = v
@@ -212,4 +219,28 @@ if addonTable.gossip then
     end
 else
     addonTable.gossip = gossip
+end
+
+local gossip_ai = { -- the same for the texts AI has translated, not approved yet, an object's own under ["o<id>"]
+}
+
+if addonTable.gossip_ai then
+    for k, v in pairs(gossip_ai) do
+        if type(addonTable.gossip_ai[k]) == "table" and type(v) == "table" then
+            for vk, vv in pairs(v) do
+                if type(vv) == "table" and type(addonTable.gossip_ai[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip_ai[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip_ai[k][vk] = vv
+                end
+            end
+        else
+            addonTable.gossip_ai[k] = v
+        end
+    end
+else
+    addonTable.gossip_ai = gossip_ai
 end

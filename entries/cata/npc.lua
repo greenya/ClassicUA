@@ -273,6 +273,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [16378] = { "караульний Сріблястого Світанку", "Сріблястий Похід", en="Argent Sentry", feminine="караульна Сріблястого Світанку" }, -- Argent Sentry <The Argent Crusade>
 [16583] = { "Рогок", "тренер ковальства", en="Rohok" }, -- Rohok <Blacksmithing Trainer>
 [16588] = { "аптекар Антонівич", "тренер алхімії", en="Apothecary Antonivich" }, -- Apothecary Antonivich <Alchemy Trainer>
+[16621] = { "Іледа", en="Ileda" }, -- Ileda
 [16823] = { "Гамфрі", "тренер ковальства", en="Humphry" }, -- Humphry <Blacksmithing Trainer>
 [17105] = { "емісар Валустраа", en="Emissary Valustraa" }, -- Emissary Valustraa
 [17598] = { "Ренн'аз", en="Renn'az" }, -- Renn'az
@@ -454,6 +455,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [39199] = { "асистентка Ґрілі", en="Assistant Greely" }, -- Assistant Greely
 [39281] = { "Фентон Стомосхиб", en="Fenton Frazzlecraz" }, -- Fenton Frazzlecraz
 [39339] = { "скельний велетень", en="Cliff Giant" }, -- Cliff Giant
+[39382] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [39391] = { "сутінковий неофіт", en="Twilight Neophyte", feminine="сутінкова неофітка" }, -- Twilight Neophyte
 [39394] = { "Летлас", en="Lethlas" }, -- Lethlas
 [39403] = { "сутінковий вогнегубитель", en="Twilight Flamereaver", feminine="сутінкова вогнегубителька" }, -- Twilight Flamereaver
@@ -596,7 +598,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [41343] = { "строкатий раптор", en="Mottled Raptor" }, -- Mottled Raptor
 [41371] = { "шукач Порожнечі", en="Void Seeker" }, -- Void Seeker
 [41376] = { "Нефаріан", en="Nefarian" }, -- Nefarian
-[41379] = { "лорд Віктор Нефарій", "повелитель Чорнокаменю", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
+[41379] = { "лорд Віктор Нефарій", "повелитель Чорноскельної гори", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
 [41390] = { "мохошкурий гнол", en="Mosshide Gnoll" }, -- Mosshide Gnoll
 [41391] = { "мохошкурий містик", en="Mosshide Mystic" }, -- Mosshide Mystic
 [41392] = { "Квентін", en="Quentin" }, -- Quentin
@@ -683,6 +685,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [42328] = { "тренувальний манекен", en="Practice Dummy" }, -- Practice Dummy
 [42394] = { "тотем зменшення Валорен", en="Valoren's Shrinkage Totem" }, -- Wavespeaker Valoren
 [42427] = { "загадкова постать", en="Shadowy Figure" }, -- Shadowy Figure
+[42462] = { "образ Чо'ґалла", "очільник Сутінкового Молота", en="Image of Cho'Gall" }, -- Cho'gall
 [42515] = { "загадкова постать", en="Shadowy Figure" }, -- Shadowy Figure
 [42600] = { "Керн Криваве Копито", "верховний ватаг", en="Cairne Bloodhoof" }, -- Cairne Bloodhoof
 [42602] = { "Рексар", "чемпіон Орди", en="Rexxar" }, -- Rexxar
@@ -747,11 +750,12 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [43257] = { "верховна жриця Жеклік", en="High Priestess Jeklik" }, -- High Priestess Jeklik
 [43322] = { "Занзіл-Вигнанець", en="Zanzil the Outcast" }, -- Zanzil the Outcast
 [43323] = { "верховний жрець Веноксіс", en="High Priest Venoxis" }, -- High Priest Venoxis
+[43324] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [43333] = { "Шпичка Гайкокрут", en="Sassy Hardwrench" }, -- Sassy Hardwrench
 [43365] = { "туман Сну", en="Dream Fog" }, -- Dream Fog
 [43390] = { "громило Драконової Пащі", en="Dragonmaw Enforcer" }, -- Dragonmaw Enforcer
 [43391] = { "Міллхаус Манашторм", en="Millhouse Manastorm" }, -- Millhouse Manastorm
-[43396] = { "лорд Віктор Нефарій", "повелитель Чорнокаменю", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
+[43396] = { "лорд Віктор Нефарій", "повелитель Чорноскельної гори", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
 [43406] = { "вогняний елементаль", en="Fire Elemental" }, -- Fire Elemental
 [43423] = { "викликаний тотем обпалення", en="Summoned Searing Totem" }, -- Searing Totem
 [43496] = { "Чорний Пломінь", en="Darkblaze" }, -- Darkblaze
@@ -781,6 +785,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [43915] = { "Аберкромбі", "Бальзамувальник", en="Abercrombie" }, -- Abercrombie <The Embalmer>
 [43917] = { "скелебур", en="Rock Borer" }, -- Rock Borer
 [43923] = { "неприкаяний дух", en="Forlorn Spirit" }, -- Forlorn Spirit
+[43932] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [43934] = { "фрагмент душі", en="Soul Fragment" }, -- Soul Fragment
 [43989] = { "повелитель крові Мандокір", en="Bloodlord Mandokir" }, -- Bloodlord Mandokir
 [44026] = { "шаман Драконової Пащі", en="Dragonmaw Shaman", feminine="шаманка Драконової Пащі" }, -- Dragonmaw Shaman
@@ -951,6 +956,8 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [46095] = { "Роган-Душогуб", "Багряний Похід", en="Rohan the Assassin" }, -- Rohan the Assassin <The Scarlet Crusade>
 [46096] = { "лорд Багряного Походу Вальдемар", en="Crusader Lord Valdelmar" }, -- Crusader Lord Valdelmar
 [46124] = { "леді Сильвана Вітрогін", "Королева-Банші", en="Lady Sylvanas Windrunner" }, -- Sylvanas Windrunner <Banshee Queen>
+[46137] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
+[46163] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [46167] = { "Стівен Лобар", en="Stephen Browman" }, -- Stephen Browman
 [46252] = { "річколапий шаман", en="Riverpaw Shaman" }, -- Riverpaw Shaman
 [46254] = { "Кнурило", en="Hogger" }, -- Hogger
@@ -999,6 +1006,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [46890] = { "вбивця Розтрощеної Руки", en="Shattered Hand Assassin" }, -- Shattered Hand Assassin
 [46892] = { "майстер Матіас Гич", "лідер ШУР", en="Master Mathias Shaw" }, -- Mathias Shaw
 [46895] = { "Курдран Дикий Молот", en="Kurdran Wildhammer" }, -- Kurdran Wildhammer
+[46900] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [46910] = { "гончак ядра", en="Core Hound" }, -- Core Hound
 [46911] = { "лавовий сплеск", en="Lava Surger" }, -- Lava Surger
 [46935] = { "Ґурґток", "організатор боїв", en="Gurgthock" }, -- Gurgthock
@@ -1009,6 +1017,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [46955] = { "Рея", en="Rhea" }, -- Rhea
 [46957] = { "Смертекрил", "Аспект Смерті", en="Deathwing" }, -- Deathwing
 [46961] = { "оргріммарський рубайло", en="Orgrimmar Grunt" }, -- Orgrimmar Grunt
+[46965] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [46978] = { "Гаррісон Джонс", en="Harrison Jones" }, -- Harrison Jones
 [46981] = { "Нічнохльостка", en="Nightlash" }, -- Nightlash
 [46986] = { "пророк Велен", en="Prophet Velen" }, -- Prophet Velen
@@ -1035,9 +1044,11 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [47209] = { "Гобарт Грейфер", en="Hobart Grapplehammer" }, -- Hobart Grapplehammer
 [47243] = { "дзеркальне відображення", en="Mirror Image" }, -- Mirror Image
 [47244] = { "дзеркальне відображення", en="Mirror Image" }, -- Mirror Image
+[47257] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [47339] = { "Бісик", en="Impsy" }, -- Impsy
 [47360] = { "Бісик", en="Impsy" }, -- Impsy
 [47366] = { "Бісик", en="Impsy" }, -- Impsy
+[47380] = { "голос Чо'ґалла", en="Voice of Cho'gall" }, -- Cho'gall
 [47383] = { "Ласовпар", "продавець морозива", en="Brivelthwerp" }, -- Brivelthwerp
 [47388] = { "силітид-спустошник", en="Silithid Ravager" }, -- Silithid Ravager
 [47445] = { "жеребець-скелет", en="Skeletal Steed" }, -- Skeletal Steed
@@ -1090,6 +1101,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [48129] = { "Гелькулар", en="Helcular" }, -- Helcular
 [48134] = { "Малфуріон Шаленство Бурі", en="Malfurion Stormrage" }, -- Malfurion Stormrage
 [48135] = { "Тіранда Шелест Вітру", en="Tyrande Whisperwind" }, -- Tyrande Whisperwind
+[48142] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [48146] = { "соляний камнегляд", en="Saltstone Gazer" }, -- Saltstone Gazer
 [48147] = { "блископанцирна черепаха", en="Sparkleshell Tortoise" }, -- Sparkleshell Tortoise
 [48148] = { "блископанцирний міцнохап", en="Sparkleshell Snapper" }, -- Sparkleshell Snapper
@@ -1145,7 +1157,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [48737] = { "Тіранда Шелест Вітру", "верховна жриця Елуни", en="Tyrande Whisperwind" }, -- Tyrande Whisperwind
 [48738] = { "Малфуріон Шаленство Бурі", en="Malfurion Stormrage" }, -- Malfurion Stormrage
 [48752] = { "банші", en="Banshee" }, -- banshee
-[48964] = { "лорд Віктор Нефарій", "повелитель Чорнокаменю", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
+[48964] = { "лорд Віктор Нефарій", "повелитель Чорноскельної гори", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
 [48969] = { "Дрек'Тар", "генерал Морозних Вовків", en="Drek'Thar" }, -- Drek'Thar
 [48980] = { "капітан Ґальванґар", "капітан Морозних Вовків", en="Captain Galvangar" }, -- Captain Galvangar
 [48993] = { "капітан Варіят", en="Captain Krazz" }, -- Captain Krazz
@@ -1159,7 +1171,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [49196] = { "Курдран Дикий Молот", en="Kurdran Wildhammer" }, -- Kurdran Wildhammer
 [49203] = { "Гаррісон Джонс", en="Harrison Jones" }, -- Harrison Jones
 [49204] = { "Бранн Бронзобородий", en="Brann Bronzebeard" }, -- Brann Bronzebeard
-[49226] = { "лорд Віктор Нефарій", "повелитель Чорнокаменю", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
+[49226] = { "лорд Віктор Нефарій", "повелитель Чорноскельної гори", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
 [49230] = { "маршал Редпат", en="Marshal Redpath" }, -- Marshal Redpath
 [49231] = { "Валдред Морей", en="Valdred Moray" }, -- Valdred Moray
 [49232] = { "гуль", en="Ghoul" }, -- Ghoul
@@ -1191,11 +1203,11 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [49533] = { "Смертекрил", "Аспект Смерті", en="Deathwing" }, -- Deathwing
 [49563] = { "Кенарій", en="Cenarius" }, -- Cenarius
 [49571] = { "шаман Драконової Пащі", en="Dragonmaw Shaman", feminine="шаманка Драконової Пащі" }, -- Dragonmaw Shaman
-[49580] = { "лорд Віктор Нефарій", "повелитель Чорнокаменю", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
+[49580] = { "лорд Віктор Нефарій", "повелитель Чорноскельної гори", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
 [49625] = { "Ізера", en="Ysera" }, -- Ysera
 [49694] = { "потвора", en="Abomination" }, -- abomination
 [49728] = { "ельфійський кролик", en="Elfin Rabbit" }, -- Elfin Rabbit
-[49799] = { "лорд Віктор Нефарій", "повелитель Чорнокаменю", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
+[49799] = { "лорд Віктор Нефарій", "повелитель Чорноскельної гори", en="Lord Victor Nefarius" }, -- Lord Victor Nefarius
 [49808] = { "Ґренгільд Чорнопазур", "тренерка шаманів", en="Grenhild Darktalon" }, -- Grenhild Darktalon <Shaman Trainer>
 [49820] = { "Смертекрил", "Аспект Смерті", en="Deathwing" }, -- Deathwing
 [49900] = { "Макс Лавина", "тренер шаманів", en="Maxx Avalanche" }, -- Maxx Avalanche <Shaman Trainer>
@@ -1242,6 +1254,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [51337] = { "дзеркальне відображення", en="Mirror Image" }, -- Mirror Image
 [51355] = { "Смертекрил", "Аспект Смерті", en="Deathwing" }, -- Deathwing
 [51375] = { "кенарійська розвідниця Жалія", en="Cenarion Scout Jalia" }, -- Cenarion Scout Jalia
+[51377] = { "видіння Чо'ґалла", en="Vision of Cho'gall" }, -- Cho'gall
 [51394] = { "гігантське пазуристе щупальце", en="Giant Claw Tentacle" }, -- Giant Claw Tentacle
 [51410] = { "Хромаґґус", en="Chromaggus" }, -- Chromaggus
 [51412] = { "Магмадар", en="Magmadar" }, -- Magmadar
@@ -1252,6 +1265,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [51419] = { "воєвождь Ренд Чорнорук", en="Warchief Rend Blackhand" }, -- Rend Blackhand
 [51420] = { "Ґіт", en="Gyth" }, -- Gyth
 [51426] = { "хроматичний дракончик", en="Chromatic Whelp" }, -- Chromatic Whelp
+[51427] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [51428] = { "пазуристе щупальце", en="Claw Tentacle" }, -- Claw Tentacle
 [51429] = { "оргріммарський рубайло", en="Orgrimmar Grunt" }, -- Orgrimmar Grunt
 [51432] = { "Ариґос", "рід Маліґоса", en="Arygos" }, -- Arygos
@@ -1262,8 +1276,11 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [51446] = { "генерал Драккісат", en="General Drakkisath" }, -- Drakkisath
 [51452] = { "Нефаріан", en="Nefarian" }, -- Nefarian
 [51478] = { "печерний повзун", en="Cavern Crawler" }, -- Cavern Crawler
+[51493] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
+[51494] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [51515] = { "захисник Мулґора", en="Mulgore Protector", feminine="захисниця Мулґора" }, -- Mulgore Protector
 [51571] = { "Курдран Дикий Молот", "представник клану Диких Молотів", en="Kurdran Wildhammer" }, -- Kurdran Wildhammer
+[51599] = { "Чо'ґалл", en="Cho'gall" }, -- Cho'gall
 [51633] = { "знахар Зів'ялої Кори", en="Witherbark Witch Doctor", feminine="знахарка Зів'ялої Кори" }, -- Witherbark Witch Doctor
 [51634] = { "Булька", en="Bubbles" }, -- Bubbles
 [51659] = { "монах Багряного Походу", en="Scarlet Monk" }, -- Scarlet Monk

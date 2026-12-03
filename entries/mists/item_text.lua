@@ -5,10 +5,127 @@
 local _, addonTable = ...
 
 local item_text = { -- [id] = { page1, page2 (optional), page3 (optional), ... }
+[18675] = { -- Military Ranks of the Horde  Alliance (7 pages)
+[===[<html>
+<body>
+<h1 align="center">ВІЙСЬКОВІ ЗВАННЯ ОРДИ І АЛЬЯНСУ</h1><br /><br />
+<img src="Interface\PvPRankBadges\PvPRankHorde" align="left" /><br />
+<p align="right">Тром'ка! У цій</p>
+<p align="right">книзі ти знайдеш</p>
+<p align="right">детальний перелік</p>
+<p align="right">військових звань</p>
+<p align="right">Орди та</p>
+<p align="right">жалюгідного Альянсу.</p>
+<p align="right">Спочатку в переліку йде</p>
+<p align="right">Орда, потім Альянс,</p>
+<p align="right">і для обох перелічені офіцерські та рядові звання. Як і
+годиться, найсильніші перераховані вгорі, а слабші — під ними.</p>
+</body>
+</html>]===],
+[===[<html>
+<body>
+<h1 align="center">ОФІЦЕРСЬКІ ЗВАННЯ ОРДИ</h1><br />
+<p align="center">Частина 1</p>
+<img src="Interface\PvPRankBadges\PvPRank14" align="left" /><br />
+<p align="right">Верховний воєвода</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank13" align="left" /><br />
+<p align="right">Воєвода</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank12" align="left" /><br />
+<p align="right">Генерал</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank11" align="left" /><br />
+<p align="right">Генерал-лейтенант</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank10" align="left" /><br />
+<p align="right">Чемпіон</p>
+</body>
+</html>]===],
+[===[<html>
+<body>
+<h1 align="center">ОФІЦЕРСЬКІ ЗВАННЯ ОРДИ</h1><br />
+<p align="center">Частина 2</p>
+<img src="Interface\PvPRankBadges\PvPRank09" align="left" /><br />
+<p align="right">Центуріон</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank08" align="left" /><br />
+<p align="right">Легіонер</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank07" align="left" /><br />
+<p align="right">Кривавий вартовий</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank06" align="left" /><br />
+<p align="right">Кам'яний вартовий</p>
+</body>
+</html>]===],
+[===[<html>
+<body>
+<h1 align="center">РЯДОВІ ЗВАННЯ ОРДИ</h1><br />
+<img src="Interface\PvPRankBadges\PvPRank05" align="left" /><br />
+<p align="right">Головний сержант</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank04" align="left" /><br />
+<p align="right">Старший сержант</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank03" align="left" /><br />
+<p align="right">Сержант</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank02" align="left" /><br />
+<p align="right">Рубайло</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank01" align="left" /><br />
+<p align="right">Розвідник</p>
+</body>
+</html>]===],
+[===[<html>
+<body>
+<h1 align="center">ОФІЦЕРСЬКІ ЗВАННЯ АЛЬЯНСУ</h1><br />
+<p align="center">Частина 1</p>
+<img src="Interface\PvPRankBadges\PvPRank14" align="left" /><br />
+<p align="right">Головнокомандувач</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank13" align="left" /><br />
+<p align="right">Фельдмаршал</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank12" align="left" /><br />
+<p align="right">Маршал</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank11" align="left" /><br />
+<p align="right">Командир</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank10" align="left" /><br />
+<p align="right">Лейтенант-командир</p>
+</body>
+</html>]===],
+[===[<html>
+<body>
+<h1 align="center">ОФІЦЕРСЬКІ ЗВАННЯ АЛЬЯНСУ</h1><br />
+<p align="center">Частина 2</p>
+<img src="Interface\PvPRankBadges\PvPRank09" align="left" /><br />
+<p align="right">Лицар-чемпіон</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank08" align="left" /><br />
+<p align="right">Лицар-капітан</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank07" align="left" /><br />
+<p align="right">Лицар-лейтенант</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank06" align="left" /><br />
+<p align="right">Лицар</p>
+</body>
+</html>]===],
+[===[<html>
+<body>
+<h1 align="center">РЯДОВІ ЗВАННЯ АЛЬЯНСУ</h1><br />
+<img src="Interface\PvPRankBadges\PvPRank05" align="left" /><br />
+<p align="right">Сержант-майор</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank04" align="left" /><br />
+<p align="right">Майстер-сержант</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank03" align="left" /><br />
+<p align="right">Сержант</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank02" align="left" /><br />
+<p align="right">Капрал</p><br /><br />
+<img src="Interface\PvPRankBadges\PvPRank01" align="left" /><br />
+<p align="right">Рядовий</p>
+</body>
+</html>]===],
+},
 }
 
 if addonTable.item_text then
     for k, v in pairs(item_text) do addonTable.item_text[k] = v end
 else
     addonTable.item_text = item_text
+end
+
+local item_text_ai = { -- the same for the texts AI has translated, not approved yet
+}
+
+if addonTable.item_text_ai then
+    for k, v in pairs(item_text_ai) do addonTable.item_text_ai[k] = v end
+else
+    addonTable.item_text_ai = item_text_ai
 end
