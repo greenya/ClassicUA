@@ -22,7 +22,8 @@ end
 -- object's window ("WANTED" boards) has no npc id: its quest titles are found by ids, other texts among common ones and its own.
 -- Returns translation, and whether it is AI's
 local function gossip_translation(get_text, ...)
-    if not options.can_lookup("translate_gossip") then
+    -- closed window keeps last npc's text: other addons and game's redraw get it when "npc" is already next one
+    if not GossipFrame:IsShown() or not options.can_lookup("translate_gossip") then
         return
     end
 
