@@ -103,6 +103,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [23919] = { "крижаний елементаль", en="Ice Elemental" }, -- Ice Elemental
 [24248] = { "Король-ліч", en="The Lich King" }, -- The Lich King
 [24446] = { "Король-ліч", en="The Lich King" }, -- The Lich King
+[24807] = { "Волт", "Ліга дослідників", en="Walt" }, -- Walt <Explorers' League>
 [25227] = { "склепний повзун", en="Crypt Crawler" }, -- Crypt Crawler
 [25256] = { "верховний надповелитель Саурфанґ", en="High Overlord Saurfang" }, -- Varok Saurfang
 [25257] = { "Саурфанґ Молодший", en="Saurfang the Younger" }, -- Saurfang the Younger
@@ -496,6 +497,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [39647] = { "Залазейн", en="Zalazane" }, -- Zalazane
 [39654] = { "Вол'джин", en="Vol'jin" }, -- Vol'jin
 [39712] = { "Верховний штукар Меккакруть", "король гномів", en="High Tinker Mekkatorque" }, -- Gelbin Mekkatorque
+[39807] = { "образ Чо'ґалла", "очільник Сутінкового Молота", en="Image of Cho'Gall" }, -- Cho'gall
 [40182] = { "Бвонсамді", en="Bwonsamdi" }, -- Bwonsamdi
 [40231] = { "зачарований троль", en="Hexed Troll", feminine="зачарована тролька" }, -- Hexed Troll
 [40279] = { "Бвонсамді", en="Bwonsamdi" }, -- Bwonsamdi

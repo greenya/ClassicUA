@@ -4,7 +4,7 @@
 
 local _, addonTable = ...
 
-addonTable.stat_quest = { name="root", count=7468, total=17555, rows={
+addonTable.stat_quest = { name="root", count=7481, total=17622, rows={
     { name="Класична (Classic)", count=4275, total=4275, rows={
         { name="Калімдор", count=1277, total=1277, rows={
             { name="Азшара", count=33, total=33 },
@@ -90,7 +90,7 @@ addonTable.stat_quest = { name="root", count=7468, total=17555, rows={
             { name="Храм Ан'Кіражу", count=79, total=79 },
         } },
         { name="Різне", count=153, total=153, rows={
-            { name="Військова кампанія Ан'Кіража", count=79, total=79 },
+            { name="Військова кампанія Ан'Кіражу", count=79, total=79 },
             { name="Епічні", count=2, total=2 },
             { name="Легендарні", count=10, total=10 },
             { name="Навала Скари", count=30, total=30 },
@@ -227,21 +227,21 @@ addonTable.stat_quest = { name="root", count=7468, total=17555, rows={
             { name="Штормовій", count=7, total=7 },
         } },
     } },
-    { name="Forever", count=40, total=1628, rows={
-        { name="Калімдор", count=11, total=468, rows={
+    { name="Forever", count=53, total=1695, rows={
+        { name="Калімдор", count=12, total=482, rows={
             { name="Азшара", count=0, total=56 },
             { name="Бруднолипка трясовина", count=0, total=11 },
             { name="Гора Гіджал", count=0, total=160 },
             { name="Громовий Бескид", count=0, total=2 },
-            { name="Дарнас", count=0, total=5 },
-            { name="Дуротар", count=1, total=20 },
+            { name="Дарнас", count=0, total=6 },
+            { name="Дуротар", count=1, total=21 },
             { name="Зимоключ", count=0, total=8 },
             { name="Каміннопазуристі гори", count=1, total=5 },
-            { name="Кратер Ун'Ґоро", count=0, total=10 },
+            { name="Кратер Ун'Ґоро", count=0, total=11 },
             { name="Місячна галявина", count=0, total=3 },
-            { name="Мулґор", count=1, total=30 },
+            { name="Мулґор", count=2, total=32 },
             { name="Оплот Деревопузих", count=0, total=1 },
-            { name="Орґріммар", count=0, total=14 },
+            { name="Орґріммар", count=0, total=20 },
             { name="Селище Рут'Теран", count=0, total=1 },
             { name="Силітус", count=0, total=1 },
             { name="Сквернолісся", count=0, total=5 },
@@ -251,25 +251,25 @@ addonTable.stat_quest = { name="root", count=7468, total=17555, rows={
             { name="Тельдрассіль", count=1, total=15 },
             { name="Темнобережжя", count=1, total=8 },
             { name="Тисяча Шипів", count=1, total=6 },
-            { name="Фералас", count=0, total=7 },
-            { name="Шен'дралас", count=0, total=38 },
+            { name="Фералас", count=0, total=9 },
+            { name="Шен'дралас", count=0, total=39 },
             { name="Ясенеділ", count=1, total=6 },
         } },
-        { name="Класи", count=14, total=179, rows={
+        { name="Класи", count=14, total=186, rows={
             { name="Воїн", count=0, total=4 },
             { name="Друїд", count=0, total=20 },
             { name="Жрець", count=12, total=30 },
             { name="Маг", count=0, total=6 },
             { name="Мисливець", count=0, total=10 },
-            { name="Паладин", count=2, total=55 },
-            { name="Пройдисвіт", count=0, total=8 },
+            { name="Паладин", count=2, total=60 },
+            { name="Пройдисвіт", count=0, total=10 },
             { name="Чорнокнижник", count=0, total=3 },
             { name="Шаман", count=0, total=43 },
         } },
-        { name="Підземелля", count=1, total=111, rows={
+        { name="Підземелля", count=1, total=112, rows={
             { name="Багряний монастир", count=0, total=1 },
             { name="В'язниця Альказ", count=0, total=15 },
-            { name="Грізний Молот", count=0, total=2 },
+            { name="Грізний Молот", count=0, total=3 },
             { name="Даларан", count=0, total=12 },
             { name="Зала Танів", count=0, total=4 },
             { name="Затоплене місто", count=0, total=8 },
@@ -286,55 +286,60 @@ addonTable.stat_quest = { name="root", count=7468, total=17555, rows={
             { name="Чорноскельний шпиль", count=0, total=2 },
             { name="Чорноскельні надра", count=0, total=2 },
         } },
-        { name="Поля битв", count=0, total=27, rows={
-            { name="Острови Темного Списа", count=0, total=24 },
+        { name="Поля битв", count=0, total=36, rows={
+            { name="Низина Араті", count=0, total=2 },
+            { name="Острови Темного Списа", count=0, total=30 },
             { name="Поля битв", count=0, total=2 },
-            { name="Тіснина Пісні Війни", count=0, total=1 },
+            { name="Тіснина Пісні Війни", count=0, total=2 },
         } },
         { name="Професії", count=0, total=153, rows={
             { name="Ремесло", count=0, total=150 },
             { name="Рибальство", count=0, total=3 },
         } },
-        { name="Різне", count=1, total=234, rows={
-            { name="Без категорії", count=0, total=13 },
+        { name="Рейди", count=12, total=12, rows={
+            { name="Наксрамас", count=12, total=12 },
+        } },
+        { name="Різне", count=1, total=240, rows={
+            { name="Без категорії", count=0, total=16 },
             { name="Навала Скари", count=0, total=1 },
             { name="Нічні ельфи", count=0, total=1 },
-            { name="Острів Зефрас", count=0, total=116 },
-            { name="Спеціальні", count=1, total=2 },
+            { name="Острів Зефрас", count=0, total=118 },
+            { name="Спеціальні", count=1, total=3 },
             { name="Табори", count=0, total=101 },
         } },
         { name="Свята", count=0, total=3, rows={
             { name="Зимова Покрова", count=0, total=1 },
             { name="Місячний фестиваль", count=0, total=2 },
         } },
-        { name="Східні Королівства", count=13, total=453, rows={
+        { name="Східні Королівства", count=13, total=471, rows={
             { name="Альтерацькі гори", count=1, total=14 },
             { name="Багрянокряжові гори", count=0, total=7 },
-            { name="Безплідні краї", count=0, total=3 },
+            { name="Безплідні краї", count=0, total=4 },
             { name="Болото Скорбот", count=0, total=9 },
             { name="Випалена ущелина", count=0, total=3 },
             { name="Височина Араті", count=2, total=10 },
             { name="Внутрішні землі", count=0, total=5 },
-            { name="Дун-Морог", count=0, total=26 },
-            { name="Ельвиннський ліс", count=0, total=30 },
+            { name="Дун-Морог", count=0, total=29 },
+            { name="Ельвиннський ліс", count=0, total=33 },
             { name="Заболоття", count=3, total=30 },
-            { name="Залізогарт", count=0, total=7 },
+            { name="Залізогарт", count=0, total=10 },
             { name="Західний край", count=1, total=18 },
             { name="Західні Зачумлені землі", count=0, total=2 },
             { name="Каменярська дамба", count=1, total=1 },
             { name="Ковмар", count=0, total=1 },
             { name="Лох-Модан", count=0, total=7 },
-            { name="Палаючий степ", count=0, total=1 },
+            { name="Палаючий степ", count=0, total=2 },
             { name="Передгір'я Гіллзбраду", count=2, total=7 },
             { name="Підмістя", count=0, total=3 },
-            { name="Поріччя", count=0, total=172 },
-            { name="Смерколісся", count=1, total=7 },
-            { name="Спустошені землі", count=0, total=13 },
+            { name="Поріччя", count=0, total=173 },
+            { name="Смерколісся", count=1, total=8 },
+            { name="Спустошені землі", count=0, total=14 },
             { name="Срібнохвойний праліс", count=1, total=9 },
             { name="Східні Зачумлені землі", count=0, total=6 },
             { name="Терниста долина", count=0, total=25 },
-            { name="Тірісфальське перелісся", count=0, total=22 },
-            { name="Штормовій", count=1, total=15 },
+            { name="Тірісфальське перелісся", count=0, total=24 },
+            { name="Чорноскельна гора", count=0, total=1 },
+            { name="Штормовій", count=1, total=16 },
         } },
     } },
     { name="Палаючий Похід (TBC)", count=1943, total=2348, rows={
@@ -411,7 +416,7 @@ addonTable.stat_quest = { name="root", count=7468, total=17555, rows={
             { name="Рибальство", count=0, total=6 },
         } },
         { name="Рейди", count=60, total=73, rows={
-            { name="Вершина Гіджала", count=1, total=1 },
+            { name="Вершина Гіджалу", count=1, total=1 },
             { name="Зміїне святилище", count=9, total=9 },
             { name="Зул'Аман", count=0, total=8 },
             { name="Каражан", count=34, total=34 },
@@ -422,7 +427,7 @@ addonTable.stat_quest = { name="root", count=7468, total=17555, rows={
         } },
         { name="Різне", count=20, total=24, rows={
             { name="Без категорії", count=10, total=14 },
-            { name="Військова кампанія Ан'Кіража", count=2, total=2 },
+            { name="Військова кампанія Ан'Кіражу", count=2, total=2 },
             { name="Репутація", count=8, total=8 },
         } },
         { name="Свята", count=2, total=316, rows={

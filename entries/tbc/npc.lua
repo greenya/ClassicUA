@@ -291,7 +291,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [11081] = { "Фалдрон", "учень шкірника", en="Faldron" }, -- Faldron <Apprentice Leatherworker>
 [11083] = { "Даріанна", "учениця шкірника", en="Darianna" }, -- Darianna <Apprentice Leatherworker>
 [11084] = { "Тарн", "учень шкірника", en="Tarn" }, -- Tarn <Apprentice Leatherworker>
-[11096] = { "Рендал Цінн", "учень шкірника", en="Randal Worth" }, -- Randal Worth <Apprentice Leatherworker>
+[11096] = { "Рендал Варт", "учень шкірника", en="Randal Worth" }, -- Randal Worth <Apprentice Leatherworker>
 [11097] = { "Дракк Камнерук", "тренер шкірництва", en="Drakk Stonehand" }, -- Drakk Stonehand <Leatherworking Trainer>
 [11098] = { "Гаграна Залізошкура", "тренерка шкірництва", en="Hahrana Ironhide" }, -- Hahrana Ironhide <Leatherworking Trainer>
 [11146] = { "Залізій Кригосталь", "тренер зброярства", en="Ironus Coldsteel" }, -- Ironus Coldsteel <Weaponsmith Trainer>
@@ -418,7 +418,9 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [15969] = { "наглядач Віллітен", en="Groundskeeper Wyllithen" }, -- Groundskeeper Wyllithen
 [15970] = { "наставник Антеол", en="Instructor Antheol" }, -- Instructor Antheol
 [16144] = { "лорд Салтеріл", en="Lord Saltheril" }, -- Saltheril
+[16159] = { "Каліард", "нічний сторож", en="Calliard" }, -- Calliard
 [16162] = { "нікчемний-хуліган", en="Wretched Hooligan" }, -- Wretched Hooligan
+[16169] = { "Гастінґс", "доглядач", en="Hastings" }, -- Hastings <The Caretaker>
 [16183] = { "кур'єр Світанковий Мандрівник", en="Courier Dawnstrider" }, -- Courier Dawnstrider
 [16187] = { "квартирмейстерка Лімел", "товари загального вжитку", en="Quartermaster Lymel" }, -- Quartermaster Lymel <General Goods>
 [16189] = { "повелитель небес Сонцекрилий", "приборкувач дракондорів", en="Skymaster Sunwing" }, -- Skymaster Sunwing <Dragonhawk Master>
@@ -567,6 +569,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [16596] = { "великий плотозвір", en="Greater Fleshbeast" }, -- Greater Fleshbeast
 [16601] = { "помираючий ельф крові", en="Dying Blood Elf" }, -- Dying Blood Elf
 [16611] = { "Залле", "реагенти", en="Zalle" }, -- Zalle <Reagents>
+[16621] = { "Іледа", "знавчиня зброї", en="Ileda" }, -- Ileda <Weapon Master>
 [16647] = { "Таліонія", "тренерка чорнокнижників", en="Talionia" }, -- Talionia <Warlock Trainer>
 [16658] = { "Альдре", "тренер жерців", en="Aldrae" }, -- Aldrae <Priest Trainer>
 [16669] = { "Бемаррін", "тренер ковальства", en="Bemarrin" }, -- Bemarrin <Blacksmithing Trainer>
@@ -2553,6 +2556,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [23109] = { "мстивий дух", en="Vengeful Spirit" }, -- Vengeful Spirit
 [23120] = { "сержантка Небесної гвардії Вандерліп", en="Sky Sergeant Vanderlip" }, -- Sky Sergeant Vanderlip
 [23127] = { "провидець Джавад", "тренер шаманів", en="Farseer Javad" }, -- Farseer Javad <Shaman Trainer>
+[23128] = { "майстер Піренор", "тренер паладинів", en="Master Pyreanor" }, -- Master Pyreanor <Paladin Trainer>
 [23139] = { "властитель Мор'гор", en="Overlord Mor'ghor" }, -- Overlord Mor'ghor
 [23140] = { "орудар Варкул Подих Дракона", en="Taskmaster Varkule Dragonbreath" }, -- Taskmaster Varkule Dragonbreath
 [23141] = { "Ярзіл Найманець", en="Yarzill the Merc" }, -- Yarzill the Merc

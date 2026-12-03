@@ -1397,7 +1397,7 @@ local npc = { -- [id] = { title, description (optional), feminine=title and femi
 [242827] = { "капітан Кровошаг", "аукціонер-мореплавець", en="Captain Bloodcoin" }, -- Captain Bloodcoin
 [242828] = { "Герод", en="Herod" }, -- Herod
 [242853] = { "моряк Східних морів", en="Eastsea Scallywag" }, -- Eastsea Scallywag
-[242863] = { "багаття Гіджала", en="Hyjal Bonfire" }, -- Hyjal Bonfire
+[242863] = { "багаття Гіджалу", en="Hyjal Bonfire" }, -- Hyjal Bonfire
 [242867] = { "Воля Спопелителя", en="The Will of the Ashbringer" }, -- The Will of the Ashbringer
 [242872] = { "леді Бломе", en="Lady Blaumeux" }, -- Lady Blaumeux
 [242874] = { "Тан Корт'азз", en="Thane Korth'azz" }, -- Thane Korth'azz

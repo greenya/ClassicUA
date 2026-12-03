@@ -4,11 +4,20 @@
 
 local _, addonTable = ...
 
-local object_text = { -- [name] = { page1, page2 (optional), ... }, or a list of namesakes { { pages..., h1=hash of the english page 1 }, ... }
+local object_text = { -- [name] = { page1, page2 (optional), ... }, a page the game shows one text or another in being { [hash of the english]=text, ... }, or a list of namesakes { { pages..., h1=hash of the english page 1 }, ... }
 }
 
 if addonTable.object_text then
     for k, v in pairs(object_text) do addonTable.object_text[k] = v end
 else
     addonTable.object_text = object_text
+end
+
+local object_text_ai = { -- the same for the texts AI has translated, not approved yet
+}
+
+if addonTable.object_text_ai then
+    for k, v in pairs(object_text_ai) do addonTable.object_text_ai[k] = v end
+else
+    addonTable.object_text_ai = object_text_ai
 end

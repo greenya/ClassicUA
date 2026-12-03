@@ -1507,7 +1507,7 @@ local chat = { -- [npc_name_en] = { [1] = npc_name_uk (optional), [hash]=transla
 -- Thank you for this report, <name>.  It is now clear that we must tighten our patrols near Theramore.
 [423630119] = [===[Дякую за звіт, {ім'я:к}. Вочевидь, ми маємо посилити патрулювання навколо Терамора.#report, <name>.]===],
 ["!code"] = {
-["tnndsnhlpoteceof.-ldontepsnrtesyrtin"] = 2961950009,
+["tnndsefnhlpytoteceof.-ldontepsnrtesyrtin"] = 2961950009,
 ["tkyufrtsrt.-itisnwcrttwemttnorpsnrte"] = 423630119,
 },
 },
@@ -2019,7 +2019,7 @@ local chat = { -- [npc_name_en] = { [1] = npc_name_uk (optional), [hash]=transla
 -- Key... get the key... Gerstahn has... key.
 [1853746822] = [===[Ключ... Знайди ключ... Він у... Ґерштан.]===],
 -- Try and make yourself useful, <race>. GET ME OUT OF HERE! The High Interrogator has the key.
-[3217790050] = [===[Спробуй зробити щось корисне, {раса:к}. ЗВІЛЬНИ МЕНЕ ЗВІДСИ! Ключ у верховного допитувача.#useful, <race>.]===],
+[3217790050] = [===[Спробуй зробити щось корисне, {раса:к}. ЗВІЛЬНИ МЕНЕ ЗВІДСИ! Ключ у верховної допитувачки.#useful, <race>.]===],
 ["!code"] = {
 ["hyhyyu..gtmeotofhe"] = 186057672,
 ["tyadmeyful..gtmeotofhetehhirhsteky"] = 3217790050,
@@ -3211,7 +3211,7 @@ local chat = { -- [npc_name_en] = { [1] = npc_name_uk (optional), [hash]=transla
 -- Is that the best you can do?
 [3541841561] = [===[Це все, що ти можеш?]===],
 -- NEFARIAN IS SLAIN! People of Orgrimmar, bow down before the might of <name> and <his/her> allies for they have laid a blow against the Black Dragonflight that is sure to stir the Aspects from their malaise! This defeat shall surely be felt by the father of the Black Flight: Deathwing reels in pain and anguish this day!
-[416058140] = [===[НЕФАРІАН МЕРТВИЙ! Жителі Орґріммару, падіть ниць перед могутністю {ім'я:р} та {стать:його:її} союзників. Вони завдали чорним драконам потужного удару, здатного пробудити Аспекти від їх байдужості! Без сумніву, навіть батько чорних драконів, Смертекрил, відчуває цю втрату й здригається від болю та страждань!#might of <name> and#and <his/her> allies]===],
+[416058140] = [===[НЕФАРІАН МЕРТВИЙ! Жителі Орґріммару, схиліться перед могутністю {ім'я:р} та {стать:його:її} союзників. Вони завдали чорним драконам потужного удару, здатного пробудити Аспекти від їх байдужості! Без сумніву, навіть батько чорних драконів, Смертекрил, відчуває цю втрату й здригається від болю та страждань!#might of <name> and#and <his/her> allies]===],
 -- The battle is won! Watch as they flee to the safety of their precious temple. Soon all will be razed... Their leaders destroyed!
 [2770016986] = [===[Битву виграно! Вони втікають до свого дорогоцінного храму. Скоро ми зачистимо його... Їхніх ватажків буде знищено!]===],
 ["!code"] = {
@@ -3334,7 +3334,7 @@ local chat = { -- [npc_name_en] = { [1] = npc_name_uk (optional), [hash]=transla
 },
 ["Lord Skwol"] = { "лорд Сквол",
 -- Killing you and your cohorts, <class>, will amuse me.  I shall make it quick.
-[883031038] = [===[Вбивство тебе і твоїх друзів, {клас:к}, розважить мене. Це буде швидко.#cohorts, <class>, will]===],
+[883031038] = [===[Розправа над тобою і твоїми поплічниками потішить мене, {клас:к}. Я швидко покінчу з вами.#cohorts, <class>, will]===],
 -- What?  Such a small, frail thing beckons me?  I shall add your bones to my throne, <race>!!
 [1092151934] = [===[Що? Мене кличе така маленька, квола істота? Я прикрашу свій трон твоїми кістками, {раса:к}!!#throne, <race>!]===],
 -- Your treachery only speeds your doom.  This world will fall to darkness!
@@ -4072,7 +4072,14 @@ if addonTable.chat then
     for k, v in pairs(chat) do
         if type(addonTable.chat[k]) == "table" and type(v) == "table" then
             for vk, vv in pairs(v) do
-                addonTable.chat[k][vk] = vv
+                if type(vv) == "table" and type(addonTable.chat[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.chat[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.chat[k][vk] = vv
+                end
             end
         else
             addonTable.chat[k] = v
@@ -4080,4 +4087,8866 @@ if addonTable.chat then
     end
 else
     addonTable.chat = chat
+end
+
+local chat_ai = { -- the same for the texts AI has translated, not approved yet
+["!common"] = {
+-- %s begins to work...
+[822776726] = [===[%s береться до роботи...]===],
+-- %s emerges from the shadows to defend the cauldron!
+[1199510319] = [===[%s виходить із тіні на захист котла!]===],
+-- %s emits a strange noise.
+[2112110090] = [===[%s видає дивний звук.]===],
+-- %s is devoured!
+[2170164420] = [===[%s стає поживою для інших!]===],
+-- %s is resurrected by a nearby ally!
+[89967471] = [===[%s повертається до життя завдяки союзникові поблизу!]===],
+-- %s is splashed by the blood and becomes irradiated!
+[273250980] = [===[%s вкривається бризками крові й зазнає опромінення!]===],
+-- %s lets out a deep roar, alerting nearby allies and becoming enraged!
+[1065302494] = [===[%s глухо реве, скликаючи союзників поблизу, і впадає в лють!]===],
+-- %s lets out a high pitched screech, calling for help!
+[727336959] = [===[%s пронизливо верещить, кличучи на допомогу!]===],
+-- %s's physical form is weakened. You notice the Stone of Binding near the creature is glowing! Strike now!
+[87012381] = [===[%s ледь утримує свою фізичну подобу. Ви помічаєте, що камінь зв'язування поблизу істоти світиться! Бийте зараз!]===],
+-- ...nerves of thorium.
+[3483645978] = [===[...нерви з торію.]===],
+-- A living legend...
+[306715605] = [===[Жива легенда...]===],
+-- A moment I shall remember for always.
+[551868844] = [===[Цю мить я запам'ятаю назавжди.]===],
+-- Ah, <priest/priestess>, you came along just in time. I appreciate it.
+[3309956292] = [===[А, {стать:жерцю:жрице}, ти саме вчасно. Дякую тобі.#Ah, <priest/priestess>, you]===],
+-- Alms for the poor?
+[99773683] = [===[Подайте на бідність?]===],
+-- And so it begins...
+[1712368387] = [===[Ось і почалося...]===],
+-- CLUCK!  Sensors detect spatial anomaly -- danger imminent!  CLUCK!
+[3205926017] = [===[КУДКУДАХ! Сенсори виявили просторову аномалію — загроза неминуча! КУДКУДАХ!]===],
+-- Cloaking systems online!  CLUCK!  Engaging cloak for transport to Booty Bay!
+[1306470300] = [===[Системи маскування активовано! КУДКУДАХ! Вмикаю маскування для перенесення до Грабіжної Бухти!]===],
+-- Could ye spare some coin?
+[574196249] = [===[Не знайдеться в тебе монетки?]===],
+-- Die!  You will not free Myzrael!
+[1777032277] = [===[Гинь! Ти не звільниш Мізраель!]===],
+-- Emergency power activated!  Initializing ambulatory motor!  CLUCK!
+[2967510130] = [===[Аварійне живлення ввімкнено! Запуск ходового двигуна! КУД-КУДАХ!]===],
+-- FREEEEEEEEEEDDOOOOMM!
+[3758717580] = [===[СВООООООБОООООДААААА!]===],
+-- Finally, released from his cursed grasp. Father, I come...
+[3908261285] = [===[Нарешті його проклята хватка розімкнулася. Батьку, я йду...]===],
+-- Finally, the agony ceases....
+[1942148409] = [===[Нарешті муки скінчилися...]===],
+-- For the Blue!
+[857337847] = [===[За синіх!]===],
+-- For the Red!
+[4227477149] = [===[За червоних!]===],
+-- GOR'TESH DEAD?!?!
+[3077456132] = [===[ҐОР'ТЕШ МЕРТВИЙ?!?!]===],
+-- Give my regards to Commander Trebor.
+[2789356981] = [===[Передай мої вітання командирові Требору.]===],
+-- Have you come to save this world? To cleanse it?
+[3783846099] = [===[Ви прийшли врятувати цей світ? Очистити його?]===],
+-- Help a poor bloke out?
+[2407662936] = [===[Допоможи бідоласі, а?]===],
+-- Help!
+[2719533950] = [===[Допоможіть!]===],
+-- Hey Nag, how about you slice me off a piece of that...
+[3590118403] = [===[Гей, Наґмаро, може, відріжеш мені шматочок отого...]===],
+-- Hey Nagmara!  How about a mug of Dark Iron Ale?
+[3585951679] = [===[Гей, Наґмаро! Може, наллєш кухоль елю Темного Заліза?]===],
+-- Hey!  Get away from our treasure!
+[2494685579] = [===[Гей! Геть від нашого скарбу!]===],
+-- Hey!  What's gives?
+[3266336830] = [===[Гей! Що тут коїться?]===],
+-- I am slain!  Summon Verog!
+[1957839357] = [===[Мене вбито! Кличте Вероґа!]===],
+-- I am unworthy, <sir/ma'am>.
+[3990858640] = [===[Я цього не заслуговую, {стать:сер:пані}.#unworthy, <sir/ma'am>.]===],
+-- I am unworthy, maam.
+[108297991] = [===[Я цього не заслуговую, пані.]===],
+-- I will gladly pay you Tuesday for a hamburger today.
+[3381189604] = [===[Купи мені сьогодні гамбургер, а я залюбки віддам тобі у вівторок.]===],
+-- If we reverse the Essence flows perhaps we can alter the polarity.
+[1759467243] = [===[Якщо обернути потоки есенції, можливо, нам вдасться змінити полярність.]===],
+-- If you mean to free Myzrael, you will be sorry!
+[179088205] = [===[Якщо хочеш звільнити Мізраель, ти пошкодуєш!]===],
+-- It was not his fault. Tell him that...
+[3252943355] = [===[Він не винен. Перекажи йому...]===],
+-- It's all their fault, stupid Alliance army. Just had to build their towers right behind my farm.
+[3661916867] = [===[Це все через них, дурнувате військо Альянсу. Треба ж було їм поставити свої вежі просто за моєю фермою.]===],
+-- Killing you and your cohorts, <class>, will amuse me.  I shall make it quick.
+[883031038] = [===[Убити тебе й твоїх поплічників, {клас:к}, буде мені розвагою. Я зроблю це швидко.#cohorts, <class>, will]===],
+-- Light be with you, sir.
+[3947324435] = [===[Нехай Світло буде з вами, {стать:сер:пані}.]===],
+-- Maginor says that twisting alternating flows of positive energy actually creates a much more stable flow.
+[2364193030] = [===[Маґінор каже, що скручування змінних потоків позитивної енергії насправді дає значно стабільніший потік.]===],
+-- Make way!
+[2668451607] = [===[Дорогу!]===],
+-- Mistress, you tell Plugger that I want more of his ale.  I can't get enough!
+[1146158888] = [===[Владарко, перекажи Коркові, що я хочу ще його елю. Мені все мало!]===],
+-- My <Lord/Lady>, please allow me to live long enough to see you purge this world of the infidels.
+[2050893241] = [===[{стать:Мій лорде:Моя леді}, дозвольте мені дожити до дня, коли ви очистите цей світ від невірних.#My <Lord/Lady>, please]===],
+-- My life means nothing!  Our sacred task is all!
+[1252020655] = [===[Моє життя нічого не важить! Наше священне завдання — понад усе!]===],
+-- Nagmara!  Have any mutton left?
+[4100189875] = [===[Наґмаро! Баранина ще лишилася?]===],
+-- No!
+[2904467889] = [===[Ні!]===],
+-- No!  Leave us!  We must not fail our task!
+[2177487365] = [===[Ні! Залиш нас! Ми мусимо виконати наше завдання!]===],
+-- Physical threat detected!  Evasive action!  CLUCK!
+[166672130] = [===[Виявлено фізичну загрозу! Маневр ухилення! КУДКУДАХ!]===],
+-- Putting in twelve centers of focus might allow the magical energies to form more solidly, adding the necessary stability.
+[3316455936] = [===[Якщо встановити дванадцять фокусних центрів, магічні енергії, можливо, сформуються щільніше й набудуть потрібної стабільності.]===],
+-- RUN! RUN FOR HILLS!
+[1255726745] = [===[ТІКАТИ! ТІКАТИ НА ПАГОРБИ!]===],
+-- Run for hills! Wait! We already in hills!
+[1918440467] = [===[Тікати на пагорби! Стоп! Ми вже на пагорбах!]===],
+-- Shine yer armor for a copper.
+[4236310781] = [===[Начищу обладунки за мідяк.]===],
+-- So then the array of magics would cascade into a chain reaction of positively charged energies.
+[668458210] = [===[Тоді плетиво чарів каскадом переросте в ланцюгову реакцію позитивно заряджених енергій.]===],
+-- Spare some change for a poor blind man? ...What do you mean I'm not blind? ...I'M NOT BLIND! I CAN SEE!! It's a miracle!
+[4237477136] = [===[Не подаси кілька мідяків бідному сліпцеві? ...Як це я не сліпий? ...Я НЕ СЛІПИЙ! Я БАЧУ!! Це диво!]===],
+-- Stand firm, brothers.  And don't worry!  Size is on our side!
+[587920167] = [===[Тримайтеся, брати. І не бійтеся! Розмір на нашому боці!]===],
+-- Take me with you, <sir/ma'am>.
+[2981551162] = [===[Візьміть мене з собою, {стать:сер:пані}.#with you, <sir/ma'am>.]===],
+-- Take me with you, maam.
+[2247865271] = [===[Візьміть мене з собою, пані.]===],
+-- Take that!  The Drywhiskers will prevail!
+[409815109] = [===[Отримуй! Суховусі переможуть!]===],
+-- That's our treasure, you lubber!
+[2935526754] = [===[Це наш скарб, сухопутний щуре!]===],
+-- The Defiler... must warn Thrall...
+[3866697451] = [===[Губитель... треба попередити Тралла...]===],
+-- The Great One will smash you!
+[2881246490] = [===[Великий тебе розчавить!]===],
+-- The magical wards at that point should be supported enough by the energy flux to contain the entity.
+[1567166827] = [===[На той момент енергетичний потік має достатньо підсилити захисні чари, щоб стримати сутність.]===],
+-- The portal will shift slightly, at this point if you cast a binding cantrip you will solidify it in place.
+[4247161673] = [===[Портал трохи зміститься, і якщо саме тоді накласти сковувальне замовляння, він закріпиться на місці.]===],
+-- There walks a hero.
+[1404897279] = [===[Он іде {стать:герой:героїня}.]===],
+-- Threat analyzed!  Activating combat plan beta!  CLUCK!
+[2276908576] = [===[Загрозу проаналізовано! Активую бойовий план «бета»! КУДКУДАХ!]===],
+-- WHO KILL GOR'TESH!?!? WHO DO THIS?!
+[3881086134] = [===[ХТО ВБИТИ ҐОР'ТЕША!?!? ХТО ЦЕ ЗРОБИТИ?!]===],
+-- We are but dirt beneath your feet, sir.
+[809029486] = [===[Ми лише порох у вас під ногами, {стать:сер:пані}.]===],
+-- We didn't hide this stuff just you could steal it!
+[765481762] = [===[Ми не для того ховали це добро, щоб ти його {стать:поцупив:поцупила}!]===],
+-- When the positively aligned energies collide with the negatively charged energies, they don't negate one another.
+[2026173506] = [===[Коли позитивно спрямовані енергії стикаються з негативно зарядженими, вони не нейтралізують одна одну.]===],
+-- Why can't we just shift the array to compensate for the variance in the flux?
+[3698915070] = [===[Чому б нам просто не зсунути решітку, щоб компенсувати коливання потоку?]===],
+-- Work you dogs! Put your back into it!
+[2524739237] = [===[Працюйте, пси! Гніть спини!]===],
+-- You are an inspiration to us all, sir.
+[3712139543] = [===[Ви надихаєте нас усіх, {стать:сер:пані}.]===],
+-- You dare!  Outrageous!  I curse you, <class>.  I curse you with... death!
+[1728342456] = [===[Як ти смієш! Неподобство! Я проклинаю тебе, {клас:к}. Проклинаю тебе... на смерть!#curse you, <class>.]===],
+-- You'll pay for that!
+[3672182252] = [===[Ти за це заплатиш!]===],
+["!code"] = {
+["ahp.yuceagjtinteaeit"] = 3309956292,
+["amuy.."] = 3990858640,
+["kgyuadyrcs..wlaemeslmeitqk"] = 883031038,
+["myl.peawmetolelgehtoseyupetswdofteis"] = 2050893241,
+["temewhyu.."] = 2981551162,
+["yudeosceyu..ceyuwhdh"] = 1728342456,
+},
+},
+["\"Sea Wolf\" MacKinley"] = { "\"Морський вовк\" Мак-Кінлі",
+-- %s tries opening Maury's Clubbed Foot...
+[1545913565] = [===[%s намагається відкрити дерев'яну ногу Морі...]===],
+-- Bah!  <name>, this foot won't budge!
+[926664029] = [===[Тьху! {Ім'я:к}, ця нога ніяк не піддається!#<name>, this foot]===],
+["!code"] = {
+["bh.-tsftwtbe"] = 926664029,
+},
+},
+["\"Stinky\" Ignatz"] = { "\"Смердючка\" Іґнац",
+-- Ah, there's one!
+[834946072] = [===[О, ось вона!]===],
+-- Come, <name>!  Let's go over there and collect it!
+[2063428303] = [===[Ходімо, {ім'я:к}! Підійдемо туди й зберемо її!#Come, <name>!]===],
+-- Help!  The beast is on me!
+[1145431223] = [===[Рятуй! На мене напав звір!]===],
+-- Help! I'm under attack!
+[1051961523] = [===[Допоможи! На мене напали!]===],
+-- I can make it from here.  Thanks, <name>!  And talk to my employer about a reward!
+[4288608957] = [===[Далі я вже сам дійду. Дякую, {ім'я:к}! І поговори з моїм роботодавцем про винагороду!#Thanks, <name>!]===],
+-- I'm glad you're here!  Because I need your help!!
+[2638411322] = [===[Як добре, що ти тут! Бо мені потрібна твоя допомога!!]===],
+-- Look out!  The <target> attacks!
+[165877047] = [===[Обережно! {Ціль:н} атакує!#The <target> attacks]===],
+-- Nope, not here...
+[2802990168] = [===[Ні, тут немає...]===],
+-- Now let's look for the herb.
+[1173482638] = [===[Тепер пошукаймо рослину.]===],
+-- Ok, let's get started.
+[1331946675] = [===[Гаразд, почнімо.]===],
+-- Ok, now let's get out of here!
+[1556945043] = [===[Гаразд, а тепер забираймося звідси!]===],
+-- There must be one around here somewhere...
+[3895232124] = [===[Десь тут має бути хоч одна...]===],
+["!code"] = {
+["ce.-lsgoorteadctit"] = 2063428303,
+["cnmeitfmhets.-adtktomyeratrd"] = 4288608957,
+["lkotte.-as"] = 165877047,
+},
+},
+["7:XT"] = { "7:ХТ",
+-- Scanning life forms....target not found
+[3852124932] = [===[Сканування форм життя... ціль не виявлено]===],
+-- Target lost....resuming search patterns Delta
+[1422568033] = [===[Ціль утрачено... відновлення пошуку за схемою «Дельта»]===],
+-- Unknown life forms detected....assessing...
+[3646986642] = [===[Виявлено невідомі форми життя... аналіз...]===],
+},
+["Alterac Ram"] = { "альтерацький баран",
+-- %s whimpers obediently.
+[2926983904] = [===[%s покірно скиглить.]===],
+},
+["Aman"] = { "Аман",
+-- %s dissipates before your eyes.
+[3706881694] = [===[%s розвіюється просто на очах.]===],
+},
+["Anachronos"] = { "Анахронос",
+-- A terrible and costly mistake you have made. It is not my time, mortals.
+[2616995449] = [===[Жахливої помилки ви припустилися — і дорого за неї заплатите. Мій час ще не настав, смертні.]===],
+},
+["Anathera"] = { "Анатера",
+-- So this... this is how it ends, my love...
+[1819946342] = [===[Тож ось... ось як усе закінчується, мій коханий...]===],
+},
+["Anaya"] = { "Анайя",
+-- Farewell, Cerellean, until we are joined once again...
+[1788370995] = [===[Прощавай, Цереліане, допоки смерть не возз'єднає нас...]===],
+},
+["Andrea Halloran"] = { "Андреа Галлоран",
+-- See what I mean?  Get inside right now.
+[4217979283] = [===[Бачиш, про що я кажу? Негайно йди додому.]===],
+-- You get down from there right now!  I don't want you climbing that thing.  It's not safe.
+[3696294497] = [===[А ну злазь звідти негайно! Не смій лазити на цю штуку. Це небезпечно.]===],
+},
+["Angered Infernal"] = { "розлючений пекельник",
+-- Who dares?! I will destroy you!
+[1982025304] = [===[Хто посмів?! Я тебе знищу!]===],
+},
+["Antonio Perelli"] = { "Антоніо Переллі",
+-- %s lets out a deep sigh.
+[946420873] = [===[%s глибоко зітхає.]===],
+-- Adventurers from all over sell things to Antonio-- come look for yourselves what little treasures he has for you this week.
+[3592327971] = [===[Шукачі пригод звідусіль продають свої знахідки Антоніо — приходьте й самі подивіться, які скарби він має для вас цього тижня.]===],
+-- Come one, come all! Antonio's wares are for sale. I may not return for a great deal of time, so come one, come all.
+[2034510278] = [===[Підходьте всі, підходьте! Антоніо продає свої товари. Я можу ще довго не повернутися, тож підходьте всі, підходьте!]===],
+-- Finally, Redridge. A pleasant change from the dark, cold fog of Duskwood.
+[2514331628] = [===[Нарешті Багрянокряжжя. Яка приємна зміна після темного, холодного туману Смерколісся.]===],
+-- Good bye, Goldshire. I'll be back soon enough-- perhaps a week's time.
+[3152858871] = [===[Прощавай, Злотохрестя. Я скоро повернуся — мабуть, за тиждень.]===],
+-- Hear ye, hear ye! I'll pause to sell my wares for only a short time here in Lakeshire. Come to the town hall with haste!
+[3149988162] = [===[Слухайте, слухайте! Я ненадовго зупинився в Приозер'ї, щоб продати свої товари. Поспішайте до ратуші!]===],
+-- Hello, hello, Amy. It's good to be back in Lakeshire and to see you, milady.
+[1242050667] = [===[Привіт, привіт, Емі. Як добре знову бути в Приозер'ї й бачити тебе, моя пані.]===],
+-- Hello, my friends. It is good to see you again. Still keeping our borders free I see. Antonio appreciates your hard work.
+[3547053437] = [===[Вітаю, друзі мої. Радий знову вас бачити. Бачу, ви й далі пильнуєте наші кордони. Антоніо цінує вашу важку працю.]===],
+-- I hate this part of my job. Oh Duskwood, be gentle with poor Antonio.
+[2114879870] = [===[Ненавиджу цю частину своєї роботи. Ох, Смерколісся, змилуйся над бідолашним Антоніо.]===],
+-- Items of antiquity, weapons of war, armor or rarity. Who knows what Antonio will be carrying this week if you do not come look.
+[3125075930] = [===[Старовинні речі, бойова зброя, рідкісні обладунки. Не підійдете — не дізнаєтеся, що Антоніо привіз цього тижня.]===],
+-- Items powerful enough to help make the journey through Duskwood, Antonio Perelli's goods are now for sale here in Lakeshire.
+[4209511343] = [===[Речі, з якими не страшна навіть подорож через Смерколісся! Товари Антоніо Переллі тепер продаються тут, у Приозер'ї.]===],
+-- Known throughout the lands, Antonio Perelli's goods now for sale near Sentinel Hill! I must move on soon, so make haste.
+[3384299627] = [===[Відомі по всіх краях товари Антоніо Переллі тепер продаються біля Сторожового пагорба! Я скоро вирушаю далі, тож поспішайте.]===],
+-- Leave your battles or errands, and browse my incredible wares! Only in Darkshire for a short time... praise the Light for that.
+[4051107255] = [===[Облиште свої битви й доручення та погляньте на мої неймовірні товари! Я в Темнодолі ненадовго... і хвала Світлу за це.]===],
+-- Long-lasting, well-crafted items for sale near the Hill! Come one, come all! Time is short, so make haste.
+[1265668821] = [===[Міцні й добротні речі на продаж біля пагорба! Підходьте всі, підходьте! Часу мало, тож поспішайте.]===],
+-- Off to Darkshire then, I suppose.
+[2422232073] = [===[Що ж, тоді, мабуть, до Темнодолу.]===],
+-- Oh, I will, my friend. I will indeed. You, too, be safe.
+[2581900369] = [===[О, неодмінно, друже. Неодмінно. І ти бережи себе.]===],
+-- The time has come for me to once again make my wares available to all who travel near Sentinel Hill! Come one, come all!
+[2412506618] = [===[Настав час знову запропонувати мої товари всім, хто подорожує біля Сторожового пагорба! Підходьте всі, підходьте!]===],
+-- This week it could be eye of newt, or perhaps a treasure map. You'll never know unless you look. What could Antonio have?
+[3256838002] = [===[Цього тижня це може бути око тритона, а може, й мапа скарбів. Не подивитеся — не дізнаєтеся. Що ж там має Антоніо?]===],
+-- Travelers and adventurers make haste to the town circle and take advantage of Antonio's wonderful prices! Come one, come all!
+[1648975806] = [===[Мандрівники й шукачі пригод, поспішайте на площу та купуйте в Антоніо за чудовими цінами! Підходьте всі, підходьте!]===],
+-- Wares for sale! Wares for sale! Come browse Antonio's wares before I must take my leave, citizens of Goldshire.
+[1454992795] = [===[Купуйте товари! Купуйте товари! Жителі Злотохрестя, погляньте на товари Антоніо, поки я не поїхав.]===],
+-- Well met, travelers of Duskwood! My incredible wares are on sale for a short time in Darkshire. Make haste!
+[738468634] = [===[Вітаю, мандрівники Смерколісся! Мої неймовірні товари можна придбати в Темнодолі, але недовго. Поспішайте!]===],
+-- You're very welcome! I must be on my way... be safe, all of you.
+[486765517] = [===[Нема за що! Мені вже час рушати... бережіть себе всі.]===],
+},
+["Apothecary Renferrel"] = { "аптекар Ренферрел",
+-- %s concocts a potion for <name>.
+[1209015963] = [===[%s готує зілля для {ім'я:р}.#for <name>.]===],
+["!code"] = {
+["cspnfr.-"] = 1209015963,
+},
+},
+["Apothecary Zamah"] = { "аптекарка Зама",
+-- %s fills a container with the toxin.
+[2583607298] = [===[%s наповнює посудину токсином.]===],
+-- %s smiles.
+[2061840479] = [===[%s усміхається.]===],
+},
+["Aquementas"] = { "Акваментас",
+-- %s begins to cast a powerful spell.
+[3969611168] = [===[%s починає творити потужне закляття.]===],
+},
+["Archaedas"] = { "Аркедас",
+-- %s breaks free from his stone slumber!
+[3305657618] = [===[%s виривається з полону кам'яного сну!]===],
+},
+["Archaeologist Flagongut"] = { "археолог Флягопуз",
+-- %s begins to manipulate the Stone of Relu over the two fossils.
+[1603604488] = [===[%s починає водити каменем Релу над двома скам'янілостями.]===],
+},
+["Archmage Allistarj"] = { "архімаг Аллістарж",
+-- %s seems to no longer be able to cast spells. The Felcurse is working!
+[4163066099] = [===[%s, схоже, більше не може чаклувати. Прокляття скверни діє!]===],
+},
+["Archmage Tarsis Kir-Moldir"] = { "архімаг Тарсіс Кір-Молдір",
+-- %s sits down.
+[1255994041] = [===[%s сідає.]===],
+},
+["Argent Guard"] = { "вартовий Сріблястого Світанку",
+-- AACHOOOO!!
+[1616084186] = [===[АПЧХИИИ!!]===],
+-- At ease, friend. While the pact stands, the Scarlet Crusade are our allies. I understand how you feel -
+[1191979781] = [===[Спокійно, друже. Поки діє угода, Багряний Похід — наш союзник. Я розумію, що ти відчуваєш...]===],
+-- I wish somebody would do something about that light-damned cat!
+[3560437822] = [===[Хоч би хтось уже щось зробив із цією проклятою Світлом кішкою!]===],
+-- I'll try. But if they put one foot out of place, I'll see that they pay tenfold for the suffering they've caused.
+[4135351455] = [===[Спробую. Але якщо вони хоч крок ступлять не туди, то заплатять удесятеро за всі страждання, яких завдали.]===],
+-- If it comes to that, know that I have your back. I always will.
+[272137265] = [===[Якщо до цього дійде, знай: я тебе прикрию. Завжди.]===],
+-- They deserve a chance at redemption, as much as the Forsaken do. Can you grant them that, at least?
+[1335708799] = [===[Вони заслуговують на шанс спокутувати провину не менше за відречених. Хоч цей шанс ти можеш їм дати?]===],
+-- Understand my feelings, do you? What these creatures have done to my people is...it's...
+[824143353] = [===[Розумієш, що я відчуваю, кажеш? Те, що ці потвори зробили з моїм народом... це...]===],
+},
+["Argent Scout"] = { "розвідник Сріблястого Світанку",
+-- Silence your steps and careful of your position, their patrols are frequent.
+[3164940905] = [===[Ступай тихо й тримайся непомітно: їхні патрулі тут ходять часто.]===],
+-- The abbey belfry might force their hand and give you the opening you need.
+[474814677] = [===[Дзвіниця абатства може змусити їх діяти — і дати тобі потрібну нагоду.]===],
+-- They've locked the chapel. Something has them on alert.
+[3476217925] = [===[Вони замкнули каплицю. Щось їх насторожило.]===],
+-- Tread carefully, and best of luck to you.
+[3075928231] = [===[Ступай обережно — і хай щастить тобі.]===],
+},
+["Argent Sentry"] = { "караульний Сріблястого Світанку",
+-- The dead walk among us!
+[2131374587] = [===[Мерці ходять серед нас!]===],
+-- This is holy ground, heathen.
+[2679750640] = [===[Це свята земля, {стать:безбожнику:безбожнице}.]===],
+-- You hold evil in your hands, fool! REPENT!
+[1457183013] = [===[Ти тримаєш у руках зло, {стать:дурню:дурепо}! ПОКАЙСЯ!]===],
+-- You risk destroying us all, <race>! You must be terminated!
+[3378131630] = [===[Через тебе ми всі можемо загинути, {раса:к}! Тебе треба знищити!#all, <race>!]===],
+["!code"] = {
+["yurkdgusal..yumtbetd"] = 3378131630,
+},
+},
+["Argus Shadow Mage"] = { "арґуський тіньовий маг",
+-- I tire of this nonsense! Prepare to die!
+[24177102] = [===[Мені набридли ці дурниці! Готуйся померти!]===],
+-- I tire of this nonsense! Prepare to die, <race>!
+[2283721270] = [===[Мені набридли ці дурниці! Готуйся померти, {раса:к}!#die, <race>!]===],
+["!code"] = {
+["teoftsnepetode.."] = 2283721270,
+},
+},
+["Arko'narin"] = { "Арко'нарін",
+-- Ah! Fresh air at last! I never thought I'd see the day...
+[2577116859] = [===[Ах! Нарешті свіже повітря! Я вже й не сподівалася, що дочекаюся цього...]===],
+-- All I need now is a golden lasso.
+[3629662650] = [===[Мені потрібно лиш моє золоте ласо.]===],
+-- DIE, DEMON DOGS!
+[3835335579] = [===[ЗДОХНІТЬ, КЛЯТІ ДЕМОНИ!]===],
+-- NO! What have they done to you!?
+[2508488588] = [===[НІ! Що вони з тобою зробили?!]===],
+-- No! My friend... what's happened? This is all my fault...
+[3953306249] = [===[Ні! Друже мій... що сталося? Це все моя провина...]===],
+-- What was that?! Trey? TREY!?
+[1304928578] = [===[Що це було?! Трей? ТРЕЙ?!]===],
+-- You kept me in that cell for too long, monster!
+[3852998080] = [===[Ви занадто довго тримали мене в тій клітці, чудовисько!]===],
+-- You will not stop me from escaping here, <target>!
+[3142518824] = [===[Ти не завадиш мені втекти звідси, {ціль}!#here, <target>!]===],
+-- You will pay for what you've done to Trey, <target>!
+[3408401762] = [===[Ти заплатиш за те, що сталось з Треєм, {ціль}!#Trey, <target>!]===],
+["!code"] = {
+["yuwlntspmefmeghe.-"] = 3142518824,
+["yuwlpyfrwtyedetoty.-"] = 3408401762,
+},
+},
+["Artist Renfray"] = { "художниця Ренфрі",
+-- The Sarkhoff's... sometimes the Sarkhoff's visit. They are good people.
+[3045384148] = [===[Сархови... іноді Сархови навідуються. Вони добрі люди.]===],
+},
+["Aspect of Banality"] = { "аспект бездумності",
+-- %s recoils in pain as the Judgement of Wisdom washes over it!
+[3417032468] = [===[%s з болем відсахується, коли його огортає Присуд мудрості!]===],
+},
+["Aspect of Corruption"] = { "аспект гріха",
+-- %s recoils in pain as the Judgement of Righteousness washes over it!
+[1816427601] = [===[%s корчиться від болю, коли його накриває Присуд праведності!]===],
+},
+["Aspect of Malice"] = { "аспект злостивості",
+-- %s recoils in pain as the Judgement of Justice washes over it!
+[570303911] = [===[%s з болем відсахується, коли його огортає Присуд правосуддя!]===],
+},
+["Aspect of Shadow"] = { "аспект темрями",
+-- %s recoils in pain as the Judgement of Light washes over it!
+[2271311364] = [===[%s з болем відсахується, коли його огортає Присуд світла!]===],
+},
+["Atal'alarion"] = { "Атал'аларіон",
+-- I'll feast on your bones!
+[720514020] = [===[Я обгризу твої кістки!]===],
+-- My banishment is ended! Let the blood flow!
+[4107680260] = [===[Моє вигнання скінчилося! Нехай поллється кров!]===],
+},
+["Aurius"] = { "Аурій",
+-- Fool! Do you know what you've done? This is sacred ground!
+[3185497480] = [===[{стать:Дурню:Дурепо}! Ти хоч розумієш, що {стать:накоїв:накоїла}? Це священна земля!]===],
+},
+["Avatar of Hakkar"] = { "аватар Гаккара",
+-- DIE, MORTALS!
+[744259549] = [===[ПОМРІТЬ, СМЕРТНІ!]===],
+-- HAKKAR LIVES!
+[2740628973] = [===[ГАККАР ЖИВЕ!]===],
+-- I AM NEAR!
+[1324934624] = [===[Я ВЖЕ БЛИЗЬКО!]===],
+-- I DRAW CLOSER TO THIS WORLD!
+[765193722] = [===[Я НАБЛИЖАЮСЯ ДО ЦЬОГО СВІТУ!]===],
+-- I TASTE THE BLOOD OF LIFE!
+[3590250475] = [===[Я СМАКУЮ КРОВ ЖИТТЯ!]===],
+-- I am here!
+[4150342239] = [===[Я тут!]===],
+-- NOOOO!!
+[1108846365] = [===[НІІІІ!!]===],
+},
+["Balnazzar"] = { "Бальназар",
+-- A waste of time.
+[3646792151] = [===[Марна трата часу.]===],
+-- Begone, Thal'kituun.
+[1650669208] = [===[Геть, Тал'кітуун.]===],
+-- Feel my wrath!
+[2215644364] = [===[Відчуйте мій гнів!]===],
+-- Flee while you can mortal!
+[1716267369] = [===[Тікай, поки можеш, смертний!]===],
+-- I am the undaunted and redoubtable Balnazzar!
+[3133479296] = [===[Я — незламний і грізний Бальназар!]===],
+-- I hunger.
+[3556010861] = [===[Я голодний.]===],
+-- My domain has only begun. You and this false idol have outlived your usefulness.
+[1065071478] = [===[Моє панування лише почалося. Ти і цей фальшивий ідол більше мені не потрібні.]===],
+-- None will bear witness to your ruin.
+[1328171121] = [===[Ніхто не стане свідком вашої загибелі.]===],
+-- The night beckons!
+[4000938560] = [===[Ніч кличе!]===],
+-- This feeble cause will at last tremble under its reckoning.
+[3501558524] = [===[Ця жалюгідна справа нарешті затремтить у час розплати.]===],
+-- Unwise.
+[2940464724] = [===[Необачно.]===],
+-- You dawdling children.
+[3100933614] = [===[Ви, дітлахи-копуші.]===],
+-- Your disruptive tendencies have pained me for the last time mortals.
+[3615827612] = [===[Ви востаннє плутаєте мені плани, смертні.]===],
+-- Your soul is mine!
+[879713163] = [===[Твоя душа — моя!]===],
+},
+["Banal Spirit"] = { "бездумний дух",
+-- %s recoils in pain as the Judgement of Wisdom washes over it!
+[3417032468] = [===[%s з болем відсахується, коли його огортає Присуд мудрості!]===],
+},
+["Baron Aquanis"] = { "барон Акваніс",
+-- %s emerges to protect the Fathom Stone!
+[2053597217] = [===[%s з'являється, щоб захистити камінь глибин!]===],
+-- Baron Aquanis's Ice Barrier dissipates.
+[1966461185] = [===[Льодяний бар'єр барона Акваніса розсіюється.]===],
+-- Baron Aquanis's Ice Barrier weakens.
+[658235428] = [===[Льодяний бар'єр барона Акваніса слабне.]===],
+},
+["Bashana Runetotem"] = { "Башана Рунний Тотем",
+-- Denizens of Kalimdor, the dread beast Aku'mai has been slain and Ashenvale has been cleansed of the blight of the Old Gods' influence. Feel the boon of Blackfathom, and bask in the warmth of the Earth Mother's gaze!
+[2980773496] = [===[Мешканці Калімдору! Жахливого звіра Аку'мая вбито, і Ясенеділ очищено від згубного впливу Старих Богів. Відчуйте благодать Чорноводних глибин, і нехай вас зігріває погляд Матері-Землі!]===],
+},
+["Bazil Thredd"] = { "Базіл Тредд",
+-- Eh? What have we here?
+[1580085615] = [===[Га? Що це в нас тут?]===],
+},
+["Ben Trias"] = { "Бен Тріас",
+-- See you later, Corbett, and tell the missus hello!
+[435186260] = [===[Бувай, Корбете, і передавай вітання дружині!]===],
+-- Take care, and send our regards to your family.
+[2538033031] = [===[Бережи себе і передавай від нас вітання родині.]===],
+},
+["Bingus"] = { "Кіпій",
+-- Help! Guards! It's going to step on me!
+[2544361873] = [===[Рятуйте! Вартові! Воно ж на мене наступить!]===],
+},
+["Blastmaster Emi Shortfuse"] = { "підривниця Емі Куций Запал",
+-- If my people are to have any chance of returning to this...
+[2255991820] = [===[Якщо мій народ хоче мати хоч якийсь шанс повернутися в це...]===],
+-- Oh no! Tremors like these can only mean one thing...
+[784217761] = [===[О ні! Такі поштовхи можуть означати лише одне...]===],
+-- The control panels seem to be malfunctioning.
+[3982168643] = [===[Схоже, панелі керування збоять.]===],
+-- There are still ventilation shafts actively spewing radioactive material throughout Gnomeregan.
+[1361445392] = [===[Вентиляційні шахти досі вивергають радіоактивні речовини по всьому Гномреґану.]===],
+-- These tremors sure aren't helping...
+[1189115224] = [===[І ці поштовхи аж ніяк не допомагають...]===],
+-- We have to seal these vents.
+[717771882] = [===[Треба закупорити ці вентиляційні отвори.]===],
+-- this city...
+[768574561] = [===[Це місто...]===],
+},
+["Blighthound"] = { "чумний гончак",
+-- %s barks in anticipation.
+[2195741828] = [===[%s нетерпляче гавкає.]===],
+},
+["Brandon"] = { "Брендон",
+-- Can you imagine?
+[2415232430] = [===[Уявляєте?]===],
+-- Really?
+[2041867510] = [===[Справді?]===],
+-- That's neat.
+[1020576865] = [===[Класно.]===],
+-- Wow.
+[1008262965] = [===[Ого.]===],
+},
+["Captain Andrews"] = { "капітан Ендрюс",
+-- Heck'va fight ya put up Jarad. Gots'ta keep that shield up more next time. Lana! Yer in!
+[3710595307] = [===[Добряче ти бився, Джараде. Тільки наступного разу тримай щит вище. Лано! Твій вихід!]===],
+-- I've seen you fight better den dat, Lana! You can gettem next time! Tark, get in there and giv'em hell!
+[159250305] = [===[Я бачив, як ти билася й краще, Лано! Наступного разу ти їх зробиш! Тарку, вперед, і дай їм жару!]===],
+-- Jarad, you are up first for us.
+[2676926199] = [===[Джараде, ти виходиш за нас першим.]===],
+-- Outstandin' fightin'! Ya made an old man proud. Keep it up and ale will be on me ta'night.
+[4027447423] = [===[Знатно бились! Порадували старого. Так тримати, і сьогодні ввечері ель за мій рахунок.]===],
+-- Tark, what happened in there? You know yer better den dat! Blue team, you will get yours soon 'nuff!
+[2737105249] = [===[Тарку, шо це було? Ти ж можеш краще! А ти, синя командо, скоро своє отримаєш!]===],
+-- What kinda fightin' was that? I should kick all of ya worthless hides off the team and out of the guard!
+[2040425464] = [===[Шо це за бій такий? Вигнати б вас усіх, нікчем, із команди, та й із варти заразом!]===],
+},
+["Captain Nials"] = { "капітан Ніалс",
+-- %s begins to search through the badges of fallen Stromgarde defenders...
+[581955030] = [===[%s починає перебирати значки полеглих стромвартських захисників...]===],
+-- %s sighs...
+[2081631583] = [===[%s зітхає...]===],
+},
+["Captain Thomas"] = { "капітан Томас",
+-- All of you fought hard and valiantly. It makes me proud to see the warriors you have become.
+[3480058576] = [===[Ви всі билися завзято й відважно. Я пишаюся тим, якими воїнами ви стали.]===],
+-- Bravely fought Narrisha. We will get you next time Red Team!
+[1003186707] = [===[Ти хоробро билася, Нарріше. Наступного разу ми вас здолаємо, червона командо!]===],
+-- Edward, ya leadin' us off. Git in there.
+[2361771964] = [===[Едварде, ти йдеш першим. Ну ж бо, вперед!]===],
+-- Kahil, it was a mighty effort. Come back and rest up. Narrisha will clean this up for us.
+[3050473629] = [===[Кагіле, ти добре постарався. Повертайся й відпочинь. Нарріша з ними розбереться.]===],
+-- We lost this time but don't let it get you down. Concentrate on your special attacks. Keep your shield high and close. Do this and next time victory will be ours!
+[3265470325] = [===[Цього разу ми програли, але не падайте духом. Зосередьтеся на спеціальних атаках. Тримайте щит високо й близько до себе. Робіть так — і наступного разу перемога буде за нами!]===],
+-- You put up a good fight, Edward. Let's see if Kahil can take'em.
+[3301183751] = [===[Ти добре бився, Едварде. Подивимося, чи Кагіл їх здолає.]===],
+},
+["Captured Hakkari Zealot"] = { "полонений ревнитель Гаккарі",
+-- %s smirks.
+[823716160] = [===[%s криво посміхається.]===],
+},
+["Cat"] = { "кішка",
+-- The cat watches the broom intently.
+[4212597047] = [===[Кішка пильно стежить за мітлою.]===],
+},
+["Cauldron Lord Razarch"] = { "хранитель котла Разарх",
+-- The Scourge beckons you, foolish <name>'s Squire.
+[3885889912] = [===[Скара кличе тебе, дурний зброєносцю {ім'я:р}.#foolish <name>'s Squire.]===],
+["!code"] = {
+["tesebsyufh.-se"] = 3885889912,
+},
+},
+["Combat Master Criton"] = { "майстер бою Крітон",
+-- Captains, send forth your first combatants.
+[3837605862] = [===[Капітани, виставляйте своїх перших бійців.]===],
+},
+["Combat Master Szigeti"] = { "майстер бою Зіґетті",
+-- Blue team, Winner!
+[4079248799] = [===[Перемогла синя команда!]===],
+-- Red team, winner!
+[772172707] = [===[Перемогла червона команда!]===],
+},
+["Corrupted Spirit"] = { "грішний дух",
+-- %s recoils in pain as the Judgement of Righteousness washes over it!
+[1816427601] = [===[%s корчиться від болю, коли його накриває Присуд праведності!]===],
+},
+["Crowd Pummeler 9-60"] = { "пробійник натовпу 9-60",
+-- Pummel Delivered.
+[1219653229] = [===[«Луснути» виконано.]===],
+},
+["Curator Thorius"] = { "куратор Торій",
+-- %s dusts the base of the artifact.
+[48090775] = [===[%s змахує пил з основи артефакту.]===],
+-- %s meticulously examines the large vase.
+[1562129486] = [===[%s ретельно оглядає велику вазу.]===],
+},
+["Dalaran Summoner"] = { "даларанський закликач",
+-- %s begins to summon in reinforcements!
+[1500003707] = [===[%s починає викликати підкріплення!]===],
+},
+["Dark Iron Saboteur"] = { "диверсант Темного Заліза",
+-- %s's eyes glow red as he lights his dynamite and begins to cackle madly!
+[562534426] = [===[%s запалює динаміт і божевільно регоче, а його очі палають червоним!]===],
+-- Wahehe! I'm taking you down with me!
+[2759381457] = [===[Вахаха! Я заберу тебе з собою!]===],
+},
+["Darkcaller Yanka"] = { "Янка Темноклич",
+-- The burning of the Wickerman will begin in fifteen minutes!  Come to the festival - located just west of the Undercity - and celebrate Hallow's End and our liberation from the Scourge!
+[225455637] = [===[Спалення Плетеного чоловічка почнеться за п'ятнадцять хвилин! Приходьте на фестиваль, що відразу на захід від Підмістя, і святкуйте Повечір'я святих та наше звільнення від Скари!]===],
+-- The burning of the Wickerman will begin in five minutes!  Come to the festival - located just west of the Undercity - and celebrate Hallow's End and our liberation from the Scourge!
+[625549588] = [===[Спалення Плетеного чоловічка почнеться за п'ять хвилин! Приходьте на фестиваль, що відразу на захід від Підмістя, і святкуйте Повечір'я святих та наше звільнення від Скари!]===],
+-- The burning of the Wickerman will begin in thirty minutes!  Come to the festival - located just west of the Undercity - and celebrate Hallow's End and our liberation from the Scourge!
+[3361249361] = [===[Спалення Плетеного чоловічка почнеться за тридцять хвилин! Приходьте на фестиваль, що відразу на захід від Підмістя, і святкуйте Повечір'я святих та наше звільнення від Скари!]===],
+},
+["Darrowshire Poltergeist"] = { "полтергейст Дарроушира",
+-- Beware Marduk!  Beware, or your strength will wither.
+[872835659] = [===[Стережися Мардука! Стережися, бо сили покинуть тебе.]===],
+-- Captain Redpath!  How could you forsake us!
+[2440848953] = [===[Капітане Редпате! Як ви могли нас покинути!]===],
+-- I was devoured by Horgus!  I can still feel his teeth upon me!
+[3936130296] = [===[Мене зжер Горґус! Я досі відчуваю на собі його зуби!]===],
+},
+["Daryl the Youngling"] = { "Деріл Юний",
+-- Oh, that little curio? You may have it. Perhaps you'll make some sense of the thing. I'm much too busy hunting to be solving such trivia.
+[175015975] = [===[А, ця дрібничка? Можеш забрати її собі. Може, ти щось у ній второпаєш. Я надто зайнятий полюванням, щоб морочитися з такими дурницями.]===],
+},
+["Dawnwatcher Selgorm"] = { "світанковий вартовий Селґорм",
+-- Denizens of Kalimdor, the dread beast Aku'mai has been slain and Ashenvale has been cleansed of the blight of the Old Gods' influence. Bask in the boon of Blackfathom, and bathe in the cleansing light of the dawn!
+[244370849] = [===[Мешканці Калімдору, жахливого звіра Аку'мая вбито, а Ясенеділ очищено від згубного впливу Старих Богів. Тіштеся благословенням Чорноводних глибин і купайтеся в очисному світлі світанку!]===],
+},
+["Decaying Horror"] = { "гниючий жах",
+-- %s breaks apart and loses strength!
+[3625763010] = [===[%s розпадається і слабне!]===],
+},
+["Deepmoss Hatchling"] = { "густомохове дитинча",
+-- %s chitters for help...
+[2185938829] = [===[%s стрекоче, кличучи на допомогу...]===],
+},
+["Delgren the Purifier"] = { "Дельґрен Очиститель",
+-- %s bursts open!
+[3223428837] = [===[%s розколюється!]===],
+-- A simple enough task to break this soulstone!
+[2266864085] = [===[Розбити цей камінь душі — нескладне завдання!]===],
+-- Then we must put an end to Athrikus Narassin. Tell me, spirit, where might we find the other soulgems, to undo his magic?
+[577317484] = [===[Тоді ми мусимо покінчити з Атріком Нарассіном. Скажи мені, духу, де нам шукати інші камені душі, щоб розвіяти його чари?]===],
+},
+["Deliana"] = { "Деліана",
+-- Come to think about it, most everyone involved is dead.  I'll understand if you don't want to be involved in any of this, <name>.
+[3936260567] = [===[Якщо подумати, майже всі, хто був у цьому замішаний, мертві. Я зрозумію, якщо ти не захочеш у це вплутуватися, {ім'я:к}.#of this, <name>.]===],
+-- I didn't mean to drag you into this, <name>.  Ever since we took on a job to steal Lord Valthalak's spellbook, everyone involved has wound up dead or missing.
+[3304877001] = [===[Я не хотіла втягувати тебе в це, {ім'я:к}. Відтоді як ми взялися викрасти книгу заклинань лорда Вальталака, усі причетні або загинули, або зникли безвісти.#into this, <name>.]===],
+-- Trying to find out more about my predicament has been nearly impossible.  The smuggler that hired us has vanished and Anthion Harmon, our mercenary company's leader, is dead.
+[3058736334] = [===[Дізнатися більше про мою халепу майже неможливо. Контрабандист, який нас найняв, зник, а Антіон Гармон, ватажок нашого загону найманців, мертвий.]===],
+-- You're never going to stop coming after me, are you?  Fine, but you won't take me down without a fight!
+[1047473773] = [===[Ти ж ніколи не відчепишся від мене, так? Гаразд, але без бою я не здамся!]===],
+["!code"] = {
+["cetotkatitmteeidisddiludifyudtwttobeidinay"] = 3936260567,
+["dtmntodgyuiots.-ersewetkonjbtoslldvsskeeid"] = 3304877001,
+},
+},
+["Denalan"] = { "Деналан",
+-- %s examines the Moss-twined Heart...
+[2333310718] = [===[%s роздивляється вкрите мохом серце...]===],
+-- %s hurries to his planter.
+[351278543] = [===[%s поспішає до своєї діжки.]===],
+-- %s plants the fruit seeds.
+[2357094755] = [===[%s висаджує насіння з плоду.]===],
+-- %s removes the seeds from the Glowing Fruit...
+[1072204261] = [===[%s дістає насіння зі сяючого плоду...]===],
+-- <name>, underneath the moss, this heart looks like a seed!
+[3737015413] = [===[{Ім'я:к}, під мохом це серце схоже на насінину!#<name>, underneath]===],
+-- I hope this frond takes root...
+[940414192] = [===[Сподіваюся, цей паросток приживеться...]===],
+-- Let's see how these seeds grow in my prepared soil...
+[1543474282] = [===[Подивімося, як зійде це насіння в моєму підготовленому ґрунті...]===],
+-- Let's try planting it in some of my special, prepared soil...
+[255990302] = [===[Спробуймо посадити його в мій особливий підготовлений ґрунт...]===],
+-- Now let us place this rare earth in my planter...
+[47261443] = [===[А тепер насиплемо цю рідкісну землю в мою діжку...]===],
+-- Thank you again, <name>.  This rare earth will be very helpful in my experiments.
+[3559762925] = [===[Ще раз дякую, {ім'я:к}. Ця рідкісна земля дуже допоможе мені в дослідах.#again, <name>.]===],
+["!code"] = {
+[".-uhtemstshtlslesd"] = 3737015413,
+["tkyuan.-tsreehwlbevyhlinmyes"] = 3559762925,
+},
+},
+["Derina Rumdnul"] = { "Деріна Румднул",
+-- Gimlok!  Gimlok! Get in here this instant!
+[113030349] = [===[Гімлоку! Гімлоку! А ну негайно додому!]===],
+-- Gimlok, don't you go and get your clothes all dirty.
+[1435595914] = [===[Гімлоку, гляди мені, не забрудни одяг!]===],
+-- Where has the boy gotten to now?
+[3309758647] = [===[І куди цей хлопчисько знову подівся?]===],
+},
+["Devlin Agamand"] = { "Девлін Аґаманд",
+-- Father?  Are you proud of me now? HAHAH!
+[2357313791] = [===[Батьку? Тепер ти пишаєшся мною? ХА-ХА-ХА!]===],
+-- Here to visit the family?  Die, fool!
+[1859278019] = [===[{стать:Прийшов:Прийшла} провідати родину? Здихай, {стать:дурню:дурепо}!]===],
+-- I am the head of the family.  Me.  ME!!!
+[1778457910] = [===[Я голова родини. Я. Я!!!]===],
+-- I'm cold, lord.  When will you keep your promise?
+[414253213] = [===[Мені холодно, лорде. Коли ви дотримаєте обіцянки?]===],
+-- Mother, oh mother.  You should have listened to me...
+[784654518] = [===[Мамо, ох, мамо. Треба було тобі мене послухати...]===],
+-- My family hates me.  Frightened idiots, all of them!
+[680686621] = [===[Родина мене ненавидить. Налякані ідіоти, всі до одного!]===],
+-- The Agamand Mills is held by the Scourge, <class>.  Join us!
+[4154390439] = [===[Млини Аґамандів у руках Скари, {клас:к}. Приєднуйся до нас!#Scourge, <class>.]===],
+-- They thought I was weak.  Haha!!
+[3672803721] = [===[Вони вважали мене слабаком. Ха-ха!!]===],
+-- Thurman my brother, who's laughing now?  Hah!
+[1698190110] = [===[Турмане, брате мій, хто тепер сміється? Ха!]===],
+["!code"] = {
+["teadmsishdbytese..jnus"] = 4154390439,
+},
+},
+["Disciple of Naralex"] = { "послідовник Наралекса",
+-- %s begins to perform the awakening ritual on Naralex.
+[971999638] = [===[%s починає ритуал пробудження Наралекса.]===],
+-- At last! Naralex awakes from the nightmare.
+[2240163412] = [===[Нарешті! Наралекс пробуджується від кошмару.]===],
+-- At last! Naralex can be awakened! Come aid me, brave adventurers!
+[1341229874] = [===[Нарешті! Наралекса можна пробудити! Допоможіть мені, сміливі шукачі пригод!]===],
+-- Attacked! Help get this <target> off of me!
+[4281056906] = [===[На мене напали! Допоможіть позбутися {ціль:р}!#this <target> off]===],
+-- Beyond this corridor, Naralex lies in fitful sleep. Let us go awaken him before it is too late.
+[309047129] = [===[За цим коридором Наралекс спить неспокійним сном. Ходімо пробудимо його, поки не пізно.]===],
+-- Come. We must continue. There is much to be done before we can pull Naralex from his nightmare.
+[4089678091] = [===[Ходімо. Нам треба рухатися далі. Ще багато чого треба зробити, перш ніж ми витягнемо Наралекса з його кошмару.]===],
+-- Deal with this <target>! I need to prepare to awake Naralex!
+[3136337392] = [===[Розберіться з {ціль:о}! Мені треба підготуватися до пробудження Наралекса!#with this <target>!]===],
+-- I can't handle this <target> alone! Help!
+[4253838440] = [===[Я не впораюся з {ціль:о} без вас! Допоможіть!#this <target> alone]===],
+-- I must make the necessary preparations before the awakening ritual can begin. You must protect me!
+[1570510411] = [===[Я маю все підготувати, перш ніж почнеться ритуал пробудження. Захистіть мене!]===],
+-- Protect me brave souls as I delve into the Emerald Dream to rescue Naralex and put an end to this corruption!
+[3175146848] = [===[Захистіть мене, сміливці, поки я занурюватимуся в Смарагдовий Сон, щоб урятувати Наралекса й покласти край цій порчі!]===],
+-- The caverns have been purified. To Naralex's chamber we go!
+[4098272107] = [===[Печери очищено. Вирушаймо до покоїв Наралекса!]===],
+-- These caverns were once a temple of promise for regrowth in the Barrens. Now, they are the halls of nightmares.
+[1988424071] = [===[Колись ці печери були храмом надії на те, що Степи знову зазеленіють. Тепер це зали кошмарів.]===],
+-- This <target> is a minion from Naralex's nightmare no doubt!
+[3838057840] = [===[Без сумніву, {ціль} — посіпака з кошмару Наралекса!#This <target> is a]===],
+-- Within this circle of fire I must cast the spell to banish the spirits of the slain Fanglords.
+[3280098826] = [===[У цьому вогняному колі я маю прочитати закляття, щоб вигнати духів убитих лідерів ікла.]===],
+["!code"] = {
+["adhpgtts.-ofofme"] = 4281056906,
+["dlwhts.-ndtopetoaenx"] = 3136337392,
+["cthets.-aehp"] = 4253838440,
+["ts.-ismnfmnsnenodt"] = 3838057840,
+},
+},
+["Doc Mixilpixil"] = { "Док Міксільпіксіль",
+-- %s examines the blood in the bottle.
+[1732975873] = [===[%s роздивляється кров у пляшечці.]===],
+-- %s prepares his syringe.
+[705258730] = [===[%s готує шприц.]===],
+-- %s seems to be talking to the squirrel and the statue. He periodically points in your direction.
+[2655340319] = [===[%s, схоже, розмовляє з білкою та статуєю. Час від часу він показує у ваш бік.]===],
+},
+["Doctor Theolen Krastinov"] = { "доктор Теолен Крастінов",
+-- The doctor is in!
+[2875868138] = [===[Доктор приймає!]===],
+},
+["Doctor Weavil"] = { "доктор Жло",
+-- %s eyes you suspiciously.
+[1900115165] = [===[%s підозріло дивиться на вас.]===],
+},
+["Donova Snowden"] = { "Донова Снігосхов",
+-- %s looks around nervously.
+[2001981304] = [===[%s нервово озирається.]===],
+-- %s tosses the sword into the shallow pool.
+[1110444713] = [===[%s кидає меч у мілку водойму.]===],
+},
+["Dorius"] = { "Дорій",
+-- %s's laughter trails off...
+[2387208967] = [===[%s поступово перестає сміятися...]===],
+-- And ultimately, it was Ragnaros that named me when I was reborn as an acolyte of fire: Lathoric... Lathoric the Black.
+[2570086471] = [===[І зрештою саме Раґнарос дав мені ім'я, коли я переродився послушником вогню: Латорик... Латорик Чорний.]===],
+-- Bravo! Bravo! Good show. What? You thought I was dead?
+[2107013385] = [===[Браво! Браво! Чудова вистава. Що? Ви думали, що я мертвий?]===],
+-- Fools, I knew that if I played upon my brother's feeble emotions, he would send 'rescuers.'
+[316809536] = [===[Дурні! Я знав, що коли зіграю на жалюгідних почуттях брата, він пошле «рятівників».]===],
+-- How easy it was to manipulate you into recovering the last Suntara stone from those imbeciles of the Twilight's Hammer.
+[2182272031] = [===[Як легко було змусити вас забрати останній камінь Сантари в тих недоумків із Сутінкового Молота.]===],
+-- It was the will of Ragnaros that Obsidion be built. Obsidion will destroy the Blackrock orcs of Blackrock Spire, uniting us with our bretheren in the fiery depths.
+[3176581194] = [===[Раґнарос звелів збудувати Обсидіона. Обсидіон знищить орків Чорнокаменю в Чорноскельному шпилі й об'єднає нас із нашими братами у вогняних глибинах.]===],
+-- When I stumbled upon the Suntara stones at the Grimesilt Digsite, the power of Ragnaros surged through my being. It was Ragnaros that gave me a purpose.
+[1300638111] = [===[Коли я натрапив на камені Сантари на розкопках Бруднохмурого, сила Раґнароса наповнила все моє єство. Саме Раґнарос дав мені мету.]===],
+},
+["Dorius Stonetender"] = { "Дорій Камнеглад",
+-- %s points to the parchment on the ground.
+[249453024] = [===[%s вказує на пергамент, що лежить на землі.]===],
+-- ARRRRRGH! He got me!
+[1511617009] = [===[АРРРРРГХ! Він мене дістав!]===],
+-- Are you going to let an injured dwarf do all the work for you?
+[3845591895] = [===[Ти що, дозволиш пораненому дворфові все робити за тебе?]===],
+-- I'm about to open a can on this <target>.
+[1804920757] = [===[Ну все, зараз я відлупцюю {ціль:з}.#on this <target>.]===],
+-- I've got to quit smoking! Give me a minute to catch my breath.
+[3506973221] = [===[Треба кидати курити! Дай мені хвилинку перевести подих.]===],
+-- It's on! <target>, meet my fists. Fists, say hello to <target>.
+[332342855] = [===[Понеслося! {Ціль:к}, знайомся з моїми кулаками. Кулаки, привітайтеся з {ціль:о}.#It's on! <target>, meet]===],
+-- Onward! And be on guard this time! I'm not going to carry anymore fights.
+[3749174388] = [===[Уперед! І цього разу будь насторожі! Я більше не збираюся тягти всі бійки на собі.]===],
+-- Stop... need to catch.... my breath.
+[1930849980] = [===[Стій... треба перевести... подих.]===],
+-- The gate is in sight! We're going to make it! But first, I need to take a breather.
+[53207433] = [===[Ворота вже видно! Ми дійдемо! Але спершу мені треба перепочити.]===],
+-- This is the place, <race>: The Cauldron! Mark it on a map or do something so that you don't forget. If anything ever happened to me, my team would be stuck in that mine forever.
+[582607417] = [===[Ось це місце, {раса:к}: Котел! Познач його на мапі чи зроби ще щось, щоб не забути. Якщо зі мною щось станеться, моя бригада назавжди застрягне в тій шахті.#the place, <race>:]===],
+-- We're almost to safety. From here, we run. Try not to get too far behind! GO!
+[1097563681] = [===[Ми майже в безпеці. Звідси біжимо. Намагайся не відставати! ГАЙДА!]===],
+["!code"] = {
+["imattooncnonts.-"] = 1804920757,
+["ison.-mtmyfsfssyhoto.-"] = 332342855,
+["tsistepe..tecnmkitonmpordosgsottyudtftifag"] = 582607417,
+},
+},
+["Dorn Plainstalker"] = { "Дорн Рівнинний Ловець",
+-- Until we meet again, brave one.
+[179421550] = [===[До наступної зустрічі, {стать:сміливцю:сміливице}.]===],
+},
+["Dran Droffers"] = { "Дран Дрофферс",
+-- Boy, you couldn't fix a sandwich without someone tellin' ya how to do it.
+[1963842426] = [===[Ех, синку, ти й бутерброда не зробиш, якщо тобі не розкажуть, як це робиться.]===],
+-- Malton, you dummy!
+[1268200484] = [===[Малтоне, дурню ти такий!]===],
+-- Now we just need to figure out how to get this thing working again.
+[1705207009] = [===[Тепер лишилося тільки придумати, як знову запустити цю штуку.]===],
+},
+["Draz'Zilb"] = { "Драз'Зільб",
+-- %s begins to cast a spell over the hearts and tongues.
+[3159244458] = [===[%s починає творити чари над серцями та язиками.]===],
+-- The brood of Onyxia!
+[3294122693] = [===[Виводок Оніксії!]===],
+},
+["Dread Guard"] = { "вартовий жаху",
+-- %s is pulled back to Xoroth!
+[3465897122] = [===[%s мимоволі повертається до Зороту!]===],
+},
+["Dreamscythe"] = { "Жнець Сну",
+-- He shoots, he scores!
+[1781448776] = [===[Удар — і гол!]===],
+},
+["Drek'Thar"] = { "Дрек'Тар",
+-- I'm here!  Come and get me you alliance pansies!
+[97742192] = [===[Я тут! Ну ж бо, підходьте, альянсівські неженки!]===],
+-- If you will not leave Alterac Valley on your own, then the Frostwolves will force you out!
+[2215898138] = [===[Якщо ви не підете з Альтерацької долини самі, Морозні Вовки вас виженуть!]===],
+-- Leave no survivors!
+[3507022846] = [===[Не залишайте нікого живим!]===],
+-- Stormpike filth! In my keep?! Slay them all!
+[924060215] = [===[Бурешпильська наволоч! У моїй фортеці?! Убийте їх усіх!]===],
+-- Stormpike weaklings, face me in my fortress - if you dare!
+[1709865636] = [===[Бурешпильські слабаки, спробуйте здолати мене в моїй фортеці — якщо наважитеся!]===],
+-- Today, you will meet your ancestors!
+[1287438511] = [===[Сьогодні ви зустрінетеся зі своїми предками!]===],
+-- You are no match for the strength of the Horde!
+[1651450423] = [===[Вам не встояти перед силою Орди!]===],
+-- You cannot defeat the Frostwolf clan!
+[2788307617] = [===[Вам не здолати клан Морозних Вовків!]===],
+-- You seek to draw the General of the Frostwolf legion out from his fortress? PREPOSTEROUS!
+[1439000034] = [===[Хочете виманити генерала легіону Морозних Вовків з його фортеці? НІСЕНІТНИЦЯ!]===],
+-- Your attacks are slowed by the cold, I think!
+[3115221910] = [===[Здається, холод сповільнює ваші удари!]===],
+-- Your spirits are weak, and your blows are weaker!
+[926841163] = [===[Ваш дух слабкий, а удари — ще слабші!]===],
+},
+["Drull"] = { "Друлл",
+-- Ah, it is good to be free of my bonds! Have you freed Tog'thar yet? The humans split us up after our capture.
+[2174168728] = [===[Ах, як добре скинути пута! Ти вже {стать:звільнив:звільнила} Тоґ'тара? Люди розлучили нас, коли схопили.]===],
+-- Go on ahead without me! I will make my own way to Tarren Mill.
+[3279249384] = [===[Іди далі без мене! Я сам доберуся до Тарренського Млина.]===],
+},
+["Drunken Footpad"] = { "п'яний харциз",
+-- Mmm... I love my delicious Southshore stout.
+[856104164] = [===[Ммм... Як же я люблю своє смачне південнобережне міцне.]===],
+-- Southshore stout, how do I love thee? Let me count the ways...
+[316665268] = [===[Південнобережне міцне, як я тебе кохаю? Дай-но полічу...]===],
+},
+["Dughal Stormwing"] = { "Дугал Бурекрил",
+-- Thank you, <name>! I'm free!!!
+[108477672] = [===[Дякую, {ім'я:к}! Я вільний!!!#you, <name>!]===],
+["!code"] = {
+["tkyu.-imfe"] = 108477672,
+},
+},
+["Duriel Moonfire"] = { "Дюріель Місяцежар",
+-- Who dares attack the Silverwing Outpost?!?
+[4028491318] = [===[Хто посмів напасти на Срібнокрилу заставу?!?]===],
+},
+["Durnan Furcutter"] = { "Дарнан Хутростриг",
+-- Oooooo hot hot hot!  If that won't put spring in your step, I don't know what will!
+[4192183601] = [===[Ооооо, гаряче-гаряче-гаряче! Якщо вже це не додасть тобі бадьорості, то я й не знаю, що додасть!]===],
+-- There's nothing like some scalding mornbrew on a chilly Dun Morogh day to get things started right!
+[1453369247] = [===[Ніщо так не допомагає добре почати холодний день у Дун-Морогу, як пекуча ранкображка!]===],
+},
+["Electrocutioner 6000"] = { "Електрошокер 6000",
+-- Electric justice!
+[416161370] = [===[Електричне правосуддя!]===],
+},
+["Elemental Slave"] = { "елементаль-невільник",
+-- %s begins to crack and break apart.
+[2881056648] = [===[%s починає тріскатися й розсипатися.]===],
+-- %s is reduced to rubble, but still continues to fight
+[111837645] = [===[%s розсипається на уламки, але й далі б'ється]===],
+-- %s's strength dwindles as chunks of rock break off
+[2045375779] = [===[%s слабшає: від нього відколюються кам'яні брили]===],
+},
+["Elly Langston"] = { "Еллі Ленгстон",
+-- Been a tough day? A nice ale should loosen those worries right up.
+[1519275809] = [===[Важкий день? Добрий кухоль елю вмить розвіє всі турботи.]===],
+-- Good day, <class>. What would you like?
+[410740795] = [===[Добрий день, {клас:к}. Що бажаєте?#Good day, <class>.]===],
+-- Hi, what would you like?
+[2174402448] = [===[Вітаю, що бажаєте?]===],
+-- Look what the cat dragged in. What can I get you, <name>?
+[141291300] = [===[Гляньте-но, кого вітром занесло! Що вам принести, {ім'я:к}?#get you, <name>?]===],
+-- Well hello, <name>, what can I get you today?
+[334650926] = [===[О, вітаю, {ім'я:к}! Що вам принести?#hello, <name>, what]===],
+-- What can I do for you?
+[1331538140] = [===[Чим можу допомогти?]===],
+-- What do you fancy, <sir/miss>?
+[3780665900] = [===[Що бажаєте, {стать:пане:пані}?#fancy, <sir/miss>?]===],
+["!code"] = {
+["gddy..wtwdyule"] = 410740795,
+["lkwttectddinwtcngtyu.-"] = 141291300,
+["wlho.-wtcngtyuty"] = 334650926,
+["wtdoyufy.."] = 3780665900,
+},
+},
+["Enraged Foulweald"] = { "гидколісний берсерк",
+-- %s attacks Karang's Banner!
+[4116141821] = [===[%s атакує хоругву Каранґа!]===],
+},
+["Eranikus the Redeemed"] = { "Еранік Спокутий",
+-- And heroes... I hold that which you seek. May it once more see the evil dissolved. Remulos, see to it that our champion receives the shard of the Green Flight.
+[193359977] = [===[А ви, герої... У мене є те, що ви шукаєте. Нехай воно знову допоможе розвіяти зло. Ремуле, подбай, щоб {стать:наш чемпіон отримав:наша чемпіонка отримала} уламок Зеленого крила.]===],
+-- But... Malfurion, Cenarius, Ysera... they still fight. They need me. I must return to the Dream at once.
+[3704169983] = [===[Але... Малфуріон, Кенарій, Ізера... вони досі борються. Я їм потрібен. Я мушу негайно повернутися до Сну.]===],
+-- My lady, I am unworthy of your prayer. Truly, you are an angel of light. Please, assist me in returning to the barrow den so that I may return to the Dream. I, like Malfurion, also have a love awaiting me... I must return to her... to protect her...
+[2137370898] = [===[Моя леді, я не гідний вашої молитви. Ви воістину ангел світла. Прошу, допоможіть мені дістатися курганного лігва, щоб я зміг повернутися до Сну. Як і на Малфуріона, на мене теж чекає кохана... Я мушу повернутися до неї... захистити її...]===],
+},
+["Eranikus, Tyrant of the Dream"] = { "Еранік, Тиран Сну",
+-- %s lets loose a sinister laugh.
+[1138719073] = [===[%s зловісно регоче.]===],
+-- %s roars furiously.
+[1769237061] = [===[%s люто реве.]===],
+-- And heroes... I hold that which you seek. May it once more see the evil dissolved. Remulos, see to it that our champion receives the shard of the Green Flight.
+[193359977] = [===[А ви, герої... У мене є те, що ви шукаєте. Нехай воно знову допоможе розвіяти зло. Ремуле, подбай, щоб {стать:наш чемпіон отримав:наша чемпіонка отримала} уламок Зеленого крила.]===],
+-- But... Malfurion, Cenarius, Ysera... they still fight. They need me. I must return to the Dream at once.
+[3704169983] = [===[Але... Малфуріон, Кенарій, Ізера... вони досі борються. Я їм потрібен. Я мушу негайно повернутися до Сну.]===],
+-- Defeated my minions? Then face me, mortals!
+[3657324045] = [===[Здолали моїх прислужників? Тоді спробуйте впоратися зі мною, смертні!]===],
+-- For so long, I was lost... The Nightmare's corruption had consumed me... And now, you... all of you... you have saved me. Released me from its grasp.
+[52287649] = [===[Я так довго блукав у пітьмі... Зараза Кошмару поглинула мене... А тепер ви... всі ви... ви врятували мене. Вирвали з його лабет.]===],
+-- I... I feel... I feel the touch of Elune upon my being once more... She smiles upon me... Yes... I...
+[3455984470] = [===[Я... я відчуваю... Я знову відчуваю на собі дотик Елуни... Вона всміхається мені... Так... Я...]===],
+-- IT BURNS! THE PAIN... SEARING...
+[2994464942] = [===[ПЕЧЕ! ЦЕЙ БІЛЬ... ПАЛЮЧИЙ...]===],
+-- My lady, I am unworthy of your prayer. Truly, you are an angel of light. Please, assist me in returning to the barrow den so that I may return to the Dream. I, like Malfurion, also have a love awaiting me... I must return to her... to protect her...
+[2137370898] = [===[Моя леді, я не гідний вашої молитви. Ви воістину ангел світла. Прошу, допоможіть мені дістатися курганного лігва, щоб я зміг повернутися до Сну. Як і на Малфуріона, на мене теж чекає кохана... Я мушу повернутися до неї... захистити її...]===],
+-- My redemption? You are bold, little one. My redemption comes by the will of my god.
+[2732945011] = [===[Моя спокута? Яка зухвалість, маля. Моя спокута настане лише з волі мого бога.]===],
+-- Pitiful, predictable mortals... You know not what you have done! The Master's will fulfilled. The Moonglade shall be destroyed and Malfurion along with it!
+[2107694500] = [===[Жалюгідні, передбачувані смертні... Ви не знаєте, що накоїли! Волю господаря виконано. Місячну галявину буде знищено, а разом із нею й Малфуріона!]===],
+-- Remulos, look how easy they fall before me? You can stop this, fool. Turn the druid over to me and it will all be over...
+[3606275435] = [===[Ремуле, бачиш, як легко вони падають переді мною? Ти можеш це зупинити, дурню. Віддай мені друїда — і все скінчиться...]===],
+-- Rise, servants of the Nightmare! Rise and destroy this world! Let there be no survivors...
+[2422522466] = [===[Повстаньте, слуги Кошмару! Повстаньте і знищте цей світ! Не залишайте нікого живим...]===],
+-- WHY? Why did this happen to ... to me? Where were you Tyrande? Where were you when I fell from the grace of Elune?
+[3898304765] = [===[ЧОМУ? Чому це сталося... зі мною? Де ти була, Тірандо? Де ти була, коли я втратив ласку Елуни?]===],
+-- Where is your savior? How long can you hold out against my attacks?
+[491464736] = [===[Де ж ваш рятівник? Скільки ще ви встоїте під моїм натиском?]===],
+-- You are certainly not your father, insect. Should it interest me, I would crush you with but a swipe of my claws. Turn Shan'do Stormrage over to me and your pitiful life will be spared along with the lives of your people.
+[3880218788] = [===[Ти явно не рівня своєму батькові, комахо. Якби мені заманулося, я розчавив би тебе одним помахом пазурів. Віддай мені Шан'до Шаленство Бурі — і я пощаджу твоє жалюгідне життя, а також життя твого народу.]===],
+-- Your world shall suffer an unmerciful end. The Nightmare comes for you!
+[1064782544] = [===[Ваш світ спіткає нещадний кінець. Кошмар іде по вас!]===],
+},
+["Erich Lohan"] = { "Еріх Логан",
+-- Ask me how to get a free drink at the Blue Recluse!
+[550706322] = [===[Спитайте мене, як випити задарма в «Синьому Відлюднику»!]===],
+-- Come for the beer, stay for the atmosphere!
+[1324615249] = [===[Приходьте по пиво, а лишайтеся заради атмосфери!]===],
+-- Feeling blue? Come on down to the Blue Recluse for a good time!
+[1724019306] = [===[Нудьга заїла? Завітайте до «Синього Відлюдника» — тут не засумуєте!]===],
+-- Head on over to the Blue Recluse. Where everybody knows your name!
+[1761518552] = [===[Завітайте до «Синього Відлюдника». Туди, де всі знають ваше ім'я!]===],
+-- The only place in Stormwind where magic and spirits mix, come to the Blue Recluse!
+[4213858970] = [===[Єдине місце у Штормовії, де чари змішують із чаркою, — приходьте до «Синього Відлюдника»!]===],
+},
+["Erk"] = { "Ерк",
+-- Caught one! I'll see if any of the guards are hungry. Come on Fang!
+[3532194691] = [===[Спіймав одну! Подивлюся, чи не голодні вартові. Ходімо, Ікло!]===],
+-- Hmmm... I think I need better bait. I'll check my father's wagon.
+[3821827709] = [===[Хм-м... Здається, мені потрібна краща наживка. Зазирну до татового воза.]===],
+-- Hmmm... Where is my fishing hook? Oh, there it is.
+[1688179193] = [===[Хм-м... Де ж мій гачок? А, ось він.]===],
+-- I caught a fish if you are hungry...
+[2912718103] = [===[Я спіймав рибу, якщо хочеш їсти...]===],
+-- Let's give this a try...
+[1638166860] = [===[Ну, спробуймо...]===],
+-- Let's see if the fish are biting.
+[1284353139] = [===[Подивимось, чи клює.]===],
+-- Quillboar scraps! These should do the trick. Fish love Quillboar.
+[2532166539] = [===[Обрізки свинобраза! Оце те, що треба. Риба обожнює свинобразів.]===],
+-- Zug zug! Happy to help!
+[3322659016] = [===[Заґ-заґ! Радий допомогти!]===],
+},
+["Estelle Gendry"] = { "Естель Ґендрі",
+-- Ah, here's one.
+[1954052682] = [===[Ага, ось один.]===],
+-- Good luck out there, <name>.
+[3421066851] = [===[Щасти тобі там, {ім'я:к}.#out there, <name>.]===],
+-- Let me go get you a set of tools, <name>.
+[3757885073] = [===[Зараз принесу тобі набір інструментів, {ім'я:к}.#tools, <name>.]===],
+["!code"] = {
+["gdlkotte.-"] = 3421066851,
+["ltmegogtyustofts.-"] = 3757885073,
+},
+},
+["Falfindel Waywarder"] = { "Фалфіндел Шляхостраж",
+-- Spirits of the forest come forth and heed nature's call!
+[1304377254] = [===[Духи лісу, з'явіться й відгукніться на поклик природи!]===],
+-- Spirits of the forest, you are needed! Make haste to the Charred Vale!
+[1492758010] = [===[Духи лісу, ви потрібні! Поспішайте до Обвугленої долини!]===],
+-- We must hurry.
+[2457768372] = [===[Треба поспішати.]===],
+},
+["Falgran Hastil"] = { "Фальґран Гастіл",
+-- Falgran Hastil reporting, sir. I will find where the hoofprints lead and report back to you.
+[398045098] = [===[Фальґран Гастіл прибув, сер. Я з'ясую, куди ведуть сліди копит, і доповім вам.]===],
+},
+["Fallen Hero of the Horde"] = { "полеглий герой Орди",
+-- %s points to the west.
+[3332661430] = [===[%s вказує на захід.]===],
+-- My fury is released!
+[1057746049] = [===[Моя лють вирвалася на волю!]===],
+},
+["Falrin Treeshaper"] = { "Фалрін Деревотворець",
+-- Friends of yours?
+[2050593586] = [===[Твої друзі?]===],
+},
+["Falstad Wildhammer"] = { "Фальстад Дикий Молот",
+-- Invaders! Invaders! We're under attack, boys! Get 'em!
+[4159558781] = [===[Загарбники! Загарбники! На нас напали, хлопці! Бий їх!]===],
+},
+["Fam'retor Guardian"] = { "вартовий Фам'ретор",
+-- WHO DARES?! You shall be destroyed!
+[2020240358] = [===[ХТО ПОСМІВ?! Тебе буде знищено!]===],
+},
+["Farmer Furlbrow"] = { "фермер Хмуробров",
+-- Can't believe the forsaken wagon broke down.  Ain't no luck to be had in this land. . . .
+[1166826924] = [===[Не віриться, що цей клятий віз зламався. Нема в цьому краю ніякого щастя...]===],
+-- We'll be out of here just as soon as I get this wagon fixed. . . .
+[2426486481] = [===[Поїдемо звідси, щойно я полагоджу цей віз...]===],
+},
+["Farmer Kent"] = { "фермер Кент",
+-- The assassins are over here! Quickly, before they reach the Magistrate!
+[1136834711] = [===[Душогуби тут! Швидше, поки вони не дісталися до війта!]===],
+-- They're here! They're over here! Help me!
+[3476720766] = [===[Вони тут! Ось вони, тут! Допоможіть!]===],
+},
+["Farrin Daris"] = { "Фаррін Даріс",
+-- I can't even visit my father's grave in peace anymore.
+[962475951] = [===[Я вже навіть не можу спокійно провідати могилу свого батька.]===],
+-- I fear something dark is coming.
+[3776700707] = [===[Боюся, насувається щось лихе.]===],
+-- The light appears to have forsaken us.
+[4195739368] = [===[Здається, Світло покинуло нас.]===],
+-- When will someone do something about the undead?
+[1817483286] = [===[Коли вже хтось щось зробить із цими невмерлими?]===],
+-- Where is everyone?
+[4251862878] = [===[Де всі поділися?]===],
+-- Why haven't the Stormwind guards come?
+[20405502] = [===[Чому досі не прийшли вартові Штормовію?]===],
+},
+["Father Lankester"] = { "отець Ланкестер",
+-- Ugh! What is that scoundrel doing sending his vermin to me? Get out of my sight before I take what is left of your life. And take this with you.
+[3400923138] = [===[Тьху! Навіщо цей негідник посилає до мене своїх шкідників? Геть з очей, поки я не забрав рештки твого життя. І забери оце з собою.]===],
+},
+["Feegly the Exiled"] = { "Фіґлі Вигнанець",
+-- %s begins to make strange grunting noises. The Tear of the Moons drops to the ground and shatters.
+[285281454] = [===[%s починає дивно рохкати. Сльоза Місяця падає на землю й розбивається.]===],
+-- %s begins to rub the Tear of the Moons.
+[3803123038] = [===[%s потирає Сльозу Місяця.]===],
+-- Power! Glorious power!
+[2356074593] = [===[Сила! Велична сила!]===],
+-- The power of the Tear of the Moons is mine! Mine I say!
+[3043799545] = [===[Сила Сльози Місяця — моя! Моя, кажу!]===],
+},
+["Fel'zerul"] = { "Фел'зерул",
+-- I hereby destroy these instruments of evil! For the Horde!
+[3952235851] = [===[Я знищую ці знаряддя зла! За Орду!]===],
+},
+["Felhound Tracker"] = { "скверношукач",
+-- %s searches for a source of arcane energy.
+[1839223491] = [===[%s шукає джерело арканічної енергії.]===],
+},
+["Fenstad Argyle"] = { "Фенстад Арґайл",
+-- Hey, <name>. Over here, I want to talk to you.
+[2880665044] = [===[Гей, {ім'я:к}. Підійди сюди, я хочу з тобою поговорити.#Hey, <name>.]===],
+["!code"] = {
+["hy.-orhewttotktoyu"] = 2880665044,
+},
+},
+["Feugen"] = { "Фойґен",
+-- %s is jolted back to life!
+[3981094644] = [===[%s оживає від електричного розряду!]===],
+-- Feed you to master!
+[2267692068] = [===[Згодувати тебе хазяїну!]===],
+-- Feugen make master happy.
+[3768490275] = [===[Фойґен порадувати хазяїна.]===],
+},
+["Field Marshal Chambers"] = { "фельдмаршал Чамберс",
+-- Alright, I'll sign writs now. Bring 'em to the front, maggots.
+[1058497115] = [===[Гаразд, тепер я підписуватиму подяки за супровід. Несіть їх сюди, черви.]===],
+-- Job well done, soldier. Dismissed!
+[2180717581] = [===[Чудова робота, солдате. {стать:Вільний:Вільна}!]===],
+},
+["Field Marshal Stonebridge"] = { "фельдмаршал Камнеміст",
+-- Citizens of the Alliance, the Lord of Blackrock is slain! Nefarian has been subdued by the combined might of <name> and <his/her> allies!
+[2867974745] = [===[Громадяни Альянсу, повелителя Чорноскельної гори вбито! Нефаріана здолала об'єднана міць {ім'я:р} та {стать:його:її} союзників!#of <name> and#and <his/her> allies!]===],
+-- Let your spirits rise! Rally around your champion, bask in <his/her> glory! Revel in the rallying cry of the dragon slayer!
+[890081167] = [===[Підбадьортеся! Згуртуйтеся довкола {стать:свого чемпіона:своєї чемпіонки}, втішайтеся {стать:його:її} славою! Радійте бойовому кличу вбивці драконів!#bask in <his/her> glory!]===],
+["!code"] = {
+["csofteaeteldofbkissnnnhsbnsdbytecdmtof.-ad"] = 2867974745,
+["ltyrssreryadyrcnbkinh.gyrlintergcyoftednsr"] = 890081167,
+},
+},
+["Fireguard Destroyer"] = { "вогнестраж-винищувач",
+-- HALT!  There were...reports...of a...disturbance.
+[3456112529] = [===[СТІЙ! Надійшли...повідомлення...про...заворушення.]===],
+-- We...are...investigating.
+[472388889] = [===[Ми...ведемо...розслідування.]===],
+},
+["First Mate Fitzsimmons"] = { "перший помічник Фіцсіммонс",
+-- %s growls and looks around him aggressively
+[2258981745] = [===[%s гарчить і вороже озирається]===],
+-- %s mumbles incoherent words.
+[3484839465] = [===[%s бурмоче щось нерозбірливе.]===],
+-- %s raises his mug to his eye, and frowns.
+[2704589832] = [===[%s підносить кухоль до ока й хмуриться.]===],
+-- %s swaggers heavily.
+[1561107184] = [===[%s бундючно перевалюється з ноги на ногу.]===],
+-- Ah, beautiful Menethil Harbor, with the best mead this side of Ironforge.
+[4143883812] = [===[Ах, чудова гавань Менетілів, де найкращий мед по цей бік Залізогарта.]===],
+-- Curse you, Halyndor!  You led us to our doom!
+[3006083234] = [===[Будь ти проклятий, Галиндоре! Ти привів нас до загибелі!]===],
+-- Don't mind me, or my smell...because I sure don't!
+[3055289981] = [===[Не зважай на мене і на мій запах... я от зовсім не зважаю!]===],
+-- I'm cursed!  First my ship sinks, and now...I'm out of mead!
+[507937540] = [===[Я проклятий! Спершу мій корабель пішов на дно, а тепер... скінчився мед!]===],
+-- Oh, my brothers!  May you find rest in your watery graves!
+[1762204209] = [===[О, браття мої! Нехай ви знайдете спокій у своїх морських могилах!]===],
+},
+["First Mate Snellig"] = { "перший помічник Снелліґ",
+-- A living <race>... soon to be a dead like me.
+[1423218468] = [===[{стать:Живий:Жива} {раса:н}. Скоро будеш {стать:мертвий:мертва}, як і я.#living <race>...]===],
+-- Brains...
+[3661762526] = [===[Мізки...]===],
+["!code"] = {
+["lg..sntobeddleme"] = 1423218468,
+},
+},
+["Fizzle Brassbolts"] = { "Фіззл Латуноболт",
+-- %s listens as <name> tells him of <his/her> adventures in the Badlands.
+[1496040054] = [===[%s слухає, як {ім'я:н} розповідає йому про свої пригоди в Безплідних краях.#as <name> tells]===],
+-- Astounding!  So then indurium is the key!
+[176697819] = [===[Дивовижно! Отже, ключ — це індурій!]===],
+["!code"] = {
+["lsas.-tshmofh.asintebs"] = 1496040054,
+},
+},
+["Fleet Master Firallon"] = { "командувач флоту Фіраллон",
+-- Hip hip... arrrrr...
+[3588671773] = [===[Гіп-гіп... арррр...]===],
+-- Three cheers for <name> -- Admiral o' the Bloodsail Bucaneer Navy!
+[4273231819] = [===[Тричі ура на честь {ім'я:р} — адмірала флоту піратів Кривавого Вітрила!#for <name> --]===],
+["!code"] = {
+["tecsfr.-alteblbrny"] = 4273231819,
+},
+},
+["Flik"] = { "Флік",
+-- Frogs and leather balls for sale!
+[2354891285] = [===[Продаю жаб і шкіряні м'ячики!]===],
+-- Get back here!
+[4203512652] = [===[А ну вертайся!]===],
+-- Hey, someone help me catch this thing!
+[158826190] = [===[Гей, хто-небудь, допоможіть мені впіймати цю штуку!]===],
+-- It's getting away!
+[3464960945] = [===[Тікає!]===],
+},
+["Foggy MacKreel"] = { "Млистий Мак-Кріл",
+-- Sure does seem like it's been a long time since anyone has relieved me from my post.
+[2366210191] = [===[Щось давненько мене ніхто не змінював на посту.]===],
+-- Well, that's what I get for oversleeping!
+[2977214291] = [===[Ну от, оце мені за те, що проспав!]===],
+},
+["Foreman Bonds"] = { "десятник Бондс",
+-- Guards! Guards!
+[3210891418] = [===[Варта! Варта!]===],
+},
+["Foreman Grills"] = { "бригадир Ґріллс",
+-- %s grabs for her poisoned dagger!
+[2240136265] = [===[%s хапається за свій отруєний кинджал!]===],
+-- %s grabs for his poisoned dagger!
+[4049514358] = [===[%s хапається за свій отруєний кинджал!]===],
+},
+["Foreman Silixiz"] = { "штейгер Силіксиз",
+-- *cough* who goes there? *cough*
+[824824729] = [===[*кахи* хто там? *кахи*]===],
+},
+["Forlorn Spirit"] = { "неприкаяний дух",
+-- Let the legend of Stalvan rest!
+[2530999476] = [===[Дай спокій легенді про Сталвана!]===],
+-- Toil not in matters of the past, <name>!
+[1046852679] = [===[Не тривож минулого, {ім'я:к}!#past, <name>!]===],
+-- Who is this mere <race> that meddles with that which is past?  May the legend of Stalvan die along with you!
+[1471087521] = [===[Хто ти, {раса:к}, щоб тривожити минуле? Нехай легенда про Сталвана помре разом із тобою!#this mere <race> that]===],
+["!code"] = {
+["tlntinmsoftept.-"] = 1046852679,
+["woistsme..ttmswhttwhisptmyteldofsndeagwhyu"] = 1471087521,
+},
+},
+["Fozruk"] = { "Фозрук",
+-- %s studies the circle of stones, looking for signs of stress.
+[350539394] = [===[%s уважно оглядає кам'яне коло, шукаючи ознак напруження.]===],
+},
+["Frezza"] = { "Фрезза",
+-- The zeppelin to Undercity has just arrived! All aboard for Tirisfal Glades!
+[1936022767] = [===[Дирижабль до Підмістя щойно прибув! Усі на борт, летимо до Тірісфальського перелісся!]===],
+},
+["Frostmane Seer"] = { "морозогривий провидець",
+-- All you <race> want is my weed.
+[780183659] = [===[Усі ви однакові, {раса:к}: вам тільки моя трава й потрібна.#All you <race> want]===],
+-- Have a taste of Frostmane magics.
+[2819763165] = [===[Скуштуй магії Морозогривих.]===],
+["!code"] = {
+["alyu..wtismywd"] = 780183659,
+},
+},
+["Frostmaw"] = { "Кригопаща",
+-- %s devours the carcass!
+[1380741171] = [===[%s пожирає тушу!]===],
+-- %s disappears into the snow.
+[3354695314] = [===[%s зникає в снігах.]===],
+},
+["Frostsaber Huntress"] = { "кригозуб-мисливиця",
+-- %s becomes enraged from seeing a cub die!
+[3741286444] = [===[%s лютує, побачивши загибель дитинчати!]===],
+},
+["Frostwolf Quartermaster"] = { "квартирмейстер Морозних Вовків",
+-- Supplies from our enemies!  Well done, <name>!
+[3466081956] = [===[Припаси наших ворогів! Чудова робота, {ім'я:к}!#done, <name>!]===],
+-- Thank you for the supplies, <name>.
+[2034393007] = [===[Дякую за припаси, {ім'я:к}.#supplies, <name>.]===],
+["!code"] = {
+["ssfmoreswlde.-"] = 3466081956,
+["tkyufrtess.-"] = 2034393007,
+},
+},
+["Frostwolf Stable Master"] = { "доглядачка стайні Морозних Вовків",
+-- Well done, Horde! We have enough Frostwolves in our stables to provide mounts to all of our wolf riders!
+[1356055788] = [===[Молодці, Ордо! У наших стайнях тепер досить морозних вовків, щоб посадити верхи всіх наших вовчих вершників!]===],
+},
+["Frostwolf Wolf Rider Commander"] = { "командир вовчих вершників Морозних Вовків",
+-- Let me know when it is best to ride. You must be our eyes and ears on the battlefront.
+[3836192612] = [===[Скажи мені, коли найкраще вирушати. Ти мусиш бути нашими очима й вухами на передовій.]===],
+},
+["Furen Longbeard"] = { "Фьюрен Довгобород",
+-- Finished!  And the results are amazing.  I must convey them to my associates Grimand, Mathiel and Klockmort!
+[1072727332] = [===[Готово! І результати вражають. Я мушу повідомити про них своїм колегам Ґріманду, Матіелю та Клокморту!]===],
+-- Your armor is ready, <name>.
+[2964833240] = [===[Твоя броня готова, {ім'я:к}.#ready, <name>.]===],
+["!code"] = {
+["yrarisry.-"] = 2964833240,
+},
+},
+["Furmund"] = { "Фурмунд",
+-- I cannot believe those greedy goblins are allowed to hawk their wares while spoiling the spirit of this season.
+[986479430] = [===[Не можу повірити, що цим жадібним гоблінам дозволяють збувати свій крам і псувати дух свята.]===],
+-- Spending coin is NOT the reason for the Feast of Winter Veil!
+[3488616316] = [===[Суть свята Зимової Покрови НЕ в тринькуванні грошей!]===],
+-- Those goblins should be ashamed of themselves.  Bah!
+[3878872945] = [===[Цим гоблінам має бути соромно. Тьху!]===],
+-- Vile goblins... anything for a gold coin.
+[547210428] = [===[Мерзенні гобліни... на все готові заради золотого.]===],
+},
+["Galamav the Marksman"] = { "Ґаламав-Стрілець",
+-- My eyes never deceive me, <race>. I see great power in you - enough power, perhaps, to further our cause. Find me at the top of the tower.
+[1111953644] = [===[Мої очі ніколи мене не підводять, {раса:к}. Я бачу в тобі велику силу — можливо, досить, щоб допомогти нашій справі. Знайди мене на вершині вежі.#deceive me, <race>.]===],
+["!code"] = {
+["myesnrdeme..segtprinyuehprpstofrorcefdmeat"] = 1111953644,
+},
+},
+["Galen Goodward"] = { "Ґален Доброварт",
+-- %s whispers to <name> the secret to opening his strongbox.
+[3144028771] = [===[%s пошепки розповідає {ім'я:д}, як відкрити свій сейф.#whispers to <name> the secret]===],
+-- Help!  Please, you must help me!
+[3839829287] = [===[Рятуйте! Будь ласка, ти мусиш мені допомогти!]===],
+-- Help!  The beast is on me!
+[1145431223] = [===[Рятуй! На мене напав звір!]===],
+-- Help! I'm under attack!
+[1051961523] = [===[Допоможи! На мене напали!]===],
+-- I'm glad you're here!  Because I need your help!!
+[2638411322] = [===[Як добре, що ти тут! Бо мені потрібна твоя допомога!!]===],
+-- Let us leave this place.
+[1382384292] = [===[Ходімо звідси.]===],
+-- Look out!  The <target> attacks!
+[165877047] = [===[Обережно! {Ціль:н} атакує!#The <target> attacks]===],
+-- Thank you, <name>.  I will remember you always.  You can find my strongbox in my camp, north of Stonard.
+[3571055532] = [===[Дякую, {ім'я:к}. Я завжди тебе пам'ятатиму. Мій сейф ти знайдеш у моєму таборі на північ від Камінарда.#Thank you, <name>.]===],
+["!code"] = {
+["wsto.-testtooghssx"] = 3144028771,
+["lkotte.-as"] = 165877047,
+["tkyu.-wlrryuasyucnfdmysxinmycpnhofsd"] = 3571055532,
+},
+},
+["Galgann Firehammer"] = { "Ґалґанн Вогнемолот",
+-- By Thaurissan's beard! Slay them!
+[36700609] = [===[Клянуся бородою Тауріссана! Убийте їх!]===],
+},
+["Galvan the Ancient"] = { "Ґальван Древній",
+-- DONE!
+[467634090] = [===[ГОТОВО!]===],
+-- I am almost done, <name>. Just a few more adjustments!
+[3724967723] = [===[Майже готово, {ім'я:к}. Ще кілька штрихів!#done, <name>.]===],
+-- Stand by, <name>! To craft a reward of such exquisite quality takes time.
+[1753139275] = [===[Зачекай, {ім'я:к}! Щоб викувати нагороду такої вишуканої якості, потрібен час.#Stand by, <name>!]===],
+-- Your fel weapon is ready, <name>.
+[334953725] = [===[Твоя зброя скверни готова, {ім'я:к}.#ready, <name>.]===],
+["!code"] = {
+["amatde.-jtfwmeas"] = 3724967723,
+["sdby.-toctrdofsheeqytste"] = 1753139275,
+["yrflwnisry.-"] = 334953725,
+},
+},
+["Gargantuan Ooze"] = { "велетенський слизень",
+-- %s begins to make a copy of itself!
+[881297792] = [===[%s починає створювати свою копію!]===],
+},
+["Garrick Padfoot"] = { "Ґаррік М'якоступ",
+-- I see those fools at the Abbey sent some fresh meat for us.
+[4277617887] = [===[Бачу, ці дурні з абатства послали нам свіже м'ясо.]===],
+},
+["Gath'Ilzogg"] = { "Ґат'Ільзоґґ",
+-- Death to <name>!  Long live the Blackrock Clan!
+[3084642266] = [===[Смерть {ім'я:д}! Нехай живе клан Чорнокаменю!#Death to <name>!]===],
+-- Foolish <class>!  I will snap the bones of this weak <race>!
+[3387655559] = [===[{стать:Дурний:Дурна} {клас:н}! Я переламаю кістки {стать:цьому кволому:цій кволій} {раса:д}!#Foolish <class>!#weak <race>!]===],
+-- Foolish <class>!  You are no match for my might!
+[2605950357] = [===[{стать:Дурний:Дурна} {клас:н}! Тобі не встояти проти моєї сили!#Foolish <class>!]===],
+-- I am Gath'Ilzogg!  And you are a <race> on the brink of death!
+[455020370] = [===[Я — Ґат'Ільзоґґ! А ти — {раса:н} на порозі смерті!#a <race> on]===],
+-- Long live the mighty Blackrock Clan!
+[1461061579] = [===[Нехай живе могутній клан Чорнокаменю!]===],
+-- Stupid <race>!  The Blackrock Clan shall dance on your grave!
+[2502967634] = [===[{стать:Тупий:Тупа} {раса:н}! Клан Чорнокаменю танцюватиме на твоїй могилі!#Stupid <race>!]===],
+-- Tiny <class>!  You are no match for the Blackrock Clan!
+[594933164] = [===[{стать:Мізерний:Мізерна} {клас:н}! Ти не рівня клану Чорнокаменю!#Tiny <class>!]===],
+-- Who dares intrude upon the Blackrock Clan?  Death to this <race>!
+[3946849719] = [===[Хто посмів вдертися до клану Чорнокаменю? Смерть тобі, {раса:к}!#to this <race>!]===],
+["!code"] = {
+["dhto.-lgletebkcn"] = 3084642266,
+["fh..wlsptebsoftswk.."] = 3387655559,
+["fh..yuaenomhfrmymt"] = 2605950357,
+["amggadyuae..ontebkofdh"] = 455020370,
+["sd..tebkcnsldeonyrge"] = 2502967634,
+["ty..yuaenomhfrtebkcn"] = 594933164,
+["wodsieuntebkcndhtots.."] = 3946849719,
+},
+},
+["Gazban"] = { "Ґазбан",
+-- Oh now you've gone and angered me! Time to see the true force of the Stone of Tides!
+[193425282] = [===[Ну от, тепер ти мене {стать:розлютив:розлютила}! Зараз побачиш справжню силу каменя припливів!]===],
+-- What is happening? What force draws me to the Altar of the Tides!
+[3527367519] = [===[Що відбувається? Що це за сила тягне мене до вівтаря припливів!]===],
+},
+["Gazin Tenorm"] = { "Ґазін Тенорм",
+-- Thanks to you, <name>.
+[173717019] = [===[Дякую тобі, {ім'я:к}.#to you, <name>.]===],
+-- Yer a blessing fer sure, <name>. Thank you.
+[4175236388] = [===[Ти таки справжнє благословення, {ім'я:к}. Дякую тобі.#sure, <name>. Thank]===],
+["!code"] = {
+["tstoyu.-"] = 173717019,
+["yrbgfrse.-tkyu"] = 4175236388,
+},
+},
+["Gelkak Gyromast"] = { "Ґелкак Гірощогл",
+-- YARRR! Swabie, what have ye done?! He's gone mad! Baton down the hatches! Hoist the mast! ARRRR! Every man for hi'self!
+[2978548278] = [===[ЯРРР! Швабрику, шо ти наробив?! Він сказився! Задраїти люки! Підняти щоглу! АРРРР! Рятуйся, хто може!]===],
+},
+["Gelvas Grimegate"] = { "Ґелвас Пилошлюз",
+-- Five tickets or two-hundred and fifty, it doesn't matter friend, everybody is a winner!
+[1205849915] = [===[П'ять купонів чи двісті п'ятдесят — байдуже, друже, виграє кожен!]===],
+-- Mysterious prizes await the adventurous.  Step right up, step right up!
+[4250636511] = [===[Сміливців чекають таємничі призи. Підходьте, підходьте!]===],
+-- Prizes!  Get your prizes right here!  Get over here and turn in your Darkmoon Faire Prize Tickets for valuable prizes!
+[2654153651] = [===[Призи! Забирайте призи тут! Підходьте сюди й обмінюйте свої призові купони ярмарку Темного місяця на цінні призи!]===],
+-- Tickets! Redeem your Darkmoon Faire Prize Tickets here!  Wondrous and exotic prizes are waiting for you!
+[2509584589] = [===[Купони! Обмінюйте тут призові купони ярмарку Темного місяця! На вас чекають дивовижні й екзотичні призи!]===],
+},
+["General Angerforge"] = { "генерал Кузня Гніву",
+-- %s cries out an alarm!
+[2442425600] = [===[%s здіймає тривогу!]===],
+},
+["General Kirika"] = { "генерал Кіріка",
+-- Have almost have all the silithst we need!  For the Horde!
+[3389226146] = [===[У нас майже весь потрібний силітист! За Орду!]===],
+-- Victory for the Horde!
+[634164962] = [===[Перемога за Ордою!]===],
+-- We have half our needed silithyst.  Don't stop now!
+[3747058578] = [===[У нас половина потрібного силітисту. Не зупиняйтеся!]===],
+-- We have one quarter of our needed silithyst! Keep it up!
+[3764321980] = [===[У нас уже чверть потрібного силітисту! Так тримати!]===],
+},
+["General Marcus Jonathan"] = { "генерал Марк Джонатан",
+-- Go, Reginald. May the light guide your hand.
+[280405350] = [===[Іди, Реджинальде. Нехай Світло веде твою руку.]===],
+-- Greetings, citizen.
+[398224003] = [===[Вітаю, {стать:містянине:містянко}.]===],
+-- I am ashamed, old friend. I know not what I do anymore. It is not you that would dare bring shame to the heroes of legend - it is I. It is I and the rest of these corrupt politicians. They fill our lives with empty promises, unending lies.
+[37234854] = [===[Мені соромно, старий друже. Я вже й сам не знаю, що роблю. Не ти посмів би зганьбити легендарних героїв — а я. Я й решта цих продажних політиків. Вони наповнюють наше життя порожніми обіцянками й нескінченною брехнею.]===],
+-- Move aside! Let them pass!
+[3863319199] = [===[Розступіться! Пропустіть їх!]===],
+-- Reginald Windsor is not to be harmed! He shall pass through untouched!
+[1300750455] = [===[Не чіпати Реджинальда Віндзора! Нехай пройде неушкодженим!]===],
+-- Reginald, you know that I cannot let you pass.
+[416189381] = [===[Реджинальде, ти ж знаєш, що я не можу тебе пропустити.]===],
+-- Stand down! Can you not see that heroes walk among us?
+[1592965280] = [===[Відставити! Хіба ви не бачите, що серед нас герої?]===],
+-- We shame our ancestors. We shame those lost to us... forgive me, Reginald.
+[2180341601] = [===[Ми ганьбимо наших предків. Ганьбимо пам'ять тих, кого втратили... пробач мені, Реджинальде.]===],
+},
+["General Rajaxx"] = { "генерал Раджакс",
+-- Breathe your last!
+[3800503876] = [===[Випусти дух!]===],
+-- Do you think you've won? So easily? The legion has only just begun its march. The armies of C'Thun will raze this world.
+[2072854388] = [===[Гадаєте, ви перемогли? Так легко? Наш легіон лише вирушив у похід. Армії К'Туна зрівняють цей світ із землею.]===],
+-- Fandral! Your time has come! Go and hide in the Emerald Dream and pray we never find you!
+[1040073791] = [===[Фендрале! Твій час настав! Іди сховайся в Смарагдовому Сні й молися, щоб ми тебе ніколи не знайшли!]===],
+-- Fear is for the enemy! Fear and death!
+[401108286] = [===[Страх — для ворогів! Страх і смерть!]===],
+-- Impudent fool! I will kill you myself!
+[1573147050] = [===[Зухвалий дурню! Я сам тебе вб'ю!]===],
+-- No longer will we wait behind barred doors and walls of stone! No longer will our vengeance be denied! The dragons themselves will tremble before our wrath!
+[624414810] = [===[Ми більше не чекатимемо за замкненими брамами й кам'яними мурами! Ніщо більше не стримає нашої помсти! Навіть дракони тремтітимуть перед нашим гнівом!]===],
+-- Run if you want cowards!  It will do you no good!
+[391084616] = [===[Тікайте, якщо хочете, боягузи! Це вам не допоможе!]===],
+-- Slay them all. Leave their husks for the master to consume...
+[3152700918] = [===[Убийте їх усіх. Їхні оболонки залиште господареві на поживу...]===],
+-- Soon you will know the price of your meddling, mortals... The master is nearly whole... And when he rises, your world will cease.
+[936286912] = [===[Скоро ви дізнаєтеся ціну свого втручання, смертні... Господар майже відродився... А коли він повстане, вашому світу настане кінець.]===],
+-- Staghelm will whimper and beg for his life, just as his whelp of a son did! One thousand years of injustice will end this day!
+[3154526946] = [===[Оленеріг скиглитиме й благатиме пощади, як і його син-щеня! Сьогодні настане кінець тисячолітній несправедливості!]===],
+-- The time of our retribution is at hand! Let darkness reign in the hearts of our enemies!
+[3030739033] = [===[Час нашої відплати настав! Нехай темрява запанує в серцях наших ворогів!]===],
+-- Warriors, Captains, continue the fight!
+[1101769964] = [===[Воїни, капітани, продовжуйте бій!]===],
+},
+["Geologist Larksbane"] = { "геолог Жартолам",
+-- %s regains her composure.
+[3583020241] = [===[%s опановує себе.]===],
+-- A mighty Qiraji known as General Rajaxx would command the initial incursion into Silithus. Only one would stand in his way: A night elf known as Staghelm. They refer to him as Khar'sis or 'hand of the earth' in the native Qiraji tongue.
+[2176248811] = [===[Перше вторгнення до Силітусу мав очолити могутній кіражі, відомий як генерал Раджакс. Протистояти йому мав лише один: нічний ельф на ім'я Оленеріг. Рідною мовою кіражі називають його Хар'сіс, тобто «правиця землі».]===],
+-- Fascinating, this coincides with theories of Un'Goro being the home of the Titans when they inhabited Kalimdor. Perhaps Aman'thul himself watched over 'The God Lands.'
+[608408092] = [===[Дивовижно, це збігається з теоріями, що Ун'Ґоро був домівкою титанів, коли ті жили в Калімдорі. Можливо, сам Аман'Тул оберігав «Землі богів».]===],
+-- For millennia this being lay dormant beneath the world - biding its time. From its prison it waited for the exact moment at which to strike back at those that would see it harmed.
+[880705874] = [===[Тисячоліттями ця істота спала в надрах світу, вичікуючи свого часу. Зі своєї в'язниці вона чекала слушної миті, щоб завдати удару у відповідь тим, хто бажав їй зла.]===],
+-- Hrm, curious... This ends abruptly. In Tanaris the Qiraji document facing a bronze dragon. There is much missing from this... More information must be found! Surely they are planning to invade Kalimdor once more!
+[3478712221] = [===[Хм, цікаво... Тут текст раптово уривається. Кіражі пишуть, що в Танарісі зіткнулися з бронзовим драконом. Тут багато чого бракує... Треба знайти більше відомостей! Напевно, вони знову збираються вторгнутися до Калімдору!]===],
+-- I will do my best to translate and describe what I see.
+[3526941583] = [===[Я постараюся якнайкраще перекласти й описати те, що бачу.]===],
+-- In the time before time, when the world was still in its infancy, a battle between a Titan and a being of unimaginable evil and power raged on this very soil. The prophecy is unclear about whether or not the Titan was vanquished in this battle but it illustrates that a Titan fell. An Old God had also fallen - or so it was thought.
+[1238536003] = [===[У часи до початку часів, коли світ був ще зовсім юним, на цій самій землі вирувала битва між титаном та істотою немислимої злоби й могутності. Пророцтво не каже ясно, чи зазнав титан поразки в цій битві, але з нього видно, що один титан поліг. Один зі Старих Богів теж поліг — принаймні так вважали.]===],
+-- It is history... A history of Silithus... of Ahn'Qiraj... of Titans and Old Gods... I read from the prophecy of C'Thun as written by the Qiraji Prophet Skeram. A prophecy that portends a cataclysm...
+[1148282639] = [===[Це історія... Історія Силітусу... Ан'Кіражу... титанів і Старих Богів... Я читаю пророцтво К'Туна, записане пророком кіражі Скерамом. Пророцтво, що віщує катаклізм...]===],
+-- It is history... A history of Silithus... of Ahn'Qiraj... of Titans and Old Gods... I read from the prophecy of C'Thun as written by the Qiraji Prophet Skerram. A prophecy that portends a cataclysm...
+[3897340746] = [===[Це історія... Історія Силітусу... Ан'Кіражу... титанів і Старих Богів... Я читаю пророцтво К'Туна, записане пророком кіражі Скерамом. Пророцтво, що віщує катаклізм...]===],
+-- Poor man, this explains so much.
+[3786308888] = [===[Бідолаха, це багато що пояснює.]===],
+-- Staghelm and his armies were clearly overwhelmed as the endless flow of Rajaxx's troops poured into Silithus. It would seem as if Staghelm, however, was more than just a nuisance to the Qiraji. Under Staghelm, the whole of the night elf armies had come together to defend Kalimdor, greatly slowing the Qiraji forces.
+[962564177] = [===[Коли нескінченний потік військ Раджакса ринув до Силітусу, Оленеріг та його армії, вочевидь, не змогли встояти. Однак, схоже, для кіражі Оленеріг був чимось більшим, ніж просто докукою. Під його проводом усі армії нічних ельфів об'єдналися, щоб захистити Калімдор, і значно стримали наступ кіражі.]===],
+-- The Old God would create avatars from the silithid in its own image. These avatars were to be known as Qiraji. Sentient and with purpose, the Qiraji would name their creator: C'Thun was born... For many thousands of years the Qiraji worked feverishly to build a force capable of laying waste to the world that would betray their god. The great fortress city of Ahn'Qiraj was created to house their growing armies and prepare for the coming of C'Thun.
+[1329994509] = [===[Із силітидів Старий Бог створив аватарів на свою подобу. Цих аватарів назвали кіражі. Розумні й цілеспрямовані, кіражі дали ім'я своєму творцеві: так народився К'Тун... Багато тисяч років кіражі гарячково збирали військо, здатне спустошити світ, що зрадив їхнього бога. Велике місто-фортецю Ан'Кіраж звели, щоб розмістити їхні дедалі більші армії й підготуватися до приходу К'Туна.]===],
+-- The Qiraji forces were commanded to fall back and hide the bulk of their numbers beneath the sands of the desert. A small attack was ordered upon Southwind Village while the front lines of Staghelm's army were kept occupied.
+[2681523596] = [===[Військам кіражі наказали відступити й сховати основні сили під пісками пустелі. А на селище Південний Вітер наказали напасти невеликим загоном, поки передову армії Оленерога відволікали боями.]===],
+-- The Titans had long since vacated this world. Only the night elves that once inhabited this area were here to defend. Oh my! The next passage is fascinating!
+[1148272550] = [===[Титани давно покинули цей світ. Захищати його лишалося тільки нічним ельфам, що колись населяли цей край. Оце так! Наступний уривок просто захопливий!]===],
+-- The land of eternal starlight, Kalimdor, was a nurturing mother to all of its creatures. The magic of the Well of Eternity permeated the land and empowered the multitude of flora and fauna that would make the world their home. From this magical ether were born the silithid. It was through the silithid that the brooding Old God would reach and attempt to sunder the world that it once held in its unmerciful grasp.
+[290218024] = [===[Калімдор, край вічного зоряного світла, був дбайливою матір'ю для всіх своїх створінь. Магія Колодязя Вічності пронизувала землю й живила безліч рослин і тварин, що зробили цей світ своєю домівкою. З цього магічного ефіру народилися силітиди. Саме через силітидів похмурий Старий Бог намагався дотягнутися до світу, який колись тримав у своїх безжальних лещатах, і розколоти його.]===],
+-- The moment that C'Thun had so patiently waited for had finally arrived. His children had spent thousands of years building an army capable of exacting revenge upon the whole of Kalimdor and now the prize was within their grasp.
+[3208913904] = [===[Нарешті настала мить, на яку так терпляче чекав К'Тун. Тисячі років його діти збирали армію, здатну помститися всьому Калімдору, і тепер жадана здобич була зовсім поруч.]===],
+-- The night elf army was pushed back through Un'Goro, to the borders of the Tanaris desert. Something in Un'Goro prevented the Qiraji from being able to take the land. I do not quite understand this word but I believe it to mean 'God Lands.' It is stated that they could not 'take the God Lands.'
+[1182030597] = [===[Армію нічних ельфів відтіснили через Ун'Ґоро до меж пустелі Танаріс. Щось в Ун'Ґоро не дало кіражі захопити цей край. Я не зовсім розумію це слово, але гадаю, що воно означає «Землі богів». Тут сказано, що вони не змогли «захопити Землі богів».]===],
+-- The war continued but the will of the great leader was sapped. The whole of Silithus was soon engulfed by the silithid and their Qiraji hosts.
+[3980819770] = [===[Війна тривала, але великий провідник утратив волю до боротьби. Незабаром увесь Силітус заполонили силітиди й полчища кіражі.]===],
+-- There is more.
+[1880614186] = [===[Це ще не все.]===],
+-- This can't be right. An Old God could never be allowed to enter this world. The results would be... Oh dear!
+[1326948914] = [===[Тут, певно, якась помилка. Старому Богові в жодному разі не можна дозволити ввійти в цей світ. Наслідки були б... Ой лишенько!]===],
+-- Unfortunately, the night elf defense was untenable and Rajaxx knew that they could not hold out much longer. Their tenacity, however, was causing great frustration to Rajaxx and causing even more frustration to his king. Wait, kings? Incredible...
+[1066254692] = [===[На жаль, оборона нічних ельфів була приречена, і Раджакс знав, що довго вони не протримаються. Проте їхня завзятість неабияк дратувала Раджакса, а його короля — ще більше. Стривай, королів? Неймовірно...]===],
+-- Valstann Staghelm served as the right hand of Fandral. A proud and noble warrior, his dedication and adoration for his father unyielding... and the Twin Emperors sensed this as weakness. A weakness that could be exploited.
+[3148791721] = [===[Валстанн Оленеріг був правою рукою Фендрала. Гордий і шляхетний воїн, він був непохитно відданий батькові й безмежно його любив... а імператори-близнюки відчули в цьому слабкість. Слабкість, якою можна скористатися.]===],
+-- Valstann, eager to please his father, convinced Fandral to allow him to take a small battalion to the defense of Southwind. Surely with the tide of battle turning their way, no harm could come to his beloved child. The trap was missed. Valstann was captured by the hiding Qiraji and Southwind Village obliterated. Rajaxx himself would take the captive Valstann to the front lines of the battle where - in front of Staghelm and the night elf forces - he would brutally execute the young night elf.
+[2922431187] = [===[Прагнучи догодити батькові, Валстанн умовив Фендрала відпустити його з невеликим загоном на захист селища Південний Вітер. Хід битви змінювався на їхню користь, тож, певно, його любому синові ніщо не загрожувало. Пастки не помітили. Валстанна схопили кіражі, що чатували в засідці, а селище стерли з лиця землі. Сам Раджакс привів полоненого Валстанна на передову і там, на очах в Оленерога та військ нічних ельфів, жорстоко стратив юного нічного ельфа.]===],
+-- Vek'nilash and Vek'lor, known as the Twin Emperors of Ahn'Qiraj, watched the war from the sanctuary of their temple. The clever brothers devised a plan to demoralize and divide Staghelm's forces.
+[319643722] = [===[Век'нілаш і Век'лор, відомі як імператори-близнюки Ан'Кіражу, спостерігали за війною з безпечного прихистку свого храму. Хитрі брати задумали, як зламати бойовий дух військ Оленерога й розколоти їх.]===],
+},
+["Gerard Abernathy"] = { "Джерард Абернаті",
+-- Everyone has a weakness, it's just a matter of finding it.
+[506324234] = [===[Кожен має слабке місце, треба лише його знайти.]===],
+-- Theresa, take this to Father Lankester.
+[3922043341] = [===[Терезо, віднеси це отцю Ланкестеру.]===],
+-- Why thank you, my pet.
+[364661511] = [===[О, дякую, люба моя.]===],
+},
+["Gerrig Bonegrip"] = { "Ґерріґ Кісткохват",
+-- %s stows the items <name> gave him.
+[278710730] = [===[%s ховає речі, отримані від {ім'я:р}.#the items <name> gave]===],
+-- I thank you, <name>.  My associates who will do great things with these...
+[3323581775] = [===[Дякую тобі, {ім'я:к}. Мої спільники звершать із цим великі діла...#I thank you, <name>.]===],
+["!code"] = {
+["ssteis.-gehm"] = 278710730,
+["tkyu.-myaswowldogttswhte"] = 3323581775,
+},
+},
+["Ghamoo-ra"] = { "Гаму-ра",
+-- Ghamoo-ra's Aqua Shell begins to shatter!
+[3338015425] = [===[Водяний панцир Гаму-ра тріскається!]===],
+},
+["Ghost of the Past"] = { "привид минулого",
+-- Leave this place!
+[657986508] = [===[Геть звідси!]===],
+},
+["Gibblewilt"] = { "Ґіблвільт",
+-- I'll cut you!
+[3631412734] = [===[Я тебе поріжу!]===],
+},
+["Gilnid"] = { "Ґілнід",
+-- Anyone want to take a break?  Well too bad!  Get to work you oafs!
+[4228148047] = [===[Хтось хоче перепочити? Шкода, не вийде! До роботи, бовдури!]===],
+-- Get those parts moving down to the ship!
+[2951502744] = [===[Несіть ці деталі вниз, на корабель!]===],
+-- The cannons must be finished soon.
+[4214257942] = [===[Гармати мають бути готові вже скоро.]===],
+},
+["Gilthares Firebough"] = { "Гілтарес Вогневіт",
+-- <target> coming right at us!
+[2839273258] = [===[{Ціль} мчить просто на нас!#<target> coming right]===],
+-- <target> heading this way fast! Time for revenge!
+[3678248017] = [===[{Ціль} швидко наближається! Час помститися!#<target> heading]===],
+-- Ah, the sweet salt air of Ratchet.
+[236062808] = [===[Ах, солодке солоне повітря Брашпиля.]===],
+-- Almost back to Ratchet! Let's keep up the pace...
+[1271434181] = [===[Ми майже в Брашпилі! Не збавляймо темпу...]===],
+-- At last! Free from Northwatch Hold! I need a moment to catch my breath....
+[98798824] = [===[Нарешті! Я вибрався з фортеці Північної варти! Мені треба перевести подих...]===],
+-- Captain Brightsun, <name> here has freed me! <name>, I am certain the Captain will reward your bravery.
+[2970557000] = [===[Капітане Ясносвіт, {ім'я:н} мене {стать:визволив:визволила}! {Ім'я:к}, я певен, що капітан винагородить тебе за хоробрість.#Brightsun, <name> here#! <name>, I am]===],
+-- Get this <target> off of me!
+[239001942] = [===[{Ціль}! Заберіть його від мене!#this <target> off]===],
+-- Help! <target> attacking!
+[3154957004] = [===[Допоможіть! {Ціль} атакує!#<target> attacking!]===],
+-- Looks like the Southsea Freebooters are heavily entrenched on the coast. This could get rough.
+[3161562703] = [===[Схоже, флібустьєри Південних морів міцно окопалися на узбережжі. Буде непросто.]===],
+-- Now I feel better. Let's get back to Ratchet. Come on, <name>.
+[3691572385] = [===[Тепер мені краще. Повертаймося до Брашпиля. Ходімо, {ім'я:к}.#Come on, <name>.]===],
+-- Stay close, <name>. I'll need all the help I can get to break out of here. Let's go!
+[1239876738] = [===[Тримайся поруч, {ім'я:к}. Щоб вирватися звідси, мені знадобиться будь-яка допомога. Ходімо!#Stay close, <name>.]===],
+["!code"] = {
+[".-cgrtatus"] = 2839273258,
+[".-hgtswyfttefrre"] = 3678248017,
+["cnbn.-hehsfdme.-amcntecnwlrdyrby"] = 2970557000,
+["gtts.-ofofme"] = 239001942,
+["hp.-ag"] = 3154957004,
+["nwflbrlsgtbktortceon.-"] = 3691572385,
+["syce.-ilndaltehpcngttobkotofhelsgo"] = 1239876738,
+},
+},
+["Ginny Longberry"] = { "Джинні Ожинка",
+-- Help! Guards! It's going to step on me!
+[2544361873] = [===[Рятуйте! Вартові! Воно ж на мене наступить!]===],
+},
+["Glutinous Ooze"] = { "липкий слизень",
+-- %s explodes into chunks of acidic slime!
+[1445323231] = [===[%s вибухає шматками кислотного слизу!]===],
+},
+["Glutton"] = { "Обжирун",
+-- %s is VERY HUNGRY!
+[37868259] = [===[%s ДУЖЕ ГОЛОДНИЙ!]===],
+-- %s is getting really hungry!
+[953480633] = [===[%s страшенно голодніє!]===],
+-- Me feast on you all!
+[4025862474] = [===[Я зжерти вас усіх!]===],
+-- Me smell stench of the living!
+[3075014912] = [===[Я чути сморід живих!]===],
+},
+["Godrick Farsan"] = { "Ґодрік Фарсан",
+-- And this is Comar Villard. Two weeks married, his wife was spirited away from the safety of Menethil Harbor.
+[553013992] = [===[А це Комар Віллард. Вони були одружені лише два тижні, коли його дружину викрали просто з безпечної гавані Менетілів.]===],
+-- And this is Corma Villard. Two weeks married, her wife was spirited away from the safety of Menethil Harbor.
+[2506277287] = [===[А це Корма Віллард. Вони були одружені лише два тижні, коли її дружину викрали просто з безпечної гавані Менетілів.]===],
+-- Avelina and Isaac were both born in the farming town of Hillsbrad. As they matured, their affections blossomed.
+[537955632] = [===[Авеліна та Айзек обоє народилися у фермерському містечку Гіллзбраді. Коли вони подорослішали, між ними розквітло кохання.]===],
+-- Avelina applied herself fully to her trade, seeking to prove herself a craftswoman of indisputable prowess.
+[4169868360] = [===[Авеліна вся віддалася своєму ремеслу, прагнучи довести, що вона майстриня беззаперечного хисту.]===],
+-- Five and five years, and he still searches for her, though she was no beauty, and there were many ladies that would take her place.
+[456240339] = [===[Минуло п'ять і ще п'ять років, а він досі її шукає, хоч вона й не була красунею, а багато жінок охоче посіли б її місце.]===],
+-- Five and five years, and she still searches for her, though she was no beauty, and there were many ladies that would take her place.
+[550222827] = [===[Минуло п'ять і ще п'ять років, а вона досі шукає дружину, хоч та й не була красунею, а багато жінок охоче посіли б її місце.]===],
+-- Fools.
+[1410639110] = [===[Дурні.]===],
+-- Isaac resolved to travel the seas and return home a man who could give his beloved everything she deserved.
+[1149482525] = [===[Айзек вирішив вирушити в морські мандри й повернутися додому чоловіком, який зможе дати коханій усе, на що вона заслуговує.]===],
+-- Reunite these two forlorn lovers, if you will.
+[1965815758] = [===[Возз'єднай цих двох нещасних закоханих, будь ласка.]===],
+-- This is Dalin Forgewright. He fled from Lordaeron when the plague struck, taking his love with him.
+[554628279] = [===[Це Далін Файноков. Коли спалахнула чума, він утік з Лордерону, забравши з собою кохану.]===],
+-- When he came upon the refugees at the Greymane Wall, he felt it his duty to succor them, sending his woman on to Hillsbrad.
+[1784103682] = [===[Натрапивши на біженців біля стіни Сивогрива, він вважав своїм обов'язком допомогти їм, а свою жінку відіслав далі, в Гіллзбрад.]===],
+-- Yet so deep-seated was their admiration for each other that neither felt worthy of the other's love. They never confessed.
+[1645542561] = [===[Та вони так глибоко захоплювалися одне одним, що жодне не вважало себе гідним кохання іншого. Вони так і не зізналися.]===],
+},
+["Gol'dir"] = { "Ґол'дір",
+-- Over here! Inside the room. Did you find the key to my chains? The human Borhuin has them.
+[242392229] = [===[Сюди! Я в кімнаті. Ти {стать:знайшов:знайшла} ключ від моїх кайданів? Він у людини на ім'я Боргуін.]===],
+},
+["Golem Lord Argelmach"] = { "повелитель големів Арґельмах",
+-- Intruders in the Manufactory? My constructs will destroy you!
+[2009826110] = [===[Чужинці на Фабриці? Мої конструкти вас знищать!]===],
+},
+["Goli Krumn"] = { "Ґолі Крамн",
+-- I cannot believe those greedy goblins are allowed to hawk their wares while spoiling the spirit of this season.
+[986479430] = [===[Не можу повірити, що цим жадібним гоблінам дозволяють збувати свій крам і псувати дух свята.]===],
+-- Spending coin is NOT the reason for the Feast of Winter Veil!
+[3488616316] = [===[Суть свята Зимової Покрови НЕ в тринькуванні грошей!]===],
+-- Those goblins should be ashamed of themselves.  Bah!
+[3878872945] = [===[Цим гоблінам має бути соромно. Тьху!]===],
+-- Vile goblins... anything for a gold coin.
+[547210428] = [===[Мерзенні гобліни... на все готові заради золотого.]===],
+},
+["Gor'mul"] = { "Ґор'мул",
+-- %s watches as his blood begins to stir, and the guile of the raptor slips through him.
+[2060249295] = [===[%s бачить, як його кров починає вирувати, а підступність раптора пронизує його.]===],
+-- Amazing! I feel... renewed. My strength returns!
+[1718710877] = [===[Неймовірно! Я почуваюся... оновленим. Сила повертається до мене!]===],
+-- What is this power that flows through me? Is this the power of shamanism that Tor'gan spoke of...?
+[3732447489] = [===[Що це за сила тече крізь мене? Невже це та сила шаманізму, про яку говорив Тор'ґан?..]===],
+},
+["Goraluk Anvilcrack"] = { "Ґоралук Розбите Ковадло",
+-- %s wipes his brow.
+[2181077724] = [===[%s витирає піт із чола.]===],
+-- Your skulls I shall crack with all the might of Blackrock.
+[203197535] = [===[Я розтрощу ваші черепи всією міццю Чорнокаменю.]===],
+},
+["Gordo"] = { "Ґордо",
+-- %s reaps the Gloom Weed violently from the ground.
+[3803782716] = [===[%s люто вириває бур'ян мороку із землі.]===],
+},
+["Gordok Brute"] = { "моцак Ґордоків",
+-- %s puts his club away and begins swinging wildly!
+[1302869067] = [===[%s ховає палицю й починає несамовито розмахувати кулаками!]===],
+},
+["Gordok Bushwacker"] = { "дубильник Ґордоків",
+-- NO!!!  It puts the tannin in the basket, or it gets the mallet again!
+[1108753353] = [===[НІ!!! Воно кладе дубильну рідину в чан, або знову отримає киянкою!]===],
+},
+["Grand Crusader Dathrohan"] = { "верховний лицар Датроган",
+-- Run if you like fools!  Your fate is sealed anyways!
+[1366545310] = [===[Тікайте, якщо хочете, дурні! Вашу долю однаково вже вирішено!]===],
+-- This feeble cause will at last tremble under its reckoning.
+[3501558524] = [===[Ця жалюгідна справа нарешті затремтить у час розплати.]===],
+-- You are but children building castles in the sand. I will wash away your misguided hope as quickly as it has risen.
+[2872225576] = [===[Ви лише діти, що будують замки з піску. Я змию вашу хибну надію так само швидко, як вона з'явилася.]===],
+-- Your conviction is commendable but I tire of your interruptions.
+[266222505] = [===[Ваша переконаність гідна похвали, але мені набридло, що ви весь час заважаєте.]===],
+},
+["Grand Foreman Puzik Gallywix"] = { "старший штейгер Пузик Ґаллівікс",
+-- Who would be foolish enough to enter the tower of the Grand Foreman?
+[3949362629] = [===[Який дурень наважився зайти до вежі старшого штейгера?]===],
+},
+["Grand Inquisitor Isillien"] = { "верховний інквізитор Ізіллієн",
+-- %s calls for his guardsmen.
+[1575742262] = [===[%s кличе свою варту.]===],
+-- %s turns his attention towards you.
+[3314970905] = [===[%s звертає увагу на вас.]===],
+-- Did you really believe that you could defeat me? Your friends are soon to join you, Taelan.
+[2048138057] = [===[Ти справді вірив, що зможеш мене перемогти? Твої друзі скоро приєднаються до тебе, Телане.]===],
+-- Enough!
+[3756936123] = [===[Досить!]===],
+-- It is as they say: Like father, like son. You are as weak of will as Tirion... perhaps more so. I can only hope my assassins finally succeeded in ending his pitiful life.
+[1129747683] = [===[Правду кажуть: яблуко від яблуні недалеко падає. Ти такий самий слабовільний, як Тіріон... а може, й гірший. Лишається тільки сподіватися, що мої душогуби нарешті поклали край його жалюгідному життю.]===],
+-- The Grand Crusader has charged me with destroying you and your newfound friends, Taelan, but know this: I do this for pleasure, not of obligation or duty.
+[662778137] = [===[Верховний лицар доручив мені знищити тебе і твоїх нових друзів, Телане, але знай: я роблю це заради задоволення, а не з обов'язку.]===],
+-- The end is now, Fordring.
+[1061175835] = [===[Тобі кінець, Фордрінґу.]===],
+-- Then come, hermit!
+[2305942145] = [===[Тоді ходи сюди, відлюднику!]===],
+-- Tragic. The elder Fordring lives on... You are too late, old man. Retreat back to your cave, hermit, unless you wish to join your son in the Twisting Nether.
+[3781622906] = [===[Як трагічно. Старший Фордрінґ ще живий... Ти запізнився, старий. Повертайся до своєї печери, відлюднику, якщо не хочеш приєднатися до сина в Підсвітній Крутоверті.]===],
+-- You disappoint me, Taelan. I had plans for you... grand plans. Alas, it was only a matter of time before your filthy bloodline would catch up with you.
+[1076805838] = [===[Ти мене розчаровуєш, Телане. Я мав на тебе плани... великі плани. На жаль, рано чи пізно твоя мерзенна кров мусила дати про себе знати.]===],
+-- You will not make it to the forest's edge, Fordring.
+[3075954758] = [===[Ти не доберешся до окраїни лісу, Фордрінґу.]===],
+},
+["Grand Mason Marblesten"] = { "головний каменяр Мармуренко",
+-- I'll get to work right away, <name>!
+[3884267788] = [===[Негайно беруся до роботи, {ім'я:к}!#right away, <name>!]===],
+-- The King's guards should be along shortly to pick up the Memorial. In the meantime, come join me upstairs and let's finish our little chat, <name>.
+[3974590045] = [===[Королівські вартові незабаром прийдуть по пам'ятник. А поки ходімо нагору, договоримо, {ім'я:к}.#little chat, <name>.]===],
+-- There you have it! The King should be quite pleased, if I do say so myself.
+[206327225] = [===[Ось і готово! Король буде вельми задоволений, хоч і не мені про це казати.]===],
+["!code"] = {
+["ilgttowkrtay.-"] = 3884267788,
+["teksgssdbeagsytopkuptemlintemecejnmeusadls"] = 3974590045,
+},
+},
+["Grandpa Vishas"] = { "дідусь Вішас",
+-- Cleansing the world of impure scum isn't an easy job, Nancy. Someone's got to do it.
+[3259821662] = [===[Очищати світ від нечистих покидьків — нелегка робота, Ненсі. Але хтось мусить це робити.]===],
+-- He's your husband, woman. How am I to know where he is?
+[336517642] = [===[Це твій чоловік, жінко. Звідки мені знати, де він?]===],
+},
+["Grark Lorkrub"] = { "Ґрарк Лоркруб",
+-- %s submits.
+[2005352955] = [===[%s здається.]===],
+-- I doubt you will be so lucky the next time you encounter my bretheren.
+[1869434369] = [===[Сумніваюся, що тобі так пощастить, коли наступного разу зустрінеш моїх братів.]===],
+-- I doubt you will be so lucky the next time you encounter my brethren.
+[3957811401] = [===[Сумніваюся, що тобі так пощастить, коли наступного разу зустрінеш моїх братів.]===],
+-- I know the way, insect. There is no need to prod me as if I were cattle.
+[929480324] = [===[Я знаю дорогу, комахо. Не треба підганяти мене, наче худобу.]===],
+-- On darkest wing they fly. Prepare to meet your end!
+[622227266] = [===[Вони летять на найчорніших крилах. Приготуйся зустріти свій кінець!]===],
+-- RUN THEM THROUGH BROTHERS!
+[2935819864] = [===[ПРОТКНІТЬ ЇХ, БРАТИ!]===],
+-- Surely you do not think that you will get away with this incursion. They will come for me and you shall pay for your insolence.
+[3862066191] = [===[Ти ж не думаєш, що цей напад зійде тобі з рук? Вони прийдуть по мене, і ти заплатиш за свою зухвалість.]===],
+-- The worst is yet to come!
+[727967110] = [===[Найгірше ще попереду!]===],
+-- They come for you, fool!
+[271980493] = [===[Вони йдуть по тебе, {стать:дурню:дурепо}!]===],
+-- Time to make your final stand, insect.
+[567346132] = [===[Час тобі прийняти останній бій, комахо.]===],
+-- What do you think you accomplish from this, fool? Even now, the Blackrock armies make preparations to destroy your world.
+[929353787] = [===[Думаєш, ти чогось цим доб'єшся, {стать:дурню:дурепо}? Навіть зараз армії Чорнокаменю готуються знищити твій світ.]===],
+-- You have come to play? Then let us play!
+[26458672] = [===[Ти {стать:прийшов:прийшла} погратися? Тоді пограймо!]===],
+},
+["Great Father Arctikus"] = { "Дід Арктик",
+-- You dare defile Frostmane Hold, <race>. Prepare to die!
+[2755720899] = [===[Як ти смієш осквернювати поселення Морозогривих, {раса:к}! Готуйся здохнути!#Hold, <race>. Prepare]===],
+["!code"] = {
+["yudedefehd..petode"] = 2755720899,
+},
+},
+["Great-father Winter's Helper"] = { "помічник Дідуся Зими",
+-- Presents for everyone! Father Winter's put gifts under the tree for all.
+[2763820954] = [===[Подарунки всім! Дідусь Зима поклав під ялинку гостинці для кожного.]===],
+},
+["Greatfather Winter's Helper"] = { "помічник Дідуся Зими",
+-- Presents for everyone! Father Winter's put gifts under the tree for all.
+[2763820954] = [===[Подарунки всім! Дідусь Зима поклав під ялинку гостинці для кожного.]===],
+},
+["Greatmother Hawkwind"] = { "праматір Соколиний Вітер",
+-- %s gestures to the pitcher of water sitting on the edge of the well.
+[2036063318] = [===[%s вказує на глечик з водою, що стоїть на краю криниці.]===],
+},
+["Greishan Ironstove"] = { "Ґрейшан Сталежар",
+-- All kinds of bread here! Made fresh today. Get'em while they last!
+[625023288] = [===[Усякий хліб! Свіжоспечений, сьогоднішній! Розбирайте, поки є!]===],
+-- Bread here! Loaves of your favorites! Nice and fresh!
+[3871061165] = [===[Хліб! Ваші улюблені буханці! Свіжі-свіжісінькі!]===],
+-- Fresh Bread! Get your oven fresh bread here!
+[873329442] = [===[Свіжий хліб! Хліб просто з печі!]===],
+-- Get'em while they are nice and fresh! Loaves of bread here!
+[270915395] = [===[Розбирайте, поки свіженький! Ось буханці хліба!]===],
+},
+["Grel'borg the Miser"] = { "Ґрел'борґ Ниций",
+-- Find me something good, you dogs!
+[1529916897] = [===[Знайдіть мені щось путнє, пси!]===],
+-- Search this rubble.
+[1798585215] = [===[Обшукайте ці завали.]===],
+},
+["Grethok the Controller"] = { "Ґреток-Приборкувач",
+-- Foolish <name>, you serve me now!
+[630655110] = [===[{стать:Нерозумний:Нерозумна} {ім'я:к}, тепер ти служиш мені!#Foolish <name>, you]===],
+-- Intruders have breached the hatchery! Sound the alarm! Protect the eggs at all costs!
+[359540398] = [===[Чужинці прорвалися в інкубатор! Бийте на сполох! Захистіть яйця за всяку ціну!]===],
+["!code"] = {
+["fh.-yusemenw"] = 630655110,
+},
+},
+["Grim Patron"] = { "похмурий завсідник",
+-- Oh, now I'm pissed!
+[288421221] = [===[Ох, ну все, тепер я в люті!]===],
+},
+["Grimand Elmore"] = { "Ґріманд Елмор",
+-- Amazing!  It worked!  <name>, I have your armor.
+[678910981] = [===[Неймовірно! Вийшло! {Ім'я:к}, твої обладунки готові.#<name>, I have]===],
+-- Follow me, good <class>.  I'll have your barding done faster than I could down a Dwarven stout.  Mmmm... stout.
+[676043166] = [===[Ходи за мною, {стать:шановний:шановна} {клас:к}. Я зроблю кінські обладунки швидше, ніж устигну вихилити кухоль дворфійського стауту. Мммм... стаут.#good <class>.]===],
+-- Well, that should do it.  Come now, back to the shop to finish our business!
+[1359909197] = [===[Що ж, має бути готово. А тепер ходімо назад до крамниці, завершимо нашу справу!]===],
+["!code"] = {
+["agitwd.-heyrar"] = 678910981,
+["fwmegd..ilheyrbgdefrtncddndnstmmst"] = 676043166,
+},
+},
+["Grimclaw"] = { "Хмуропазур",
+-- %s begins to moan and roar at Terenthis while stomping his paws on the ground.
+[2570206739] = [===[%s починає стогнати й ревіти на Терентіса, тупаючи лапами об землю.]===],
+-- %s faces southeast and whimpers before looking back at you.
+[702558495] = [===[%s повертається на південний схід і скиглить, а тоді озирається на вас.]===],
+-- %s growls in your direction before taking time to sniff you.
+[2824104307] = [===[%s гарчить у ваш бік, а тоді неквапом вас обнюхує.]===],
+-- %s roars at Terenthis more, but this time the druid seems to understand the bear.
+[1949187204] = [===[%s знову реве на Терентіса, і цього разу друїд, здається, розуміє ведмедя.]===],
+-- %s roars at Terenthis to get his attention.
+[3034730653] = [===[%s реве на Терентіса, щоб привернути його увагу.]===],
+-- %s roars in acknowledgement at Terenthis.
+[1203320277] = [===[%s реве Терентісові на знак згоди.]===],
+},
+["Grimlok"] = { "Ґрімлок",
+-- Die! Die!
+[358256685] = [===[Здохни! Здохни!]===],
+-- Me Grimlok, king!
+[1128338852] = [===[Я Ґрімлок, король!]===],
+},
+["Griniblix the Spectator"] = { "Ґрініблікс-Глядач",
+-- Can that be The Razza down there in the Maul?  This is going to be exciting!
+[776318351] = [===[Невже це Разза там, унизу, в Молоті? Оце буде видовище!]===],
+-- Down goes Frazier!  Down goes Frazier! Down goes...huh?  That wasn't Frazier?
+[1987688250] = [===[Фрейзер падає! Фрейзер падає! Падає... га? Це був не Фрейзер?]===],
+-- It's time for the main event!  Skarr the Unbreakable is in the Maul!
+[4093129443] = [===[Настав час головного бою! Шрамм Незламний у Молоті!]===],
+-- Look at that!  Someone is fighting Mushgog!
+[3859319693] = [===[Оце так! Хтось б'ється з Мушґоґом!]===],
+-- Looks like Skarr has found his next challenger!  Wouldn't want to be in that poor fool's shoes!
+[437450809] = [===[Схоже, Шрамм знайшов нового суперника! Не хотів би я бути на місці цього бідолахи!]===],
+-- The Razza just made more fertilizer for Mushgog!
+[198692300] = [===[Разза щойно наробив ще добрива для Мушґоґа!]===],
+-- Woohoo! They are into it now!
+[3921160209] = [===[Юху! Ну тепер вони розійшлися!]===],
+},
+["Grol the Destroyer"] = { "Ґрол-Винищувач",
+-- %s is noticeably weakened. The Felcurse is working!
+[1748092569] = [===[%s помітно слабшає. Прокляття скверни діє!]===],
+},
+["Gruk"] = { "Ґрук",
+-- As you wish sir.
+[3443681761] = [===[Як скажете, сер.]===],
+-- Here is your bread sir.
+[2535499709] = [===[Ось ваш хліб, сер.]===],
+-- Right away sir.
+[3018463325] = [===[Слухаюсь, сер.]===],
+-- Would you like something more to eat sir?
+[3863603956] = [===[Хочете ще чогось поїсти, пане?]===],
+},
+["Grunt Gargal"] = { "рубайло Ґарґал",
+-- %s seems oblivious to the nearby commentary.
+[834851181] = [===[%s, схоже, не чує, що говорять довкола.]===],
+-- But...
+[1082321199] = [===[Але...]===],
+-- Proudtusk!
+[3136756870] = [===[Гордий Бивню!]===],
+},
+["Grunt Kor'ja"] = { "рубайло Кор'жа",
+-- Farewell to you, and may our ancestors be with you always!
+[462090493] = [===[Бувай, і нехай предки завжди будуть з тобою!]===],
+-- Thank you! Thank you, <priest/priestess>. Now I can take on those humans with your power to back me!
+[2282633505] = [===[Дякую! Щиро дякую, {стать:жерцю:жрице}. Завдяки тобі я знову зможу битись з людьми!#you, <priest/priestess>.]===],
+["!code"] = {
+["tkyutkyup.nwcnteontehswhyrprtobkme"] = 2282633505,
+},
+},
+["Gryan Stoutmantle"] = { "Ґріан Міцнокрив",
+-- All hail, <name>! Defender of The People!
+[1686277878] = [===[Слава {ім'я:д}, {стать:захисникові:захисниці} народу!#All hail, <name>!]===],
+-- Everywhere I look I see thieves.  We, The People's Miltia, must return this land to the farmers.
+[4146560571] = [===[Куди не глянь — скрізь злодії. Ми, Народне ополчення, мусимо повернути цю землю фермерам.]===],
+-- The People of Westfall salute <name>, a brave and valiant defender of freedom.
+[1535942007] = [===[Народ Західного краю віддає шану {ім'я:д}, {стать:сміливому й доблесному захисникові:сміливій і доблесній захисниці} свободи.#salute <name>, a]===],
+-- The farms must be liberated.  Stormwind may have deserted these people, but I'll be damned if I will.
+[3661626492] = [===[Ферми треба визволити. Хай Штормовій і кинув цих людей напризволяще, та хай мене грім поб'є, якщо я зроблю так само.]===],
+-- Three cheers for <name>!  This land shall be ours once again!
+[3032670814] = [===[Тричі ура на честь {ім'я:р}! Ця земля знову буде нашою!#Three cheers for <name>!]===],
+["!code"] = {
+["alhl.-droftepe"] = 1686277878,
+["tepeofwlse.-beadvtdroffm"] = 1535942007,
+["tecsfr.-tsldslbeosoean"] = 3032670814,
+},
+},
+["Guard Berton"] = { "вартовий Бертон",
+-- Still no sign of the 2nd Battalion from Stormwind.  Reports are coming in of Shadowhide movement in the Northeast.
+[3250823688] = [===[Другого батальйону зі Штормовію досі не видно. Надходять донесення, що на північному сході заворушилися Тінешкурі.]===],
+-- Where are those reinforcements from Stormwind?  Heavy Blackrock activity has been reported in the East.
+[1373568975] = [===[Де ж те підкріплення зі Штормовію? Зі сходу доповідають про активні дії клану Чорнокаменю.]===],
+},
+["Guard Didier"] = { "вартовий Дідьє",
+-- Alright, everything looks in order. Let's get this show on the road.
+[4051895190] = [===[Так, начебто все гаразд. Рушаймо!]===],
+-- I think I hear something! Chambers must be coming. Make way! Make way!
+[878656057] = [===[Здається, я щось чую! Мабуть, це Чемберс. Дорогу! Дорогу!]===],
+-- Onward! The front lines await!
+[1536133353] = [===[Уперед! На нас чекає передова!]===],
+-- Poor little donkey. It was only a wee lad.
+[2587549603] = [===[Бідний віслючок. Він же був іще зовсім малий.]===],
+},
+["Guard Howe"] = { "вартовий Гау",
+-- Marshal Marris expects the reserve from Stormwind any time now. . . .
+[3060101740] = [===[Маршал Марріс чекає на підкріплення зі Штормовію з хвилини на хвилину...]===],
+-- Still no sign of the 2nd Battalion from Stormwind.  Reports are coming in of Shadowhide movement in the Northeast.
+[3250823688] = [===[Другого батальйону зі Штормовію досі не видно. Надходять донесення, що на північному сході заворушилися Тінешкурі.]===],
+-- Where are those reinforcements from Stormwind?  Heavy Blackrock activity has been reported in the East.
+[1373568975] = [===[Де ж те підкріплення зі Штормовію? Зі сходу доповідають про активні дії клану Чорнокаменю.]===],
+},
+["Guard Kurall"] = { "вартовий Куралл",
+-- A nice catch it is at that! You bring honor to the Horde boy, we thank you!
+[38722565] = [===[Гарний улов, нічого не скажеш! Ти робиш честь Орді, хлопче. Дякуємо тобі!]===],
+},
+["Guard Roberts"] = { "вартовий Робертс",
+-- Argh, the pain. Will it ever leave me?
+[1490982862] = [===[Аргх, цей біль. Коли вже він мене полишить?]===],
+-- Farewell to you, and may the Light be with you always.
+[1628351701] = [===[Бувай, і нехай Світло завжди береже тебе.]===],
+-- Thank you! Thank you, <priest/priestess>. Now I can take on those murlocs with the Light on my side!
+[1816230576] = [===[Дякую! Щиро дякую, {стать:жерцю:жрице}. Тепер, коли зі мною Світло, я знову зможу битись з мурлоками!#you, <priest/priestess>.]===],
+["!code"] = {
+["tkyutkyup.nwcnteontemswhteltonmyse"] = 1816230576,
+},
+},
+["Guard Slip'kik"] = { "вартовий Сліп'кік",
+-- Doh!
+[1921112331] = [===[Тьху!]===],
+},
+["Guard Taruc"] = { "вартовий Тарук",
+-- Aaahh... Very good. Now scat!
+[2468481595] = [===[А-а-ах... Смакота. А тепер геть звідси!]===],
+-- More bread boy!
+[2706142172] = [===[Ще хліба, малий!]===],
+},
+["Guard Thomas"] = { "вартовий Томас",
+-- Be safe, Antonio.
+[2773583641] = [===[Бережи себе, Антоніо.]===],
+},
+["Guardian of Icecrown"] = { "захисник Крижаної Корони",
+-- %s flees after seeing Kel'Thuzad fall!
+[1734809109] = [===[%s тікає, побачивши загибель Кел'Тузада!]===],
+},
+["Gubber Blump"] = { "Ґабба Бламп",
+-- Fishing is real easy.  Just take a pole with a line on it, maybe put some bait on it, and cast it out in the water.  Sure enough, them fish will start biting.
+[2362028713] = [===[Рибалка - то зовсім просто. Береш вудку з волосінню, можна ще наживку почепити, і закидаєш у воду. І будь певен, рибка почне клювати.]===],
+-- I got some extras with me; if you pay me back what I paid for them, you can have one.  I got some bait too.
+[3526761747] = [===[У мене є кілька зайвих. Віддаси мені стільки, скільки я за них заплатив, - і одна твоя. Наживка в мене теж є.]===],
+},
+["Gurubashi Bat Rider"] = { "вершник на кажані Ґурубаші",
+-- %s fully engulfs in flame and a maddened look appears in his eyes!
+[3514285518] = [===[%s палає з голови до ніг, а в очах у нього спалахує божевілля!]===],
+},
+["Guzzling Patron"] = { "завсідник-пияка",
+-- Oh, now I'm pissed!
+[288421221] = [===[Ох, ну все, тепер я в люті!]===],
+},
+["Gyth"] = { "Ґіт",
+-- %s is knocked off his drake!
+[1649641327] = [===[%s падає зі свого дракона!]===],
+-- Taste in my power!
+[2644594677] = [===[Відчуйте мою силу!]===],
+},
+["Haggle"] = { "Полемік",
+-- %s sifts through the trash.
+[2932634775] = [===[%s порпається в смітті.]===],
+-- %s yawns.
+[2505577163] = [===[%s позіхає.]===],
+-- Forty-two... forty-two... forty-two what?  It could be anything!  Forty-two... hmmm...
+[1650580953] = [===[Сорок два... сорок два... сорок два чого? Це може бути що завгодно! Сорок два... хмм...]===],
+-- I had it all!  I had it all and then I lost it.  Lost... all gone... like... my mind.  My mind is like... cheese.  I like cheese.
+[1292019066] = [===[У мене було все! У мене було все, а потім я все втратив. Втратив... усе пропало... як і... мій розум. Мій розум як... сир. Я люблю сир.]===],
+-- Rat-kabobs!  Get your tasty Rat-kabobs here!  Get them while they last!
+[3167459609] = [===[Щурячі шашлички! Смачні щурячі шашлички! Хапайте, поки не скінчилися!]===],
+-- Rats everywhere.  Everywhere I see rats.  Always looking at me with their beedy little eyes.  I'll show them.  I'll show them all!
+[817336027] = [===[Скрізь пацюки. Куди не глянь — пацюки. Завжди витріщаються на мене своїми маленькими очицями-намистинками. Я їм покажу. Я їм усім покажу!]===],
+-- Spare some change?
+[1702918077] = [===[Не знайдеться дрібних монет?]===],
+},
+["Hakkar"] = { "Гаккар",
+-- Do not be lured into the mortals' trap.  Bathe in my power!  Be renewed and destroy the heretics!
+[687149624] = [===[Не дайте смертним заманити вас у пастку. Скупайтеся в моїй силі! Відродіться й знищіть єретиків!]===],
+-- Fleeing will do you no good, mortals!
+[601365663] = [===[Втеча вас не врятує, смертні!]===],
+-- Hakkar will rule the world!
+[4110318949] = [===[Гаккар пануватиме над світом!]===],
+-- Minions of Hakkar, hear your God. The sanctity of this temple has been compromised. Invaders encroach upon holy ground! The Altar of Blood must be protected. Kill them all!
+[540966462] = [===[Слуги Гаккара, слухайте свого бога. Святість цього храму осквернено. Загарбники ступили на священну землю! Захистіть вівтар Крові. Убийте їх усіх!]===],
+-- PRIDE HERALDS THE END OF YOUR WORLD.  COME, MORTALS!  FACE THE WRATH OF THE SOULFLAYER!
+[991905624] = [===[ГОРДИНЯ ВІЩУЄ КІНЕЦЬ ВАШОГО СВІТУ. ПІДХОДЬТЕ, СМЕРТНІ! ВІДЧУЙТЕ ГНІВ ЗДИРАЧА ДУШ!]===],
+-- Pledge your allegiance to Hakkar and the pain you suffer shall be minimal.
+[816147233] = [===[Присягніть на вірність Гаккарові, і ваші муки будуть легкими.]===],
+-- Surrender your soul, mortal.
+[4170104603] = [===[Віддай свою душу, {стать:смертний:смертна}.]===],
+-- The Primal Gods serve Hakkar. Turn back now, you stand no chance.
+[4019084926] = [===[Первісні боги служать Гаккарові. Повертайте назад, у вас немає жодного шансу.]===],
+-- The world will suffer immeasurable cruelties under my reign.
+[931610512] = [===[Коли я пануватиму, світ зазнає безмірної жорстокості.]===],
+-- You dare set foot upon Hakkari holy ground? Minions of Hakkar, destroy the infidels!
+[3751099190] = [===[Ви смієте ступати на священну землю Гаккарі? Слуги Гаккара, знищіть невірних!]===],
+-- You will make a fitting sacrifice.
+[2535925268] = [===[Ти будеш гарною жертвою.]===],
+-- Your gods can't save you now, <class>.
+[2313033411] = [===[Тепер твої боги тебе не врятують, {клас:к}.#save you now, <class>.]===],
+["!code"] = {
+["yrgsctseyunw.."] = 2313033411,
+},
+},
+["Halycon"] = { "Галікон",
+-- %s lets loose a guttural growl as her body collapses. A horrifying howl can be heard echoing through the halls of Blackrock Spire. Something is very, very angry.
+[1143607924] = [===[%s гортанно гарчить, і її тіло падає додолу. Залами Чорноскельного шпиля котиться моторошне виття. Щось дуже, дуже розлютилося.]===],
+},
+["Hammered Patron"] = { "захмелений завсідник",
+-- %s gets really dizzy!
+[2363892400] = [===[%s аж хитається від запаморочення!]===],
+},
+["Hammerspine"] = { "Хребтолом",
+-- I smell a <race>
+[3690984463] = [===[Я чую запах {раса:р}# a <race>]===],
+-- Time to bash!
+[2794851879] = [===[Час трощити!]===],
+["!code"] = {
+["sl.."] = 3690984463,
+},
+},
+["Hammertoe Grez"] = { "Молотопалий Ґрез",
+-- %s falls to the ground. His spirit is released with his last breath.
+[2912310142] = [===[%s падає на землю. З останнім подихом його дух полишає тіло.]===],
+-- Go with speed... <cough cough> Find... <cough> Ryedol...
+[1897024529] = [===[Поспішай... <кахи-кахи> Знайди... <кахи> Житника...]===],
+},
+["Hammertoe's Spirit"] = { "дух Молотопалого",
+-- I'll tell you more, Karnik, in time. But first, send this traveler'ta Belgrum--there's more business'ta attend to.
+[2068645948] = [===[Згодом я розповім тобі більше, Карнику. Та спершу відправ {стать:цього мандрівника:цю мандрівницю} до Белґрама — є ще справи, шо чекають.]===],
+-- Karnik, me friend, I wish I could see you with me own eyes again, but we need'ta talk of Ragnaros. His influence is spreading.
+[2763244128] = [===[Карнику, друзяко, хотів би я знов побачить тебе на власні очі, але нам треба поговорить про Раґнароса. Його вплив поширюється.]===],
+},
+["Hana'zua"] = { "Гана'зуа",
+-- Go swiftly, <name>. My fate is in your hands.
+[14263011] = [===[Поспішай, {ім'я:к}. Моя доля у твоїх руках.#swiftly, <name>.]===],
+["!code"] = {
+["gosy.-myfeisinyrhs"] = 14263011,
+},
+},
+["Hans Zandin"] = { "Ганс Зандін",
+-- I spent my whole life caring for these trees. Pruning and nurturing them... only fitting that they have joined me in death.
+[1177872142] = [===[Я все життя доглядав ці дерева. Обрізав їх, плекав... Тож цілком слушно, що й смерть вони розділили зі мною.]===],
+-- My trees.... they have withered up and died just like me.
+[3213383002] = [===[Мої дерева... вони всохли й померли, так само як і я.]===],
+-- This orchard is now as barren and lifeless as my rotting shell. Once these trees bloomed with fruit but now there is only rot.
+[3251611102] = [===[Тепер цей сад такий самий безплідний і мертвий, як моє гниле тіло. Колись ці дерева рясніли плодами, а тепер тут лише гниль.]===],
+},
+["Hargin Mundar"] = { "Харґін Мундар",
+-- Huuup...Huuup...Bleeeeehh!
+[2401232758] = [===[Гууп... Гууп... Бле-е-е-ех!]===],
+-- I saw a Sea Giant once.  It's not something I would care to see again.  Burp!
+[242368984] = [===[Якось я бачив морського велетня. Не хотів би побачити таке ще раз. Бу-урп!]===],
+-- I'd go out and clear out some of those gnolls, but this leg has seen better days and I am afraid I'd just wind up dead.
+[1181121768] = [===[Я б і сам пішов та перебив кількох тих гнолів, але нога вже не та, і боюся, що просто наклав би головою.]===],
+-- Stormy seas out there.  The sea spirits must be restless....hic!
+[137071135] = [===[Море там бурхливе. Мабуть, морські духи неспокійні... гик!]===],
+-- Watch your step out there.  Many an adventure seeker has not returned from the marsh.  hic!
+[999728763] = [===[Дивися там під ноги. Чимало шукачів пригод так і не повернулися з боліт. Гик!]===],
+},
+["Heigan the Unclean"] = { "Хейґан Нечистий",
+-- %s takes his last breath.
+[2301089938] = [===[%s робить останній подих.]===],
+-- Close your eyes. Sleep.
+[70428243] = [===[Заплющ очі. Спи.]===],
+-- I see you...
+[937296437] = [===[Я бачу тебе...]===],
+-- The end is upon you.
+[1584910551] = [===[Твій кінець настав.]===],
+-- You are mine now.
+[467851966] = [===[Тепер ти належиш мені.]===],
+-- You... are next.
+[1371973675] = [===[Ти... {стать:наступний:наступна}.]===],
+},
+["Henry Stern"] = { "Генрі Штерн",
+-- Thank again, <name>.  Now I'll just wait here until it's safe to leave.
+[2325368467] = [===[Ще раз дякую, {ім'я:к}. Тепер я просто почекаю тут, доки можна буде безпечно вибратися.#Thank again, <name>.]===],
+["!code"] = {
+["tkan.-nwiljtwtheulissetole"] = 2325368467,
+},
+},
+["Henze Faulk"] = { "Гензе Фок",
+-- Good luck to you, <name>. And don't forget... get that script before finding Gazin.
+[2199432218] = [===[Щасти тобі, {ім'я:к}. І не забудь... спершу добудь ті накази, а тоді йди до Ґазіна.#Good luck to you, <name>.]===],
+-- Thank ye, <lad/lass>. Thank ye, greatly.
+[1751667595] = [===[Дякую тобі, {стать:хлопче:дівчино}. Красно дякую.#Thank ye, <lad/lass>.]===],
+["!code"] = {
+["gdlktoyu.-addtftgtttstbefggn"] = 2199432218,
+["tkyel.tkyegy"] = 1751667595,
+},
+},
+["Herald"] = { "вісник",
+-- Iceblood Tower is under attack!  If left unchecked, the Alliance will destroy it!
+[3116868379] = [===[Вежу Крижаної Крові атакують! Якщо не зупинити Альянс, він її знищить!]===],
+-- Iceblood Tower was destroyed by the Alliance!
+[247915515] = [===[Альянс знищив вежу Крижаної Крові!]===],
+-- Iceblood Tower was taken by the Horde!
+[88534484] = [===[Орда захопила вежу Крижаної Крові!]===],
+-- The Alliance has taken Coldtooth Mine!  Its supplies will now be used for reinforcements!
+[3995686286] = [===[Альянс захопив копальню Кригозубих! Тепер її припаси підуть на підкріплення!]===],
+-- The Alliance has taken the Coldtooth Mine!
+[2792355354] = [===[Альянс захопив копальню Кригозубих!]===],
+-- The Alliance has taken the Irondeep Mine!
+[4172158842] = [===[Альянс захопив копальню Залізодонних!]===],
+-- The Alliance has taken the Irondeep Mine!  Its supplies will now be used for reinforcements!
+[4098572203] = [===[Альянс захопив копальню Залізодонних! Тепер її припаси підуть на підкріплення!]===],
+-- The Alliance wins!
+[3639029294] = [===[Альянс переміг!]===],
+-- The Dun Baldar North Bunker is under attack!  If left unchecked, the Horde will destroy it!
+[1773127361] = [===[Північний бункер Дун-Балдара атаковано! Якщо не дати відсічі, Орда його знищить!]===],
+-- The Dun Baldar North Bunker was destroyed by the Horde!
+[2927320458] = [===[Орда знищила північний бункер Дун-Балдара!]===],
+-- The Dun Baldar North Bunker was taken by the Alliance!
+[2206304328] = [===[Альянс захопив північний бункер Дун-Балдара!]===],
+-- The Dun Baldar South Bunker is under attack!  If left unchecked, the Horde will destroy it!
+[393812811] = [===[Південний бункер Дун-Балдара атаковано! Якщо не дати відсічі, Орда його знищить!]===],
+-- The Dun Baldar South Bunker was destroyed by the Horde!
+[2746474700] = [===[Орда знищила південний бункер Дун-Балдара!]===],
+-- The Dun Baldar South Bunker was taken by the Alliance!
+[2602044378] = [===[Альянс захопив південний бункер Дун-Балдара!]===],
+-- The East Frostwolf Tower is under attack!  If left unchecked, the Alliance will destroy it!
+[3828397562] = [===[Східну вежу Морозних Вовків атаковано! Якщо не дати відсічі, Альянс її знищить!]===],
+-- The East Frostwolf Tower was destroyed by the Alliance!
+[1922484168] = [===[Альянс знищив східну вежу Морозних Вовків!]===],
+-- The East Frostwolf Tower was taken by the Horde!
+[1627509904] = [===[Орда захопила східну вежу Морозних Вовків!]===],
+-- The Frostwolf General is dead!
+[1349122551] = [===[Генерал Морозних Вовків загинув!]===],
+-- The Frostwolf Graveyard is under attack!  If left unchecked, the Alliance will capture it!
+[1220281973] = [===[Кладовище Морозних Вовків атаковано! Якщо не дати відсічі, Альянс його захопить!]===],
+-- The Frostwolf Graveyard is under attack!  If left unchecked, the Horde will capture it!
+[469972989] = [===[Кладовище Морозних Вовків атаковано! Якщо не дати відсічі, Орда його захопить!]===],
+-- The Frostwolf Graveyard was taken by the Alliance!
+[1783906872] = [===[Альянс захопив кладовище Морозних Вовків!]===],
+-- The Frostwolf Graveyard was taken by the Horde!
+[1662335417] = [===[Орда захопила кладовище Морозних Вовків!]===],
+-- The Frostwolf Relief Hut is under attack!  If left unchecked, the Alliance will capture it!
+[926730200] = [===[Притулок Морозних Вовків атаковано! Якщо не дати відсічі, Альянс його захопить!]===],
+-- The Frostwolf Relief Hut is under attack!  If left unchecked, the Horde will capture it!
+[3824460021] = [===[Притулок Морозних Вовків атаковано! Якщо не дати відсічі, Орда його захопить!]===],
+-- The Frostwolf Relief Hut was taken by the Alliance!
+[3958588518] = [===[Альянс захопив притулок Морозних Вовків!]===],
+-- The Frostwolf Relief Hut was taken by the Horde!
+[4098485973] = [===[Орда захопила притулок Морозних Вовків!]===],
+-- The Horde has taken the Coldtooth Mine!
+[3319893206] = [===[Орда захопила копальню Кригозубих!]===],
+-- The Horde has taken the Coldtooth Mine!  Its supplies will now be used for reinforcements!
+[1514809952] = [===[Орда захопила копальню Кригозубих! Тепер її припаси підуть на підкріплення!]===],
+-- The Horde has taken the Irondeep Mine!
+[404729391] = [===[Орда захопила копальню Залізодонних!]===],
+-- The Horde has taken the Irondeep Mine!  Its supplies will now be used for reinforcements!
+[529068976] = [===[Орда захопила копальню Залізодонних! Тепер її припаси підуть на підкріплення!]===],
+-- The Horde wins!
+[3710711307] = [===[Орда перемогла!]===],
+-- The Iceblood Graveyard is under attack!  If left unchecked, the Alliance will capture it!
+[1516389229] = [===[Кладовище Крижаної Крові атаковано! Якщо не дати відсічі, Альянс його захопить!]===],
+-- The Iceblood Graveyard is under attack!  If left unchecked, the Horde will capture it!
+[3909040688] = [===[Кладовище Крижаної Крові атаковано! Якщо не дати відсічі, Орда його захопить!]===],
+-- The Iceblood Graveyard was taken by the Alliance!
+[364586122] = [===[Альянс захопив кладовище Крижаної Крові!]===],
+-- The Iceblood Graveyard was taken by the Horde!
+[1986417808] = [===[Орда захопила кладовище Крижаної Крові!]===],
+-- The Icewing Bunker is under attack!  If left unchecked, the Horde will destroy it!
+[294190804] = [===[Кригокрилий бункер атаковано! Якщо не дати відсічі, Орда його знищить!]===],
+-- The Icewing Bunker was destroyed by the Horde!
+[2540784234] = [===[Орда знищила Кригокрилий бункер!]===],
+-- The Icewing Bunker was taken by the Alliance!
+[728464032] = [===[Альянс захопив Кригокрилий бункер!]===],
+-- The Snowfall Graveyard is under attack!  If left unchecked, the Alliance will capture it!
+[2831843838] = [===[Кладовище Снігопаду атаковано! Якщо не дати відсічі, Альянс його захопить!]===],
+-- The Snowfall Graveyard is under attack!  If left unchecked, the Horde will capture it!
+[3457127744] = [===[Кладовище Снігопаду атаковано! Якщо не дати відсічі, Орда його захопить!]===],
+-- The Snowfall Graveyard was taken by the Alliance!
+[347103592] = [===[Альянс захопив кладовище Снігопаду!]===],
+-- The Snowfall Graveyard was taken by the Horde!
+[1643807689] = [===[Орда захопила кладовище Снігопаду!]===],
+-- The Stonehearth Bunker is under attack!  If left unchecked, the Horde will destroy it!
+[578189753] = [===[Бункер Кам'яного Вогнища атаковано! Якщо не дати відсічі, Орда його знищить!]===],
+-- The Stonehearth Bunker was destroyed by the Horde!
+[2512379039] = [===[Орда знищила бункер Кам'яного Вогнища!]===],
+-- The Stonehearth Bunker was taken by the Alliance!
+[1835740062] = [===[Альянс захопив бункер Кам'яного Вогнища!]===],
+-- The Stonehearth Graveyard is under attack!  If left unchecked, the Alliance will capture it!
+[2899982437] = [===[Кладовище Кам'яного Вогнища атаковано! Якщо не дати відсічі, Альянс його захопить!]===],
+-- The Stonehearth Graveyard is under attack!  If left unchecked, the Horde will capture it!
+[1063090492] = [===[Кладовище Кам'яного Вогнища атаковано! Якщо не дати відсічі, Орда його захопить!]===],
+-- The Stonehearth Graveyard was taken by the Alliance!
+[3813213612] = [===[Альянс захопив кладовище Кам'яного Вогнища!]===],
+-- The Stonehearth Graveyard was taken by the Horde!
+[4059329200] = [===[Орда захопила кладовище Кам'яного Вогнища!]===],
+-- The Stormpike Aid Station is under attack!  If left unchecked, the Alliance will capture it!
+[3600884471] = [===[Лазарет Бурешпиля атаковано! Якщо не дати відсічі, Альянс його захопить!]===],
+-- The Stormpike Aid Station is under attack!  If left unchecked, the Horde will capture it!
+[28510812] = [===[Лазарет Бурешпиля атаковано! Якщо не дати відсічі, Орда його захопить!]===],
+-- The Stormpike Aid Station was taken by the Alliance!
+[2966822506] = [===[Альянс захопив лазарет Бурешпиля!]===],
+-- The Stormpike Aid Station was taken by the Horde!
+[1042591186] = [===[Орда захопила лазарет Бурешпиля!]===],
+-- The Stormpike General is dead!
+[4237755349] = [===[Генерал Бурешпилів загинув!]===],
+-- The Stormpike Graveyard is under attack!  If left unchecked, the Alliance will capture it!
+[3254885643] = [===[Бурешпильське кладовище атаковано! Якщо не дати відсічі, Альянс його захопить!]===],
+-- The Stormpike Graveyard is under attack!  If left unchecked, the Horde will capture it!
+[2312200667] = [===[Бурешпильське кладовище атаковано! Якщо не дати відсічі, Орда його захопить!]===],
+-- The Stormpike Graveyard was taken by the Alliance!
+[2557089620] = [===[Альянс захопив Бурешпильське кладовище!]===],
+-- The Stormpike Graveyard was taken by the Horde!
+[1905571303] = [===[Орда захопила Бурешпильське кладовище!]===],
+-- The West Frostwolf Tower is under attack!  If left unchecked, the Alliance will destroy it!
+[2340526406] = [===[Західну вежу Морозних Вовків атаковано! Якщо не дати відсічі, Альянс її знищить!]===],
+-- The West Frostwolf Tower was destroyed by the Alliance!
+[227277529] = [===[Альянс знищив західну вежу Морозних Вовків!]===],
+-- The West Frostwolf Tower was taken by the Horde!
+[78806545] = [===[Орда захопила західну вежу Морозних Вовків!]===],
+-- Tower Point is under attack!  If left unchecked, the Alliance will destroy it!
+[639701104] = [===[Оглядову вежу атакують! Якщо не зупинити Альянс, він її знищить!]===],
+-- Tower Point was destroyed by the Alliance!
+[2711320012] = [===[Альянс знищив Оглядову вежу!]===],
+-- Tower Point was taken by the Horde!
+[1821388852] = [===[Орда захопила Оглядову вежу!]===],
+},
+["Herod"] = { "Герод",
+-- Ah - I've been waiting for a real challenge!
+[2461969109] = [===[А, я давно чекав на гідного суперника!]===],
+-- Blades of light!
+[3404100784] = [===[Клинки Світла!]===],
+-- Is that all?
+[2539794227] = [===[І це все?]===],
+-- Light, give me strength!
+[2135523715] = [===[Світло, дай мені сили!]===],
+},
+["Hezrul Bloodmark"] = { "Гезрул Кровослід",
+-- Be alert!  The orcs and their allies are close!
+[2003009805] = [===[Пильнуйте! Орки та їхні союзники поруч!]===],
+-- Be alert, you lazy mules!
+[3324291965] = [===[Пильнуйте, ледачі мули!]===],
+-- Look fierce!  You are Kolkar, so act like one!
+[3765432525] = [===[Грізніше! Ви ж Колкари, то й поводьтеся як Колкари!]===],
+-- Stand straight!  Your weakness sickens me!
+[845145870] = [===[Випростайтеся! Мене нудить від вашої кволості!]===],
+},
+["Hierophant Theodora Mulvadania"] = { "ієрофант Теодора Мульваданія",
+-- Ewwwww... not if you were the last orc on Kalimdor, Lunk.
+[835379043] = [===[Фу-у-у... Нізащо, навіть якби ти був останнім орком у Калімдорі, Ланку.]===],
+-- Oh, it's just terribly, terribly, awful! You will just DIE when you see it, Vivian.
+[3823619762] = [===[Ой, це просто страшенно, страшенно жахливо! Ти просто ПОМРЕШ, коли побачиш, Вівіан.]===],
+-- Well, from what I hear, the new plague has ALL of the old plague flavor but none of the old plague calories or carbohydrates!
+[544672294] = [===[Ну, наскільки я чула, у новій чумі ВЕСЬ смак старої чуми, але ні калорій, ні вуглеводів старої!]===],
+},
+["High Chief Winterfall"] = { "верховний вождь Зимокрай",
+-- %s paces back and forth nervously.
+[2028148606] = [===[%s нервово ходить туди-сюди.]===],
+},
+["High Commander Lynore Windstryke"] = { "головнокомандуюча Лінор Вітробій",
+-- As to your warning - worry not. Our troops are all aware of the chain of command. We fight united. Let us hope your own troops remember that...
+[2621753585] = [===[Щодо вашого застереження — не турбуйтеся. Наші бійці добре знають субординацію. Ми б'ємося пліч-о-пліч. Сподіваймося, ваші війська теж про це пам'ятають...]===],
+-- You have a way with words, Overlord Saurfang.
+[718783222] = [===[Ви вмієте дібрати слова, властителю Саурфанґу.]===],
+},
+["High Executioner Nuzrak"] = { "верховний кат Нузрак",
+-- %s raises his massive axe over Grark.
+[3600110538] = [===[%s заносить свою величезну сокиру над Ґрарком.]===],
+},
+["High Justice Grimstone"] = { "верховний суддя Хмурокамінь",
+-- But your real punishment lies ahead.
+[3901824550] = [===[Але справжня кара ще попереду.]===],
+-- Good riddance!
+[2752244102] = [===[Туди вам і дорога!]===],
+-- Haha! I bet you thought you were done!
+[1185637220] = [===[Ха-ха! Б'юся об заклад, ви думали, що це вже все!]===],
+-- The Sons of Thaurissan shall watch you perish in the Ring of the Law!
+[208006439] = [===[Сини Тауріссана дивитимуться, як ви гинете в Кільці Закону!]===],
+-- Unleash the fury and let it be done!
+[438814494] = [===[Випустіть лють, і нехай звершиться вирок!]===],
+-- You have been sentenced to death for crimes against the Dark Iron nation!
+[1016416020] = [===[Вас засуджено до смерті за злочини проти народу Темного Заліза!]===],
+},
+["High Marshal Whirlaxis"] = { "верховний маршал Вихраксіс",
+-- What?  Such a small, frail thing beckons me?  I shall add your bones to my throne, <race>!!
+[1092151934] = [===[Що? Мене кличе така маленька, квола істота? Я прикрашу свій трон твоїми кістками, {раса:к}!!#throne, <race>!]===],
+-- Your treachery only speeds your doom.  This world will fall to darkness!
+[1149361862] = [===[Твоє віроломство лише прискорить твою загибель. Цей світ порине у пітьму!]===],
+["!code"] = {
+["wtshslfltgbsmesladyrbstomyte.."] = 1092151934,
+},
+},
+["High Overlord Saurfang"] = { "верховний надповелитель Саурфанґ",
+-- %s's eyes glow red for a brief moment.
+[3550893133] = [===[%s на мить блискає червоними очима.]===],
+-- An orc - a true orc warrior - wishes for one thing: To die in the glory of battle against a hated enemy.
+[4044852750] = [===[Орк — справжній орк-воїн — бажає лише одного: славно загинути в бою з ненависним ворогом.]===],
+-- And for our gods?
+[2056289606] = [===[А заради наших богів?]===],
+-- Crush them all!
+[1073935245] = [===[Розчавіть їх усіх!]===],
+-- FOR KALIMDOR!
+[3987513397] = [===[ЗА КАЛІМДОР!]===],
+-- Face the Might of Kalimdor!
+[1360985756] = [===[Перед вами Міць Калімдору!]===],
+-- HOLD THE LINE! LET NOTHING THROUGH!
+[1584209950] = [===[ТРИМАЙТЕ ОБОРОНУ! НІКОГО НЕ ПРОПУСКАЙТЕ!]===],
+-- I will destroy you...
+[991128369] = [===[Я тебе знищу...]===],
+-- In those years - where strife filled the land as Legion and Scourge sacked our homes, killed our families - these insects dwelled beneath us. Beneath our homes - waiting.
+[2825986149] = [===[У ті роки — коли землю охопили чвари, а Легіон і Скара плюндрували наші домівки й убивали наші родини — ці комахи жили під нами. Під нашими домівками — і чекали.]===],
+-- It is settled. I command the Might of Kalimdor. Be certain that your soldiers understand and accept this as fact. Bloodshed is already plentiful. Let there be none between our factions.
+[366698125] = [===[Вирішено. Міццю Калімдору командую я. Подбайте, щоб ваші солдати зрозуміли й прийняли це. Крові й так пролито досить. Нехай хоч між нашими фракціями її не буде.]===],
+-- KNOW NO FEAR, SOLDIERS! WE DIE FOR KALIMDOR TODAY!
+[356841115] = [===[НЕ ЗНАЙТЕ СТРАХУ, СОЛДАТИ! СЬОГОДНІ МИ ПОМРЕМО ЗА КАЛІМДОР!]===],
+-- ONWARD! TO AHN'QIRAJ!
+[1460811163] = [===[ВПЕРЕД! НА АН'КІРАЖ!]===],
+-- Soldiers of Kalimdor, defend the base!
+[1404396257] = [===[Солдати Калімдору, захищайте базу!]===],
+-- Soon, young ones. Soon the armies of the Horde will arrive. We march. March to the cursed gates and crush all in our way. Let them feel the might of Kalimdor!
+[3185939516] = [===[Скоро, молодь. Скоро прибудуть армії Орди. Ми вирушимо. Вирушимо до проклятої брами й розчавимо всіх на своєму шляху. Нехай вони відчують міць Калімдору!]===],
+-- The Might of Kalimdor will halt their advances!
+[1374394995] = [===[Сили Калімдору зупинять їхній наступ!]===],
+-- To die today, on this field of battle, is to die an orcish death. To die today is to die for our little ones. Our old ones. Our ... loved ones.
+[1327711635] = [===[Загинути сьогодні на цьому полі бою — означає померти, як личить оркові. Загинути сьогодні — означає загинути за наших малих. За наших старих. За наших... рідних.]===],
+-- Waiting to crush the life from our little ones. To slay all in their path. This they do for their god.
+[2495595035] = [===[Чекали, щоб вичавити життя з наших малих. Щоб убити всіх на своєму шляху. І все це — заради свого бога.]===],
+-- We defend. We stand. We show that as one. United. We destroy. Their god will fall.
+[2059850388] = [===[Ми захищаємо. Ми стоїмо. Ми покажемо, що ми — одне ціле. Єдині. Ми нищимо. Їхній бог упаде.]===],
+-- You know me to be the Supreme Commander of the Might of Kalimdor.
+[3437392302] = [===[Ви знаєте мене як верховного командира Міці Калімдору.]===],
+-- You will pay for that...
+[387477333] = [===[Ти за це поплатишся...]===],
+},
+["High Priest Thekal"] = { "верховний жрець Текал",
+-- Hakkar binds me no more!  Peace at last!
+[4186458468] = [===[Гаккар більше не сковує мене! Нарешті спокій!]===],
+-- Shirvallah, fill me with your RAGE!
+[275948590] = [===[Ширвалло, сповни мене своєю ЛЮТТЮ!]===],
+},
+["High Priest Thel'danis"] = { "верховний жрець Тель'даніс",
+-- The evil in these stones is strong, but it has been dispelled.
+[2305179342] = [===[Зло в цих каменях сильне, але його розвіяно.]===],
+},
+["High Priest Venoxis"] = { "верховний жрець Веноксіс",
+-- Let the coils of hate unfurl!
+[1228041851] = [===[Нехай розгорнуться кільця ненависті!]===],
+-- Ssserenity...at lassst!
+[2028219643] = [===[Ссспокій... нарешшшті!]===],
+},
+["High Priestess Arlokk"] = { "верховна жриця Арлокк",
+-- At last, I am free of the Soulflayer!
+[687972532] = [===[Нарешті я вільна від здирача душ!]===],
+-- Bethekk, your priestess calls upon your might!
+[2093506142] = [===[Бетекк, твоя жриця взиває до твоєї могутності!]===],
+-- Feast on <name>, my pretties!
+[3399683188] = [===[Поласуйте {ім'я:о}, мої любі!#Feast on <name>, my]===],
+["!code"] = {
+["fton.-myps"] = 3399683188,
+},
+},
+["High Priestess Jeklik"] = { "верховна жриця Жеклік",
+-- %s begins to cast a Great Heal!
+[2670243010] = [===[%s починає творити Велике зцілення!]===],
+-- %s emits a deafening shriek!
+[1835101573] = [===[%s видає оглушливий вереск!]===],
+-- Finally...death!  Curse you, Hakkar!  Curse you!
+[1997832703] = [===[Нарешті... смерть! Будь ти проклятий, Гаккаре! Будь проклятий!]===],
+-- I command you to rain fire down upon these invaders!
+[3661545688] = [===[Наказую вам: пролийте вогняний дощ на цих загарбників!]===],
+-- Lord Hir'eek, grant me wings of vengeance!
+[1817588441] = [===[Лорде Гір'іку, даруй мені крила помсти!]===],
+},
+["High Priestess Mar'li"] = { "верховна жриця Мар'лі",
+-- Aid me my brood!
+[632965676] = [===[На поміч, мій виводку!]===],
+-- Bless you, mortals, for this release...Hakkar controls me no longer!
+[3847394492] = [===[Благословляю вас, смертні, за це визволення... Гаккар більше не владний наді мною!]===],
+-- Shadra, make of me your avatar!
+[2334656581] = [===[Шадро, зроби мене своїм втіленням!]===],
+-- The brood shall not fall!
+[2441787017] = [===[Виводок вистоїть!]===],
+},
+["High Protector Lorik"] = { "верховний захисник Лорік",
+-- Keep up the good work.  This scourge will be cleansed!
+[2081210303] = [===[Так тримати. Ми очистимо ці землі від Скари!]===],
+-- Let none with the foul taint of plague live!
+[407648170] = [===[Смерть кожному, кого заплямувала мерзенна чума!]===],
+-- The Scarlet Crusade will scour these lands!
+[2142210345] = [===[Багряний Похід очистить ці землі!]===],
+-- We must be vigilant to eradicate this plague!
+[3174489048] = [===[Щоб викорінити цю чуму, ми мусимо бути пильними!]===],
+},
+["High Tinker Mekkatorque"] = { "Верховний штукар Меккакруть",
+-- Citizens of the great cities of both Gnomeregan and Ironforge, gather round and take heed! This mighty adventurer has done the impossible and ended the threat of Sicco Thermaplugg once and for all and has saved Dun Morogh from a fiery fate! Gather and be inspired, one and all!
+[4286726722] = [===[Мешканці великих міст Гномреґана й Залізогарта, збирайтеся та слухайте! {стать:Цей могутній шукач пригод зробив:Ця могутня шукачка пригод зробила} неможливе: назавжди {стать:покінчив:покінчила} із загрозою Сіко Термоштепселя і {стать:врятував:врятувала} Дун-Морог від вогняної загибелі! Збирайтеся всі, нехай це вас надихне!]===],
+},
+["Highborne Summoner"] = { "високородний закликач",
+-- The demon is loose!  Quickly we must restrain him!
+[472602694] = [===[Демон вирвався на волю! Швидше, треба його стримати!]===],
+},
+["Highlord Bolvar Fordragon"] = { "верховний лорд Болвар Фордраґон",
+-- Dragon filth! Guards! Guards! Seize this monster!
+[306087146] = [===[Драконяча погань! Вартові! Вартові! Схопіть цю потвору!]===],
+-- Hold the line!  Protect the King at all costs!
+[2702675000] = [===[Тримайте оборону! Захистіть короля за будь-яку ціну!]===],
+-- Reginald... I... I am sorry.
+[4171878046] = [===[Реджинальде... Я... Пробач мені.]===],
+-- To the safe hall, your majesty.
+[2157444817] = [===[До безпечної зали, ваша величносте.]===],
+},
+["Highlord Mograine"] = { "верховний повелитель Моґрейн",
+-- Bow to the might of the Highlord!
+[2783513163] = [===[Схиліться перед могутністю верховного повелителя!]===],
+-- Conserve your anger. Harness your rage. You will all have outlets for your frustrations soon enough.
+[2358431996] = [===[Бережіть свій гнів. Приборкайте лють. Невдовзі всі ви зможете дати їй вихід.]===],
+-- Did you think that your betrayal would be forgotten? Lost in the carefully planned cover up of my death? Blood of my blood, the blade felt your cruelty long after my heart had stopped beating. And in death, I knew what you had done. But now, the chains of Kel'Thuzad hold me no more. I come to serve justice. I AM ASHBRINGER.
+[26219384] = [===[Ти думав, що твою зраду забудуть? Що вона загубиться за ретельно сплетеною брехнею про мою смерть? Кров від крові моєї, клинок відчував твою жорстокість ще довго після того, як моє серце перестало битися. І в смерті я дізнався, що ти накоїв. Та тепер ланцюги Кел'Тузада більше не тримають мене. Я прийшов вершити правосуддя. Я — СПОПЕЛИТЕЛЬ.]===],
+-- Enough prattling. Let them come. We shall grind their bones to dust.
+[287448442] = [===[Досить балачок. Нехай приходять. Ми зітремо їхні кістки на порох.]===],
+-- I... am... released... perhaps it's not too late to- No! I need... more... time...
+[1738726499] = [===[Я... вільний... може, ще не пізно — Ні! Мені потрібно... більше... часу...]===],
+-- Life is meaningless. It is in death that we are truly tested.
+[2377933563] = [===[Життя безглузде. Справжнє випробування чекає нас у смерті.]===],
+-- Renault...
+[891455809] = [===[Рено...]===],
+-- The master's will is done.
+[1104860991] = [===[Волю повелителя виконано.]===],
+-- You are forgiven...
+[1980376307] = [===[Тебе прощено...]===],
+-- You will find no peace in death.
+[335350574] = [===[У смерті ви не знайдете спокою.]===],
+},
+["Highlord Taelan Fordring"] = { "верховний повелитель Телан Фордрінґ",
+-- %s calls for his mount.
+[1663059885] = [===[%s кличе свого коня.]===],
+-- Enough!
+[3756936123] = [===[Досить!]===],
+-- Halt.
+[175470693] = [===[Стій.]===],
+-- I will lead us through Heartghlen to the forest's edge. From there, you will take me to my father.
+[449957434] = [===[Я виведу нас через Вогнеділ до узлісся. А звідти ти відведеш мене до мого батька.]===],
+-- Isillien!
+[3850117509] = [===[Ізіллієне!]===],
+-- It's not much further. The main road is just up ahead.
+[3570126749] = [===[Уже недалеко. Головна дорога зовсім поруч.]===],
+-- NOOOOOOOOOOOO!
+[426875115] = [===[НІІІІІІІІІІІІ!]===],
+-- Remove your disguise, lest you feel the bite of my blade when the fury has taken control.
+[395504929] = [===[Зніми маскування, а то, коли мною заволодіє лють, відчуєш на собі мій клинок.]===],
+-- This is not your fight, stranger. Protect yourself from the attacks of the Crimson Elite. I shall battle the Grand Inquisitor.
+[3459576718] = [===[Це не твій бій, {стать:незнайомцю:незнайомко}. Захищайся від багряних вартових. Я битимуся з верховним інквізитором.]===],
+},
+["Highvale Outrunner"] = { "високодільна вістова",
+-- Attack, my sisters! The <race> must not escape!
+[3402242851] = [===[У бій, сестри! Не дайте {раса:д} втекти!#The <race> must]===],
+["!code"] = {
+["akmysste..mtntee"] = 3402242851,
+},
+},
+["Hilary"] = { "Гіларі",
+-- I know how to speak kitty, and Effsee said thank you.
+[3983152201] = [===[Я вмію розмовляти по-котячому, і Ефсі сказала тобі дякую.]===],
+},
+["Hin Denburg"] = { "Гін Денбург",
+-- The zeppelin to Grom'gol has just arrived! All aboard for Stranglethorn!
+[960165638] = [===[Дирижабль до Ґром'ґола щойно прибув! Усі на борт, летимо до Тернистої долини!]===],
+},
+["Historian Karnik"] = { "історик Карник",
+-- Hammertoe, you're as smart as you were stubborn in life and even in death. What can you tell me, ole friend?
+[1659569584] = [===[Молотопалий, ти розумний, як і впертий, — і за життя, і навіть по смерті. Що скажеш мені, старий друже?]===],
+-- Ragnaros? Terrible news indeed...
+[280239240] = [===[Раґнарос? Це справді жахливі новини...]===],
+-- You heard him, traveler. Speak to me again when you're ready to speak to Belgrum.
+[1026294955] = [===[Ви його чули, {стать:мандрівнику:мандрівнице}. Поговоріть зі мною знову, коли будете {стать:готовий:готова} говорити з Белґрамом.]===],
+},
+["Hive'Ashi Ambusher"] = { "душитель Вул'Аші",
+-- %s springs forth to defend its hive!
+[4181225299] = [===[%s кидається на захист свого вулика!]===],
+},
+["Hive'Ashi Drone"] = { "трутень Вул'Аші",
+-- %s springs forth to defend its hive!
+[4181225299] = [===[%s кидається на захист свого вулика!]===],
+},
+["Hive'Zara Soldier"] = { "солдат Вул'Зари",
+-- %s counterattacks with retaliation.
+[1717581425] = [===[%s відповідає контратакою.]===],
+},
+["Hogan Ference"] = { "Гоґан Ференс",
+-- I can't even visit my father's grave in peace anymore.
+[962475951] = [===[Я вже навіть не можу спокійно провідати могилу свого батька.]===],
+-- I fear something dark is coming.
+[3776700707] = [===[Боюся, насувається щось лихе.]===],
+-- The light appears to have forsaken us.
+[4195739368] = [===[Здається, Світло покинуло нас.]===],
+-- When will someone do something about the undead?
+[1817483286] = [===[Коли вже хтось щось зробить із цими невмерлими?]===],
+-- Why haven't the Stormwind guards come?
+[20405502] = [===[Чому досі не прийшли вартові Штормовію?]===],
+},
+["Horde Axe Thrower"] = { "ординський сокирожбур",
+-- Beware!  The Kolkar attack!
+[2387073626] = [===[Обережно! Колкари нападають!]===],
+-- Defend the bunkers!
+[3145639848] = [===[Захищайте бункери!]===],
+-- Our foes will fall!
+[437561531] = [===[Наші вороги поляжуть!]===],
+-- The invaders are here!
+[2868693515] = [===[Загарбники вже тут!]===],
+},
+["Horde Defender"] = { "ординський захисник",
+-- Beware!  The Kolkar attack!
+[2387073626] = [===[Обережно! Колкари нападають!]===],
+-- Defend the bunkers!
+[3145639848] = [===[Захищайте бункери!]===],
+-- Our foes will fall!
+[437561531] = [===[Наші вороги поляжуть!]===],
+-- The invaders are here!
+[2868693515] = [===[Загарбники вже тут!]===],
+},
+["Horde Laborer"] = { "ординський робітник",
+-- %s attempts to get help!
+[2476427663] = [===[%s біжить по допомогу!]===],
+},
+["Horgus the Ravager"] = { "Горґус-Спустошник",
+-- Now is the time, Davil.  Now is the time of your death!
+[3620210145] = [===[Настав час, Дейвіле. Настав час твоєї смерті!]===],
+-- The Light burns bright in you, Davil.  I will enjoy snuffing it out!
+[79162713] = [===[Світло яскраво палає в тобі, Дейвіле. Із задоволенням його згашу!]===],
+},
+["Hornizz Brimbuzzle"] = { "Горнізз Белькотало",
+-- Always on the go, that girl.
+[2178342231] = [===[Вічно вона кудись біжить, ця дівчина.]===],
+-- Bye!  Better luck next time!
+[343247804] = [===[Бувай! Нехай наступного разу пощастить більше!]===],
+},
+["Houndmaster Loksey"] = { "псар Локсі",
+-- Release the hounds!
+[3629421888] = [===[Спустити псів!]===],
+},
+["Huldar"] = { "Гулдар",
+-- No two-bit traitor will stop the powder from getting to Ironband!
+[2518908346] = [===[Жоден нікчемний зрадник не завадить нам доставити порох Залізоплету!]===],
+},
+["Hulfnar Stonetotem"] = { "Гульфнар Кам'яний Тотем",
+-- Bring it on!
+[3569427031] = [===[Давай, нападай!]===],
+-- Start running!
+[1127810678] = [===[Тікай, поки можеш!]===],
+},
+["Humar the Pridelord"] = { "вожак прайда Гумар",
+-- %s lets out a massive roar, calling for aid!
+[3525893203] = [===[%s потужно реве, кличучи на допомогу!]===],
+},
+["Hurley Blackbreath"] = { "Гарлі Чорнодих",
+-- Get away from those kegs!
+[4223398232] = [===[Геть від тих бочок!]===],
+},
+["Imp Minion"] = { "біс-прислужник",
+-- If you touch me again it'll be the last thing you touch!
+[715677952] = [===[Торкнешся мене ще раз — і це буде останнє, чого ти торкнешся!]===],
+-- Why did I have to get stuck with this repulsive, feeble excuse for a warlock?
+[2283854571] = [===[І чому мені дісталася ця огидна, жалюгідна подоба чорнокнижника?]===],
+},
+["Impsy"] = { "Бісик",
+-- %s rolls on the floor laughing.
+[787402758] = [===[%s качається по землі від сміху.]===],
+-- Ack! Help! Crazed gnome trying to kill me!
+[2608796072] = [===[Ай! Рятуйте! Схиблений гном хоче мене вбити!]===],
+-- Awe inspiring, master. Your ineptitude is awe inspiring.
+[2141797665] = [===[Вражає, господарю. Твоя бездарність просто вражає.]===],
+-- Niby, you are stupid.
+[2517759854] = [===[Нібі, ти тупий.]===],
+-- Niby, you're an idiot.
+[2571345229] = [===[Нібі, ти ідіот.]===],
+-- Oh my, what a surprise! Another failure!? But how, oh great one??
+[134159003] = [===[Ой, яка несподіванка! Знову невдача?! Але як же так, о великий??]===],
+-- Pathetic fool!  Now I will teach you the meaning of pain!
+[820392572] = [===[Жалюгідний дурню! Зараз я покажу тобі, що таке біль!]===],
+-- Prepare to meet your doom!
+[1317129556] = [===[Приготуйся зустріти свою загибель!]===],
+-- Uh oh...
+[2538907759] = [===[Ой-ой...]===],
+},
+["Infiltrator Marksen"] = { "шпигун Марксен",
+-- %s takes a big swig of ale.
+[864146871] = [===[%s робить добрячий ковток елю.]===],
+-- %s writhes in pain.
+[1095185761] = [===[%s корчиться від болю.]===],
+-- AAAAAAAAAAAAAAAARGH!
+[58984777] = [===[АААААААААААААААААРГХ!]===],
+-- I believe the Forsaken are misleading the allies of the Horde.... wait... I feel so... dizzy...
+[3412129348] = [===[Гадаю, відречені обманюють союзників Орди... стривай... у мене так... паморочиться голова...]===],
+-- That was refreshing. Now there's information that needs to be told...
+[1631514630] = [===[Оце освіжило. А тепер є дещо, що треба розповісти...]===],
+},
+["Initiate Amakkar"] = { "посвячений Амаккар",
+-- Hrmmm...
+[3246976801] = [===[Хм-м-м...]===],
+-- Quit being such a baby, Razal'blade. It's time to start acting like you're part of one of the Warchief's elite forces. You don't want to end up like Gargal, do you?
+[31521286] = [===[Годі розпускати нюні, Разал'клине. Пора вже поводитися так, ніби ти служиш в одному з елітних загонів воєвождя. Ти ж не хочеш скінчити, як Ґарґал?]===],
+},
+["Injured Peasant"] = { "поранений містянин",
+-- At last, it ends....
+[3033748937] = [===[Нарешті все скінчилося...]===],
+-- Death take me! I cannot go on! I have nothing left...
+[228774542] = [===[Смерте, забери мене! Я не можу йти далі! У мене нічого не лишилося...]===],
+-- I won't make it... go... go on without me...
+[1476438310] = [===[Я не дійду... іди... іди без мене...]===],
+-- Please help us! The Prince has gone mad!
+[3543365418] = [===[Допоможи нам, благаю! Принц збожеволів!]===],
+-- Seek sanctuary in the Hearthglen! It is our only hope!
+[315498779] = [===[Сховаймося у Вогнеділі! Це наша єдина надія!]===],
+-- Should I live through this, I shall make it my life's sole ambition to destroy Arthas...
+[2694066122] = [===[Якщо я це переживу, то присвячу все своє життя одній меті — знищити Артаса...]===],
+-- Stranger, find the fallen Prince Menethil and end his reign of terror.
+[2025259750] = [===[{стать:Незнайомцю:Незнайомко}, знайди занепалого принца Менетіла й поклади край його терору.]===],
+-- Stratholme is no more! The city lies in ruins. The Prince consumed by hatred... madness...
+[1605780010] = [===[Стратгольма більше немає! Місто лежить у руїнах. Принц, поглинутий ненавистю... божевіллям...]===],
+-- Thank you, kind stranger. May your heroism never be forgotten.
+[1328074832] = [===[Дякую, {стать:добрий незнайомцю:добра незнайомко}. Нехай твій героїзм ніколи не забудуть.]===],
+-- The Scourge are upon us! Run! Run for your lives!
+[3897354286] = [===[Скара вже тут! Тікайте! Рятуйтеся, хто може!]===],
+-- The pain is unbearable!
+[546867700] = [===[Біль нестерпний!]===],
+-- The power of the light is truly great and merciful.
+[1799241763] = [===[Сила Світла воістину велика й милосердна.]===],
+-- We shall be reunited once more, my love...
+[1828997763] = [===[Ми знову будемо разом, любове моя...]===],
+},
+["Innkeeper Belm"] = { "корчмар Бельм",
+-- Aye there you go lad, your favorite brew.
+[1288925032] = [===[Ага, тримай, хлопче, твоє улюблене пиво.]===],
+-- Aye, tell your friend there Tongus if he dont take care of his tab here, i'll be making an appearance with old Steelhead!
+[3678445275] = [===[Ага, перекажи своєму другові Тонґусу: якщо він не сплатить свій рахунок, я навідаюся до нього зі старим Твердолобом!]===],
+},
+["Innkeeper Farley"] = { "корчмар Фарлі",
+-- If your glass is full may it be again!
+[3651481921] = [===[Нехай твоя чарка завжди буде повною!]===],
+-- So much to do, so much to do!  Where does the time go?
+[2863487349] = [===[Стільки справ, стільки справ! І куди тільки дівається час?]===],
+-- Welcome to the Lion's Pride Inn.  Make yourself at home!
+[2951005953] = [===[Ласкаво просимо до таверни «Гордість лева». Почувайся як удома!]===],
+},
+["Innkeeper Trelayne"] = { "корчмарка Трелана",
+-- Welcome to the Scarlet Raven.  It's best to stay indoors these days.
+[3107988660] = [===[Ласкаво просимо до "Багряного ворона". Нині краще не виходити надвір.]===],
+},
+["Instructor Razuvious"] = { "інструктор Разувій",
+-- %s lets loose a triumphant shout.
+[1627899154] = [===[%s переможно кричить.]===],
+-- An honorable... death.
+[3685656136] = [===[Почесна... смерть.]===],
+-- Do as I taught you!
+[2068740264] = [===[Робіть, як я вас учив!]===],
+-- I think you signed up for the wrong job, initiate. Kel'Thuzad don't need any flower girls...
+[3979237552] = [===[Здається, ти не туди записався, посвячений. Кел'Тузадові не треба ніяких дівчаток із квіточками...]===],
+-- I'm just getting warmed up!
+[2923214863] = [===[Я тільки розігріваюся!]===],
+-- Is this some kind of joke?
+[1794542300] = [===[Це що, жарт такий?]===],
+-- My granny, livin' down in Redridge, hits dummies harder than you, rookie!
+[3206153317] = [===[Моя бабця з Багрянокряжжя і та б'є манекени сильніше за тебе, салаго!]===],
+-- Pathetic...
+[2437552744] = [===[Жалюгідно...]===],
+-- Show me what you've got!
+[2556570517] = [===[Покажи, що ти вмієш!]===],
+-- Show me what you've got, rookie!
+[472915348] = [===[Покажи, що ти вмієш, салаго!]===],
+-- Show them no mercy!
+[1452223031] = [===[Не щадіть їх!]===],
+-- Stand and fight!
+[1757872024] = [===[Стій і бийся!]===],
+-- Start doing something before I replace that target dummy with you and begin a warm up session of my own!
+[1986791675] = [===[Ворушися, бо поставлю тебе замість манекена-мішені й сам влаштую собі розминку!]===],
+-- Sweep the leg... Do you have a problem with that?
+[2701117873] = [===[Підсічку йому... Якісь проблеми?]===],
+-- The time for practice is over! Show me what you have learned!
+[1432196512] = [===[Час тренувань минув! Покажіть, чого ви навчилися!]===],
+-- You disappoint me, students!
+[1746537172] = [===[Ви мене розчаровуєте, учні!]===],
+-- You should have stayed home.
+[2626083465] = [===[Тобі слід було лишитися вдома.]===],
+-- You're not only wasting the time of your fellow students, you're wasting my time too.
+[735071977] = [===[Ти марнуєш не лише час своїх товаришів, а й мій.]===],
+},
+["Interrogator Vishas"] = { "допитувач Вішас",
+-- I'll rip the secrets from your flesh!
+[2476105746] = [===[Я вирву таємниці з твоєї плоті!]===],
+-- Naughty secrets!
+[3443784009] = [===[Брудні таємнички!]===],
+-- Purged by pain!
+[819572626] = [===[Біль тебе очистить!]===],
+-- Tell me... tell me everything!
+[2042729256] = [===[Кажи... розкажи мені все!]===],
+},
+["Invisible Bunny"] = { "невидимий кролик",
+-- Blackrock Mountain is about to erupt!
+-- Powerful servants of the Firelord are coming!
+-- Seek shelter now!
+[2656681054] = [===[Чорноскельна гора ось-ось почне вивергатися!
+Сюди йдуть могутні слуги Володаря Вогню!
+Негайно шукайте укриття!]===],
+},
+["Invisible Stalker"] = { "невидимий ловець",
+-- As the sprigs begin to blossom, you sense a new presence nearby.
+[36922563] = [===[Щойно паростки починають розквітати, ви відчуваєте, що поруч з'явився хтось іще.]===],
+},
+["Ironaya"] = { "Залізанія",
+-- None may steal the secrets of the Makers!
+[1108635307] = [===[Ніхто не викраде таємниць Творців!]===],
+},
+["Ironbark the Redeemed"] = { "Залізолуб Спокутний",
+-- As you wish...
+[1203821766] = [===[Як забажаєш...]===],
+-- My strength wanes, mortal. I have done as promised, the way is clear. I now return to whence I came.
+[630861009] = [===[Мої сили згасають, {стать:смертний:смертна}. Я зробив, як обіцяв: шлях вільний. Тепер я повертаюся туди, звідки прийшов.]===],
+},
+["Ironforge Brigade Footman"] = { "піхотинець бригади Залізогарта",
+-- Captain!  Lieutenant Stouthammer requests your presence!  The enemy is approaching, sir!
+[1361677741] = [===[Капітане! Лейтенант Дужомолот просить вас до себе! Ворог наближається, сер!]===],
+},
+["Ironforge Brigade Rifleman"] = { "стрілець бригади Залізогарта",
+-- Something big's coming out from the hive, ma'am.  Headed straight for us.
+[544528550] = [===[Щось велике вилазить із вулика, пані. Прямує просто на нас.]===],
+},
+["Isalien"] = { "Ізалієн",
+-- In life, I focused my energies on healing others. Let us see in death how much pain I can cause!
+[3912186576] = [===[За життя я віддавала всі сили зціленню інших. Тепер, по смерті, подивимося, скільки болю я можу заподіяти!]===],
+-- My torture is ended and now I can join the Goddess. Thank you so very much!
+[629792209] = [===[Моїм мукам кінець, і тепер я можу піти до Богині. Щиро дякую!]===],
+},
+["Ishamuhale"] = { "Ішамугал",
+-- %s feasts!
+[1420138551] = [===[%s ласує здобиччю!]===],
+-- %s sniffs the air...
+[2406402214] = [===[%s принюхується...]===],
+},
+["Islen Waterseer"] = { "Іслен Морська Провидиця",
+-- Spirits of Water, I give you praise, and I beg of you a favor. You have heard <name>'s pleas, and I trust <his/her> intent is noble. Please, will you aid us?
+[527309210] = [===[Духи води, я славлю вас і прошу про ласку. Ви чули благання {ім'я:р}, і я вірю, що {стать:його:її} наміри шляхетні. Прошу, чи допоможете ви нам?#heard <name>'s pleas#trust <his/her> intent]===],
+-- Thank you, great spirit. Thank you!
+[433656691] = [===[Дякую тобі, великий духу. Дякую!]===],
+["!code"] = {
+["ssofwrgeyupeadbgofyufryuhehd.-psadtth.itis"] = 527309210,
+},
+},
+["Itharius"] = { "Ітарій",
+-- I have given you an oathstone of Ysera's Dragonflight, <name>.  When you are ready and able to aid us, use it, and then we may begin.
+[700703525] = [===[Я дав тобі клятвокамінь драконів Ізери, {ім'я:к}. Коли будеш {стать:готовий:готова} й зможеш нам допомогти, скористайся ним, і тоді ми почнемо.#Dragonflight, <name>.]===],
+["!code"] = {
+["hegnyuanoeofysdt.-wnyuaeryadaetoadusueitad"] = 700703525,
+},
+},
+["Ivus the Forest Lord"] = { "повелитель лісу Івус",
+-- I come to raze your bases, Frost Wolf clan. Ivus punishes you for your treachery!
+[450849481] = [===[Я йду зрівняти з землею ваші бази, клане Морозних Вовків. Івус карає вас за вашу зраду!]===],
+-- Wicked, wicked, mortals! The forest weeps. The elements recoil at the destruction. Ivus must purge you from this world!
+[736577744] = [===[Лихі, лихі смертні! Ліс плаче. Стихії здригаються від цієї руйнації. Івус мусить очистити від вас цей світ!]===],
+-- Your base is forfeit, mortals! From its ashes shall rise life!
+[3726371294] = [===[Ваша база приречена, смертні! З її попелу постане життя!]===],
+},
+["J'eevee"] = { "Дж'іві",
+-- <name>, my duties are complete and I shall now take my leave.  Luck to you my <fellow/lady>, and remember to keep the Bell, Wheel and Candle working!
+[3280106355] = [===[{Ім'я:к}, мої обов'язки виконано, тож я вже піду. Щасти тобі, {стать:мій друже:моя леді}, і пам'ятай: дзвін, колесо й свічка мають працювати!#<name>, my duties#my <fellow/lady>, and]===],
+-- Ah, freedom!  Although brief, so sweet it is...
+[1672110626] = [===[Ах, свобода! Хоч і недовга, та яка ж солодка...]===],
+-- Ah, here we are!  Well let's get to work, shall we...?
+[3205530569] = [===[А, ось ми й на місці! Ну що, візьмімося до роботи?..]===],
+-- And finally the candle... to burn those who would thwart you!
+[2161291250] = [===[І нарешті свічка... щоб спалити тих, хто стане тобі на заваді!]===],
+-- And now... the final step!
+[1542157729] = [===[А тепер... останній крок!]===],
+-- But wait...
+[1292051558] = [===[Але стривай...]===],
+-- I'm finished.  The parchment is made.  Now, return to Gorzeeki...
+[3629882922] = [===[Я закінчив. Пергамент готовий. А тепер повертайся до Ґорзікі...]===],
+-- Next, I'll place the wheel... to protect you from harm.
+[1587625203] = [===[Далі я поставлю колесо... щоб уберегти тебе від лиха.]===],
+-- Oh, right!  Over here now...
+[2808654845] = [===[Ах, точно! Тепер сюди...]===],
+-- The ritual is already underway!
+[2580702767] = [===[Ритуал уже почався!]===],
+-- Until then, I shall take my leave...
+[532634437] = [===[А доти я відкланяюся...]===],
+-- Well duties call, yes?  First, the bell... to give you vigor!
+[1738907671] = [===[Ну що ж, обов'язки кличуть, так? Спершу дзвін... щоб додати тобі снаги!]===],
+["!code"] = {
+[".-mydsaeceadslnwtemylelktoyumy..adrrtokpte"] = 3280106355,
+},
+},
+["J.D. Collie"] = { "Джей Ді Коллі",
+-- %s begins to combine different colored crystals together.
+[3719897271] = [===[%s починає поєднувати кристали різних кольорів.]===],
+-- I know it'll work this time... My last 13 tries were just practice!
+[3174332596] = [===[Цього разу точно все вийде... Останні тринадцять спроб були лише тренуванням!]===],
+},
+["Jade"] = { "Нефрит",
+-- I cannot permit you to enter the Temple!  I must destroy you for your own good!
+[3933822852] = [===[Я не можу дозволити тобі увійти до храму! Я мушу знищити тебе заради твого ж блага!]===],
+},
+["Jamin"] = { "Джамін",
+-- I dunno. What do you want to do?
+[2319069332] = [===[Та не знаю. А ти що хочеш робити?]===],
+},
+["Jammal'an the Prophet"] = { "Джаммал'ан-Пророк",
+-- Hakkar shall live again!
+[2067529002] = [===[Гаккар відродиться!]===],
+-- Join us!
+[3903525473] = [===[Приєднуйся до нас!]===],
+-- The Soulflayer comes!
+[3089815114] = [===[Здирач душ гряде!]===],
+-- The shield be down! Rise up Atal'ai! Rise up!
+[1306215636] = [===[Щит упав! Повстаньте, Атал'ай! Повстаньте!]===],
+},
+["Janela Stouthammer"] = { "Жанела Дужомолот",
+-- Look alive, lads!  The enemy has been sighted!  Form ranks immediately!
+[2146303881] = [===[Ворушіться, хлопці! Ворога помічено! Негайно шикуйтеся!]===],
+-- Soldier, call Captain Blackanvil at once!
+[1364084188] = [===[Солдате, негайно поклич капітана Чорнокова!]===],
+-- Wait!  It appears our lookout has spotted something.
+[1590201777] = [===[Стійте! Схоже, наш дозорний щось помітив.]===],
+},
+["Janey Anship"] = { "Джені Аншип",
+-- Always so negative. The chances of that happening are between zero and none.
+[943202087] = [===[Вічно ти все бачиш у чорних барвах. Імовірність цього — десь між нулем і нічим.]===],
+-- At least we wouldn't be around to have to clean it up.
+[2523101752] = [===[Принаймні прибирати за собою нам би не довелося — нас би просто не стало.]===],
+-- But if we stabilize it with an anchor thread at the appropriate energy crux then it should work.
+[701138095] = [===[Але якщо стабілізувати його якірною ниткою у відповідному енергетичному вузлі, то має спрацювати.]===],
+-- If we use the Surian theory, then yes, but not if we go with the Y'serian approach.
+[1633365306] = [===[Якщо спиратися на сурійську теорію, то так, а от з ізерійським підходом — ні.]===],
+-- If we use the appropriate sequence we should be ok. Will just take some serious studying before we start.
+[1490883764] = [===[Якщо дотримаємося правильної послідовності, все буде гаразд. Тільки доведеться добряче повчитися, перш ніж почнемо.]===],
+-- Only if we didn't follow the proper initialization procedures.
+[2517117112] = [===[Тільки якби ми не дотрималися належних процедур ініціалізації.]===],
+-- What if we used three focuses in Tyrean pattern? That should solve it.
+[1288911347] = [===[А якщо взяти три фокусувальники за тірським візерунком? Це мало б усе вирішити.]===],
+-- Wow, all of this for a love potion. Hope he's worth it.
+[3603429541] = [===[Ого, стільки мороки заради любовного зілля. Сподіваюся, він того вартий.]===],
+},
+["Jarien"] = { "Ярієн",
+-- %s goes into a rage after seeing <name> fall in battle!
+[1257920061] = [===[Jarien (English: %s goes into a rage after seeing Sothos fall in battle!): %s впадає в лють, коли бачить, як Сотос гине в бою! / Sothos (English: %s goes into a rage after seeing Jarien fall in battle!): %s впадає в лють, коли бачить, як Ярієн гине в бою!]===],
+-- Hello, brother.
+[233738543] = [===[Привіт, брате.]===],
+-- Would-be interlopers, I'm afraid.
+[3076321091] = [===[Боюся, це якісь непрохані гості.]===],
+-- Yes, we shall!
+[3731713700] = [===[Так, неодмінно!]===],
+["!code"] = {
+["gsiorearsg.-flinbe"] = 1257920061,
+},
+},
+["Jarkal Mossmeld"] = { "Джаркал Змішаний Мох",
+-- Allow me to get some water for the inking reagent.
+[3267662057] = [===[Дозволь мені набрать води для чорнильного реагенту.]===],
+-- And now for a quick look at these gems.
+[2676964427] = [===[А тепер швиденько глянемо на ці самоцвіти.]===],
+-- Just as I thought, the gems and the necklace don't matter.  It's all about the power source.
+[1109834355] = [===[Як я і думав, самоцвіти й намисто тут ні до чого. Уся справа в джерелі сили.]===],
+-- There we go, all finished.  The journal has been translated for you.
+[4135500217] = [===[Ну от, усе готово. Я переклав для тебе щоденник.]===],
+-- This will do nicely.  Now to the task at hand!
+[1621837056] = [===[Оце якраз підійде. А тепер до справи!]===],
+},
+["Jarven Thunderbrew"] = { "Ярвен Громовар",
+-- Ah, that sure does hit the spot!  I think I'll get myself a couple more...can you watch these barrels for me, <name>?
+[2402635574] = [===[Ах, оце саме те, що треба! Візьму собі ще парочку... Наглянеш за цими бочками, {ім'я:к}?#for me, <name>?]===],
+-- Hey there, Belm!  Give me a mug of Thunder Ale, and one for my good friend <name>.
+[3898731091] = [===[Гей, Бельме! Налий мені кухоль громузвару, і ще один для {стать:мого доброго друга:моєї доброї подруги} {ім'я:р}.#good friend <name>.]===],
+-- Hold, <name>!  I'm guarding these barrels, so ... look, but don't touch!
+[203942264] = [===[Стій, {ім'я:к}! Я стережу ці бочки, тож... дивитися можна, а чіпати — ні!#Hold, <name>!]===],
+-- How goes the barrel watching...?
+[3123384480] = [===[Ну як, наглядаєш за бочками...?]===],
+-- Well, back to business for me.  But it sure was nice taking that short break, and it's always nice drinking Thunder Ale!
+[2418585415] = [===[Ну, мені час повертатися до справ. А все ж приємно було трохи перепочити, і громузвар пити завжди в радість!]===],
+["!code"] = {
+["ahttsedshttesttkilgtmfcemecnyuwhtebsfrme.-"] = 2402635574,
+["hytebmgememgoftraeadoefrmygdfd.-"] = 3898731091,
+["hd.-imggtebssolkbtdtth"] = 203942264,
+},
+},
+["Jennea Cannon"] = { "Дженні Гармата",
+-- Here, <name>.  Take a chest of containment coffers and a cantation of manifestation.  You will need them for your mission.
+[1056150221] = [===[Ось, {ім'я:к}. Візьми ящик зі скринями стримування та закляття прояву. Вони знадобляться тобі для цього завдання.#Here, <name>.]===],
+["!code"] = {
+["he.-tectofctcsadcnofmnyuwlndtmfryrmn"] = 1056150221,
+},
+},
+["Jer'kai Moonweaver"] = { "Джер'кай Місяцеткач",
+-- Aw! The captured sprite darters didn't make it. What will we do?
+[2484077026] = [===[Ох! Пійманим райдужним хамелеонам не вдалося врятуватися. Що ж нам робити?]===],
+-- Yeah! They made it! The captured sprite darters made it!
+[1745838753] = [===[Так! Їм вдалося! Піймані райдужні хамелеони врятувалися!]===],
+},
+["Jesse Halloran"] = { "Джессі Галлоран",
+-- He he!  This will be a great hiding spot.
+[3971586914] = [===[Хе-хе! Тут буде чудова схованка.]===],
+},
+["Jezelle Pruitt"] = { "Жезель Сміла",
+-- All right now. Aside from the obvious distractions a minion like this will provide against your more easily manipulated foes, they are also capable of dealing out impressive amounts of damage. However, their fragile endurance makes them almost useless as a shield.
+[2652780968] = [===[Отже. Окрім того, що такий прислужник, звісно ж, відволікатиме ваших податливіших ворогів, ці створіння ще й здатні завдавати неабиякої шкоди. Проте вони надто вразливі, тож як щит майже непридатні.]===],
+-- If you're here, then it means you are prepared to begin the study of summoning demonic cohorts to do your bidding. We will start with the lowliest creatures you will be able to call and continue from there. Let us begin.
+[3586725260] = [===[Якщо ви тут, значить, ви готові вивчати, як призивати демонічних посіпак, що виконуватимуть ваші накази. Спершу візьмемося за найнікчемніших створінь, яких ви зможете призвати, а тоді підемо далі. Почнімо.]===],
+-- Now that you have had a chance to study the imp, let us move on to the next minion you will be able to summon, the voidwalker.
+[1862056753] = [===[Тепер, коли ви мали змогу роздивитися біса, перейдімо до наступного прислужника, якого ви зможете призвати, — пустотника.]===],
+-- Study hard and you might one day be able to summon one on your own, but for now it's time to move on to the felhunter.
+[1946491334] = [===[Старанно вчіться — і, може, колись самі зможете призвати такого, а поки що перейдімо до скверногончої.]===],
+-- The easiest creature for you to summon is the imp. You should already be able to bring forth this minion but for completeness' sake I will start with him.
+[3227018735] = [===[Найлегше вам буде призвати біса. Ви вже мали б уміти викликати цього прислужника, але для повноти картини почну саме з нього.]===],
+-- There you have it. Our lesson on summoning has come to an end. A new class will begin shortly, so if you wish to brush up, feel free to stay around.
+[4092893604] = [===[Ось і все. Наш урок призивання завершено. Невдовзі почнеться нове заняття, тож, якщо хочете освіжити знання, залишайтеся.]===],
+-- This foul little beast is the imp. It is small and weak, making it almost useless as a meatshield, and its damage output is mediocre at best. This creature is best used for support of a larger group.
+[3528075947] = [===[Це мерзенне створіннячко — біс. Він малий і слабкий, тож як живий щит майже непридатний, а шкоди завдає в кращому разі посередньо. Найкраще він годиться для підтримки більшої групи.]===],
+-- What you see before you is a felhunter. This creature's natural talents include spell lock and other abilities which make it unequalled when facing a magically attuned opponent.
+[4070709748] = [===[Перед вами скверногонча. Серед її природних талантів — блокування чарів та інші здібності, завдяки яким їй немає рівних у бою із супротивником, що володіє магією.]===],
+},
+["Jeziba"] = { "Джезіба",
+-- Study it, <name>: The Catalogue of the Wayward.
+[2139501431] = [===[Вивчи його, {ім'я:к}: журнал заблудлого.#Study it, <name>:]===],
+["!code"] = {
+["syit.-teceoftewd"] = 2139501431,
+},
+},
+["Jimmy"] = { "Джиммі",
+-- Is it true that the paladins train here?
+[714892928] = [===[А правда, що тут навчаються паладини?]===],
+},
+["Jin'do the Hexxer"] = { "Джин'до-Проклинатель",
+-- Grats!
+[1490167072] = [===[Грац!]===],
+-- Welcome to the great show, friends.  Step right up to die!
+[3706875692] = [===[Ласкаво просимо на велику виставу, друзі. Підходьте ближче — помирати!]===],
+},
+["Joachim Brenlow"] = { "Йохім Бренлоу",
+-- Hear hear!
+[1354697927] = [===[Правильно кажете!]===],
+-- Hooray, <name>!
+[283266986] = [===[Слава {ім'я:д}!#Hooray, <name>!]===],
+-- Let's hear it for <name>!
+[3955875516] = [===[Привітаймо {ім'я:з}!#for <name>!]===],
+-- Long live <name>!
+[638040413] = [===[Хай живе {ім'я:н}!#live <name>!]===],
+["!code"] = {
+["hy.-"] = 283266986,
+["lshritfr.-"] = 3955875516,
+["lgle.-"] = 638040413,
+},
+},
+["Joanna Whitehall"] = { "Джоанна Білозал",
+-- An amazing discovery you have made. I would love an opportunity to look at all of the failed experiments.
+[2550763515] = [===[Ти зробив дивовижне відкриття. Я б залюбки подивилася на всі невдалі експерименти.]===],
+-- Bravo, Gerard, you have exceeded yourself, yet again.
+[3113922444] = [===[Браво, Джерарде, ти знову перевершив самого себе.]===],
+-- Did you have to house train her, Gerard?
+[4242734945] = [===[Тобі довелося привчати її до лотка, Джерарде?]===],
+-- I am truly impressed, Gerard. I thought you were all talk, but I see I have been proven wrong.
+[4138289891] = [===[Я справді вражена, Джерарде. Я думала, що ти вмієш тільки балакати, але, бачу, я помилялася.]===],
+-- I don't agree with your turning to alchemy to fix some of the problems, but I do agree with the results. Very well done.
+[2238460796] = [===[Я не схвалюю, що ти вдався до алхімії, аби розв'язати деякі проблеми, зате схвалюю результат. Чудова робота.]===],
+-- Impressive, very impressive. Does she do tricks?
+[2556138608] = [===[Вражає, дуже вражає. А якісь трюки вона вміє?]===],
+-- Very nice, Gerard.
+[3089871347] = [===[Дуже гарно, Джерарде.]===],
+-- Your pet is wonderful, Gerard.
+[1908476081] = [===[Твоя улюблениця чудова, Джерарде.]===],
+},
+["John Turner"] = { "Джон Тернер",
+-- Don't forget the orphans of Stormwind!
+[4101012411] = [===[Не забувайте про сиріт Штормовію!]===],
+-- Give of your hearts and your purses! Give to the children of Stormwind who have lost their parents.
+[1199051485] = [===[Не шкодуйте ні серця, ні гаманця! Пожертвуйте дітям Штормовію, які втратили батьків.]===],
+-- Give to the charities who seek to help the victims of these hard times! Please.
+[490730569] = [===[Жертвуйте на добрі справи тим, хто допомагає постраждалим у ці важкі часи! Будь ласка.]===],
+-- Help the children of Stormwind... victims of the war and plague!
+[2266553691] = [===[Допоможіть дітям Штормовію... жертвам війни та чуми!]===],
+},
+["Jordan Stilwell"] = { "Джордан Стілвелл",
+-- Here you are, <name>.
+[3875321158] = [===[Ось, тримай, {ім'я:к}.#are, <name>.]===],
+-- I thank the Light for this blessing. May it be used for justice and to defend all good creatures.
+[793423729] = [===[Дякую Світлу за це благословення. Нехай воно служить справедливості й захисту всіх добрих створінь.]===],
+-- Let's get to work, <name>!
+[2389811990] = [===[Берімося до роботи, {ім'я:к}!#work, <name>!]===],
+["!code"] = {
+["heyuae.-"] = 3875321158,
+["lsgttowk.-"] = 2389811990,
+},
+},
+["Josef Gregorian"] = { "Йосип Ґреґорян",
+-- One moment while I stitch this together...
+[3397679773] = [===[Хвилинку, зараз я це зшию...]===],
+-- There.  I am finished with your robe, <name>.
+[3415728986] = [===[Ось. Твоя мантія готова, {ім'я:к}.#robe, <name>.]===],
+["!code"] = {
+["teamfdwhyrre.-"] = 3415728986,
+},
+},
+["Joseph Redpath"] = { "Джозеф Редпат",
+-- I missed you too, honey.  And I'm finally home...
+[1246930716] = [===[Я теж сумував за тобою, люба. І нарешті я вдома...]===],
+-- Pamela?  Are you there, honey?
+[1878883555] = [===[Памело? Ти тут, люба?]===],
+-- Save me...
+[2708031047] = [===[Врятуй мене...]===],
+},
+["Jugkar Grim'rod's Image"] = { "образ Жуґара Ґрім'рода",
+-- Pathetic Forsaken weakling. You wish to see my master? So be it.
+[1455048491] = [===[Жалюгідний відречений слабак. Хочеш побачити мого господаря? Хай буде так.]===],
+-- Yes, come. My master and I shall be waiting.
+[3670805571] = [===[Так, приходь. Ми з господарем чекатимемо на тебе.]===],
+},
+["Junior Apothecary Holland"] = { "молодший аптекар Голланд",
+-- Ah, this must be him now... no?  Bah!
+[2342338591] = [===[О, це, мабуть, він... ні? Тьху!]===],
+-- As if I had all eternity.
+[2773105283] = [===[Наче в мене ціла вічність у запасі.]===],
+-- At this rate I could have gathered them myself!
+[2510554638] = [===[Так я б і сам їх уже назбирав!]===],
+-- How long can it take to pick a handful of weeds?
+[4265633222] = [===[Скільки можна збирати жменю бур'яну?]===],
+-- I had to go and requisition an Abomination... an Abomination!
+[3787166343] = [===[І треба ж було мені затребувати потвору... потвору!]===],
+-- If you want something done right, do it yourself!
+[1694678688] = [===[Хочеш, щоб було зроблено добре, — зроби сам!]===],
+-- Maybe I should have just bought some off of Faruza?
+[3913861490] = [===[Може, треба було просто купити трохи у Фарузи?]===],
+-- What could be taking so long?
+[2753482281] = [===[Чого ж так довго?]===],
+},
+["Justin"] = { "Джастін",
+-- And so the knights stood before the charging Horde and held their ground as a thousand berserk orcs came through the valley.
+[38192129] = [===[І от лицарі стояли перед Ордою, що мчала на них, і не відступили ні на крок, коли долиною ринула тисяча шалених орків.]===],
+-- Hey guys, let's try on the other side.
+[1027712014] = [===[Гей, хлопці, спробуймо з того боку.]===],
+-- I swear, people have actually seen them. Pandaren really do exist!
+[2251050171] = [===[Я клянусь, люди справді їх бачили. Пандарени таки існують!]===],
+-- You know why orc eyes glow red? It's because they drink blood!
+[1294002625] = [===[Знаєте, чому в орків очі світяться червоним? Бо вони п'ють кров!]===],
+},
+["Justine Demalier"] = { "Жюстін Демальє",
+-- That one, Malagan. I know <him/her>. Dependable, brave, and trustworthy. <name> is <his/her> name.
+[3518171595] = [===[Ось {стать:цей:ця}, Малаґане. Я {стать:його:її} знаю. {стать:Надійний:Надійна}, {стать:сміливий:смілива}, {стать:гідний:гідна} довіри. {Ім'я:н} — так {стать:його:її} звуть.#I know <him/her>.#<name> is]===],
+["!code"] = {
+["ttoemnkwh.debeadty.-ish.ne"] = 3518171595,
+},
+},
+["Kagoro"] = { "Каґоро",
+-- Understood. I will return shortly.
+[2936201365] = [===[Зрозумів. Я скоро повернуся.]===],
+},
+["Kanati Greycloud"] = { "Канаті Сіра Хмара",
+-- Here they come! Defend yourselves!
+[1285685081] = [===[Ось вони! Захищайтеся!]===],
+},
+["Karu"] = { "Кару",
+-- Are you piggies hungry? I have some food for you...
+[4055180888] = [===[Свинки, ви голодні? У мене для вас є трохи їжі...]===],
+-- Here is some food for you Trok! Trok? Why are you running around like fearful human?
+[2075265575] = [===[Ось тобі їжа, Троку! Троку? Чого ти бігаєш, мов перелякана людина?]===],
+-- I guess you were hungry! Trok was supposed to have fed you earlier... What has he been doing all this time?
+[2303428134] = [===[Бачу, ви таки зголодніли! Трок мав нагодувати вас ще раніше... Що він робив увесь цей час?]===],
+-- I wonder if the pigs are hungry...
+[3531582828] = [===[Цікаво, чи свині не голодні...]===],
+-- Suit yourself, I guess you are not that hungry. You can make your own food next time!
+[2375618277] = [===[Як хочеш. Мабуть, ти не такий уже й голодний. Наступного разу сам собі готуй!]===],
+-- Trok are you hungry? I'm making some food for us to eat!
+[710839807] = [===[Троку, ти голодний? Я готую нам поїсти!]===],
+-- Yummy. I love roasted Plainstrider.
+[2736808909] = [===[Смакота. Обожнюю смаженого рівнинобіга.]===],
+},
+["Kaya Flathoof"] = { "Кайя Пласке Копито",
+-- Let's go before they find out I'm free!
+[1056764483] = [===[Ходімо, поки вони не дізналися, що я на волі!]===],
+-- Look out! We're under attack!
+[1608004369] = [===[Обережно! На нас напали!]===],
+-- Thank you for helping me. I know my way back from here.
+[3516173174] = [===[Дякую за допомогу. Звідси я вже сама знайду дорогу.]===],
+},
+["Kayneth Stillwind"] = { "Кейнет Штиль",
+-- %s protects himself with magic.
+[2213267007] = [===[%s захищається магією.]===],
+-- I have survived the poisons of the Forsaken, <name>, and I know now what must be done.
+[135379948] = [===[Я пережив отрути відречених, {ім'я:к}, і тепер знаю, що треба робити.#Forsaken, <name>, and]===],
+-- I must... RESIST!
+[3449820705] = [===[Я мушу... ВИСТОЯТИ!]===],
+-- Uh... the disease is potent.  And it attacks the mind...
+[4110502948] = [===[Ох... ця хвороба сильна. І вона вражає розум...]===],
+["!code"] = {
+["hesdtepsoftefn.-adkwnwwtmtbede"] = 135379948,
+},
+},
+["Keeper Remulos"] = { "хранитель Ремул",
+-- Come, <name>. The lake is just around the bend.
+[4082542662] = [===[Ходімо, {ім'я:к}. Озеро вже за поворотом.#Come, <name>.]===],
+-- Defend Nighthaven, hero...
+[50504062] = [===[Захисти Нічну Гавань, {стать:героє:героїне}...]===],
+-- Farewell, old friend... Farewell...
+[163303073] = [===[Прощавай, старий друже... Прощавай...]===],
+-- Fiend! Face the might of Cenarius!
+[3505456625] = [===[Потворо! Відчуй міць Кенарія!]===],
+-- He will stop at nothing to get to Malfurion's physical manifestation. That must not happen... We must keep the beast occupied long enough for Tyrande to arrive.
+[3546682440] = [===[Він ні перед чим не зупиниться, щоб дістатися до тілесного втілення Малфуріона. Цього не можна допустити... Ми повинні відволікати звіра, доки не прибуде Тіранда.]===],
+-- Hurry, <name>! We must find protective cover!
+[3721076794] = [===[Швидше, {ім'я:к}! Треба знайти укриття!#Hurry, <name>!]===],
+-- I sensed as much, Malfurion. Dark days loom ahead.
+[3447448692] = [===[Я так і відчував, Малфуріоне. Насуваються темні дні.]===],
+-- It was shrouded in nightmares, Malfurion. What is happening in the Dream? What could cause such atrocities?
+[852836921] = [===[Його оповивали кошмари, Малфуріоне. Що відбувається у Сні? Що могло спричинити такі жахіття?]===],
+-- It will be done, Eranikus. Be well, ancient one.
+[2703412413] = [===[Буде зроблено, Ераніку. Бережи себе, древній.]===],
+-- Let us leave Nighthaven, hero. Seek me out at the grove.
+[1460807020] = [===[Покиньмо Нічну Гавань, {стать:героє:героїне}. Знайди мене в гаю.]===],
+-- Let us return to the grove, mortal.
+[2381080685] = [===[Повернімося до гаю, {стать:смертний:смертна}.]===],
+-- Malfurion!
+[3004756555] = [===[Малфуріоне!]===],
+-- Please, champion, protect our people.
+[650256182] = [===[Прошу, {стать:чемпіоне:чемпіонко}, захисти наш народ.]===],
+-- Stand near me, <name>. I will protect you should anything go wrong.
+[3636317614] = [===[Стань біля мене, {ім'я:к}. Якщо щось піде не так, я тебе захищу.#Stand near me, <name>.]===],
+-- The rift will be opened there, above Lake Elun'ara. Prepare yourself, <name>. Eranikus's entry into our world will be wrought with chaos and strife.
+[2673025375] = [===[Розлом відкриється там, над озером Елуна'ара. Готуйся, {ім'я:к}. Прихід Ераніка в наш світ принесе хаос і чвари.#Prepare yourself, <name>.]===],
+-- To Nighthaven! Keep your army close, champion.
+[181684148] = [===[До Нічної Гавані! Тримай своє військо поруч, {стать:чемпіоне:чемпіонко}.]===],
+-- We will battle these fiends, together! Nighthaven's Defenders are also among us. They will fight to the death if asked. Now, quickly, we must drive these aberrations back to the Nightmare. Destroy them all!
+[2572481217] = [===[Ми битимемося з цими потворами разом! З нами також захисники Нічної Гавані. Якщо попросити, вони битимуться на смерть. А тепер швидше — треба загнати цих виродків назад у Кошмар. Знищимо їх усіх!]===],
+-- We will locate the origin of the Nightmare through the fragments you collected, <name>. From there we will pull Eranikus through a rift in the Dream. Steel yourself, <class>. We are inviting the embodiment of the Nightmare into our world.
+[1345916857] = [===[За допомогою уламків, які ти {стать:зібрав:зібрала}, {ім'я:к}, ми знайдемо джерело Кошмару. Звідти ми витягнемо Ераніка крізь розлом у Сні. Зберися з духом, {клас:к}. Ми впускаємо в наш світ саме втілення Кошмару.#you collected, <name>.#Steel yourself, <class>.]===],
+-- Who is the predictable one, beast? Surely you did not think that we would summon you on top of Malfurion? Your redemption comes, Eranikus. You will be cleansed of this madness - this corruption.
+[3230666142] = [===[То хто з нас передбачуваний, звіре? Невже ти гадав, що ми викличемо тебе просто туди, де лежить Малфуріон? Час твого порятунку настав, Ераніку. Тебе буде очищено від цього божевілля — від цього зараження.]===],
+-- You have been gone too long, Malfurion. Peace between the children of Azeroth is tenuous at best. What of my father? Of your brother? Have you any news?
+[730917085] = [===[Тебе надто довго не було, Малфуріоне. Мир між дітьми Азерота вкрай хиткий. Що з моїм батьком? З твоїм братом? Маєш якісь вісті?]===],
+["!code"] = {
+["ce.-teleisjtadtebd"] = 4082542662,
+["hy.-wemtfdpecr"] = 3721076794,
+["sdnrme.-wlptyusdaggowg"] = 3636317614,
+["tertwlbeodteaeleeapeyf.-eseyioorwdwlbewtwh"] = 2673025375,
+["wewlleteonoftenethtefsyucd.-fmtewewlplesth"] = 1345916857,
+},
+},
+["Kel'Thuzad"] = { "Кел'Тузад",
+-- %s cackles maniacally.
+[1814240831] = [===[%s божевільно регоче.]===],
+-- Agghhhh! Do... not... rejoice! Your victory is a hollow one, for I shall return with powers beyond your imagining!
+[2008459918] = [===[А-а-ах! Не... смійте... радіти! Ваша перемога марна, бо я повернуся з такою силою, якої ви й уявити не можете!]===],
+-- Come, heroes... By the will of the Lich King, you shall be destroyed.
+[1495163905] = [===[Підходьте, герої... З волі Короля-ліча вас буде знищено.]===],
+-- Fools! You think yourselves triumphant? You have only taken one step closer to the abyss!
+[662912360] = [===[Дурні! Гадаєте, що перемогли? Ви лише ступили ще на крок ближче до прірви!]===],
+-- I foresee no complications at this-- Wait! What is this?
+[3139691976] = [===[Я не передбачаю жодних ускладнень на цьому... Стоп! Що це?]===],
+-- I grow tired of these games. Proceed, and I will banish your souls to oblivion!
+[4239344237] = [===[Мені набридли ці ігри. Ідіть далі — і я вижену ваші душі в небуття!]===],
+-- Master, I require aid!
+[28381326] = [===[Господарю, мені потрібна допомога!]===],
+-- Minions, servants, soldiers of the cold dark! Obey the call of Kel'Thuzad!
+[939128620] = [===[Прислужники, слуги, воїни холодної темряви! Коріться поклику Кел'Тузада!]===],
+-- No!!! A curse upon you, interlopers! The armies of the Lich King will hunt you down. You will not escape your fate...
+[3571597610] = [===[Ні!!! Будьте ви прокляті, зайди! Армії Короля-ліча вистежать вас. Вам не уникнути своєї долі...]===],
+-- Our preparations continue as planned, master.
+[3236908806] = [===[Приготування йдуть за планом, господарю.]===],
+-- Pray for mercy!
+[256016603] = [===[Благайте про милість!]===],
+-- Scream your dying breath!
+[1098501080] = [===[Кричіть востаннє!]===],
+-- The dark void awaits you!
+[3673583222] = [===[На вас чекає темна безодня!]===],
+-- The end is upon you!
+[1476071613] = [===[Вам кінець!]===],
+-- There will be no escape!
+[1695073632] = [===[Вам не втекти!]===],
+-- Who dares violate the sanctity of my domain? Be warned: all who trespass here are doomed!
+[1789053965] = [===[Хто сміє осквернити мої володіння? Знайте: на кожного, хто вдерся сюди, чекає загибель!]===],
+-- Yes, master!
+[3533876844] = [===[Так, господарю!]===],
+-- You have no idea what horrors lie ahead. You have seen nothing! The frozen heart of Naxxramas awaits you!
+[4157640232] = [===[Ви й гадки не маєте, які жахіття на вас чекають. Ви ще нічого не бачили! На вас чекає крижане серце Наксрамасу!]===],
+-- Your petty magics are no challenge to the might of the Scourge!
+[3408674331] = [===[Ваші жалюгідні чари — ніщо проти міці Скари!]===],
+-- Your soul is bound to me, now!
+[4001197013] = [===[Тепер твоя душа прив'язана до мене!]===],
+},
+["Kelek Skykeeper"] = { "Келек Хранитель Неба",
+-- I think he likes you, <name>. If you are looking for his owner, he headed north. I think he said something about Bloodvenom Falls. If you see him, tell him he'll need to come and collect his horse soon. There's a foul air blowing tonight, I can feel it.
+[402846721] = [===[Здається, ти йому подобаєшся, {ім'я:к}. Якщо шукаєш його господаря, то він подався на північ. Здається, він щось казав про Кровотруйний водоспад. Якщо побачиш його, перекажи, що йому варто незабаром забрати свого коня. Цієї ночі віє чимось лихим, я це відчуваю.#likes you, <name>.]===],
+["!code"] = {
+["tkhelsyu.-ifyuaelgfrhsorhehdnhtkhesdsgatbm"] = 402846721,
+},
+},
+["Kerlonian Evershade"] = { "Керлоній Вічнотінь",
+-- Be on the alert! The Blackwood furbolgs are numerous in this area...
+[1738077900] = [===[Будь насторожі! Тут повно чорнолісних хутропузів...]===],
+-- It's quiet... Too quiet...
+[1331555890] = [===[Тихо... Аж надто тихо...]===],
+-- Liladris has been waiting for me at Maestra's Post, so we should make haste, <name>.
+[2518152230] = [===[Ліладріс чекає на мене на заставі Маєстри, тож нам слід поквапитися, {ім'я:к}.#make haste, <name>.]===],
+-- Oh, I am so tired...
+[2812935238] = [===[Ох, як же я втомився...]===],
+-- Oh, I can see Liladris from here... Tell her I'm here, won't you?
+[3237925822] = [===[О, я вже бачу звідси Ліладріс... Скажи їй, що я тут, гаразд?]===],
+-- This looks like the perfect place for a nap...
+[2495660805] = [===[Схоже, це ідеальне місце, щоб трохи подрімати...]===],
+-- Yaaaaawwwwwnnnn...
+[3245044330] = [===[Аааааа-ааааах...]===],
+-- You don't mind if I stop here for a moment, do you?
+[155785101] = [===[Ти ж не проти, якщо я тут на хвилинку зупинюся?]===],
+["!code"] = {
+["lshsbnwgfrmeatmsptsowesdmehe.-"] = 2518152230,
+},
+},
+["Kernobee"] = { "Кернобі",
+-- %s waves goodbye to everyone.
+[2057340595] = [===[%s махає всім на прощання.]===],
+},
+["Khan Hratha"] = { "хан Грата",
+-- I am here!  Come face me, if you dare!
+[170820883] = [===[Я тут! Вийди проти мене, якщо наважишся!]===],
+},
+["Kharan Mighthammer"] = { "Харан Могутній Молот",
+-- HEY! HEY YOU! <race>! Get me out of here!
+[186057672] = [===[ЕЙ! ЕЙ ТИ! {Раса:к}! Витягни мене звідси!#YOU! <race>! Get]===],
+-- Key... get the key... Gerstahn has... key.
+[1853746822] = [===[Ключ... Знайди ключ... Він у... Ґерштан.]===],
+-- Try and make yourself useful, <race>. GET ME OUT OF HERE! The High Interrogator has the key.
+[3217790050] = [===[Спробуй зробити щось корисне, {раса:к}. ЗВІЛЬНИ МЕНЕ ЗВІДСИ! Ключ у верховної допитувачки.#useful, <race>.]===],
+["!code"] = {
+["hyhyyu..gtmeotofhe"] = 186057672,
+["tyadmeyful..gtmeotofhetehhirhsteky"] = 3217790050,
+},
+},
+["Kil'hala"] = { "Кіл'гала",
+-- I shall now begin the robe...
+[2577106865] = [===[Зараз візьмуся за мантію...]===],
+-- Your robe is complete, <name>.
+[161267422] = [===[Твоя мантія готова, {ім'я:к}.#is complete, <name>.]===],
+["!code"] = {
+["yrreisce.-"] = 161267422,
+},
+},
+["Kin'weelay"] = { "Кін'вілей",
+-- %s begins chanting...
+[2953661549] = [===[%s починає співати замовляння...]===],
+-- %s places Marg's head in the cauldron.
+[3670082782] = [===[%s кладе голову Марґа в казан.]===],
+-- %s presents the Mind's Eye and the Singing Crystals before him...
+[1662394581] = [===[%s розкладає перед собою Око Розуму та співочі кристали...]===],
+-- Ah, good <name>.  Now let us see what tale these heads tell...
+[475019478] = [===[А, добре, {ім'я:к}. Тепер подивимось, шо розкажуть ці голови...#good <name>.]===],
+-- I am eager to hear what so angry an orc has to say...
+[2944709727] = [===[Мені кортить почути, що скаже такий сердитий орк...]===],
+-- I have fashioned Yenniku's Soul Gem, <name>...
+[3579694320] = [===[Я виготовив камінь душі Єнніку, {ім'я:к}...#Soul Gem, <name>...]===],
+-- Peer into the cauldron, <name>.  Marg wishes to speak...
+[450311777] = [===[Зазирни в казан, {ім'я:к}. Марґ хоче щось сказати...#cauldron, <name>.]===],
+-- There, <name>.  You may now speak to the Bloodscalp chief and his witchdoctor.
+[2269328151] = [===[Готово, {ім'я:к}. Тепер можеш поговорити з вождем Кровоскальпих і його знахарем.#There, <name>.]===],
+-- There, <name>.  You may speak now speak to the Bloodscalp chief and his witchdoctor.
+[1814606759] = [===[Готово, {ім'я:к}. Тепер можеш поговорити з вождем Кровоскальпих і його знахарем.#There, <name>.]===],
+["!code"] = {
+["ahgd.-nwltussewttetehstl"] = 475019478,
+["hefdysslgm.-"] = 3579694320,
+["priotecn.-mgwstosk"] = 450311777,
+["te.-yumynwsktotebpcfadhswr"] = 2269328151,
+["te.-yumysknwsktotebpcfadhswr"] = 1814606759,
+},
+},
+["Kindal Moonweaver"] = { "Кіндал Місяцеткач",
+-- Death to you, <target>. How dare you come within a bow's shot of me!
+[3149548111] = [===[Смерть тобі, {ціль:к}. Як ти смієш підходити до мене на відстань пострілу з лука!#Death to you, <target>.]===],
+-- Die, <target>. Elune will not have you harm her creatures any longer!
+[1975617398] = [===[Помри, {ціль:к}. Елуна більше не дозволить тобі кривдити її створінь!#Die, <target>.]===],
+-- I'm ready when you are, <name>. Lead the way!
+[4252405809] = [===[Я готова, {ім'я:к}. Щойно будеш {стать:готовий:готова} — веди!#ready when you are, <name>.]===],
+-- No! The faerie dragons aren't making it, <name>! I must return to Jer'kai to make sure she hasn't been found. Elune be with you.
+[3191746094] = [===[Ні! Чарівні дракончики гинуть, {ім'я:к}! Мені треба повернутися до Джер'кай і переконатися, що її не знайшли. Хай Елуна буде з тобою.#making it, <name>!]===],
+-- Oh, no! We've run out of time.
+[1688431162] = [===[О ні! Наш час вийшов.]===],
+-- Quickly! <target> attacks!
+[3935483872] = [===[Швидше! {Ціль:н} атакує!#<target> attacks!]===],
+-- We've done it! Meet me back by Jer'kai above the Grim Totem camp.
+[2746182398] = [===[Нам вдалося! Чекаю на тебе біля Джер'кай, над табором Зловісного Тотема.]===],
+-- You dare touch me?!
+[1955867569] = [===[Ти смієш торкатися мене?!]===],
+["!code"] = {
+["dhtoyu.-hwdeyucewnbsstofme"] = 3149548111,
+["de.-eewlntheyuhmhrcsaylr"] = 1975617398,
+["imrywnyuae.-ldtewy"] = 4252405809,
+["notefedsatmgit.-mtrntojitomesesehtbnfdeebe"] = 3191746094,
+["qy.-as"] = 3935483872,
+},
+},
+["Kinelory"] = { "Кінелорі",
+-- %s begins rummaging through the apothecary's belongings.
+[4243793033] = [===[%s починає нишпорити в речах аптекаря.]===],
+-- %s hands her pack to Quae.
+[2297311187] = [===[%s передає свій наплічник Кві.]===],
+-- All right, this is where we really have to be on our paws. Be ready!
+[3580776953] = [===[Гаразд, отут нам справді треба тримати вуха гостро. Будь напоготові!]===],
+-- Attack me if you will, but you won't stop me from getting back to Quae.
+[503251091] = [===[Нападай, якщо хочеш, але ти не завадиш мені повернутися до Кві.]===],
+-- I bet Quae'll think this is important. She's pretty knowledgeable about these things--no expert, but knowledgeable.
+[3488318328] = [===[Певна, Кві вирішить, що це важливо. Вона непогано знається на таких речах — не експертка, але знається.]===],
+-- Okay, let's get out of here quick quick! Try and keep up. I'm going to make a break for it.
+[1926764083] = [===[Гаразд, тікаймо звідси, хутко-хутко! Намагайся не відставати. Зараз я кинуся навтьоки.]===],
+-- Watch my rear! I'll see what I can find in all this junk...
+[3572417369] = [===[Прикривай мені спину! Подивлюся, що можна знайти в цьому мотлоху...]===],
+-- We made it! Quae, we made it!
+[620387094] = [===[Нам вдалося! Кві, нам вдалося!]===],
+-- Well then, let's get this started. The longer we're here, the more damage the undead could be doing back in Hillsbrad.
+[3037741434] = [===[Що ж, почнімо. Що довше ми тут, то більше лиха можуть накоїти невмерлі в Гіллзбраді.]===],
+},
+["King Bangalash"] = { "король Банґалаш",
+-- %s lets out a massive roar, calling for aid!
+[3525893203] = [===[%s потужно реве, кличучи на допомогу!]===],
+},
+["King Gordok"] = { "король Ґордок",
+-- You no challenge me, scrubs!  I'm da king now, and I stay king FOREVER!!!
+[561299841] = [===[Ви мені не суперник, хирляки! Я тепер король, і я бути король НАЗАВЖДИ!!!]===],
+},
+["King Magni Bronzebeard"] = { "король Маґні Бронзобородий",
+-- %s carefully studies Sara Balloo's note and lets out a long, solemn sigh.
+[4191577936] = [===[%s уважно читає записку Сари Баллу і довго, скорботно зітхає.]===],
+},
+["Kirge Sternhorn"] = { "Кірдж Жорсткий Ріг",
+-- To reach The Crossroads, <name>, follow the road east then north.
+[3413138039] = [===[Щоб дістатися Перехрестя, {ім'я:к}, іди дорогою на схід, а потім на північ.#Crossroads, <name>, follow]===],
+["!code"] = {
+["torhtecs.-fwterdettnnh"] = 3413138039,
+},
+},
+["Kirtonos the Herald"] = { "Вісник Кіртонос",
+-- %s lets out a shrill cry.
+[1805591048] = [===[%s пронизливо скрикує.]===],
+},
+["Klannoc Macleod"] = { "Кланнок Маклеод",
+-- Hail <name>!  New Champion of The Affray!
+[4150831172] = [===[Слава {ім'я:д}, {стать:новому чемпіонові:новій чемпіонці} Побоїща!#Hail <name>!]===],
+["!code"] = {
+["hl.-nwcnofteay"] = 4150831172,
+},
+},
+["Klaven Mortwake"] = { "Клейвен Мортвейк",
+-- %s shuffles through the books.
+[3885830445] = [===[%s порпається в книжках.]===],
+-- %s wildly flips through the pages of a large tome.
+[2028321561] = [===[%s несамовито гортає сторінки грубезного фоліанта.]===],
+-- And should one die, two shall rise!
+[1200675107] = [===[І якщо впаде один, повстануть двоє!]===],
+-- Now where did I put the Venture Company formulations?
+[1480461634] = [===[Ну і куди ж я подів формули ТзНБ "Авантюра"?]===],
+-- The sweet irony -- Stormwind forces cut down in defense of their city, only to rise and fight alongside the Brotherhood as instruments of destruction.
+[2564900907] = [===[Яка солодка іронія: війська Штормовію полягли, захищаючи своє місто, лише щоб повстати й битися пліч-о-пліч із Братством як знаряддя руйнування.]===],
+-- You cannot hide from me, rogue. I can smell your fear.
+[1703741495] = [===[Тобі від мене не сховатися, {стать:пройдисвіте:пройдисвітко}. Я чую запах твого страху.]===],
+},
+["Klockmort Spannerspan"] = { "Клокморт Гайковерт",
+-- Hooray hooray! <name>! It's done!
+[2302734565] = [===[Ура, ура! {Ім'я:к}! Готово!#hooray! <name>!]===],
+["!code"] = {
+["hyhy.-isde"] = 2302734565,
+},
+},
+["Knot Thimblejack"] = { "Вузол Наперсток",
+-- <name>, I'll make sure all my friends in the Cartel know that you've saved my life today.  Here - I'm going to need to be able to travel light, so please help yourself to my cache of tailoring and leatherworking supplies!  Thanks again - see ya!
+[3870729784] = [===[{Ім'я:к}, я розповім усім своїм друзям у Картелі, що сьогодні ти {стать:врятував:врятувала} мені життя. Ось, тримай: мені треба буде мандрувати налегко, тож бери собі мої запаси для кравецтва й шкірництва! Ще раз дякую — бувай!#<name>, I'll make]===],
+-- I suppose I can teach that to you.  You'll probably only be able to find ogre tannin here, but the other things you can find most anywhere!
+[2812966349] = [===[Гадаю, я можу тебе цьому навчити. Огрську дубильну рідину ти, мабуть, знайдеш лише тут, а все інше — майже будь-де!]===],
+["!code"] = {
+[".-ilmesealmyfsinteclkwttyesdmyletyheimggto"] = 3870729784,
+},
+},
+["Kormok"] = { "Кормок",
+-- First Kormok crush your bones!  Then Kormok burn your soul!
+[1894354849] = [===[Спершу Кормок трощити ваші кістки! Потім Кормок спалити вашу душу!]===],
+-- We am free! Thank you little, puny ones.
+[1158333820] = [===[Ми бути вільні! Дякуємо, маленькі хирляки.]===],
+-- You so little and puny... you no make good servants for Kormok!
+[2836543814] = [===[Ви такі маленькі й хирляві... з вас не бути добрих слуг для Кормока!]===],
+-- You think you can summon us? We are the ones that summon, not you! We bash you good for this and suck the marrow from your bones!
+[3224835823] = [===[Думаєте, ви можете нас викликати? Це ми викликаємо, а не ви! Ми вас за це добряче відлупцювати і висмоктати мозок із ваших кісток!]===],
+},
+["Korra"] = { "Корра",
+-- %s stretches and lets loose with a large yawn.
+[1255408636] = [===[%s потягується і широко позіхає.]===],
+},
+["Krakle's Thermometer"] = { "термометр Кракла",
+-- *sigh* ...113 degrees Kraklenheit. Can't you do any better?
+[927215201] = [===[*зітхає* ...113 градусів за Кракленгейтом. Ти що, не можеш краще?]===],
+-- 18 degrees Kraklenheit. It's kind of cold, actually...
+[1955958515] = [===[18 градусів за Кракленгейтом. Взагалі-то, тут холоднувато...]===],
+-- 8536 degrees Kraklenheit is the reading... Tired of me yet?
+[4013683439] = [===[Показник — 8536 градусів за Кракленгейтом... Я тобі ще не набрид?]===],
+-- DING! 428,000 degrees Kraklenheit, exactly! Well, approximately. Almost. Somewhere around there...
+[119475963] = [===[ДЗИНЬ! Рівно 428 000 градусів за Кракленгейтом! Ну, приблизно. Майже. Десь так...]===],
+-- Holy Krakle! The temperature is 428,000 degrees Kraklenheit!
+[698919708] = [===[Святий Кракле! Температура — 428 000 градусів за Кракленгейтом!]===],
+-- It's 40 degrees Kraklenheit. Can you feel the heat? No? I really couldn't either.
+[2867208470] = [===[40 градусів за Кракленгейтом. Відчуваєш жар? Ні? Я, чесно кажучи, теж.]===],
+-- It's 428,000 degrees Kraklenheit... What's happening, hot stuff!?
+[2450861281] = [===[428 000 градусів за Кракленгейтом... Як життя, {стать:гарячий красунчику:гаряча красуне}!?]===],
+-- Measuring by Kraklenheit, it is 428,000 degrees! That's Krakley!
+[340324575] = [===[За Кракленгейтом — 428 000 градусів! Кракліссімо!]===],
+-- The temperature is 12 degrees Kraklenheit. How exciting.
+[3908831062] = [===[Температура — 12 градусів за Кракленгейтом. Аж дух захоплює.]===],
+-- The temperature is 122 degrees Kraklenheit.
+[3646531898] = [===[Температура — 122 градуси за Кракленгейтом.]===],
+-- The temperature is 564 degrees Kraklenheit.
+[3506400626] = [===[Температура — 564 градуси за Кракленгейтом.]===],
+-- The temperature is 9280 degrees Kraklenheit! That's HOT!
+[492251086] = [===[Температура — 9280 градусів за Кракленгейтом! Оце ГАРЯЧЕ!]===],
+-- The temperature is... not hot enough!
+[228236987] = [===[Температура... недостатньо висока!]===],
+-- Wow, it's 3 degrees Kraklenheit. Keep looking.
+[1255158875] = [===[Ого, 3 градуси за Кракленгейтом. Шукай далі.]===],
+-- You're getting warmer... 7039 degrees Kraklenheit!
+[3882136308] = [===[Уже тепліше... 7039 градусів за Кракленгейтом!]===],
+},
+["Kranal Fiss"] = { "Кранал Фісс",
+-- May your spirit burn brightly, <name>.
+[3423395821] = [===[Нехай твій дух палає яскраво, {ім'я:к}.#brightly, <name>.]===],
+-- Yes you may, Okla. But do not stray too far from home.
+[2973715159] = [===[Так, можна, Окло. Тільки не відходь далеко від дому.]===],
+["!code"] = {
+["myyrstbnby.-"] = 3423395821,
+},
+},
+["Krang Stonehoof"] = { "Кранґ Кам'яне Копито",
+-- Enough talk you two!  Commence fighting!
+[3099032736] = [===[Досить балачок, ви двоє! Починайте бій!]===],
+-- Good job you two.  Now go have a seat.
+[630822276] = [===[Молодці, ви обидва. А тепер ідіть сядьте.]===],
+-- Good, good.  Now bow to each other.
+[285317027] = [===[Добре, добре. Тепер вклоніться один одному.]===],
+-- Hulfnar!  Thontek!  Stand and address me.
+[2946444169] = [===[Гульфнаре! Тонтеку! Встаньте й підійдіть до мене.]===],
+-- I want you both to demonstrate the techniques I have taught you for the benefit of the younger students here.  Ready...  begin!
+[3565052271] = [===[Хочу, щоб ви обидва показали молодшим учням прийоми, яких я вас навчив. Готові... почали!]===],
+-- Ish nu!  That's enough!
+[578683245] = [===[Іш ну! Досить!]===],
+-- Now bow to me.
+[3958315853] = [===[А тепер вклоніться мені.]===],
+-- Now that's putting your hoof down!
+[734046655] = [===[Оце я розумію — тверде копито!]===],
+-- Well done!
+[2191147477] = [===[Молодець!]===],
+},
+["Krathok Moltenfist"] = { "Краток Плавильний Кулак",
+-- Borgosh! <name> is ready to be trained.
+[2257888366] = [===[Борґоше! {Ім'я:н} {стать:готовий:готова} до навчання.#Borgosh! <name> is]===],
+-- Okothos will train you, <name>.
+[1169583541] = [===[Окотос навчить тебе, {ім'я:к}.#train you, <name>.]===],
+["!code"] = {
+["bh.-isrytobetd"] = 2257888366,
+["oswltnyu.-"] = 1169583541,
+},
+},
+["Kravel Koalbeard"] = { "Крейвел Вуглеборід",
+-- %s begins to dance.
+[2455611316] = [===[%s починає танцювати.]===],
+-- %s grabs a part and puts it in his pocket...
+[2984707024] = [===[%s хапає деталь і ховає її до кишені...]===],
+-- %s places the crate of parts on the ground.
+[1279350383] = [===[%s ставить ящик із деталями на землю.]===],
+-- Hahah!  <name>, you make quite a partner!
+[1199481154] = [===[Ха-ха! {Ім'я:к}, з тебе {стать:чудовий напарник:чудова напарниця}!#<name>, you make]===],
+-- Let's have just a small taste...
+[570943332] = [===[Скуштуймо лише трішечки...]===],
+-- There, that should do it...
+[2349962765] = [===[Ну от, тепер має подіяти...]===],
+-- This stout sure smells strong!
+[2866310915] = [===[Ох і міцно ж пахне цей стаут!]===],
+-- Wait!  What am I thinking!  We have a job to do with this stuff.
+[3706948576] = [===[Стривай! Що це я надумав! Це пійло нам потрібне для справи.]===],
+["!code"] = {
+["hh.-yumeqepr"] = 1199481154,
+},
+},
+["Krazek"] = { "Кронжек",
+-- %s is dazed...
+[2180245072] = [===[%s приголомшений...]===],
+-- %s snorts a speck of dream dust up his nose...
+[1573392852] = [===[%s втягує носом дрібку пудри блаженства...]===],
+-- ACHOO!
+[3154049277] = [===[АПЧХИ!]===],
+-- Wow!  <name>, that dream dust is powerful stuff!
+[3887745606] = [===[Ого! {Ім'я:к}, ця пудра блаженства — потужна штука!#Wow!  <name>, that]===],
+["!code"] = {
+["ww.-ttdmdtisplsf"] = 3887745606,
+},
+},
+["Krog"] = { "Кроґ",
+-- Go to the Shady Rest Inn and follow the tracks. See where they lead and report back to me.
+[3006498580] = [===[Вирушай до таверни «Відпочинок у затінку» й іди слідами. З'ясуй, куди вони ведуть, і повертайся з доповіддю.]===],
+-- Kagoro, I require your presence!
+[1531803994] = [===[Каґоро, ти мені потрібен!]===],
+},
+["Kroshius"] = { "Крошій",
+-- Kroshius live? Kroshius crush!
+[2823616017] = [===[Крошій живий? Крошій трощити!]===],
+},
+["Kruban Darkblade"] = { "Крубан Темноклин",
+-- Be sure to catch all the amazing sights and wonders of the Darkmoon Faire when it comes to town!
+[1218463778] = [===[Коли ярмарок Темного місяця приїде до міста, не пропустіть жодного з його дивовижних видовищ і чудес!]===],
+-- Boys and girls - children of all ages - the Darkmoon Faire has arrived!  Huzzah!
+[4085024981] = [===[Хлопчики й дівчатка, діти всіх віків — ярмарок Темного місяця приїхав! Ура!]===],
+-- It's here!  The Darkmoon Faire is now open for business!  Be sure to see the most exciting show on all of Azeroth!
+[1045931152] = [===[Він тут! Ярмарок Темного місяця відкрився! Не пропустіть найзахопливішу виставу в усьому Азероті!]===],
+-- Step right up and hear about the most amazing spectacle in all of Azeroth - the Darkmoon Faire!  Huzzah!
+[1564859283] = [===[Підходьте ближче й послухайте про найдивовижніше видовище в усьому Азероті — ярмарок Темного місяця! Ура!]===],
+-- The Darkmoon Faire has come to town!  Be sure to experience the most thrilling show you'll ever see?
+[3690882659] = [===[Ярмарок Темного місяця приїхав до міста! Не пропустіть найзахопливішу виставу у своєму житті!]===],
+-- The Darkmoon Faire is coming to town!  Don't miss it!
+[2018460519] = [===[Ярмарок Темного місяця їде до міста! Не пропустіть!]===],
+-- The Darkmoon Faire is coming!  There is fun for children of ALL ages!  Come one, come all!
+[1737245761] = [===[Ярмарок Темного місяця вже близько! Розваги для дітей УСІХ віків! Приходьте всі до одного!]===],
+-- The Darkmoon Faire will only be live for a short time before the curtains are drawn closed.  Be sure to visit it today!
+[2693483906] = [===[Ярмарок Темного місяця працюватиме недовго — незабаром завіса опуститься. Неодмінно відвідайте його сьогодні!]===],
+},
+["Kul Tiras Marine"] = { "кул-тіраський морський піхотинець",
+-- Step away from the Lieutenant's belongings!
+[841165611] = [===[Відійди від речей лейтенанта!]===],
+},
+["Kum'isha the Collector"] = { "Кум'іша-Збирач",
+-- And now you know why I live in a crater.
+[673454535] = [===[Тепер ти знаєш, чому я живу в кратері.]===],
+-- Hurry brothers! You must go now! I do not know how much longer the rift will remain open!
+[3998699016] = [===[Швидше, брати! Ідіть негайно! Не знаю, скільки ще протримається розлом!]===],
+-- Success, the rift is open!! My brethren, rise and return home! The Outland awaits!
+[1051680609] = [===[Вдалося, розлом відкрито!! Брати мої, підводьтеся й вертайтеся додому! Позамежжя чекає!]===],
+},
+["Kurzen's Agent"] = { "агент Курцена",
+-- Now you die!
+[4067072322] = [===[А тепер ти помреш!]===],
+-- You're not joining anyone, Thorsen..
+[546208555] = [===[Ти ні до кого не приєднаєшся, Торсене...]===],
+},
+["Lady Anacondra"] = { "леді Анакондра",
+-- None can stand against the Serpent Lords!
+[4017604964] = [===[Ніхто не встоїть перед зміїними лордами!]===],
+},
+["Lady Blaumeux"] = { "леді Бломе",
+-- Come, Zeliek, do not drive them out. Not before we've had our fun!
+[2098161942] = [===[Ну ж бо, Зелєку, не відганяй їх. Спершу ми розважимося!]===],
+-- I do hope they stay alive long enough for me to... introduce myself.
+[2165340157] = [===[Сподіваюся, вони проживуть достатньо довго, щоб я встигла... відрекомендуватися.]===],
+-- The first kill goes to me! Anyone care to wager?
+[2094102269] = [===[Перше вбивство — моє! Хтось хоче побитися об заклад?]===],
+-- Touche...
+[3850380738] = [===[Туше...]===],
+-- Who's next?
+[1418160633] = [===[Хто наступний?]===],
+-- Your life is mine!
+[429050715] = [===[Твоє життя належить мені!]===],
+},
+["Lady Falther'ess"] = { "леді Фальтер'есс",
+-- Thank you for becoming my next victim!
+[4256695400] = [===[Дякую, що {стать:став:стала} моєю наступною жертвою!]===],
+},
+["Lady Katrana Prestor"] = { "леді Катрана Престор",
+-- And as your limp body dangles from the rafters, I shall take pleasure in knowing that a mad man has been put to death. After all, what proof do you have? Did you expect to come in here and point your fingers at royalty and leave unscathed?
+[2363949692] = [===[І коли твоє обм'якле тіло гойдатиметься під кроквами, я тішитимуся думкою, що божевільного стратили. Зрештою, які в тебе докази? Ти справді думав, що можеш прийти сюди, тицяти пальцем у знать і піти неушкодженим?]===],
+-- Curious... Windsor, in this vision, did you survive? I only ask because one thing that I can and will assure is your death. Here and now.
+[2882788739] = [===[Цікаво... Віндзоре, а в тому видінні ти вижив? Питаю лише тому, що одне я можу пообіцяти тобі напевно: твою смерть. Тут і зараз.]===],
+-- Seize him! Seize the worthless criminal and his allies!
+[462738363] = [===[Схопіть його! Схопіть цього нікчемного злочинця та його спільників!]===],
+-- Was this fated, Windsor? If it was death that you came for, then the prophecy has been fulfilled. May your consciousness rot in the Twisting Nether. Finish the rest of these meddlesome insects, children. Bolvar, you have been a pleasurable puppet.
+[3126579822] = [===[Чи такою була твоя доля, Віндзоре? Якщо ти прийшов по смерть, то пророцтво справдилося. Нехай твоя свідомість гниє в Підсвітній Крутоверті. Діти, добийте решту цих настирливих комах. Болваре, з тебе вийшла чудова маріонетка.]===],
+-- Yesss... Guards, come to your lord's aid!
+[9560630] = [===[Тааак... Вартові, ссспішіть на допомогу своєму лордові!]===],
+-- You have failed him, mortalsss... Farewell!
+[3011436690] = [===[Ви підвели його, сссмертні... Прощавайте!]===],
+-- You will be incarcerated and tried for treason, Windsor. I shall watch with glee as they hand down a guilty verdict and sentence you to death by hanging...
+[2708012125] = [===[Тебе ув'язнять і судитимуть за зраду, Віндзоре. Я з насолодою дивитимусь, як тебе визнають винним і засудять до шибениці...]===],
+},
+["Lady Onyxia"] = { "леді Оніксія",
+-- You have failed him, mortalsss... Farewell!
+[3011436690] = [===[Ви підвели його, сссмертні... Прощавайте!]===],
+},
+["Lady Sarevess"] = { "леді Сарвесс",
+-- Guards... take care of it.
+[738902409] = [===[Вартові... розберіться з цим.]===],
+-- Paltry kill.
+[3997359545] = [===[Жалюгідна здобич.]===],
+-- Something disturbs our waters.
+[2908189074] = [===[Щось тривожить наші води.]===],
+-- You should not be here! Slay them!
+[2082241787] = [===[Вам тут не місце! Убийте їх!]===],
+},
+["Lady Sevine"] = { "леді Севіна",
+-- %s is substantially more susceptible to your attacks. The Felcurse is working!
+[3787010630] = [===[%s стає значно вразливішою до ваших атак. Прокляття скверни діє!]===],
+},
+["Lady Sylvanas Windrunner"] = { "леді Сильвана Вітрогін",
+-- My Royal Dreadguard, you will deal with this matter as befits your station.  That, or you will wish that you had.
+[3953426492] = [===[Мої королівські жахостражі, ви розберетеся з цим, як і належить вашому званню. Інакше пошкодуєте, що не розібралися.]===],
+-- The Scourge attack against my court has been eliminated.  You may go about your business.
+[868492786] = [===[Напад Скари на мій двір відбито. Можете повертатися до своїх справ.]===],
+},
+["Lakota Windsong"] = { "Лакота Пісня Вітру",
+-- Be on guard... Arnak has some strange power over the Grimtotem... they will not be happy to see me escape.
+[2811299306] = [===[Будь насторожі... Арнак має якусь дивну владу над Зловісними Тотемами... Вони не зрадіють, коли побачать, що я тікаю.]===],
+-- Finally, free at last... I must be going now, thanks for helping me escape. I can get back to Freewind Post by myself.
+[1685786257] = [===[Нарешті я вільна... Мені вже час іти. Дякую, що {стать:допоміг:допомогла} мені втекти. До застави Розкутого Вітру я дістануся сама.]===],
+-- Here they come.
+[36392965] = [===[Вони йдуть.]===],
+-- Look out, the Grimtotem are upon us!
+[1102425863] = [===[Обережно, Зловісні Тотеми нападають!]===],
+-- More Grimtotems are coming this way!
+[1394605953] = [===[Сюди йдуть ще Зловісні Тотеми!]===],
+},
+["Lanti'gah"] = { "Ланті'ґа",
+-- Half way there...
+[2370171814] = [===[Півдороги позаду...]===],
+},
+["Laris Geardawdle"] = { "Ларіс Розтриб",
+-- Incredible! Amazing! I don't even know what this means!
+[3352036897] = [===[Неймовірно! Дивовижно! Я навіть не знаю, що це означає!]===],
+-- There must be someplace on Azeroth that we can find oozes uncorrupted by the Scourge or anything else. But where?!
+[3554773856] = [===[Десь в Азероті мають бути слимаки, не осквернені ні Скарою, ні чимось іншим. Але де?!]===],
+},
+["Latherion"] = { "Латеріон",
+-- Anathera!
+[2314958458] = [===[Анатеро!]===],
+-- Anathera... I cannot bear to face the rest of eternity without you by my side... If you are taken from me, then let this be the day I also return to the earth...
+[3776201345] = [===[Анатеро... Я не витримаю цілої вічності без тебе поруч... Якщо тебе в мене заберуть, то нехай цього ж дня і я повернуся в землю...]===],
+},
+["Lathoric the Black"] = { "Латорик Чорний",
+-- Obsidion rise and serve your master!
+[690969003] = [===[Обсидіоне, повстань і служи своєму господареві!]===],
+-- You have returned to finish the job? <Lathoric laughs.> Obsidion rise and annihilate them!
+[580099211] = [===[Ви повернулися, щоб довершити справу? <Латорик сміється.> Обсидіоне, повстань і знищ їх!]===],
+-- Your task is complete. Prepare to meet your doom.
+[1499728415] = [===[Твоє завдання виконано. Приготуйся зустріти свою загибель.]===],
+},
+["Lava Spawn"] = { "породження лави",
+-- %s splits into two new Lava Spawns!
+[1072958157] = [===[%s розділяється на два нові породження лави!]===],
+},
+["Lazy Peon"] = { "лінивий батрак",
+-- Ow!  Ok, I'll get back to work, <name>!
+[2127939091] = [===[Ой! Гаразд, вертаюся до роботи, {ім'я:к}!#work, <name>!]===],
+["!code"] = {
+["owokilgtbktowk.-"] = 2127939091,
+},
+},
+["Legacki"] = { "Леґакі",
+-- %s jumps in fright!
+[251270747] = [===[%s підскакує з переляку!]===],
+-- Ahhhhh!!!
+[2276013525] = [===[Аааааа!!!]===],
+-- It was Umi, wasn't it?! She's always playing jokes on me, and now she's got you in on it too!
+[4167939087] = [===[Це все Умі, правда ж?! Вона вічно з мене жартує, а тепер і тебе в це втягнула!]===],
+-- You big meanie! Who put you up to this?
+[2419308718] = [===[Ах ти ж злюка! Хто тебе на це підбив?]===],
+},
+["Leona Tharpe"] = { "Леона Тарп",
+-- She retains knowledge and speech, and even the self sufficiency to perform tasks for you. Precisely what did you do?
+[3926400761] = [===[Вона зберегла знання й мову і навіть може сама виконувати твої доручення. Що саме ти зробив?]===],
+},
+["Leonid Barthalomew the Revered"] = { "Леонід Варфоломій Шанований",
+-- %s spits on the ground.
+[115463844] = [===[%s спльовує на землю.]===],
+-- Fate had other plans, however...
+[1344098648] = [===[Але доля розпорядилася інакше...]===],
+-- I crawled away from here; determined to find and save my son. However, in the end, my wounds were too serious. It was here I fell, and it was here that I was raised to serve the scourge. All because of him. Because of Caldoran...
+[1074031385] = [===[Я виповз звідси, сповнений рішучості знайти й урятувати сина. Але зрештою мої рани виявилися надто тяжкими. Саме тут я впав, і саме тут мене підняли служити Скарі. І все через нього. Через Калдорана...]===],
+-- The Commander has been slain! Charge their lines! Die with honor!
+[819159475] = [===[Командира вбито! В атаку на їхні ряди! Помріть з честю!]===],
+-- This is... where it happened. I rushed into the city as quickly as I was able and my heart soared when I saw Liliana and Percival, alive.
+[2835062758] = [===[Ось... де це сталося. Я щодуху помчав до міста, і серце моє аж затріпотіло від радості, коли я побачив Ліліану й Персіваля живими.]===],
+},
+["Lethon"] = { "Летон",
+-- I can sense the SHADOW on your hearts. There can be no rest for the wicked!
+[1605189031] = [===[Я відчуваю ТІНЬ у ваших серцях. Нечестивим не буде спокою!]===],
+-- Your wicked souls shall feed my power!
+[3472734528] = [===[Ваші нечестиві душі живитимуть мою силу!]===],
+},
+["Lhara"] = { "Лгара",
+-- Come and take a look at my wares while you still can.  We're here all week, and then we're off to some far off land.
+[3329258652] = [===[Підходь, поглянь на мої товари, поки ще можеш. Ми тут цілий тиждень, а потім вирушаємо в далекі краї.]===],
+-- Darkmoon Faire Cards?  See the Professor here for those.  Come see me if you are a dealer in hard to come by antiquities and artifacts.
+[2998997647] = [===[Карти ярмарку Темного місяця? Це до професора, он він. А до мене приходь, якщо торгуєш рідкісними старожитностями й артефактами.]===],
+-- Every item that I have for sale I acquired myself.  You have my personal guarantee of authenticity.
+[2344308379] = [===[Кожен товар, який я продаю, я здобула власноруч. Особисто ручаюся за його справжність.]===],
+-- Have you any idea what I go through to bring these incomparable valuables to sell?  Come see them all for yourself!
+[2351942862] = [===[Ти хоч уявляєш, через що мені доводиться пройти, щоб привезти на продаж ці незрівнянні скарби? Підходь і подивися на все на власні очі!]===],
+},
+["Lieutenant Caldwell"] = { "лейтенант Кальдвел",
+-- Now, let's clean up the rest of the trash, men!
+[327969246] = [===[А тепер, хлопці, приберімо решту цього сміття!]===],
+-- Paval Reethe! Found you at last. And consorting with ogres now? No fear, even deserters and traitors are afforded some mercy.
+[2083364272] = [===[Павал Ріт! Нарешті я тебе знайшов. А тепер ти ще й з ограми водишся? Не бійся, навіть дезертири й зрадники заслуговують на дрібку милосердя.]===],
+-- Private, show Lieutenant Reethe some mercy.
+[326850171] = [===[Рядовий, вияви лейтенантові Ріту трохи милосердя.]===],
+},
+["Lieutenant General Andorov"] = { "генерал-лейтенант Андоров",
+-- Come get some!
+[4196138775] = [===[Ану підходьте, на всіх вистачить!]===],
+-- I lied...
+[582277156] = [===[Я збрехав...]===],
+-- Kill first, ask questions later... Incoming!
+[2173326709] = [===[Спершу вбиваємо, потім питаємо... Ідуть!]===],
+-- My work here is done. I'll be sure to let Mar'alith and the others at Cenarion Hold know that you helped me out a little. Be careful in here, you don't have me holdin' your hand past this point.
+[2640179030] = [===[Моя робота тут закінчена. Я неодмінно розповім Мар'аліт та іншим у Кенарійській цитаделі, що ти мені трохи {стать:допоміг:допомогла}. Тут бережися: далі я вже не водитиму тебе за ручку.]===],
+-- Remember, Rajaxx, when I said I'd kill you last?
+[1787893414] = [===[Пам'ятаєш, Раджаксе, як я казав, що вб'ю тебе останнім?]===],
+-- They come now. Try not to get yourself killed, young blood.
+[3490185329] = [===[Вони вже йдуть. Гляди, не дай себе вбити, {стать:юначе:дівчино}.]===],
+},
+["Lieutenant General Nokhor"] = { "генерал-лейтенант Нокхор",
+-- Burn in hate, <target>.
+[4115706132] = [===[Гори в ненависті, {ціль:к}.#hate, <target>.]===],
+["!code"] = {
+["bninhe.-"] = 4115706132,
+},
+},
+["Lil Timmy"] = { "малок Тіммі",
+-- Can anyone give my adorable, extra little kitty a home?
+[1579916077] = [===[Може, хтось візьме моє чарівне кошенятко? Воно в нас зайве!]===],
+-- Don't worry, I'll find a good home for ya.
+[1919145001] = [===[Не хвилюйся, я знайду тобі добру домівку.]===],
+-- I can't believe dad won't let me keep your sister.
+[1848035480] = [===[Не віриться, що тато не дає мені залишити твою сестричку.]===],
+-- Kitten for sale, looking for a good home.
+[309470691] = [===[Продається кошеня, тільки в добрі руки.]===],
+-- What does allergic mean anyway? And what does it have to do with either of my kitties?
+[2839950329] = [===[Що взагалі таке «алергія»? І до чого тут мої кошенята?]===],
+-- Will someone please give my little kitten a good home?
+[4147756951] = [===[Будь ласка, візьміть хтось моє кошенятко в добрі руки!]===],
+},
+["Lisan Pierce"] = { "Лісан Пірс",
+-- But isn't that what caused the initial problems with Adept Syleria's magical formulae?
+[2613074371] = [===[Але хіба не через це виникли перші проблеми з магічними формулами адептки Сілерії?]===],
+-- But what if the resulting frequency shift were to send magical feedback up the flows?
+[305693436] = [===[А якщо через зсув частоти магічна віддача піде вгору потоками?]===],
+-- But wouldn't that mean crossing the streams? Isn't that really bad?
+[2834257346] = [===[Але ж тоді потоки перетнуться? Хіба це не дуже погано?]===],
+-- I suppose that could work, if we had twenty people to cast it with.
+[2684718015] = [===[Гадаю, це могло б спрацювати, якби нас було двадцятеро.]===],
+-- I think not, I don't need to be blown up again.
+[3135311471] = [===[Ну ні, я не хочу, щоб мене знову підірвало.]===],
+-- That will unbalance the magical focus, though, and cause a reverse vibration in the ether.
+[342253082] = [===[Але це порушить рівновагу магічного фокуса і спричинить зворотну вібрацію в ефірі.]===],
+-- The resultant energies could collapse though, and that could cause an energy flux that would give you a migraine for weeks.
+[699433817] = [===[Але енергії, що виникнуть, можуть сколапсувати, і від такого енергетичного сплеску тебе тижнями мучитиме мігрень.]===],
+-- Wouldn't that cause the weave to unravel if not properly anchored before starting the casting?
+[2811261090] = [===[Хіба плетиво не розпуститься, якщо не закріпити його як слід перед початком чаклування?]===],
+},
+["Loatheb"] = { "Лотхіб",
+-- An aura of necrotic energy blocks all healing!
+[33872921] = [===[Аура некротичної енергії блокує будь-яке зцілення!]===],
+-- The aura fades away, allowing healing once more!
+[2320635480] = [===[Аура зникає, і зцілення знову можливе!]===],
+-- The aura's power begins to wane!
+[1323192651] = [===[Сила аури починає слабнути!]===],
+},
+["Locheed"] = { "Локід",
+-- Ach! Thank you so much, <name>! I'm free! Finally!
+[2139972159] = [===[Ох! Щиро дякую, {ім'я:к}! Я вільний! Нарешті!#so much, <name>!]===],
+-- You take care of yourself! I'm gettin' out o' here.
+[264573780] = [===[Бережи себе! А я звідси забираюся.]===],
+["!code"] = {
+["ahtkyusomh.-imfefy"] = 2139972159,
+},
+},
+["Lokholar the Ice Lord"] = { "повелитель льоду Локолар",
+-- I drink in your suffering, mortal. Let your essence congeal with Lokholar!
+[3245373596] = [===[Я п'ю твої страждання, смертний. Нехай твоя сутність застигне в Локоларі!]===],
+-- The blood of a thousand Alliance soldiers I shall spill... None shall stand against the might of the Ice Lord!
+[3400617313] = [===[Я проллю кров тисячі солдатів Альянсу... Ніхто не встоїть перед могутністю повелителя льоду!]===],
+-- WHO DARES SUMMON LOKHOLAR?
+[1287572974] = [===[ХТО СМІЄ ВИКЛИКАТИ ЛОКОЛАРА?]===],
+-- Your base is forfeit, puny mortals!
+[3526751530] = [===[Ваша база приречена, нікчемні смертні!]===],
+},
+["Loramus Thalipedes"] = { "Лорам Таліпедес",
+-- %s staggers.
+[2006186073] = [===[%s хитається.]===],
+-- You will need to open the Felhound Tracker Kit and read the instruction manual. Summon the beast when you are near the peninsula of cliff giants, south of here.
+[3795098979] = [===[Тобі треба відкрити набір скверношукача й прочитати інструкцію. Приклич звіра, коли будеш біля півострова скельних велетнів, на південь звідси.]===],
+},
+["Lord Azrethoc's Image"] = { "образ лорда Азретока",
+-- Come! Come to your deaths--if you dare!
+[3822895397] = [===[Ідіть! Ідіть на смерть, якщо наважитеся!]===],
+-- Insects!
+[385043679] = [===[Комахи!]===],
+-- Who dares to seek me out?!
+[3410107729] = [===[Хто сміє мене шукати?!]===],
+},
+["Lord Baurles K. Wishock"] = { "лорд Барль К. Вішок",
+-- I feel... dizzy.  It's so hot... in... here...
+[3883834711] = [===[У мене... паморочиться в голові. Тут... так... жарко...]===],
+-- My, that Black Claw stout packs quite a punch!
+[2116334832] = [===[Ох і міцний же цей "Чорний Кіготь"!]===],
+},
+["Lord Cobrahn"] = { "лорд Кобран",
+-- You will never wake the dreamer!
+[1291513658] = [===[Тобі ніколи не розбудити Сновиду!]===],
+},
+["Lord Ello Ebonlocke"] = { "лорд Елло Чорнобривий",
+-- The Night Watch alone cannot protect us forever.  We need the backing of the Stormwind Army.
+[2119398776] = [===[Сама лише Нічна варта не зможе захищати нас вічно. Нам потрібна підтримка армії Штормовію.]===],
+-- This is grim news, and I fear it is linked to the dealings <name> had with the Embalmer.
+[1160436262] = [===[Це тривожні новини, і, боюся, вони пов'язані зі справами, які {ім'я:н} {стать:мав:мала} з Бальзамувальником.#dealings <name> had]===],
+-- Undead are crawling all over the land.  Where is the Stormwind Army?
+[3846459148] = [===[Наші землі кишать невмерлими. Де ж армія Штормовію?]===],
+-- Watcher, inform Althea that a dire threat is marshalling against our town.  We must prepare!
+[763315241] = [===[Наглядачу, повідом Альтею, що проти нашого міста збирається страшна загроза. Ми мусимо приготуватися!]===],
+-- We must not give into the evil which has darkened our land.  The Night Watch must prevail!
+[3658407948] = [===[Ми не скоримося злу, що затьмарило нашу землю. Нічна варта мусить перемогти!]===],
+["!code"] = {
+["tsisgmnsadfritisldtoteds.-hdwhteer"] = 1160436262,
+},
+},
+["Lord Gregor Lescovar"] = { "лорд Грегор Лесковар",
+-- %s waits for the guards to be out of sight.
+[3328333203] = [===[%s чекає, поки вартові зникнуть з очей.]===],
+-- Ah, thank you kindly. I will leave you to the library while I tend to this small matter.
+[2834287337] = [===[А, щиро дякую. Залишаю вас у бібліотеці, а сам тим часом владнаю цю дрібну справу.]===],
+-- Hmm, it could be that meddler Shaw. I will see what I can discover. Be off with you. I'll contact you again soon.
+[3037248075] = [===[Хм, можливо, це той нишпорка Гич. Подивлюся, що можна з'ясувати. А тепер іди. Я скоро з тобою зв'яжуся.]===],
+-- It's time for my meditation, leave me.
+[2544174299] = [===[Мені час медитувати, залиште мене.]===],
+-- There you are. What news from Westfall?
+[1236456372] = [===[Ось і ти. Які новини із Західного краю?]===],
+-- What?! How dare you!
+[1918435977] = [===[Що?! Як ти смієш!]===],
+},
+["Lord Hel'nurath"] = { "лорд Хел'нурат",
+-- Who dares steal my precious mount?  You will pay for your insolence, mortal!
+[3095249392] = [===[Хто посмів украсти мого дорогоцінного скакуна? Ти заплатиш за свою зухвалість, {стать:смертний:смертна}!]===],
+},
+["Lord Incendius"] = { "лорд Спалахій",
+-- I cannot be destroyed! By the will of Ragnaros, I shall be reborn!
+[634813691] = [===[Мене неможливо знищити! З волі Раґнароса я відроджуся!]===],
+},
+["Lord Kazzak"] = { "лорд Каззак",
+-- For the Legion! For Kil'Jaeden!
+[1626549739] = [===[За Легіон! За Кіл'джедена!]===],
+-- Kazzak is supreme!
+[1938663550] = [===[Каззак понад усіх!]===],
+-- Your own strength feeds me, <name>!
+[2114350330] = [===[Твоя ж сила живить мене, {ім'я:к}!#me, <name>!]===],
+["!code"] = {
+["yronshfsme.-"] = 2114350330,
+},
+},
+["Lord Maxwell Tyrosus"] = { "лорд Максвелл Тірос",
+-- Hear me now, denizens of Light's Hope Chapel! Caldoran has fallen, the Scarlet Enclave is in flames and the tyranny of the Scarlet Crusade has been put down. Raise your fists to the sky and celebrate, brave heroes of the Argent Dawn!
+[3702827852] = [===[Слухайте мене, мешканці Каплиці Надії Світла! Калдоран загинув, анклав Багряного Походу палає, а тиранії Багряного Походу покладено край. Здійміть кулаки до неба й святкуйте, відважні герої Сріблястого Світанку!]===],
+},
+["Lord Pythas"] = { "лорд Пітонас",
+-- The coils of death will crush you!
+[1262218256] = [===[Смертельні кільця розчавлять тебе!]===],
+},
+["Lord Serpentis"] = { "лорд Серпентіс",
+-- I am the serpent king! I can do anything!
+[237224461] = [===[Я — король змій! Мені все під силу!]===],
+-- Intruders have assaulted our lair.  Be on your guard!
+[3687560936] = [===[Чужинці напали на наше лігво. Будьте напоготові!]===],
+},
+["Lord Tirion Fordring"] = { "лорд Тіріон Фордрінґ",
+-- A thousand more like him exist. Ten thousand. Should one fall, another will rise to take the seat of power.
+[1804671447] = [===[Таких, як він, — тисячі. Десятки тисяч. Впаде один — інший підніметься й посяде його місце при владі.]===],
+-- Face me, coward. Face the faith and strength that you once embodied.
+[3780052111] = [===[Поглянь мені в очі, боягузе. Поглянь в очі вірі й силі, які ти колись уособлював.]===],
+-- Look what they did to my boy.
+[1298298885] = [===[Поглянь, що вони зробили з моїм хлопчиком.]===],
+-- May your soul burn in anguish, Isillien! Light give me strength to battle this fiend.
+[860886967] = [===[Нехай твоя душа палає в муках, Ізіллієне! Світло, дай мені сили здолати цього виродка.]===],
+-- This I promise... This I vow...
+[3505343027] = [===[Ось моя обіцянка... Ось моя клятва...]===],
+-- Too long have I sat idle, gripped in this haze... this malaise, lamenting what could have been... what should have been.
+[1860788180] = [===[Надто довго я сидів без діла, оповитий цим туманом... цим занепадом духу, оплакуючи те, що могло бути... що мало бути.]===],
+-- What have you done,  Isillien? You once fought with honor, for the good of our people... and now... you have murdered my boy...
+[3328156358] = [===[Що ти накоїв, Ізіллієне? Колись ти бився з честю, на благо нашого народу... а тепер... ти вбив мого хлопчика...]===],
+-- Your death will not have been in vain, Taelan. A new Order is born on this day... an Order which will dedicate itself to extinguishing the evil that plagues this world. An evil that cannot hide behind politics and pleasantries.
+[105706529] = [===[Твоя смерть не буде марною, Телане. Сьогодні народжується новий орден... орден, що присвятить себе викоріненню зла, яке терзає цей світ. Зла, якому не сховатися за політикою та люб'язностями.]===],
+},
+["Lord Valthalak"] = { "лорд Вальталак",
+-- I will not die again! Not to the likes of you!!
+[3129447318] = [===[Я не помру вдруге! Тільки не від таких, як ви!!]===],
+-- I've gone easy on you thus far, but now you bore me. Witness the magnificence of my power, and despair!
+[874752535] = [===[Досі я з вами панькався, але тепер ви мені набридли. Узріть велич моєї могутності — і впадіть у відчай!]===],
+-- Muahahahaha! What is this pathetic spectacle I see before me? Well, what are you waiting for? I hunger, and you look as if you may make for a passable appetizer!
+[859182686] = [===[Муа-га-га-га-га! Що це за жалюгідне видовисько переді мною? Ну, чого чекаєте? Я голодний, а ви схожі на непогану закуску!]===],
+-- Who dares to disturb my eternal rest?  Your deaths will be slow and painful!
+[3949242182] = [===[Хто посмів порушити мій вічний спочинок? Ви помиратимете повільно й болісно!]===],
+-- You're but worms beneath my feet.  You dare challenge me?
+[3250537313] = [===[Ви лише черв'яки під моїми ногами. І ви смієте кидати мені виклик?]===],
+-- Your insolence is appalling, fool!  I shall feast on your soul!
+[2428202257] = [===[Твоє зухвальство огидне, {стать:дурню:дурепо}! Я поласую твоєю душею!]===],
+},
+["Lord Victor Nefarius"] = { "лорд Віктор Нефарій",
+-- %s's laughter echoes through the halls of Blackwing.
+[2331183117] = [===[%s регоче, і його сміх відлунює залами Чорного Крила.]===],
+-- Ah...the heroes. You are persistent, aren't you? Your ally here attempted to match his power against mine - and paid the price. Now he shall serve me...by slaughtering you.
+[2747295211] = [===[А... герої. Ви вперті, еге ж? Ваш союзник спробував помірятися зі мною силою — і поплатився. Тепер він служитиме мені... і переб'є вас.]===],
+-- But for now, your death will have to suffice...
+[3211240680] = [===[Але поки що мені вистачить вашої смерті...]===],
+-- Curse you, mortal.
+[3685704466] = [===[Будь ти {стать:проклятий:проклята}, {стать:смертний:смертна}.]===],
+-- Do not consume the entire corpse just yet, children! Save room for dessert!
+[614544355] = [===[Не з'їдайте весь труп одразу, діти! Залиште місце для десерту!]===],
+-- Enough! Playtime is over!
+[2427441671] = [===[Досить! Ігри скінчилися!]===],
+-- Get up, little red wyrm...and destroy them!
+[703092590] = [===[Підводься, маленький червоний змію... і знищ їх!]===],
+-- I promise you an eternity of dung clean up duty for that failure!
+[2953369082] = [===[За цей провал ти вічно прибиратимеш гній!]===],
+-- I wonder, heroes, what will you do when I manage to destroy this shard? Will the world be beyond salvation?
+[3466675326] = [===[Цікаво, герої, що ви робитимете, коли мені вдасться знищити цей уламок? Чи буде тоді світ приречений?]===],
+-- In this world where time is your enemy, it is my greatest ally. This grand game of life that you think you play in fact plays you. To that I say...
+[2841926975] = [===[У цьому світі час — ваш ворог, але мій найкращий союзник. У великій грі життя, яку ви нібито ведете, насправді грають вами. На це я скажу...]===],
+-- Inconceivable!
+[2754189012] = [===[Немислимо!]===],
+-- Let the games begin!
+[1834688919] = [===[Нехай почнуться ігри!]===],
+-- Looking for this: [Red Scepter Shard]? Come and get it...
+[1070741688] = [===[Шукаєте оце: [Червоний уламок скіпетра]? Тож прийдіть і заберіть його...]===],
+-- Served!
+[3316918634] = [===[Отримуйте!]===],
+-- Sssplendid... Then let us watch as my children tear these mortals to pieces.
+[61404976] = [===[Чудес-с-сно... Тож подивімося, як мої діти розірвуть цих смертних на шматки.]===],
+-- The Blackhand legion shall wear your skin as fashion accessories!
+[595466099] = [===[Легіон Чорнорука носитиме вашу шкіру як модні прикраси!]===],
+-- The chromatic flight shall deal with these intruders. Let us talk of more pressing matters.
+[326627289] = [===[Хроматичні дракони розберуться з цими непроханими гостями. Поговорімо про нагальніші справи.]===],
+-- The mortals have fallen! The new age of the Blackrock legion is at hand!
+[2709889400] = [===[Смертні полягли! Настає нова ера легіону Чорнокаменю!]===],
+-- Then we must not waste anymore time. Are the chromatic dragonflight ready?
+[620323662] = [===[Тоді не гаймо більше часу. Хроматичні дракони готові?]===],
+-- Vaelastrasz, when this world belongs to the black flight, your flight shall know its end.
+[85433412] = [===[Велестразе, коли цей світ належатиме Чорному крилу, твоєму крилу настане кінець.]===],
+-- What of the Alliance, Rend?
+[1480609587] = [===[А що з Альянсом, Ренде?]===],
+-- What's this? A chip in the shard? Finally, a weakness exposed... It won't be long now.
+[3666589780] = [===[Що це? Скол на уламку? Нарешті, слабке місце... Тепер уже недовго.]===],
+-- You actually believed that you stood a chance?
+[3176787132] = [===[Невже ви справді думали, що маєте шанс?]===],
+},
+["Lordaeron Commander"] = { "лордеронський командир",
+-- The Northpass tower needs our aid!  Once again, let us charge and do proud or liege!
+[2338578884] = [===[Вежі Північного ходу потрібна наша допомога! Тож знову в атаку, і нехай наш володар пишається нами!]===],
+},
+["Lore Keeper of Norgannon"] = { "хранитель знань Норґаннона",
+-- Greetings, mortals!  I have been activated by the Discs of Norgannon to assist you!
+[73133420] = [===[Вітаю, смертні! Диски Норґаннона активували мене вам на допомогу!]===],
+-- Your discs are now ready!  Engage the Discs of Norgannon once again to retrieve them!
+[3564947027] = [===[Ваші диски готові! Знову скористайтеся Дисками Норґаннона, щоб їх забрати!]===],
+},
+["Lorekeeper Kildrath"] = { "хранитель знань Кілдрат",
+-- "The Arcanist's Cookbook" is also gone! This is a disaster!
+[3178678714] = [===[«Кулінарна книга арканіста» теж зникла! Це катастрофа!]===],
+-- Oh dear, where is the "Codex of Defense?" Lydros will be most assuredly displeased.
+[239629224] = [===[Ой лишенько, де ж «Кодекс захисту»? Лідрос неодмінно буде незадоволений.]===],
+-- Where is "Garona: A Study in Stealth and Treachery!" These texts must be returned!
+[1312550840] = [===[Де «Ґарона: дослідження непомітності та зради»?! Ці тексти треба повернути!]===],
+},
+["Lorekeeper Lydros"] = { "хранитель знань Лідрос",
+-- I personally didn't mind him. It was the Prince who took exception to a high elf in his domain. Alas, I am not one to question the Prince. In his defense, he did not incinerate Master Dreamseeker immediately.
+[4194888946] = [===[Особисто я нічого проти нього не мав. Це принц не стерпів вищого ельфа у своїх володіннях. На жаль, не мені сумніватися в рішеннях принца. Утім, слід віддати йому належне: він спопелив майстра Шукача Снів не одразу.]===],
+-- I personally didn't mind him. It was the Prince who took exception to a high elf in his domain. Alas, I am not one to question the Prince. In his defense, he did not incinerate Master Winthalus immediately.
+[3341246636] = [===[Особисто я нічого проти нього не мав. Це принц не стерпів вищого ельфа у своїх володіннях. На жаль, не мені сумніватися в рішеннях принца. Утім, слід віддати йому належне: він спопелив майстра Вінталуса не одразу.]===],
+-- I very much doubt that he will have anything to say, stranger...
+[3516152724] = [===[Дуже сумніваюся, що він тобі щось скаже, {стать:незнайомцю:незнайомко}...]===],
+-- We most definitely do not need anymore attention drawn to us, stranger. Return to those that sent you in search of the lost master and tell them that nothing could be found. When this is done - and I will know when it is so - return and I shall reveal the secrets of the deceased.
+[3497676691] = [===[Нам аж ніяк не потрібна зайва увага, {стать:незнайомцю:незнайомко}. Повернися до тих, хто послав тебе шукати зниклого майстра, і скажи їм, що нічого не вдалося знайти. Коли зробиш це — а я дізнаюся, коли так станеться, — повертайся, і я відкрию тобі таємниці покійного.]===],
+},
+["Lorekeeper Mykos"] = { "хранителька знань Мікос",
+-- Imbecile! Have you not learned the Dewey Decimal System? It has been 3,000 years since you began working for us! Incompetent buffoon.
+[397352699] = [===[Недоумку! Ти досі не знаєш десяткової системи Дьюї? Ти працюєш на нас уже три тисячі років! Нікчемний блазень.]===],
+-- When will they learn?
+[712793226] = [===[Коли вони вже навчаться?]===],
+},
+["Lotwil Veriatus"] = { "Лотвіль Веріат",
+-- Now to test my design!
+[64160100] = [===[А тепер випробуємо мою конструкцію!]===],
+},
+["Lucien Tosselwrench"] = { "Люсьєн Ключожбур",
+-- %s looks over at Lotwil nervously.
+[3972810140] = [===[%s нервово поглядає на Лотвіля.]===],
+},
+["Lucius"] = { "Лукій",
+-- Oh! I almost forgot! I slipped you a set of thieven' tools. You'll need those where you're going.
+[1272941566] = [===[Ой! Мало не забув! Я підсунув тобі набір злодійських інструментів. Вони тобі знадобляться там, куди ти йдеш.]===],
+},
+["Lunar Festival Sentinel"] = { "стражник Місячного фестивалю",
+-- As if we don't have enough problems, you go and create more!
+[2107571779] = [===[Нам тут вистачає проблем і без твоїх витівок!]===],
+-- Believe me when I tell you this: You're gonna wish you weren't born, sissy!
+[2033362439] = [===[Ти пошкодуєш про це, мерзото!]===],
+-- Get a rope!
+[3785003013] = [===[Несіть мотузку!]===],
+-- Please tell me that you didn't just do what I think you just did. Please tell me that I'm not going to have to hurt you...
+[2654955622] = [===[Прошу, скажи, що це не те, що я думаю. Скажи, що мені не доведеться робити тобі боляче...]===],
+-- Taste blade, mongrel!
+[3166277165] = [===[Скуштуй клинка, падло!]===],
+-- We don't take kindly to miscreants, <race>.
+[554360574] = [===[Ми не терпітимемо тут злочинців, {раса:к}.#miscreants, <race>.]===],
+-- You dare spill blood on neutral ground? OUT! OUT, I SAY!
+[1901191019] = [===[Ти насмілюєшся проливати кров на нейтральній землі? ГЕТЬ! ГЕТЬ, КАЖУ!]===],
+-- Your actions shame us all, <class>. I hurt inside as I beat you senseless.
+[1484695459] = [===[Ти ганьбиш нас всіх, {клас:к}. Серце кров'ю обливається, але я мушу тебе провчити.#us all, <class>.]===],
+-- Your actions shame us all, <class>. It pains me to beat you senseless!
+[653642717] = [===[Ти ганьбиш нас всіх, {клас:к}. Мені шкода, але я мушу тебе провчити.#us all, <class>.]===],
+["!code"] = {
+["wedttekytoms.."] = 554360574,
+["yrasseusal..htieasbtyuss"] = 1484695459,
+["yrasseusal..itpsmetobtyuss"] = 653642717,
+},
+},
+["Madame Eva"] = { "мадам Єва",
+-- I sense evil brewing. . . .
+[3513069413] = [===[Відчуваю, як назріває зло...]===],
+-- The future holds much death and uncertainty, not unlike the past.
+[3250399417] = [===[Майбутнє несе багато смертей і невизначеності, як і минуле.]===],
+-- The spirits whisper in my ear.  They are restless and full of angst.
+[4291759720] = [===[Духи шепочуть мені на вухо. Вони неспокійні й сповнені тривоги.]===],
+-- The stars speak to me.  They whisper of the horrors waiting in the night.
+[3811096292] = [===[Зірки говорять зі мною. Вони шепочуть про жахіття, що чатують у ночі.]===],
+},
+["Magar"] = { "Маґар",
+-- If you find him, or if you find... anything, then please let me know.
+[73013881] = [===[Якщо знайдеш його або... хоч щось, будь ласка, дай мені знати.]===],
+},
+["Magatha Grimtotem"] = { "Маґата Зловісний Тотем",
+-- %s listens to <name>'s plea.
+[3796778702] = [===[%s вислуховує прохання {ім'я:р}.#to <name>'s plea]===],
+-- %s summons a messenger...
+[3558957406] = [===[%s викликає посланця...]===],
+-- Go, my servant.  Send word of Stonetalon to Apothecary Zamah.
+[3211991448] = [===[Іди, мій слуго. Передай аптекарці Замі звістку про Каміннопазуристі гори.]===],
+-- You were right to come.  My wisdom will be yours.
+[2996004709] = [===[Ти недарма {стать:прийшов:прийшла}. Моя мудрість буде твоєю.]===],
+["!code"] = {
+["lsto.-pa"] = 3796778702,
+},
+},
+["Magistrate Bluntnose"] = { "війт Кирпоніс",
+-- Noma should have dinner ready soon. Might as well head in.
+[217619802] = [===[Нома ось-ось приготує вечерю. Піду вже додому.]===],
+},
+["Magistrate Henry Maleb"] = { "війт Генрі Малеб",
+-- More agents of the Syndicate I'll wager! You'll never take back Alterac... or Southshore!
+[2867402008] = [===[Знову агенти Синдикату, не інакше! Вам ніколи не повернути Альтерак... і Південнобережжя теж!]===],
+},
+["Magmadar"] = { "Магмадар",
+-- %s becomes exhausted!
+[140759761] = [===[%s знесилюється!]===],
+},
+["Magmus"] = { "Маґмус",
+-- Emperor Thaurissan does not wish to be disturbed! Turn back now or face your doom, weak mortals!
+[4182815299] = [===[Імператор Тауріссан не бажає, щоб його турбували! Повертайте назад, бо загинете, кволі смертні!]===],
+},
+["Mahren Skyseer"] = { "Марен Небесна Провидиця",
+-- May the spirit of Isha Awak give you strength, <name>.
+[1891026882] = [===[Нехай дух Іши Авака дасть тобі сили, {ім'я:к}.#strength, <name>.]===],
+["!code"] = {
+["mytestofiaakgeyush.-"] = 1891026882,
+},
+},
+["Major Mattingly"] = { "майор Маттінґлі",
+-- Behold the might of the Alliance! The dread lady, Onyxia, hangs from the arches! Let the rallying cry of the dragon slayer lift your spirits!
+[3676316649] = [===[Узріть міць Альянсу! Грізна леді Оніксія висить на арках! Нехай рвучкий клич драконоборця підніме ваш дух!]===],
+-- Citizens and allies of Stormwind, on this day, history has been made. <name> has laid waste to that which had attempted to usurp the rule of the kingdom. Gather round and join me in honoring our heroes.
+[4268300257] = [===[Громадяни й союзники Штормовію, сьогодні творилася історія. Рукою {ім'я:р} знищено ту, що намагалася узурпувати владу в королівстві. Збирайтеся всі й разом зі мною вшануймо наших героїв.#<name> has laid waste]===],
+["!code"] = {
+["csadasofsdontsdyhyhsbnme.-hsldwetottwhhdad"] = 4268300257,
+},
+},
+["Malfurion Stormrage"] = { "Малфуріон Шаленство Бурі",
+-- Are you really surprised? Is it hard to believe that the power of an Old God could reach even inside the Dream? It is true - Eranikus, Tyrant of the Dream, wages a battle against us all. The Nightmare follows in his wake of destruction.
+[3872615334] = [===[Ти справді здивований? Невже так важко повірити, що сила Старого Бога може проникнути навіть у сон? Це правда: Еранік, тиран сну, веде війну проти всіх нас. А слідом за ним, сіючи руйнування, іде Кошмар.]===],
+-- Aye, Remulos. Prepare the mortal races.
+[1590407453] = [===[Так, Ремуле. Підготуй смертні раси.]===],
+-- Be steadfast, champion. I know why it is that you are here and I know what it is that you seek. Eranikus will not give up the shard freely. He has been twisted... twisted by the same force that you seek to destroy.
+[508062621] = [===[Будь {стать:непохитним:непохитною}, {стать:чемпіоне:чемпіонко}. Я знаю, чому ти тут, і знаю, чого ти шукаєш. Еранік не віддасть уламок по добрій волі. Його спотворено... спотворено тією самою силою, яку ти прагнеш знищити.]===],
+-- Cenarius fights at my side. Illidan sits atop his throne in the Outland - brooding. I am afraid that the loss to Arthas proved to be his breaking point. Madness has embraced him, Remulos. He replays the events in his mind a thousand times per day, but in his mind, he is the victor and Arthas is utterly defeated. He is too far gone, old friend. I fear that the time may soon come that our bond is tested and it will not be as it was at the Well in Zin-Azshari.
+[3020690922] = [===[Кенарій б'ється пліч-о-пліч зі мною. Іллідан похмуро сидить на своєму троні в Позамежжі. Боюся, поразка від Артаса його зламала. Ним заволоділо божевілля, Ремуле. Він тисячу разів на день прокручує ті події в голові, але в його уяві переможець — він, а Артаса розбито вщент. Його вже не повернути, старий друже. Боюся, незабаром настане час, коли наші узи пройдуть випробування, і все буде не так, як біля Джерела в Зін-Азшарі.]===],
+-- I fear for the worst, old friend. Within the Dream we fight a new foe, born of an ancient evil. Ysera's noble brood has fallen victim to the old whisperings. It seems as if the Nightmare has broken through the realm and seeks a new host on Azeroth.
+[3822678497] = [===[Боюся найгіршого, старий друже. У сні ми боремося з новим ворогом, породженим древнім злом. Шляхетний рід Ізери став жертвою давнього шепоту. Схоже, Кошмар прорвався крізь межі сну й шукає нового носія на Азероті.]===],
+-- Remulos, I am being drawn back... Tyrande... send her my love... Tell her I am safe. Tell her... Tell her I will return... Farewell...
+[1442586697] = [===[Ремуле, мене тягне назад... Тіранда... скажи, що я кохаю її... Скажи, що я в безпеці. Скажи їй... Скажи, що я повернуся... Прощавай...]===],
+-- Remulos, old friend. It is good to see you once more. I knew that the message would find its way to you - one way or another.
+[3016093176] = [===[Ремуле, старий друже. Радий знову тебе бачити. Я знав, що звістка так чи інакше дійде до тебе.]===],
+-- Understand this, Eranikus wants nothing more than to be brought to Azeroth from the Dream. Once he is out, he will stop at nothing to destroy my physical manifestation. This, however, is the only way in which you could recover the scepter shard.
+[599017015] = [===[Зрозумій: Еранік понад усе прагне, щоб його перенесли зі сну на Азерот. Щойно він вирветься, то ні перед чим не зупиниться, аби знищити моє фізичне втілення. Проте лише так ти зможеш здобути уламок скіпетра.]===],
+-- You will bring him back into this world, champion.
+[1004822289] = [===[Ти повернеш його в цей світ, {стать:чемпіоне:чемпіонко}.]===],
+},
+["Malicious Spirit"] = { "злостивий дух",
+-- %s recoils in pain as the Judgement of Justice washes over it!
+[570303911] = [===[%s з болем відсахується, коли його огортає Присуд правосуддя!]===],
+},
+["Malton Droffers"] = { "Малтон Дрофферс",
+-- Maybe I can fix it, pop.  Lemme take a look at it.
+[3090273613] = [===[Може, я зможу це полагодити, тату. Дай-но гляну.]===],
+-- Sandwich?  What?  You makin' a sandwich for me, pop?
+[4063344567] = [===[Бутерброд? Що? Ти мені бутерброд робиш, тату?]===],
+},
+["Malyfous Darkhammer"] = { "Маліфій Темномолот",
+-- Read through my catalogue, <name>.
+[249397550] = [===[Переглянь мій каталог, {ім'я:к}.#catalogue, <name>.]===],
+["!code"] = {
+["rdthmyce.-"] = 249397550,
+},
+},
+["Mangeclaw"] = { "Свербикіготь",
+-- %s roars a challenge to <name>!
+[2518309649] = [===[%s з ревом кидає виклик {ім'я:д}!#a challenge to <name>!]===],
+["!code"] = {
+["rsceto.-"] = 2518309649,
+},
+},
+["Manifestation of Water"] = { "прояв води",
+-- We have heard your requests, and we agree... it is noble in intent. We will purify your waters. Go with our blessing, shaman.
+[2178604849] = [===[Ми почули твої прохання і погоджуємося... твої наміри шляхетні. Ми очистимо твої води. Іди з нашим благословенням, шаманко.]===],
+},
+["Maraudine Khan Guard"] = { "мародінський вартовий хана",
+-- Intruders at the Horn!  Don't let them escape!!
+[766440504] = [===[Чужинці біля рогу! Не дайте їм утекти!!]===],
+-- Kill the intruders!
+[504478074] = [===[Убийте чужинців!]===],
+},
+["Marduk Blackpool"] = { "Мардук Чорностав",
+-- We are betrayed!
+[237722152] = [===[Нас зрадили!]===],
+},
+["Margoz"] = { "Марґоз",
+-- %s enters a trance...
+[2484539333] = [===[%s впадає в транс...]===],
+-- %s is burned by unleashed magic!
+[1862228170] = [===[%s отримує опіки від вивільненої магії!]===],
+-- <name>, unlocking the secret of these collars is beyond my skills...
+[1779744801] = [===[{Ім'я:к}, розкрити таємницю цих нашийників мені не під силу...#<name>, unlocking]===],
+-- Argh!
+[3922600971] = [===[Аргх!]===],
+["!code"] = {
+[".-ugtestoftecsisbdmyss"] = 1779744801,
+},
+},
+["Marin Noggenfogger"] = { "Марін Гогельмогель",
+-- I'm going to carefully mix this - oops! ...Well, I spilled a little, but it's ready!
+[4278145054] = [===[Зараз я обережно це змішаю — ой! ...Ну, трохи розлив, але все готово!]===],
+},
+["Marshal Bluewall"] = { "маршал Блакитномур",
+-- We have almost all the silithyst we need!  Don't stop now!
+[3752943939] = [===[У нас майже весь потрібний силітист! Не зупиняйтеся!]===],
+-- We have half of our needed silithyst.  We can do it!
+[3153161946] = [===[У нас половина потрібного силітисту. Ми зможемо!]===],
+-- We haveone quarter of the needed silithyst! Keep it up!
+[4230706842] = [===[У нас уже чверть потрібного силітисту! Так тримати!]===],
+-- We've done it!  Victory to the Alliance!
+[1133964821] = [===[Нам вдалося! Перемога за Альянсом!]===],
+},
+["Marshal Haggard"] = { "маршал Знесилій",
+-- Thank you, <name>.  And good luck!
+[2572763991] = [===[Дякую, {ім'я:к}. І нехай щастить!#Thank you, <name>.]===],
+["!code"] = {
+["tkyu.-adgdlk"] = 2572763991,
+},
+},
+["Marshal McBride"] = { "маршал Макбрайд",
+-- You are dismissed, <name>.
+[4248926787] = [===[Можеш іти, {ім'я:к}.#dismissed, <name>.]===],
+["!code"] = {
+["yuaedd.-"] = 4248926787,
+},
+},
+["Marshal Windsor"] = { "маршал Віндзор",
+-- Administering fists of fury on <target>!
+[4009751452] = [===[Пригощаю {ціль:з} кулаками люті!#fury on <target>!]===],
+-- Ah, there it is!
+[1927766008] = [===[А, ось воно!]===],
+-- Alright, let's go.
+[3095749487] = [===[Гаразд, ходімо.]===],
+-- Can you feel the power, <name>??? It's time to ROCK!
+[638426266] = [===[Відчуваєш силу, {ім'я:к}??? Час ЗАПАЛЮВАТИ!#the power, <name>???]===],
+-- Check that cell, <name>. If someone is alive in there, we need to get them out.
+[1735382761] = [===[Перевір ту камеру, {ім'я:к}. Якщо там хтось живий, треба його витягти.#cell, <name>.]===],
+-- Excellent work, <name>. Let's find the exit. I think I know the way. Follow me!
+[3467889662] = [===[Чудова робота, {ім'я:к}. Знайдімо вихід. Здається, я знаю дорогу. За мною!#work, <name>.]===],
+-- Get him out of there!
+[2865545607] = [===[Витягни його звідти!]===],
+-- Good work! We're almost there! This way.
+[591560090] = [===[Чудова робота! Ми майже на місці! Сюди.]===],
+-- Good work! We're almost there, <name>. This way.
+[4133886287] = [===[Добра робота! Ми майже на місці, {ім'я:к}. Сюди.#there, <name>.]===],
+-- HEY! HEY YOU! <race>! Get me out of here!
+[186057672] = [===[ЕЙ! ЕЙ ТИ! {Раса:к}! Витягни мене звідси!#YOU! <race>! Get]===],
+-- He has to be in the last cell. Unless... they killed him.
+[3566062495] = [===[Він має бути в останній камері. Якщо тільки... його не вбили.]===],
+-- I bet you're sorry now, aren't you <target>!?!
+[3030788517] = [===[Що, тепер шкодуєш, {ціль:к}!?!#aren't you <target>!?!]===],
+-- I never did like those two. Let's get moving.
+[2773596710] = [===[Ніколи не любив цих двох. Рушаймо.]===],
+-- Key... get the key... Gerstahn has... key.
+[1853746822] = [===[Ключ... Знайди ключ... Він у... Ґерштан.]===],
+-- Let's get a move on. My gear should be in the storage area up this way...
+[2067763398] = [===[Поквапмося. Моє спорядження має бути на складі, отам далі...]===],
+-- Meet me at Maxwell's encampment. We'll go over the next stages of the plan there and figure out a way to decode my tablets without the decryption ring.
+[2877411442] = [===[Чекатиму тебе в таборі Максвелла. Там обговоримо наступні етапи плану і придумаємо, як розшифрувати мої таблички без кільця-дешифратора.]===],
+-- Now we just have to free Tobias and we can get out of here. This way!
+[53119247] = [===[Тепер залишилося звільнити Тобіаса, і можна вибиратися звідси. Сюди!]===],
+-- Open it and be careful this time!
+[3336833631] = [===[Відчиняй, і цього разу обережніше!]===],
+-- Open it.
+[3474975345] = [===[Відчиняй.]===],
+-- Open it. We need to hurry up. I can smell those Dark Irons coming a mile away and I can tell you one thing, they're COMING!
+[2829315304] = [===[Відчиняй. Треба поспішати. Я здалеку чую запах тих дворфів Темного Заліза, і скажу тобі одне: вони вже ЙДУТЬ!]===],
+-- That intolerant dirtbag finally got what was coming to him. Good riddance!
+[445398268] = [===[Цей нетерпимий покидьок нарешті отримав по заслузі. Туди йому й дорога!]===],
+-- This is gonna leave a mark!
+[3267750258] = [===[Оце залишить слід!]===],
+-- This is it, <name>. My stuff should be in that room. Cover me, I'm going in!
+[3939293325] = [===[Ось воно, {ім'я:к}. Мої речі мають бути в тій кімнаті. Прикрий мене, я заходжу!#This is it, <name>.]===],
+-- Try and make yourself useful, <race>. GET ME OUT OF HERE! The High Interrogator has the key.
+[3217790050] = [===[Спробуй зробити щось корисне, {раса:к}. ЗВІЛЬНИ МЕНЕ ЗВІДСИ! Ключ у верховної допитувачки.#useful, <race>.]===],
+-- We made it!
+[2389631388] = [===[Нам вдалося!]===],
+-- You better hold me back or <target> is going to feel some prison house beatings.
+[3910712890] = [===[Краще тримай мене, бо {ціль:н} зараз скуштує тюремних кулаків.#or <target> is going]===],
+-- You locked up the wrong Marshal, <target>. Prepare to be destroyed!
+[4130760825] = [===[Не того маршала посадили за ґрати, {ціль:к}. Готуйся до загибелі!#Marshal, <target>. Prepare]===],
+["!code"] = {
+["agfsoffyon.-"] = 4009751452,
+["cnyufltepr.-istetork"] = 638426266,
+["ckttcl.-ifseisaeintewendtogttmot"] = 1735382761,
+["etwk.-lsfdteettkkwtewyfwme"] = 3467889662,
+["gdwkweatte.-tswy"] = 4133886287,
+["hyhyyu..gtmeotofhe"] = 186057672,
+["btyesynwatyu.-"] = 3030788517,
+["tsisit.-mysfsdbeinttrmcrmeimggin"] = 3939293325,
+["tyadmeyful..gtmeotofhetehhirhsteky"] = 3217790050,
+["yubrhdmebkor.-isggtoflsepnhebs"] = 3910712890,
+["yulduptewgml.-petobedd"] = 4130760825,
+},
+},
+["Martek the Exiled"] = { "Мартек Вигнанець",
+-- %s takes the indurium flakes to his forge.
+[753267578] = [===[%s несе шматки індурію до своєї кузні.]===],
+-- A successful test!  <name>, this indurium is some amazing stuff.
+[3792329340] = [===[Випробування вдалося! {Ім'я:к}, цей індурій — просто дивовижа.#test!  <name>, this]===],
+-- By Orgrim!  This indurium can withstand massive heat!
+[1967967975] = [===[Клянуся Орґрімом! Цей індурій витримує неймовірний жар!]===],
+-- Now let's heat up these flakes...
+[3451905774] = [===[А тепер нагріймо ці шматки...]===],
+-- So far they're holding.  Let's turn up the heat...
+[608336666] = [===[Поки що витримують. Додаймо жару...]===],
+["!code"] = {
+["sltt.-tsimisseagsf"] = 3792329340,
+},
+},
+["Marzon the Silent Blade"] = { "Марзон Тихе Лезо",
+-- The Defias shall succeed! No meek adventurer will stop us!
+[49166615] = [===[Непокірні досягнуть свого! Жоден нікчемний шукач пригод нас не зупинить!]===],
+-- VanCleef sends word that the plans are underway. But he's heard rumors about someone snooping about.
+[320317433] = [===[Ван-Кліф передає, що задум уже втілюється. Але до нього дійшли чутки, що тут хтось винюхує.]===],
+-- Very well. I will return then.
+[1945759253] = [===[Гаразд. Тоді я повернуся.]===],
+},
+["Master Gadrin"] = { "майстер Ґадрін",
+-- I thank you, <name>.  And my brother thanks you.
+[3853505767] = [===[Дякую тобі, {ім'я:к}. І мій брат теж тобі дякує.#I thank you, <name>.]===],
+["!code"] = {
+["tkyu.-admybrtsyu"] = 3853505767,
+},
+},
+["Master Wood"] = { "майстер Вуд",
+-- Don't make me go medieval on you.
+[3526719110] = [===[Не змушуй мене влаштувати тобі середньовіччя.]===],
+-- Keep it up, <name>, and I'll beat some manners into you.
+[390561180] = [===[Ану ще раз, {ім'я:к}, — і я кулаками навчу тебе чемності.#Keep it up, <name>, and]===],
+-- You're pushing it, <name>.
+[234512270] = [===[Ти вже перегинаєш палицю, {ім'я:к}.#pushing it, <name>.]===],
+["!code"] = {
+["kpitup.-adilbtsemsioyu"] = 390561180,
+["yepgit.-"] = 234512270,
+},
+},
+["Mathiel"] = { "Матіель",
+-- %s begins crafting...
+[4276481152] = [===[%s береться до роботи...]===],
+-- It is done.  <name>, your armor is ready.
+[769879393] = [===[Ось і все. {Ім'я:к}, твій обладунок готовий.#<name>, your armor]===],
+-- It is done.  I have your weapon, <name>.
+[1410447490] = [===[Ось і все. Твоя зброя в мене, {ім'я:к}.#weapon, <name>.]===],
+["!code"] = {
+["itisde.-yrarisry"] = 769879393,
+["itisdeheyrwn.-"] = 1410447490,
+},
+},
+["Matt"] = { "Метт",
+-- Dang! Fish aren't biting here either. I am gonna go back to my ol' fishin' hole!
+[962336899] = [===[Тьху ти! І тут не клює. Вертаюся на своє старе рибне місце!]===],
+-- Gee, fish sure don't seem to be biting here. Maybe I should go over to Crystal Lake to try my luck there!
+[2597227406] = [===[Ех, тут, схоже, зовсім не клює. Може, сходити на Кришталеве озеро й там спробувати щастя!]===],
+},
+["Maurin Bonesplitter"] = { "Маврін Кісткощеп",
+-- An interesting turning of events.
+[2337116636] = [===[Цікавий поворот подій.]===],
+-- I call your true name, Azrethoc. Show your visage to me!
+[2010694510] = [===[Я кличу тебе справжнім ім'ям, Азретоку. Яви мені свій лик!]===],
+-- This should only take a moment, <name>.
+[2598063859] = [===[Це займе лиш мить, {ім'я:к}.#moment, <name>.]===],
+["!code"] = {
+["tssdoytemt.-"] = 2598063859,
+},
+},
+["Maybell Maclure"] = { "Мейбелл Маклур",
+-- Here goes nothing...
+[2690222699] = [===[Ну, була не була...]===],
+},
+["Mebok Mizzyrix"] = { "Мебок Міцрікс",
+-- Hey <name>!  Don't forget to grab a crate, a manual and a command stick!
+[1190487453] = [===[Гей, {ім'я:к}! Не забудь узяти ящик, посібник і палицю керування!#Hey <name>!]===],
+-- Now let's try it...
+[242509529] = [===[А тепер спробуймо...]===],
+-- Ugh!  That's terrible!
+[4206704735] = [===[Тьху! Яка гидота!]===],
+["!code"] = {
+["hy.-dtfttogbcemladcdsk"] = 1190487453,
+},
+},
+["Melia"] = { "Мелія",
+-- I win!!
+[2685974975] = [===[Я виграла!!]===],
+-- Ready. Set. GO!
+[1056978078] = [===[На старт. Увага. РУШ!]===],
+-- Wanna race again? Best two out of three!
+[4093706683] = [===[Ще раз наввипередки? До двох перемог із трьох!]===],
+},
+["Melizza Brimbuzzle"] = { "Мелізза Белькотало",
+-- Hey Hornizz!  I'm back!  And there are some people behind me who helped me out of a jam.
+[526620044] = [===[Агов, Горніззе! Я повернулася! А за мною йдуть ті, хто витягнув мене з халепи.]===],
+-- Thanks <name>.  Now let's get out of here!
+[4234426798] = [===[Дякую, {ім'я:к}. А тепер забираймося звідси!#Thanks <name>.]===],
+-- We made it!  Thanks again!  I'm going to run ahead!
+[1824679426] = [===[Ми дісталися! Ще раз дякую! Я побіжу вперед!]===],
+-- We're going to have to scratch the Maraudines off our list.  Too hard to work with...
+[2444556214] = [===[Доведеться викреслити Мародінів зі списку. З ними надто важко працювати...]===],
+-- Well, I'm off to the Gelkis.  They're not as dumb as the Maraudines, but they're more reasonable.
+[2076049634] = [===[Ну, я до Ґелкісів. Вони не такі дурні, як Мародіни, зате розважливіші.]===],
+["!code"] = {
+["ts.-nwlsgtotofhe"] = 4234426798,
+},
+},
+["Melnan Darkstone"] = { "Мелнан Темнокамінь",
+-- Be sure to catch all the amazing sights and wonders of the Darkmoon Faire when it comes to town!
+[1218463778] = [===[Коли ярмарок Темного місяця приїде до міста, не пропустіть жодного з його дивовижних видовищ і чудес!]===],
+-- Boys and girls - children of all ages - the Darkmoon Faire has arrived!  Huzzah!
+[4085024981] = [===[Хлопчики й дівчатка, діти всіх віків — ярмарок Темного місяця приїхав! Ура!]===],
+-- It's here!  The Darkmoon Faire is now open for business!  Be sure to see the most exciting show on all of Azeroth!
+[1045931152] = [===[Він тут! Ярмарок Темного місяця відкрився! Не пропустіть найзахопливішу виставу в усьому Азероті!]===],
+-- Step right up and hear about the most amazing spectacle in all of Azeroth - the Darkmoon Faire!  Huzzah!
+[1564859283] = [===[Підходьте ближче й послухайте про найдивовижніше видовище в усьому Азероті — ярмарок Темного місяця! Ура!]===],
+-- The Darkmoon Faire has come to town!  Be sure to experience the most thrilling show you'll ever see!
+[3572917739] = [===[Ярмарок Темного місяця приїхав до міста! Не пропустіть найзахопливішу виставу у своєму житті!]===],
+-- The Darkmoon Faire has come to town!  Be sure to experience the most thrilling show you'll ever see?
+[3690882659] = [===[Ярмарок Темного місяця приїхав до міста! Не пропустіть найзахопливішу виставу у своєму житті!]===],
+-- The Darkmoon Faire is coming to town!  Don't miss it!
+[2018460519] = [===[Ярмарок Темного місяця їде до міста! Не пропустіть!]===],
+-- The Darkmoon Faire is coming!  There is fun for children of ALL ages!  Come one, come all!
+[1737245761] = [===[Ярмарок Темного місяця вже близько! Розваги для дітей УСІХ віків! Приходьте всі до одного!]===],
+-- The Darkmoon Faire will only be live for a short time before the curtains are drawn closed.  Be sure to visit it today!
+[2693483906] = [===[Ярмарок Темного місяця працюватиме недовго — незабаром завіса опуститься. Неодмінно відвідайте його сьогодні!]===],
+},
+["Melris Malagan"] = { "Мелріс Малаґан",
+-- <name>, eh? Oy! Citizen <name>, come 'ere. Highlord Bolvar Fordragon has requested that all able bodied heroes o' the Alliance meet with him at Stormwind Keep. You just been recruited, mate! Get a move on!
+[1609414072] = [===[{Ім'я:н}, кажеш? Гей! {стать:Містянине:Містянко} {ім'я:к}, ходи-но сюди. Верховний повелитель Болвар Фордраґон закликав усіх боєздатних героїв Альянсу прибути до нього у фортецю Штормовію. Тебе щойно завербували, {стать:друже:подруго}! Ворушися!#<name>, eh?#Citizen <name>, come]===],
+["!code"] = {
+[".-ehoycn.-ceeehdbrfnhsrdttalaebdhsteaemtwh"] = 1609414072,
+},
+},
+["Menara Voidrender"] = { "Менара Пустоплеста",
+-- All right.  It's made!
+[178032628] = [===[Ну от. Готово!]===],
+-- Ok, let's get this orb made...
+[1690744480] = [===[Гаразд, створімо цю сферу...]===],
+},
+["Mercutio Filthgorger"] = { "Меркуціо Брудожер",
+-- Well, well. Looks like we got ourselves some competition. Get 'em boys!
+[245626722] = [===[Так-так. Схоже, в нас з'явилися конкуренти. Хлопці, взяти їх!]===],
+},
+["Meridith the Mermaiden"] = { "Меридіт-Русалонька",
+-- Lovely song, isn't it?
+[3645287915] = [===[Прекрасна пісня, правда ж?]===],
+},
+["Meven Korgal"] = { "Мевен Корґал",
+-- The Scarlet Crusade shall not fail in its mission!
+[1689772905] = [===[Багряний Похід виконає свою місію!]===],
+-- These lands shall be cleansed!
+[19957045] = [===[Ці землі буде очищено!]===],
+-- These undead atrocities will be destroyed!
+[1262959503] = [===[Цю невмерлу мерзоту буде знищено!]===],
+},
+["Miblon Snarltooth"] = { "Міблон Хрипозуб",
+-- Grumble...
+[3153813914] = [===[Гррр...]===],
+},
+["Might of Kalimdor Lieutenant"] = { "лейтенант Сил Калімдору",
+-- Begone foul creatures!  Your kind has no place in this world.
+[2550141388] = [===[Геть, мерзенні створіння! Таким, як ви, не місце в цьому світі.]===],
+},
+["Might of Kalimdor Major"] = { "майор Сил Калімдору",
+-- Show them what you're made of!  Attack!
+[4291930607] = [===[Покажіть їм, на що ви здатні! В атаку!]===],
+},
+["Might of Kalimdor Sergeant"] = { "сержант Сил Калімдору",
+-- Show them what you're made of!  Attack!
+[4291930607] = [===[Покажіть їм, на що ви здатні! В атаку!]===],
+},
+["Milton Beats"] = { "Мільтон Тумак",
+-- Only a fool walks into a den of thieves unaware. That fool rarely walks out...
+[2510784960] = [===[Тільки дурень лізе в злодійське кубло, не знаючи, куди йде. І рідко такий дурень звідти виходить...]===],
+},
+["Miner Grumnal"] = { "шахтар Ґрумнал",
+-- I'll take whatever ya got cookin'! And throw in a bottle to wash it down!
+[68325480] = [===[Давай усе, шо там у тебе вариться! І пляшку додай, шоб було чим запити!]===],
+},
+["Minion of Omen"] = { "прислужник Омена",
+-- %s is stunned by Elune's Candle!
+[3340049225] = [===[%s приголомшений свічкою Елуни!]===],
+},
+["Minion of Sethir"] = { "прислужник Сетіра",
+-- We live only to serve the ancient one. DIE INTERLOPER!
+[602710215] = [===[Ми живемо лише для того, щоб служити древньому. ГИНЬ, ЗАЙДО!]===],
+},
+["Minor Manifestation of Fire"] = { "менший прояв вогню",
+-- I am eternal fire. I am forever reborn and I will be the light that will guide you when it is most cold.
+[1866942221] = [===[Я — вічний вогонь. Я завжди відроджуюся і стану світлом, що вестиме тебе, коли буде найхолодніше.]===],
+},
+["Miran"] = { "Міран",
+-- Ah, here at last! It's going to feel so good to get rid of these barrels.
+[2849704895] = [===[О, нарешті прибули! Як же добре буде позбутися цих бочок.]===],
+-- Help! I've only one hand to defend myself with.
+[601387200] = [===[Рятуйте! У мене лише одна рука, щоб відбиватися!]===],
+-- Help! We're being attacked! Dark Irons!
+[2938500255] = [===[Рятуйте! На нас напали! Дворфи Темного Заліза!]===],
+-- Send them on! I'm not afraid of some scrawny beasts!
+[4212932807] = [===[Ну ж бо, нацьковуйте їх! Мене якимись кощавими звірюками не налякаєш!]===],
+},
+["Miss Danna"] = { "міс Данна",
+-- Breathtaking. Children, when we return to the school, you will each give an oral report on one of these legendary people.
+[2475557440] = [===[Захопливо. Діти, коли ми повернемося до школи, кожен із вас підготує усну доповідь про одну з цих легендарних постатей.]===],
+-- Children if you would please follow me, we will now be going to see the keep where King Anduin Wrynn himself sits on his throne.
+[3053688762] = [===[Діти, прошу, йдіть за мною: зараз ми підемо подивитися на фортецю, де на троні сидить сам король Андуїн Рінн.]===],
+-- Here we have Stormwind Keep. Built upon the ruins of Stormwind Castle, which was destroyed by the Horde in the first Great War.
+[1277791536] = [===[Перед нами фортеця Штормовію. Її збудували на руїнах замку Штормовію, який зруйнувала Орда під час першої Великої війни.]===],
+-- Here we have the Cathedral of Light, the center of spiritual enlightenment here in Stormwind.
+[3811835150] = [===[Перед нами собор Світла — осередок духовного просвітлення тут, у Штормовії.]===],
+-- Isn't it amazing, children? All who enter the city must walk beneath the watchful eyes of the greatest heroes of our lands.
+[2988804109] = [===[Хіба не дивовижно, діти? Кожен, хто входить до міста, мусить пройти під пильним поглядом найвеличніших героїв наших земель.]===],
+-- Now, take another long look before we make our way to the Holy District and the great Cathedral of Light.
+[2028288712] = [===[А тепер погляньте ще раз уважно, перш ніж ми вирушимо до Святого району й величного собору Світла.]===],
+-- When the Horde was shattered, men returned here and began to rebuild the once great city as a testament to our own survival.
+[2648128120] = [===[Коли Орду було розбито, люди повернулися сюди й почали відбудовувати колись величне місто — як свідчення того, що ми вистояли.]===],
+-- Yes, that is true. Paladins and priests alike train their skills and research great truths behind the walls of the Cathedral.
+[3447650458] = [===[Так, це правда. І паладини, і жерці вдосконалюють свої вміння та осягають великі істини за стінами собору.]===],
+-- Yes, well...let's head on to the monument dedicated to the heroes of the two Great Wars, the Valley of Heroes. Follow me.
+[2822335970] = [===[Так, що ж... ходімо далі, до монумента на честь героїв обох Великих воєн — Долини Героїв. За мною.]===],
+},
+["Mist"] = { "Імла",
+-- %s growls in acknowledgement before straightening and making her way off into the forest.
+[47322531] = [===[%s гарчить на знак згоди, тоді випростується й рушає в ліс.]===],
+},
+["Mistress Nagmara"] = { "владарка Наґмара",
+-- %s kisses her lover.
+[4080723806] = [===[%s цілує свого коханого.]===],
+-- Coming right up!
+[3017311686] = [===[Зараз буде!]===],
+-- Hey, Rocknot!
+[723111122] = [===[Гей, Камневузле!]===],
+-- I'll bring it right over, baby...
+[1234183724] = [===[Зараз принесу, сонечко...]===],
+-- Let's go, honey.
+[2092604670] = [===[Ходімо, любий.]===],
+-- Uh oh!  I'm out of here!
+[3595250095] = [===[Ой-ой! Тікаю звідси!]===],
+},
+["Mistress Natalia Mar'alith"] = { "майстриня Наталія Мар'аліт",
+-- C'Thun will retake this world!
+[3414154568] = [===[К'Тун знову заволодіє цим світом!]===],
+-- You will make a fitting sacrifice!
+[2317834759] = [===[З тебе вийде гідна жертва!]===],
+},
+["Mizzle the Crafty"] = { "Міззл Кмітливий",
+-- OH NOES!  Da king is dead!  Uh... hail to da new king!  Yeah!
+[3397167256] = [===[ОЙ-ЙОЙ! Король помер! Е-е... слава новому королю! Ага!]===],
+-- Yar, he's dead all right.  That makes you da new king... well, all of you!  Gordok is yours now, boss!  You should talk to me so you can learn everything there is about being da king!  I was... is his assistant!  Yeah, that's why I'm called da crafty one!
+[2293338561] = [===[Ага, він точно мертвий. Тож тепер ти новий король... ну, ви всі! Ґордоки тепер твої, босе! Поговори зі мною, і дізнаєшся все, що треба знати про королювання! Я був... є його помічник! Ага, тому мене й звуть Кмітливим!]===],
+},
+["Moam"] = { "Моам",
+-- %s senses your fear.
+[1607859837] = [===[%s відчуває твій страх.]===],
+},
+["Mogg"] = { "Моґґ",
+-- Aaahhh... Another glorious victory for The Horde!
+[573403201] = [===[А-а-ах... Ще одна славна перемога Орди!]===],
+-- I am going to practice and become a warrior like my father!
+[2916495462] = [===[Я тренуватимуся і стану воїном, як мій тато!]===],
+-- Now go back home where you belong!
+[2542436988] = [===[А тепер забирайся додому, де тобі й місце!]===],
+-- Now to find an unsuspecting Harpy!
+[159219207] = [===[А тепер знайду собі гарпію, яка нічого не підозрює!]===],
+-- Take that you mangy Harpy! Hyaa!
+[391624525] = [===[Ось тобі, паршива гарпіє! Хія-а!]===],
+-- There's one! For the Horde!
+[3903848122] = [===[Ось одна! За Орду!]===],
+-- When is pappa coming back from the fights in Warsong? It has been so long...
+[2692818460] = [===[Коли вже тато повернеться з боїв у Пісні Війни? Його так давно немає...]===],
+-- Yes right away momma!
+[366671217] = [===[Так, мамо, вже біжу!]===],
+-- You can't get away from a warrior of The Horde! Take that! And that!
+[2213698604] = [===[Від воїна Орди не втечеш! Ось тобі! І ще!]===],
+},
+["Mok'rash"] = { "Мок'раш",
+-- COME OUT TO JANEIRO'S POINT.  I'M WAITING FOR YOU, SMOTTS...
+[2092958375] = [===[ВИХОДЬ НА МИС ЖАНЕЙРО. Я ЧЕКАЮ НА ТЕБЕ, СМОТТСЕ...]===],
+-- DON'T LET THIS STATUE BE MY ONLY COMPANY.  COME OUT AND PLAY!
+[2247509525] = [===[НЕ ЗАЛИШАЙ МЕНЕ НАОДИНЦІ З ЦІЄЮ СТАТУЄЮ. ВИХОДЬ ПОГРАТИСЯ!]===],
+-- HAVE YOU RUN OUT OF SHIPS TO SEND?  WHERE'S YOUR COURAGE?
+[2064225404] = [===[ЩО, КОРАБЛІ СКІНЧИЛИСЯ? ДЕ Ж ТВОЯ ВІДВАГА?]===],
+-- I HAVE YOUR LITTLE BELT TIED AROUND MY FINGER, SMOTTS.  DON'T YOU WANT IT BACK?
+[2308602101] = [===[ТВІЙ ПОЯСОЧОК ЗАВ'ЯЗАНИЙ У МЕНЕ НА ПАЛЬЦІ, СМОТТСЕ. НЕ ХОЧЕШ ЙОГО ЗАБРАТИ?]===],
+-- I PROMISE I WON'T KILL YOUR CREW THIS TIME.  HAH!  BUT MY BROTHER MIGHT EAT THEM!
+[2189857664] = [===[ОБІЦЯЮ, ЦЬОГО РАЗУ Я НЕ ВБ'Ю ТВОЇХ МАТРОСІВ. ХА! А ОТ МІЙ БРАТ МОЖЕ ЇХ З'ЇСТИ!]===],
+-- SMOTTS!  HEY, SMOTTS!!  COME OUT AND PLAY!
+[1195590032] = [===[СМОТТСЕ! ГЕЙ, СМОТТСЕ!! ВИХОДЬ ПОГРАТИСЯ!]===],
+-- SMOTTS, I HAVE YOUR LITTLE BELT...COME GET IT.
+[2471033182] = [===[СМОТТСЕ, ТВІЙ ПОЯСОЧОК У МЕНЕ... ПРИХОДЬ ПО НЬОГО.]===],
+-- YOU WERE SUCH GOOD SPORT THE LAST TIME...COME OUT!
+[1873771284] = [===[МИНУЛОГО РАЗУ З ТОБОЮ БУЛО ТАК ВЕСЕЛО... ВИХОДЬ!]===],
+},
+["Mokvar"] = { "Моквар",
+-- Begone foul creatures!  Go back to the void your master shaped you from!
+[1141566703] = [===[Геть, мерзенні створіння! Повертайтеся в порожнечу, з якої вас виліпив ваш господар!]===],
+-- It was not my intention to get you involved in this, <name>.  I've spent every waking hour looking over my shoulder ever since I helped an old friend in a daring raid on Blackrock Spire.
+[627376442] = [===[Я не хотів тебе в це втягувати, {ім'я:к}. Відколи я допоміг давньому другові в зухвалому нальоті на Чорноскельний шпиль, я щохвилини озираюся через плече.#in this, <name>.]===],
+-- One by one, nearly everyone involved in this matter has fallen prey to these spectres.  I'll understand if you decide to walk away from this, <name>.
+[3409605365] = [===[Один за одним майже всі, хто був у цьому замішаний, стали жертвами цих примар. Я зрозумію, якщо ти вирішиш відступитися, {ім'я:к}.#from this, <name>.]===],
+-- Trying to find out more about these creatures hasn't been easy.  My friend and the person who hired his mercenaries to steal Lord Valthalak's spellbook have both been feared dead for a while.
+[2610783483] = [===[Дізнатися більше про цих створінь було нелегко. Мого друга і того, хто найняв його загін найманців викрасти книгу заклинань лорда Вальталака, вже давно вважають загиблими.]===],
+["!code"] = {
+["itwsntmyintogtyuidints.-iesteywghrlgormysr"] = 627376442,
+["oebyoenyeeidintsmrhsfnpytotessiludifyudeto"] = 3409605365,
+},
+},
+["Molthor"] = { "Молтор",
+-- All Hail <name>, slayer of Hakkar, and hero of Azeroth!
+[609189386] = [===[Хвала {ім'я:д}, вбивці Гаккара, і герою Азероту!#All Hail <name>,]===],
+-- Begin the ritual, my servants.  We must banish the heart of Hakkar back into the void!
+[932003093] = [===[Починайте ритуал, мої слуги. Ми мусимо вигнати серце Гаккара назад у порожнечу!]===],
+-- Now, only one step remains to rid us of the Soulflayer's threat...
+[758915377] = [===[Тепер лишився тільки один крок, щоб позбутися загрози Здирача Душ...]===],
+["!code"] = {
+["alhl.-srofhradhoofah"] = 609189386,
+},
+},
+["Monty"] = { "Монті",
+-- Do yer part in keepin' the Deeprun Tram clean!
+[258933539] = [===[Зроби й ти свій внесок — тримай Підземний трамвай у чистоті!]===],
+-- Don't crowd me, people!
+[2261915234] = [===[Не товпіться біля мене, народе!]===],
+-- Into the box me pretties! Thas it. One by one ye go.
+[3085303866] = [===[До ящика, мої гарнесенькі! Отак. По одному, по одному.]===],
+-- Overflowin' with rats! Help a pirate out, matey!
+[1703746924] = [===[Щурів тут — хоч греблю гати! Поможи піратові, {стать:друзяко:подружко}!]===],
+},
+["Moonrage Darkrunner"] = { "темногін Місяцесказу",
+-- The Sons of Arugal will rise against all who challenge the power of the Moonrage!
+[1623277674] = [===[Сини Аруґала повстануть проти всіх, хто кине виклик могутності Місяцесказу!]===],
+},
+["Mor Grayhoof"] = { "Мор Сиве Копито",
+-- All of Nature's might is at my disposal, puny mortals. Let us see which of my many forms it will be that ends your suffering!
+[3329622012] = [===[Уся міць природи в моїх руках, жалюгідні смертні. Подивімося, котра з моїх численних форм покладе край вашим стражданням!]===],
+-- Though I move on in peace, you all have my undying gratitude. Thank you for freeing me from the curse of my folly and greed.
+[1289010758] = [===[Я відходжу з миром, але навіки вам вдячний. Дякую, що звільнили мене від прокляття моєї дурості й жадібності.]===],
+},
+["Mordresh Fire Eye"] = { "Мордреш Вогнеокий",
+-- Slay them, my brethren! For the Scourge!
+[1011901941] = [===[Убийте їх, браття! За Скару!]===],
+-- Soon, the Scourge will rule the world!
+[3766910173] = [===[Скоро Скара пануватиме над світом!]===],
+-- We will enslave the quilboar!
+[527899969] = [===[Ми поневолимо свинобразів!]===],
+-- We will spread across this barren land!
+[769465514] = [===[Ми заполонимо ці безплідні землі!]===],
+},
+["Morgan Ladimore"] = { "Морган Ладімор",
+-- I shall cling to the love of my daughter and hope that I will find forgiveness under the Light for my sins.
+[106561340] = [===[Я триматимуся за любов своєї доньки й сподіватимуся, що Світло простить мені мої гріхи.]===],
+-- My sword Archeus served me well in life, but as at last my spirit may pass from the unhappy existence, I need it no longer.
+[2363076459] = [===[Мій меч Архей вірно служив мені за життя, але тепер, коли мій дух нарешті може покинути це нещасне існування, він мені більше не потрібен.]===],
+},
+["Morja"] = { "Мор'я",
+-- Hi Jubjub.  I missed you!
+[4094766942] = [===[Привіт, Жабжаб. Я скучила за тобою!]===],
+-- Jubjub?  Where are you, Jubjub?  Oh no!  Where did you go this time!
+[3699483113] = [===[Жабжаб? Де ти, Жабжаб? Ой ні! Куди ти знову подівся!]===],
+},
+["Morloch"] = { "Морлох",
+-- I am here!  And the Irondeep Mine is... MINE!
+[2134916281] = [===[Я тут! І копальня Залізодонних... МОЯ!]===],
+},
+["Morridune"] = { "Моррідун",
+-- Aku'mai is dead! At last, I can leave this wretched place.
+[4061279355] = [===[Аку'май мертвий! Нарешті я можу покинути це жалюгідне місце.]===],
+-- Speak with me to hear my tale.
+[3450109056] = [===[Поговори зі мною, і я розповім тобі свою історію.]===],
+},
+["Mossflayer Scout"] = { "розвідник Моходерів",
+-- %s attempts to get help!
+[2476427663] = [===[%s біжить по допомогу!]===],
+},
+["Mountaineer Brokk"] = { "горянин Брокк",
+-- 'Bout time fer me to make mah rounds.
+[2863146428] = [===[Пора мені на обхід іти.]===],
+},
+["Mountaineer Dolf"] = { "горянин Дольф",
+-- Argh, the pain. Will it ever leave me?
+[1490982862] = [===[Аргх, цей біль. Коли вже він мене полишить?]===],
+-- Farewell to you, and may the Light be with you always.
+[1628351701] = [===[Бувай, і нехай Світло завжди береже тебе.]===],
+-- Thank you! Thank you, <priest/priestess>. Now I can take on those wendigo with the Light on my side!
+[4011569521] = [===[Дякую! Щиро дякую, {стать:жерцю:жрице}. Тепер, коли зі мною Світло, я знову зможу битися з вендиго!#Thank you, <priest/priestess>.]===],
+["!code"] = {
+["tkyutkyup.nwcnteontewowhteltonmyse"] = 4011569521,
+},
+},
+["Mountaineer Pebblebitty"] = { "горянка Щебінка",
+-- Keep it up, <name>, and I'll beat some manners into you.
+[390561180] = [===[Ану ще раз, {ім'я:к}, — і я кулаками навчу тебе чемності.#Keep it up, <name>, and]===],
+-- You're pushing it, <name>.
+[234512270] = [===[Ти вже перегинаєш палицю, {ім'я:к}.#pushing it, <name>.]===],
+["!code"] = {
+["kpitup.-adilbtsemsioyu"] = 390561180,
+["yepgit.-"] = 234512270,
+},
+},
+["Mouth of Kel'Thuzad"] = { "голос Кел'Тузада",
+-- As you fall in battle, we continue to grow in strength. There is only one inevitable outcome. Prepare for your end!
+[1168472739] = [===[Ви гинете в боях, а наша сила лише зростає. На вас чекає одна неминуча доля. Готуйтеся до загибелі!]===],
+-- Can you feel it, pathetic creatures? The pall over this land is but a precursor. Soon your precious holdings will be in our grasp! You will fall before the might of the Scourge!
+[2175809497] = [===[Відчуваєте, жалюгідні створіння? Морок над цією землею — лише провісник. Незабаром ваші дорогоцінні володіння опиняться в наших руках! Ви поляжете перед міццю Скари!]===],
+-- Cower before our might! Flee! There will be no victory for the living!
+[3731585066] = [===[Тремтіть перед нашою міццю! Тікайте! Живим не бачити перемоги!]===],
+-- Despair, mortals! Your doom has come!
+[3311930478] = [===[Впадайте у відчай, смертні! Прийшла ваша погибель!]===],
+-- Forward, my minions! Forward! Let none stand in our way!
+[1608130814] = [===[Уперед, мої слуги! Уперед! Нехай ніхто не стане нам на заваді!]===],
+-- Let this gloom serve to remind you: the shadow of the Scourge is all-encompassing! There is no escape!
+[3918407576] = [===[Нехай цей морок нагадає вам: тінь Скари сягає всюди! Втечі немає!]===],
+-- So, the frail members of the living have some teeth after all. Take this place, then, for the time being. We will return, twice as strong, and your paltry forces will fall!
+[3286451885] = [===[Отже, кволі живі все-таки мають зуби. Що ж, забирайте це місце — поки що. Ми повернемося вдвічі сильнішими, і ваше жалюгідне військо поляже!]===],
+-- You dare disrupt our works here?! The master will not be pleased. Take this time to prepare yourselves... when we return, there will be nothing but death and destruction in our wake!
+[3657967702] = [===[Ви смієте зривати нашу роботу?! Володар буде невдоволений. Скористайтеся часом, щоб підготуватися... коли ми повернемося, по нас залишаться лише смерть і руйнування!]===],
+-- You may think you have won, worms, but against the might of the Scourge there is no victory for the living! You have not seen the last of us!
+[663752768] = [===[Гадаєте, що перемогли, черв'яки? Та проти міці Скари живим не бачити перемоги! Ви ще про нас почуєте!]===],
+},
+["Mr. Smite"] = { "пан Бац",
+-- D'ah! Now you're making me angry!
+[578714194] = [===[Ах! Тепер ви мене розізлили!]===],
+-- We're under attack!  A vast, ye swabs! Repel the invaders!
+[2023686476] = [===[На нас напали! Гей, ви, палубні швабри! Відбийте нападників!]===],
+-- You land lubbers are tougher than I thought! I'll have to improvise!
+[90266662] = [===[Ви, сухопутні простаки, міцніші, ніж я думав! Доведеться імпровізувати!]===],
+-- You there! Check out that noise.
+[2921053496] = [===[Гей, ти! Перевір, що там за шум.]===],
+},
+["Muglash"] = { "Муґлаш",
+-- Are you sure that you are ready? If we do not have a group of your allies to aid us, we will surely fail.
+[3600998521] = [===[Ти точно {стать:готовий:готова}? Якщо нам не допоможе загін твоїх союзників, ми неодмінно зазнаємо поразки.]===],
+-- Be on your guard, <name>!
+[436496639] = [===[Будь насторожі, {ім'я:к}!#guard, <name>!]===],
+-- Fear lies in your heart, <target>. When you truly are ready to face Vorsha the Lasher, come speak with me.
+[1530559118] = [===[У твоєму серці страх, {ціль:к}. Коли будеш справді {стать:готовий:готова} зійтися з Воршею Катівницею, приходь до мене.#heart, <target>.]===],
+-- I am going to patrol the area for a while longer and ensure that things are truly safe.
+[2340144762] = [===[Я ще трохи патрулюватиму околиці, щоб переконатися, що тут справді безпечно.]===],
+-- I sense that the great beast draws near...
+[3884289866] = [===[Я відчуваю, що великий звір наближається...]===],
+-- Look, just at the water's surface!
+[819857923] = [===[Дивись, просто біля поверхні води!]===],
+-- Now we must wait. It won't be long before the naga realize what we have done.
+[426340631] = [===[Тепер треба чекати. Наги скоро зрозуміють, що ми накоїли.]===],
+-- Perhaps we will get a moment to rest. But I will not give up until we have faced off against Vorsha!
+[2390739026] = [===[Можливо, ми встигнемо трохи перепочити. Але я не здамся, доки ми не зійдемося з Воршею!]===],
+-- Please return to Zoram'gar and report our success to the Warsong Runner.
+[1238404232] = [===[Будь ласка, повернися до Зорам'ґара й повідом гінця Пісні Війни про наш успіх.]===],
+-- This is the brazier, <name>. Put it out. Vorsha is a beast, worthy of praise from no one!
+[716910004] = [===[Ось жарівниця, {ім'я:к}. Погаси її. Ворша — звір, не гідний нічиєї хвали!#brazier, <name>.]===],
+-- This will be a tough fight, <name>. Follow me closely!
+[2031010107] = [===[Бій буде важкий, {ім'я:к}. Тримайся ближче до мене!#fight, <name>.]===],
+-- We have done it!
+[2641848911] = [===[Нам вдалося!]===],
+-- You have my deepest gratitude. I thank you.
+[2187432746] = [===[Я тобі глибоко вдячний. Дякую.]===],
+["!code"] = {
+["beonyrgd.-"] = 436496639,
+["frlsinyrht.-wnyutyaerytofevatelrceskwhme"] = 1530559118,
+["tsistebr.-ptitotvaisbtwyofpefmnooe"] = 716910004,
+["tswlbethft.-fwmecy"] = 2031010107,
+},
+},
+["Muigin"] = { "Муїджін",
+-- %s adds the haze to the Bloodpetal sprouts.
+[2810601449] = [===[%s додає туман до паростків кровоцвіту.]===],
+-- %s laughs as he watches the pests run off.
+[2836162220] = [===[%s сміється, дивлячись, як тікають шкідники.]===],
+-- I hope this works!
+[3170029193] = [===[Сподіваюся, це спрацює!]===],
+-- Look at them go!
+[2635572756] = [===[Ти глянь, як вони драпають!]===],
+},
+["Mull Thunderhorn"] = { "Мулл Громовий Ріг",
+-- %s accepts <name>'s offering, and begins to chant...
+[3441101480] = [===[%s приймає підношення від {ім'я:р} і починає наспівувати...#accepts <name>'s offering]===],
+-- %s begins a rite of creation...
+[2169810524] = [===[%s починає обряд творення...]===],
+-- %s creates a new totem...
+[2981611217] = [===[%s створює новий тотем...]===],
+-- %s holds high the items <name> gave him...
+[1010508921] = [===[%s високо підносить дари від {ім'я:р}...#the items <name> gave]===],
+-- %s transforms the items <name> gave him into a totem of cleansing...
+[1380327838] = [===[%s перетворює дари від {ім'я:р} на тотем очищення...#the items <name> gave]===],
+-- %s uses <name>'s offering in a ritual...
+[2380782281] = [===[%s використовує в ритуалі підношення від {ім'я:р}...#uses <name>'s offering]===],
+-- <name>, I have created the cleansing totem.
+[1217362289] = [===[{Ім'я:к}, я створив тотем очищення.#<name>, I have created]===],
+-- I have created the totem.  You, <name>, must cleanse the well.
+[1548187661] = [===[Я створив тотем. Ти, {ім'я:к}, маєш очистити колодязь.#You, <name>, must]===],
+-- I have the totem of cleansing, <name>.
+[637786373] = [===[Тотем очищення в мене, {ім'я:к}.#cleansing, <name>.]===],
+-- It is done.
+[3591306907] = [===[Зроблено.]===],
+-- The deed is done.  The totem is made.
+[652170597] = [===[Справу зроблено. Тотем готовий.]===],
+-- The items you offered were pure, <name>.  This new cleansing totem is strong.
+[163037981] = [===[Твої дари були чисті, {ім'я:к}. Новий тотем очищення має велику силу.#were pure, <name>.]===],
+-- The totem is made, <name>.
+[4198976575] = [===[Тотем готовий, {ім'я:к}.#made, <name>.]===],
+-- The totem is made.  The well may now be cleansed.
+[2917285330] = [===[Тотем готовий. Тепер можна очистити колодязь.]===],
+["!code"] = {
+["as.-ogadbstoct"] = 3441101480,
+["hshhteis.-gehm"] = 1010508921,
+["tsteis.-gehmiotmofcg"] = 1380327838,
+["us.-oginrl"] = 2380782281,
+[".-hecdtecgtm"] = 1217362289,
+["hecdtetmyu.-mtcetewl"] = 1548187661,
+["hetetmofcg.-"] = 637786373,
+["teisyuodwepe.-tsnwcgtmissg"] = 163037981,
+["tetmisme.-"] = 4198976575,
+},
+},
+["Muren Stormpike"] = { "Мурен Бурешпиль",
+-- Farewell, <name>.  And remember, a warrior never shows his back to his foe!
+[2134989306] = [===[Прощавай, {ім'я:к}. І пам'ятай: воїн ніколи не повертається до ворога спиною!#Farewell, <name>.]===],
+["!code"] = {
+["fl.-adrrwrnrsshsbktohsfe"] = 2134989306,
+},
+},
+["Murgot Deepforge"] = { "Мурґот Ковоглиб",
+-- Champion units are entering the battle!
+[2680579839] = [===[У бій вступають загони чемпіонів!]===],
+-- Great!  Let's keep those supplies coming, people!
+[4086097586] = [===[Чудово! Несіть і далі припаси, народе!]===],
+-- Seasoned units are entering the battle!
+[2968541688] = [===[У бій вступають досвідчені загони!]===],
+-- Thanks for the supplies, <name>!
+[4254290427] = [===[Дякую за припаси, {ім'я:к}!#supplies, <name>!]===],
+-- Veteran units are entering the battle!
+[3043941149] = [===[У бій вступають загони ветеранів!]===],
+["!code"] = {
+["tsfrtess.-"] = 4254290427,
+},
+},
+["Mushgog"] = { "Мушґоґ",
+-- That will teach you to lay off the herb, <race>.
+[3326058051] = [===[Тепер знатимеш, як зловживати травичкою, {раса:к}.#the herb, <race>.]===],
+["!code"] = {
+["ttwlthyutolyoftehb.."] = 3326058051,
+},
+},
+["Myolor Sunderfury"] = { "Мйолор Розкололют",
+-- Grumnus be your man, <name>. He'll school you in the art of the armorsmith.
+[3705039293] = [===[Тобі потрібен Ґрумнус, {ім'я:к}. Він навчить тебе ремесла майстра обладунків.#your man, <name>.]===],
+-- Speak with Ironus, <name>. He'll be the one training you in the way of the weaponsmith.
+[26310136] = [===[Поговори із Залізієм, {ім'я:к}. Він навчатиме тебе ремесла зброяра.#Ironus, <name>.]===],
+["!code"] = {
+["gsbeyrmn.-hlslyuinteatofteah"] = 3705039293,
+["skwhis.-hlbeteoetgyuintewyoftewh"] = 26310136,
+},
+},
+["Myzrael"] = { "Мізраель",
+-- No matter.  You were a fool to help me, and now you will pay!
+[2182670203] = [===[Байдуже. Ти {стать:був дурнем:була дурепою}, що {стать:допоміг:допомогла} мені, а тепер поплатишся!]===],
+-- What?  <name>, you served me well, but...
+[3853450150] = [===[Що? {Ім'я:к}, ти добре мені {стать:служив:служила}, але...#<name>, you served]===],
+-- Why have you summoned me so soon?  I haven't yet reached my full power!
+[3084859897] = [===[Навіщо ти {стать:викликав:викликала} мене так рано? Я ще не набрала повної сили!]===],
+["!code"] = {
+["wt.-yusdmewlbt"] = 3853450150,
+},
+},
+["Nancy Vishas"] = { "Ненсі Вішас",
+-- %s lets out a long, drawn out sigh.
+[2811035033] = [===[%s довго й протяжно зітхає.]===],
+-- He must be overwhelmed with work at the Monastery. But still, he should have returned by now.
+[1192657901] = [===[Мабуть, у монастирі в нього повно роботи. Але він уже мав би повернутися.]===],
+-- Oh well....
+[3728684525] = [===[Ну що ж...]===],
+-- Sidney is late. I thought he would be home by now.
+[1585532814] = [===[Сідні запізнюється. Я думала, він уже буде вдома.]===],
+-- Well, I'm going outside to check. Something is amiss.
+[1268701370] = [===[Що ж, піду надвір, перевірю. Щось тут не так.]===],
+},
+["Naralex"] = { "Наралекс",
+-- %s dreams up a horrendous vision. Something stirs beneath the murky waters.
+[3908892442] = [===[%s бачить уві сні жахливе видіння. Щось ворушиться під каламутною водою.]===],
+-- %s tosses fitfully in troubled sleep.
+[1497849212] = [===[%s неспокійно метається уві сні.]===],
+-- %s writhes in agony. The Disciple seems to be breaking through.
+[4184674472] = [===[%s корчиться в муках. Схоже, послідовник пробивається до нього.]===],
+-- Ah, to be pulled from the dreaded nightmare! I thank you, my loyal Disciple, along with your brave companions.
+[821312318] = [===[Ах, нарешті вирватися з жахливого кошмару! Дякую тобі, мій вірний послідовнику, і твоїм сміливим супутникам.]===],
+-- I AM AWAKE, AT LAST!
+[4022680697] = [===[НАРЕШТІ Я ПРОКИНУВСЯ!]===],
+-- We must go and gather with the other Disciples. There is much work to be done before I can make another attempt to restore the Barrens. Farewell, brave souls!
+[849655262] = [===[Нам час вирушати до інших послідовників. Попереду багато роботи, перш ніж я знову спробую відродити Степи. Прощавайте, сміливці!]===],
+},
+["Narm Faulk"] = { "Нарм Фок",
+-- Good luck, <name>. And remember, find Muiredon once you've accomplished the task.
+[860197451] = [===[Нехай щастить, {ім'я:к}. І пам'ятай: щойно виконаєш завдання, знайди Муйредона.#Good luck, <name>.]===],
+-- Thank you, <lad/lass>. Thank you, greatly.
+[846717267] = [===[Дякую, {стать:хлопче:дівчино}. Щиро дякую.#Thank you, <lad/lass>.]===],
+["!code"] = {
+["gdlk.-adrrfdmnoeyeadtetk"] = 860197451,
+["tkyul.tkyugy"] = 846717267,
+},
+},
+["Nathanos Blightcaller"] = { "Натанос Гнилоклич",
+-- Are you ready to fetch, boy?
+[1160968881] = [===[Ну що, малий, готовий до апорту?]===],
+-- Disappointing.
+[768647932] = [===[Яке розчарування.]===],
+-- Go get it!!
+[1144178375] = [===[Принеси!!]===],
+-- Good boy! Now put it back on the bone pile.
+[1297427558] = [===[Молодець! А тепер поклади її назад на купу кісток.]===],
+-- How dare you!
+[1808604703] = [===[Як ти смієш!]===],
+-- I can smell your fear, <race>.
+[1539190496] = [===[Я чую запах твого страху, {раса:к}.#fear, <race>.]===],
+-- I shall wear your entrails as a necklace.
+[13935178] = [===[Я носитиму твої кишки замість намиста.]===],
+-- If you run now, you may live.
+[942343555] = [===[Тікай зараз — і, може, виживеш.]===],
+-- Is that the best you can do?
+[3541841561] = [===[Це все, що ти можеш?]===],
+-- Next time, bring friends.
+[3064932457] = [===[Наступного разу приводь друзів.]===],
+-- Pathetic.
+[2855099577] = [===[Жалюгідно.]===],
+-- Prepare for a severe beating.
+[131920501] = [===[Готуйся отримати добрячого прочухана.]===],
+-- The reckoning is upon you, weakling!
+[2057813191] = [===[Час розплати настав, нікчемо!]===],
+-- You weren't worth the energy expenditure. <Nathanos spits.>
+[1087161990] = [===[Шкода було на тебе сил. <Натанос спльовує.>]===],
+["!code"] = {
+["cnslyrfr.."] = 1539190496,
+},
+},
+["Nazgrel"] = { "Назґрел",
+-- The time for us to rise and strike at the fel orcs that remain is now! Do this for your Warchief! Do this for the Horde!
+[1531067249] = [===[Настав час повстати й ударити по рештках орків Скверни! Зробіть це заради свого воєвождя! Зробіть це заради Орди!]===],
+},
+["Neeru Fireblade"] = { "Нііру Вогняне Лезо",
+-- %s inspects the Searing Collar...
+[2085118600] = [===[%s оглядає опаляючий нашийник...]===],
+-- A dangerous device this is, <name>.  I am glad you brought it to my attention.
+[296773814] = [===[Небезпечний це пристрій, {ім'я:к}. Добре, що ти {стать:показав:показала} його мені.#this is, <name>.]===],
+-- Hm...it is good that you brought this to me, <name>.
+[4089070850] = [===[Гм... добре, що ти {стать:приніс:принесла} це мені, {ім'я:к}.#to me, <name>.]===],
+-- Interesting, very interesting.  You found this in Durotar, <name>?
+[3749024087] = [===[Цікаво, дуже цікаво. Ти {стать:знайшов:знайшла} це в Дуротарі, {ім'я:к}?#in Durotar, <name>?]===],
+-- The collar is indeed infused with demonic power, <name>.  This bodes ill for our people.
+[1738566046] = [===[Нашийник справді просякнутий демонічною силою, {ім'я:к}. Це не віщує нашому народу нічого доброго.#demonic power, <name>.]===],
+["!code"] = {
+["dsdetsis.-amgdyubtittomyan"] = 296773814,
+["hmitisgdttyubttstome.-"] = 4089070850,
+["igvyigyufdtsindr.-"] = 3749024087,
+["tecrisididwhdcpr.-tsbsilfrorpe"] = 1738566046,
+},
+},
+["Nefarian"] = { "Нефаріан",
+-- BURN! You wretches! BURN!
+[1377227540] = [===[ГОРІТЬ! Нікчеми! ГОРІТЬ!]===],
+-- Catch him if you can!
+[2418007280] = [===[Спіймайте його, якщо зможете!]===],
+-- Dance for me!
+[1317136891] = [===[Танцюй для мене!]===],
+-- Don't move a muscle!
+[2479027613] = [===[Ані руш!]===],
+-- Druids and your silly shapeshifting. Lets see it in action!
+[1626242838] = [===[Друїди з вашими дурнуватими перевтіленнями. Ану покажіть їх у ділі!]===],
+-- Fetch!
+[2297036953] = [===[Апорт!]===],
+-- Fetch, Chromaggus!
+[33429867] = [===[Апорт, Хромаґґусе!]===],
+-- Fetch, boy!
+[3120861987] = [===[Апорт, малий!]===],
+-- Go, go, go!
+[871404773] = [===[Вперед, вперед, вперед!]===],
+-- Hunters and your annoying pea-shooters!
+[910465982] = [===[Мисливці з вашими набридливими пукавками!]===],
+-- I said ROLL OVER, Chromaggus!
+[2927518287] = [===[Я сказав: ПЕРЕКИНЬСЯ, Хромаґґусе!]===],
+-- Impossible! Rise my minions!  Serve your master once more!
+[2984531226] = [===[Неможливо! Повстаньте, мої слуги! Послужіть своєму господареві ще раз!]===],
+-- Mages too? You should be more careful when you play with magic...
+[2947567216] = [===[І маги теж? Обережніше треба гратися з магією...]===],
+-- Oh, I'll just kill them myself!
+[2680218030] = [===[Ох, та я сам їх повбиваю!]===],
+-- Paladins... I've heard you have many lives. Show me.
+[2270641483] = [===[Паладини... Я чув, що у вас багато життів. Покажіть.]===],
+-- Priests! If you're going to keep healing like that, we might as well make it a little more interesting!
+[4094173] = [===[Жерці! Якщо ви й далі так зцілюватимете, то чом би не зробити це трохи цікавішим!]===],
+-- Ride the lightning!
+[3945739021] = [===[Осідлайте блискавку!]===],
+-- Rogues? Stop hiding and face me!
+[838458332] = [===[Розбійники? Годі ховатися, станьте зі мною лицем до лиця!]===],
+-- Roll over, Chromaggus!
+[4025872011] = [===[Перекинься, Хромаґґусе!]===],
+-- Shamans, show me what your totems can do!
+[840242266] = [===[Шамани, покажіть, на що здатні ваші тотеми!]===],
+-- Speak!!
+[967826128] = [===[Голос!!]===],
+-- Speak, Chromaggus!
+[300411136] = [===[Голос, Хромаґґусе!]===],
+-- Speak, boy!
+[1517968396] = [===[Голос, малий!]===],
+-- Stick around for a while!
+[102193918] = [===[Побудь тут ще трохи!]===],
+-- This cannot be!  I am the master here!  You mortals are nothing to my kind!  Do you hear me? Nothing!
+[3464312275] = [===[Цього не може бути! Я тут господар! Ви, смертні, ніщо для мого роду! Чуєте? Ніщо!]===],
+-- This particular egg is hard to beat!
+[1565193903] = [===[Це яйце так просто не розіб'єш!]===],
+-- Warlocks, you shouldn't be playing with magic you don't understand. See what happens?
+[3217071791] = [===[Чорнокнижники, не варто гратися з магією, якої ви не розумієте. Бачите, що буває?]===],
+-- Warriors, I know you can hit harder than that! Lets see it!
+[3232828973] = [===[Воїни, я знаю, що ви можете бити сильніше! Покажіть!]===],
+-- Well done, my minions. The mortals' courage begins to wane! Now, let's see how they contend with the true Lord of Blackrock Spire!!!
+[3900049896] = [===[Чудово, мої слуги. Мужність смертних слабне! А тепер подивимося, як вони впораються зі справжнім лордом Чорноскельного шпиля!!!]===],
+-- Worthless <name>!  Your friends will join you soon enough!
+[1615941377] = [===[{Ім'я:к}, нікчемо! Твої друзі скоро до тебе приєднаються!#Worthless <name>!]===],
+["!code"] = {
+["ws.-yrfswljnyusneh"] = 1615941377,
+},
+},
+["Negolash"] = { "Неґолаш",
+-- AH, A FEAST!  WHO LEFT THIS HERE...?
+[799121334] = [===[О, БЕНКЕТ! ХТО ЦЕ ТУТ ЗАЛИШИВ...?]===],
+-- Mmmh...I SMELL FOOD!
+[4001668519] = [===[Ммм... ЧУЮ ЇЖУ!]===],
+},
+["Nelson the Nice"] = { "Нельсон Милий",
+-- Only a fool would remain in this battle. Farewell, coward.
+[3577917781] = [===[Тільки дурень продовжував би цю битву. Бувай, {стать:боягузе:боягузко}.]===],
+-- You dare challenge me? Prepare for an eternity of dread.
+[907144521] = [===[Ти смієш кидати мені виклик? Готуйся до вічного жаху.]===],
+},
+["Niby the Almighty"] = { "Нібі Всемогутній",
+-- BOW DOWN TO THE ALMIGHTY! BOW DOWN BEFORE MY INFERNAL DESTRO... chicken?
+[3172448389] = [===[ВКЛОНІТЬСЯ ВСЕМОГУТНЬОМУ! ВКЛОНІТЬСЯ ПЕРЕД МОЇМ ПЕКЕЛЬНИМ РУЙНІВ... курка?]===],
+-- Brace yourself for the glorious impact, Impsy!
+[1079420420] = [===[Готуйся до величного удару, Бісику!]===],
+-- Kick me out, will they!? I'll show those uptight cone heads in Stormwind the true power of Niby! BEHOLD!
+[1151163920] = [===[Вигнати мене надумали?! Я покажу тим пихатим ковпакам зі Штормовію справжню силу Нібі! ДИВІТЬСЯ!]===],
+-- No!  It can't be...
+[1113734037] = [===[Ні! Не може бути...]===],
+-- Silence, servant! Vengeance will be mine! Death to Stormwind! Death by chicken!
+[4230116007] = [===[Тихо, слуго! Я помщуся! Смерть Штормовію! Смерть від курки!]===],
+-- Stand back! Stand clear! The infernal will need to be given a wide berth!
+[3641013849] = [===[Назад! Розступіться! Пекельникові потрібно багато місця!]===],
+-- This is it, Impsy. I can feel it! This is the big one!
+[2401151453] = [===[Ось воно, Бісику. Я відчуваю! Цього разу буде щось грандіозне!]===],
+-- Why you little!
+[3352313387] = [===[Ах ти ж дрібното!]===],
+},
+["Nightlash"] = { "Нічнохльостка",
+-- %s lets out a high pitched screech, calling for help.
+[836175897] = [===[%s пронизливо верещить, кличучи на допомогу.]===],
+-- I shall return in time..
+[3989638449] = [===[Згодом я повернуся...]===],
+},
+["Nightmare Phantasm"] = { "фантазм Жаху",
+-- %s drinks in the suffering of the fallen.
+[1452193864] = [===[%s упивається стражданнями полеглих.]===],
+},
+["Nightmare Suppressor"] = { "кошмарна пригнічувачка",
+-- %s begins casting a counterspell...
+[518003839] = [===[%s починає творити контрзакляття...]===],
+-- No!  We cannot allow you to summon Hakkar!
+[1190784529] = [===[Ні! Ми не дозволимо вам викликати Гаккара!]===],
+-- No!  You must not do this!
+[2491670200] = [===[Ні! Не можна цього робити!]===],
+-- Stop!  Infidels!
+[2990302480] = [===[Стійте! Невірні!]===],
+-- You must not summon our god!
+[3919788885] = [===[Не смійте викликати нашого бога!]===],
+},
+["Nimboya"] = { "Німбоя",
+-- %s continues searching, placing more skulls in his crate.
+[1920513599] = [===[%s шукає далі, складаючи все нові черепи до свого ящика.]===],
+-- %s searches through the skulls...
+[1574413566] = [===[%s перебирає черепи...]===],
+-- I am done inspecting the skulls, <name>, and I am relieved.  Yenniku is not among them...
+[2799149032] = [===[Я оглянув усі черепи, {ім'я:к}, і мені відлягло від серця. Єнніку серед них нема...#skulls, <name>, and]===],
+["!code"] = {
+["amdeigtess.-adamrdyuisntagtm"] = 2799149032,
+},
+},
+["Nogg"] = { "Ноґґ",
+-- Alright everyone listen up. Some stooge... uh, I mean "brave adventurer" brought me a whole huge pile of secret gnomish tech and once we finish applying our superior goblin ingenuity to it we are going to use it to BLOW SO MUCH STUFF UP. Gather 'round and let's party!
+[35961088] = [===[Так, усі слухайте сюди. {стать:Якийсь простак:Якась простачка}... тобто {стать:«сміливий шукач пригод»:«смілива шукачка пригод»} {стать:приніс:принесла} мені цілу величезну купу секретних гномських технологій, і щойно ми прикладемо до них нашу неперевершену гоблінську винахідливість, ми ПІДІРВЕМО СТІЛЬКИ ВСЬОГО! Збирайтеся всі — гуляємо!]===],
+},
+["Noggle Ficklespragg"] = { "Ноґґл Хиткожвав",
+-- Thanks for finding my reagents!  *yawn*  That poison's made me... a bit tired...
+[3133768670] = [===[Дякую, що {стать:знайшов:знайшла} мої реагенти! *позіхає* Після тієї отрути я... трохи втомився...]===],
+-- Wha... where am I?  So... weak..
+[1453775074] = [===[Що... де я? Я такий... слабкий...]===],
+-- Yes!  I'm cured!  I'm cure... whoa, got up too fast!
+[3377914018] = [===[Так! Я вилікувався! Я виліку... ой, зарізко встав!]===],
+},
+["Noth the Plaguebringer"] = { "Нот Чумний",
+-- Breathe no more!
+[3864393507] = [===[Більше ти не дихатимеш!]===],
+-- Die, trespasser!
+[2461292036] = [===[Помри, зайдо!]===],
+-- Glory to the master!
+[951435220] = [===[Слава господареві!]===],
+-- I will serve the master... in death!
+[1554048937] = [===[Я служитиму господареві... і після смерті!]===],
+-- My task is done!
+[3790986461] = [===[Моє завдання виконано!]===],
+-- Rise, my soldiers! Rise and fight once more!
+[1669110229] = [===[Повстаньте, мої воїни! Повстаньте й бийтеся знову!]===],
+-- Your life is forfeit!
+[696245008] = [===[Тобі не жити!]===],
+},
+["Noxxious Scion"] = { "породження Ноксіона",
+-- %s attacks!
+[1267939853] = [===[%s нападає!]===],
+-- %s emerges from the plant, allowing it to heal.
+[3225977290] = [===[%s виходить із рослини, і та може зцілитися.]===],
+},
+["Nurse Lillian"] = { "медсестра Ліліан",
+-- Drink this, it will help.
+[882032912] = [===[Випий це, тобі полегшає.]===],
+-- Feeling better I see.
+[2107799134] = [===[Бачу, тобі вже краще.]===],
+-- Let me help you with those.
+[2216610498] = [===[Дай-но я тобі з цим допоможу.]===],
+-- Some of this ointment should help.
+[2721769871] = [===[Трохи цієї мазі має допомогти.]===],
+-- Take this, drink it down.
+[2894892688] = [===[Ось, візьми й випий до дна.]===],
+-- This should ease the pain.
+[1939892284] = [===[Це має вгамувати біль.]===],
+-- You will keep all your fingers and toes, not to worry.
+[1234719061] = [===[Не хвилюйся, усі пальці на руках і ногах будуть цілі.]===],
+-- You're going to be just fine.
+[683653207] = [===[З тобою все буде добре.]===],
+},
+["Obsidian Sentinel"] = { "обсидіановий вартовий",
+-- %s chips and splinters!
+[2471085626] = [===[%s тріскається й кришиться!]===],
+},
+["Ograbisi"] = { "Ограбісі",
+-- Ograbisi needs new hat!
+[264270824] = [===[Ограбісі треба новий капелюх!]===],
+-- You make perfect little hat, <target>!
+[1249030050] = [===[З тебе вийде ідеальний капелюшок, {ціль:к}!#hat, <target>!]===],
+["!code"] = {
+["yumeptleht.-"] = 1249030050,
+},
+},
+["Ogron"] = { "Огрон",
+-- By the way, thanks for watching my back.
+[3966547243] = [===[До речі, дякую, що {стать:прикривав:прикривала} мені спину.]===],
+-- Damn it! You'd better not die on me, human!
+[1976837684] = [===[Дідько! Тільки не смій мені тут помирати, людино!]===],
+-- I noticed some fire on that island over there. A human, too. Let's go check it out, <name>.
+[647763494] = [===[Я помітив вогонь он на тому острові. І людину теж. Ходімо глянемо, {ім'я:к}.#check it out, <name>.]===],
+-- Just tell us what you know about the Shady Rest Inn, and I won't bash your skull in.
+[1266169823] = [===[Просто розкажи нам, що знаєш про таверну «Відпочинок у затінку», і я не розтрощу тобі черепа.]===],
+-- Look here, if you don't tell me about the fire--
+[147969926] = [===[Слухай-но, якщо ти не розкажеш мені про пожежу—]===],
+-- Looks dead to me. Not much use to us like this. You'd better go back and tell Krog what happened.
+[1233656078] = [===[Схоже, він мертвий. У такому стані з нього мало користі. Краще повернися і розкажи Кроґові, що сталося.]===],
+-- Still with us, Reethe?
+[2683250900] = [===[Ти ще з нами, Ріте?]===],
+-- That's Reethe alright. Let's go see what he has to say, yeah?
+[3932697113] = [===[Це точно Ріт. Ходімо послухаємо, що він скаже, га?]===],
+["!code"] = {
+["ndsefeonttidortehntolsgockitot.-"] = 647763494,
+},
+},
+["Okla"] = { "Окла",
+-- Can I go collect more rocks for my necklace, Papa?
+[1861533464] = [===[Тату, можна я піду назбираю ще камінців для свого намиста?]===],
+-- Dabu! I will be careful Papa!
+[2779667408] = [===[Дабу! Я буду обережна, тату!]===],
+-- Hmm... That rock is nice, but too small.
+[546588542] = [===[Хм... Гарний камінець, але замалий.]===],
+-- I bet my friend Gruk would like this rock for the spear he is making! It's very sharp... I hope he likes it.
+[326811054] = [===[Мій друг Ґрук точно захоче цей камінь для списа, який він майструє! Камінь дуже гострий... Сподіваюся, йому сподобається.]===],
+-- Ooohh... This rock is nice and colorful. Let's see if I can find more like it...
+[3980468996] = [===[Ооох... Який гарний, барвистий камінець. Пошукаю ще таких...]===],
+-- There... That should be enough rocks to make a necklace. I should probably get home now anyway.
+[4242068372] = [===[Ну от... Цих камінців має вистачити на намисто. Та й додому мені, мабуть, уже час.]===],
+-- This is a shiney rock, I'll put it in my bucket. Ok, I just need a few more...
+[3490683419] = [===[Який блискучий камінець, покладу його у відерце. Так, мені треба ще кілька...]===],
+},
+["Ol' Beasley"] = { "старий Бізлі",
+-- It's all their fault, stupid orcs. Had to burn my farm to the ground.
+[1384458378] = [===[Це все через них, дурних орків. Треба ж було спалити мою ферму вщент.]===],
+},
+["Ol' Emma"] = { "старенька Емма",
+-- As if I don't have better things to do in my old age than carry buckets of water.
+[1555975126] = [===[Наче мені на старість літ більше нема чим зайнятися, як тягати відра з водою.]===],
+-- Deja vu.  For a moment, I thought I was back home... before the plague...
+[2976850784] = [===[Дежавю. На мить мені здалося, що я знову вдома... до чуми...]===],
+-- Jack and Jill my wrinkled patoot! I do all the water luggin' 'round here.
+[386418120] = [===[Джек і Джилл — дулю з маком! Усю воду тут тягаю я.]===],
+-- O'course I'm talkin to myself. Only way to get decent conversation in this city.
+[3755013999] = [===[Ясне діло, я сама з собою балакаю. Тільки так у цьому місті й можна нормально поговорити.]===],
+-- One of these days I'm gonna drown him in that blue robe. And all his brooms too.
+[4131198139] = [===[Одного дня я таки втоплю його в тій синій мантії. І всі його мітли на додачу.]===],
+-- Seems like a hundred times a day I walk all the way to the well to get more water. No respect for their elders I tell ya.
+[204602995] = [===[Здається, я по сто разів на день ходжу аж до криниці по воду. Жодної поваги до старших, кажу тобі.]===],
+-- Think I'm starting to wear a rut in the paving stones.
+[3375493715] = [===[Здається, я скоро протопчу колію в бруківці.]===],
+-- Where's the water, Emma? Get the water, Emma? If'n it weren't fer me, that lot wouldn't know what water looks like.
+[303048828] = [===[Де вода, Еммо? Принеси води, Еммо? Якби не я, ця братія й не знала б, яка та вода на вигляд.]===],
+},
+["Old Ironbark"] = { "Старий Залізолуб",
+-- As you wish...
+[1203821766] = [===[Як забажаєш...]===],
+-- At last... Freed from his cursed grasp!
+[3945267444] = [===[Нарешті... Я вільний від його проклятих лабет!]===],
+-- My strength wanes, mortal. I have done as promised, the way is clear. I now return to whence I came.
+[630861009] = [===[Мої сили згасають, {стать:смертний:смертна}. Я зробив, як обіцяв: шлях вільний. Тепер я повертаюся туди, звідки прийшов.]===],
+},
+["Old Town Thug"] = { "бандит Старого Міста",
+-- %s cracks his knuckles.
+[1662481913] = [===[%s хрускає пальцями.]===],
+-- All right, boss. You sure though? Just seems like a waste of good practice.
+[1912872313] = [===[Гаразд, шефе. А ти певен? Шкода, така нагода розім'яти кулаки пропадає.]===],
+-- Yeah, okay, boss. No problem.
+[4017785655] = [===[Ага, добре, шефе. Без проблем.]===],
+},
+["Onu"] = { "Ону",
+-- %s continues his meditations...
+[520414989] = [===[%s продовжує медитувати...]===],
+-- %s is struck by unleashed magic!
+[3235592314] = [===[%s отримує удар вивільненої магії!]===],
+-- %s studies the parchment from the Twilight Tome...
+[408151698] = [===[%s вивчає пергамент із сутінкового фоліанта...]===],
+-- Hmm...
+[4062123664] = [===[Хм...]===],
+},
+["Opus"] = { "Опус",
+-- Ask Kibler about the treasure! SQUAWK!
+[2929668822] = [===[Спитай Кіблера про скарб! КРРА!]===],
+-- Bijou knows where treasures are hidden.
+[2715976850] = [===[Блискітка знає, де сховані скарби.]===],
+-- Bijou lost! SQUAWK! *cough*
+[3847945920] = [===[Блискітка пропала! КРРА! *кхе*]===],
+-- Dragons controlling orcs!? SQUAWK!
+[1910081557] = [===[Дракони керують орками?! КРРА!]===],
+-- Kibler is being investigated by G.E.T.A.
+[199833181] = [===[Кіблера перевіряє Г.Е.С.Т.]===],
+-- Opus wants some Cuergo's Gold... with worm.
+[1734171839] = [===[Опус хоче трохи Золота Куерґо... з черв'яком.]===],
+-- SQUAWK!! *cough* *cough* I need to quit smoking!
+[3446302172] = [===[КРРА!! *кхе* *кхе* Треба кидати курити!]===],
+-- They all go to the Spire but none ever come back... just like Bijou.
+[4147635299] = [===[Усі йдуть до Чорноскельного шпиля, але ніхто не повертається... як і Блискітка.]===],
+},
+["Orendil Broadleaf"] = { "Оренділ Широколист",
+-- %s mixes the Bathran's Hair...
+[3520468276] = [===[%s змішує батранове волосся...]===],
+-- The mixture is finished, <name>.  Now we must save the child.
+[378908930] = [===[Суміш готова, {ім'я:к}. Тепер треба врятувати дитину.#finished, <name>.]===],
+["!code"] = {
+["temeisfd.-nwwemtsetecd"] = 378908930,
+},
+},
+["Orgnil Soulscar"] = { "Орґніл Духошрам",
+-- %s listens to <name>'s report...
+[1427829054] = [===[%s слухає звіт {ім'я:р}...#to <name>'s report]===],
+-- %s smashes the dead, twisted claw.
+[2639907637] = [===[%s розтрощує мертвий покручений кіготь.]===],
+-- Smashes the dead, twisted claw.
+[3414885505] = [===[Розтрощує мертвий покручений кіготь.]===],
+-- We will suffer no demon's servant in our lands!
+[1204750747] = [===[Ми не потерпимо демонських слуг на наших землях!]===],
+-- What??  The Burning Blade is spreading!  We must investigate!
+[3810491893] = [===[Що?? Палаюче Лезо розширює свій вплив! Треба в цьому розібратися!]===],
+["!code"] = {
+["lsto.-rt"] = 1427829054,
+},
+},
+["Orm Stonehoof"] = { "Орм Кам'яне Копито",
+-- I have completed your helm, <name>.
+[1597118183] = [===[Твій шолом готовий, {ім'я:к}.#your helm, <name>.]===],
+["!code"] = {
+["hecdyrhm.-"] = 1597118183,
+},
+},
+["Orokk Omosh"] = { "Орокк Омош",
+-- Stop! Omosh time!
+[4246122444] = [===[Стоп! Час Омоша!]===],
+},
+["Orphan Matron Battlewail"] = { "опікунка сиротинця Зойк Битви",
+-- Become a mentor for one of our orphans during the Week of the Wardens!  For the Horde!
+[2028664076] = [===[Стань {стать:наставником:наставницею} для одного з наших сиріт під час Тижня опікунів! За Орду!]===],
+},
+["Orphan Matron Nightingale"] = { "опікунка сиротинця Ночевітер",
+-- Become a mentor for one of our orphans during the Week of the Wardens!  Huzzah!
+[3237694498] = [===[Стань {стать:наставником:наставницею} для одного з наших сиріт під час Тижня опікунів! Ура!]===],
+},
+["Ossirian the Unscarred"] = { "Оссіріан Невразливий",
+-- I...have...failed.
+[4204423675] = [===[Я... зазнав... поразки.]===],
+-- Sands of the desert, rise and block out the sun!
+[2225425527] = [===[Піски пустелі, здійміться й затуліть сонце!]===],
+-- The walls have been breached!
+[3589033509] = [===[Мури прорвано!]===],
+-- You are terminated.
+[2108319386] = [===[Тебе знищено.]===],
+},
+["Overlord Mok'Morokk"] = { "властитель Мок'Морокк",
+-- Me scared! Me run now!
+[380683118] = [===[Моя боятися! Моя тікати!]===],
+-- Me still boss of ogres. Haw!
+[2943656126] = [===[Моя досі бос огрів. Ха!]===],
+-- Puny <race> wanna fight Overlord Mok'Morokk? Me beat you! Me boss here!
+[2717241623] = [===[{стать:Мізерний:Мізерна} {раса:н} хотіти битися з властителем Мок'Морокком? Моя тебе побити! Моя тут бос!#Puny <race> wanna]===],
+["!code"] = {
+["py..waftodmkmebtyumebshe"] = 2717241623,
+},
+},
+["Overlord Ramtusk"] = { "властитель Таранний Бивень",
+-- Victory! For Agamaggan!
+[83953790] = [===[Перемога! За Аґамаґґана!]===],
+},
+["Overmaster Pyron"] = { "повелитель Пірон",
+-- I will be reborn, mortals! Incendius shall raise me from these ashes!
+[470231164] = [===[Я відроджуся, смертні! Спалахій підійме мене з цього попелу!]===],
+},
+["Ox"] = { "Окс",
+-- Don't listen to that old fool, kid. He's like that with everyone. I've been watching you, though; you got real talent. Come have a talk with me.
+[3529362413] = [===[Не слухай того старого дурня, {стать:малий:мала}. Він з усіма такий. А от я до тебе придивлявся: у тебе справжній талант. Підходь, побалакаємо.]===],
+},
+["Ozzie Togglevolt"] = { "Оззі Вольтон",
+-- Back to the drawing board.
+[3288429795] = [===[Так, що там було в моїх записах...]===],
+-- Perhaps a bit more grease will do the trick.
+[3782463508] = [===[Може, трохи більше мастила допоможе.]===],
+-- Pretty close that time. I think we've almost got it.
+[4180017017] = [===[Цього разу майже вийшло. Здається, ми вже близько.]===],
+-- The Recombobulator is shaping up quite nicely. Just a few adjustments to go!
+[1154921933] = [===[Рекомбобулятор виходить зовсім непоганий. Лишилося тільки трохи підлаштувати!]===],
+},
+["Pallid Horror"] = { "бліде страховище",
+-- Hahaha, your guards no match for Scourge!
+[2653407273] = [===[Ха-ха-ха, ваші вартові не рівня Скарі!]===],
+-- Kel'Thuzad say to tell you... DIE!
+[147976487] = [===[Кел'Тузад казати передати... ЗДОХНИ!]===],
+-- No worry, we find you.
+[3247239979] = [===[Не хвилюватися, ми знайти тебе.]===],
+-- Raaarrrrggghhh!  We come for you!
+[2008566557] = [===[Раааррррґґґхх! Ми прийти по тебе!]===],
+-- We come destroy puny ones!
+[3476152581] = [===[Ми прийти знищити кволих!]===],
+-- What?  This not Naxxramas!  We not like this place... destroy!
+[461907343] = [===[Що? Це не Наксрамас! Ми не любити це місце... знищити!]===],
+-- Why you run away? We make your corpse into Scourge.
+[432981318] = [===[Чого ти тікати? Ми перетворити твій труп на Скару.]===],
+-- You spare parts!  We make more Scourge in necropolis.
+[1962361621] = [===[Ти — запчастини! Ми робити більше Скари в некрополі.]===],
+},
+["Pamela Redpath"] = { "Памела Редпат",
+-- Daddy!
+[2742844747] = [===[Татку!]===],
+-- Daddy!  You're back!
+[2367431271] = [===[Татку! Ти повернувся!]===],
+-- Hurray!  My doll!
+[3416497361] = [===[Ура! Моя лялька!]===],
+-- I missed you so much, Daddy!
+[361101424] = [===[Я так за тобою сумувала, татку!]===],
+-- Let's go play!  No, tell me a story, Daddy!  No... let's go pick flowers!  And play tea time!  I found my dollie, did I tell you?
+[1427393669] = [===[Ходімо гратися! Ні, розкажи мені казку, татку! Ні... ходімо збирати квіточки! І пограймося в чаювання! Я знайшла свою лялечку, я тобі казала?]===],
+-- You'll keep the bad people away, won't you?
+[2681162392] = [===[Ти ж не підпустиш до нас поганих людей, правда?]===],
+},
+["Pao'ka Swiftmountain"] = { "Пао'ка Стрімка Гора",
+-- Lets go, <name>. I am ready to reach Whitereach Post.
+[898933443] = [===[Ходімо, {ім'я:к}. Я готовий вирушати до Білосяжної застави.#Lets go, <name>.]===],
+-- Now this looks familiar. If we keep heading east, I think we can... Ahh! Wyvern on the attack!
+[710487846] = [===[О, а ці місця мені знайомі. Якщо й далі йти на схід, гадаю, ми зможемо... А-а! Виверна нападає!]===],
+-- Thanks a bunch... I can find my way back to Whitereach Post from here. Be sure to talk with Motega Firemane; perhaps you can keep him from sending me home.
+[1729373744] = [===[Щиро дякую... Звідси я вже сам знайду дорогу назад до Білосяжної застави. Обов'язково поговори з Мотеґою Вогняною Гривою: може, тобі вдасться переконати його не відсилати мене додому.]===],
+["!code"] = {
+["lsgo.-amrytorhwhpt"] = 898933443,
+},
+},
+["Parqual Fintallas"] = { "Парквел Фінталлас",
+-- I'm afraid not, <name>. Now, feel the shame you have brought upon yourself.
+[2414983041] = [===[Боюся, що ні, {ім'я:к}. А тепер відчуй тягар власної ганьби.#not, <name>.]===],
+-- You have done well, <name>. Continue your search for knowledge, and remember the history you have learned.
+[1450541724] = [===[Гарна робота, {ім'я:к}. Шукай знання й далі та пам'ятай історію, яку тепер знаєш.#well, <name>.]===],
+["!code"] = {
+["imadnt.-nwflteseyuhebtunyf"] = 2414983041,
+["yuhedewl.-ceyrshfrkeadrrtehyyuheld"] = 1450541724,
+},
+},
+["Paval Reethe"] = { "Павал Ріт",
+-- %s staggers backwards as the arrow lodges itself deeply in his chest.
+[863339384] = [===[%s заточується назад: стріла глибоко встромилася йому в груди.]===],
+-- And I don't know anything about this fire of yours...
+[3619717411] = [===[І про цю твою пожежу я нічого не знаю...]===],
+-- I swear, I didn't steal anything from you! Here, take some of my supplies, just go away!
+[3300963284] = [===[Клянуся, я нічого в тебе не крав! Ось, візьми трохи моїх припасів, тільки йди геть!]===],
+-- I... Well, I may of taken a little thing or two from the inn... but what would an ogre care about that?
+[3206779712] = [===[Я... Ну, може, я й поцупив дещицю з таверни... але яке огрові до цього діло?]===],
+-- Must be your lucky day. Alright, I'll talk. Just leave me alone. Look, you're not going to believe me, but it wa... oh, Light, looks like the girl could shoot...
+[2773890378] = [===[Тобі сьогодні пощастило. Гаразд, я все розповім. Тільки дай мені спокій. Слухай, ти мені не повіриш, але це бу... о Світло, схоже, дівка таки вміє стріляти...]===],
+-- Not one step closer, ogre!
+[2992634166] = [===[Ані кроку ближче, огре!]===],
+-- Ugh... Hallan, didn't think you had it in you...
+[2993467096] = [===[Ох... Геллен, не думав, що ти на таке здатна...]===],
+-- W-what do you want? Just leave me alone...
+[1793558712] = [===[Щ-що тобі треба? Дай мені спокій...]===],
+-- What was that? Did you hear something?
+[694505749] = [===[Що це було? Ви щось чули?]===],
+},
+["Pelturas Whitemoon"] = { "Пельтурас Біломісяць",
+-- %s breathes a sigh of relief.
+[774752062] = [===[%s полегшено зітхає.]===],
+-- %s crushes the moonstone into a cup of tea.
+[1701490910] = [===[%s кришить місячний камінь у чашку чаю.]===],
+-- %s crushes the tear into a bowl of stew.
+[522192808] = [===[%s кришить сльозу в миску з рагу.]===],
+-- %s looks at <name>, and then weeps with joy.
+[3951553521] = [===[%s дивиться на {ім'я:з} і плаче від радості.#looks at <name>, and]===],
+-- %s places a poultice on Relara's brow.
+[3702047183] = [===[%s кладе припарку на чоло Релари.]===],
+-- Eat this, my daughter.  It will help you feel better.
+[2776577638] = [===[Поїж це, доню. Тобі стане краще.]===],
+-- Here you are, Relara.  Drink this...
+[2334132726] = [===[Ось, Реларо. Випий це...]===],
+-- Here you are, Relara.  Take this...
+[2872587179] = [===[Ось, Реларо. Прийми це...]===],
+-- Relara is saved, <name>.  Thank you.
+[2087211087] = [===[Релару врятовано, {ім'я:к}. Дякую тобі.#saved, <name>.]===],
+-- Relara... you're awake?
+[2113008012] = [===[Реларо... ти прокинулася?]===],
+-- Rest now, my daughter.
+[3843282377] = [===[Тепер відпочивай, доню.]===],
+-- There you go...
+[3400139267] = [===[Ось так...]===],
+-- What?
+[1712914435] = [===[Що?]===],
+-- You're awake??  Your cure must have worked!  Thank you, <name>.
+[709513632] = [===[Ти прокинулася?? Мабуть, твої ліки подіяли! Дякую тобі, {ім'я:к}.#Thank you, <name>.]===],
+["!code"] = {
+["lsat.-adtnwswhjy"] = 3951553521,
+["raissd.-tkyu"] = 2087211087,
+["yeaeyrcemthewdtkyu.-"] = 709513632,
+},
+},
+["Phalanx"] = { "Фаланкс",
+-- Violence!  Property damage!  None shall pass!!
+[1227626088] = [===[Насильство! Псування майна! Ніхто не пройде!!]===],
+},
+["Pilot Bellowfiz"] = { "пілот Беллофіз",
+-- Ah, let me see. Yes probably nearing a hundred times now I'd wager!
+[37134465] = [===[А, дай-но згадати. Так, мабуть, уже разів зо сто набереться, б'юся об заклад!]===],
+-- Argh! You're hopeless!
+[3865472001] = [===[Ет! Ти безнадійний!]===],
+-- Bah! You wouldn't know a great steam engine if it smacked you upside the head!
+[3409305536] = [===[Тьху! Ти не впізнав би доброго парового двигуна, навіть якби він гепнув тебе по макітрі!]===],
+-- Do you ever think about anything other than fighting? I could circle you down on the stretch course!
+[4250208926] = [===[Ти хоч колись думаєш про щось, крім бійок? Та я б тебе на трасі на ціле коло обійшов!]===],
+-- Ha! I'm more afraid that those old holes and gashes would burst that thing and I would be showered by the shrapnel!
+[1083908283] = [===[Ха! Я радше боюся, що через ті старі діри й пробоїни ця штука розлетиться, а мене засипле уламками!]===],
+-- Hey Stone, did you hear about the new steam engine old Tonkrend has been runnin on?
+[577209090] = [===[Гей, Камнеладе, чув про новий паровий двигун, на якому ганяє старий Тонкренд?]===],
+-- Hey Stone, let's hit the circuit some time. We could run a few laps and see who wins?
+[645519445] = [===[Гей, Камнеладе, давай якось вийдемо на трасу. Проїдемо кілька кіл і побачимо, хто переможе?]===],
+-- I would have just dropped some Evershine in my tank and been back home before they realized I'd gone!
+[2740491117] = [===[Я б просто залив у бак трохи Вічногону й повернувся додому, перш ніж вони помітили б, що мене нема!]===],
+-- Nothing beats the sound of a twin-carb, fork-ring steam engine burning pure firestone!
+[964267901] = [===[Немає нічого кращого за гуркіт двокарбюраторного парового двигуна з вилковим кільцем, що працює на чистому камені вогню!]===],
+-- Nothing you can say will ever get me in the arena against that monstrosity of a machine you call a steam tank!
+[1405592021] = [===[Хоч би що ти казав, я нізащо не вийду на арену проти тієї потворної машини, яку ти звеш паровим танком!]===],
+},
+["Pilot Stonegear"] = { "пілот Камнелад",
+-- Ah yes. I've heard all about those new flarged things. Armor was removed from the casing to decrease weight. Bargh! Nonsense!
+[4130964830] = [===[А, так. Чув я про ті нові кляті штуковини. Зняли броню з корпусу, щоб зменшити вагу. Барх! Маячня!]===],
+-- Aye sure, just as long as we get to hit the arena right after!
+[1291741744] = [===[Ага, звісно, аби тільки одразу після цього махнути на арену!]===],
+-- Bah! By the time you got in range of old Trollplow you would be in reduced to rubble!
+[4139458695] = [===[Ба! Поки б ти підібрався на постріл до старого «Тролекоса», від тебе лишилися б самі уламки!]===],
+-- Bah! That's no fun!
+[3308303532] = [===[Ба! Так нецікаво!]===],
+-- Brahaha! Tha look on their faces as old Trollplow's gun came swiveling around to meet them! Their saws couldn't even touch me!
+[2902262480] = [===[Бра-ха-ха! Бачив би ти їхні пики, коли гармата старого «Тролекоса» розвернулася просто на них! Своїми пилками вони мене навіть не зачепили!]===],
+-- Ha! I'd take the sound of a Crater Cannon XT blasting off a shell over that any day!
+[3580852012] = [===[Ха! Як на мене, гуркіт пострілу «Кратерної гармати XT» у сто разів приємніший!]===],
+-- Haha! Sturdy old Trollplow has just a few meager battle scars!
+[2317997572] = [===[Ха-ха! У міцного старого «Тролекоса» лише кілька дрібних бойових шрамів!]===],
+-- Har! You scared I'll hurt your little dainty racer?
+[3990161448] = [===[Гар! Боїшся, що я пошкоджу твою тендітну гоночну машинку?]===],
+-- Hey Fizzer, I ever tell you the time I was riding through the canals and some goblins in shredder suits tried to ambush me?
+[2876286454] = [===[Гей, Фізе, я тобі колись розповідав, як їхав каналами, а якісь гобліни в подрібнювачах хотіли влаштувати мені засідку?]===],
+-- Maybe, but if it did hit me upside the head I'd know exactly which cannon to use to blow it into the smallest bits!
+[406513227] = [===[Може, й так, але якби воно таки заїхало мені по голові, я точно знав би, з якої гармати рознести його на дрібні шматочки!]===],
+},
+["Pilot Wizzlecrank"] = { "водій Кривошип-с",
+-- I'll stay behind and guard the wreck. Hurry! Hopefully no one will notice the smoke...
+[3219054102] = [===[Я залишуся тут і стерегтиму уламки. Поспіши! Сподіваюся, ніхто не помітить диму...]===],
+-- Looks like you'll have to go ahead to Ratchet and tell Sputtervalve that I've wrecked the shredder.
+[1402178922] = [===[Схоже, тобі доведеться йти до Брашпиля без мене й сказати Гуркоклапанові, що я розтрощив подрібнювач.]===],
+},
+["Pilot Xiggs Fuselighter"] = { "пілот Зіґґс Запалювач",
+-- Been waitin' for ya, <name>. Glad to see you've come through. Do you have the shipment?
+[3869581459] = [===[Давно тебе чекаю, {ім'я:к}. Радий, що ти {стать:дістався:дісталася} сюди. Вантаж при тобі?#for ya, <name>.]===],
+-- I've been here long enough, <name>. I'm sure we'll meet again. Good luck!
+[2466586466] = [===[Я тут уже засидівся, {ім'я:к}. Певен, ми ще зустрінемося. Щасти!#enough, <name>.]===],
+["!code"] = {
+["bnwnfrya.-gdtoseyecethdoyuhetest"] = 3869581459,
+["iebnhelgeh.-imsewlmtangdlk"] = 2466586466,
+},
+},
+["Pip Quickwit"] = { "Піп Хуткокміт",
+-- Leaping leper gnomes! I've been stuck in there for months. Thanks, gang.
+[3207920106] = [===[Стрибучі прокажені гноми! Я там місяцями сидів. Дякую, народе.]===],
+},
+["Piznik"] = { "Пізнік",
+-- All right, watch my back while I get you some of this ore.
+[3526265713] = [===[Гаразд, прикривай мене, поки я добуду тобі трохи цієї руди.]===],
+-- Just a little while longer, I've almost got it!
+[1607021385] = [===[Ще трохи, вже майже готово!]===],
+-- Look out! It sounds like more of them!
+[3086242493] = [===[Обережно! Здається, їх іще більше!]===],
+-- There, I've got it!
+[1945251623] = [===[Ось, готово!]===],
+},
+["Plagued Peasant"] = { "чумний містянин",
+-- At last, it ends....
+[3033748937] = [===[Нарешті все скінчилося...]===],
+-- Death take me! I cannot go on! I have nothing left...
+[228774542] = [===[Смерте, забери мене! Я не можу йти далі! У мене нічого не лишилося...]===],
+-- I won't make it... go... go on without me...
+[1476438310] = [===[Я не дійду... іди... іди без мене...]===],
+-- Please help us! The Prince has gone mad!
+[3543365418] = [===[Допоможи нам, благаю! Принц збожеволів!]===],
+-- Seek sanctuary in the Hearthglen! It is our only hope!
+[315498779] = [===[Сховаймося у Вогнеділі! Це наша єдина надія!]===],
+-- Should I live through this, I shall make it my life's sole ambition to destroy Arthas...
+[2694066122] = [===[Якщо я це переживу, то присвячу все своє життя одній меті — знищити Артаса...]===],
+-- Stranger, find the fallen Prince Menethil and end his reign of terror.
+[2025259750] = [===[{стать:Незнайомцю:Незнайомко}, знайди занепалого принца Менетіла й поклади край його терору.]===],
+-- Stratholme is no more! The city lies in ruins. The Prince consumed by hatred... madness...
+[1605780010] = [===[Стратгольма більше немає! Місто лежить у руїнах. Принц, поглинутий ненавистю... божевіллям...]===],
+-- Thank you, kind stranger. May your heroism never be forgotten.
+[1328074832] = [===[Дякую, {стать:добрий незнайомцю:добра незнайомко}. Нехай твій героїзм ніколи не забудуть.]===],
+-- The Scourge are upon us! Run! Run for your lives!
+[3897354286] = [===[Скара вже тут! Тікайте! Рятуйтеся, хто може!]===],
+-- The pain is unbearable!
+[546867700] = [===[Біль нестерпний!]===],
+-- The power of the light is truly great and merciful.
+[1799241763] = [===[Сила Світла воістину велика й милосердна.]===],
+-- We shall be reunited once more, my love...
+[1828997763] = [===[Ми знову будемо разом, любове моя...]===],
+},
+["Plugger Spazzring"] = { "Корок Розливайченко",
+-- Drink up!  There's more where that came from!
+[2916478230] = [===[Пий до дна! Цього добра ще повно!]===],
+-- Enjoy!  You won't find better ale anywhere!
+[1234733195] = [===[Смакуй! Кращого елю ніде не знайдеш!]===],
+-- Have you tried the Dark Iron Ale?  It's the best!
+[2667877575] = [===[Ти вже {стать:куштував:куштувала} ель Темного Заліза? Він найкращий!]===],
+-- Hey!  Get away from that!
+[1812466833] = [===[Гей! А ну відійди звідти!]===],
+-- Hey!  Stop that!
+[2276944957] = [===[Гей! Припини!]===],
+-- Hey, my pockets were picked!
+[1843373901] = [===[Гей, мені обчистили кишені!]===],
+-- No stealing the goods!
+[3096354624] = [===[Не красти товар!]===],
+-- That's it!  No more beer until this mess is sorted out!
+[1754508489] = [===[Усе! Ніякого пива, доки не розберемося з цим неподобством!]===],
+-- That's it!  You're going down!
+[1736141287] = [===[Усе! Тобі кінець!]===],
+-- Try the boar!  It's my new recipe!
+[540294560] = [===[Скуштуй кабанчика! Це мій новий рецепт!]===],
+-- What are you doing over there?
+[3296079407] = [===[Що ти там робиш?]===],
+},
+["Pooka"] = { "Пука",
+-- Mogg, get inside. It is not safe out there while your father is gone.
+[3792166069] = [===[Моґґе, йди додому. Поки батька немає, надворі небезпечно.]===],
+-- Soon child... very soon.
+[662048545] = [===[Скоро, дитино... дуже скоро.]===],
+},
+["Postmaster Malown"] = { "поштар Малоун",
+-- Prepare to be Malowned!
+[2255052484] = [===[Я тобі зараз вмалоуню!]===],
+-- You've been MALOWNED!
+[2211116772] = [===[Тебе ВІДМАЛОУНЕНО!]===],
+},
+["Pozzik"] = { "Поззік",
+-- Okay, crew. Get to work on getting these bones installed.
+[3199725933] = [===[Ну що, командо, до роботи! Ставимо ці кістки на місце.]===],
+},
+["Priestess Tyriona"] = { "жриця Тіріонна",
+-- Good day to you both. I would speak to Lord Lescovar.
+[1891763001] = [===[Добрий день вам обом. Мені треба поговорити з лордом Лесковаром.]===],
+-- I shall use the time wisely, milord. Thank you.
+[1457576213] = [===[Я з користю витрачу цей час, мілорде. Дякую.]===],
+-- Milord, your guest has arrived. He awaits your presence.
+[2388847314] = [===[Мілорде, ваш гість прибув. Він чекає на вас.]===],
+-- Thank you. The Light be with you both.
+[2358178598] = [===[Дякую. Нехай Світло буде з вами обома.]===],
+},
+["Primal Ooze"] = { "первісний слизень",
+-- %s begins to make a copy of itself!
+[881297792] = [===[%s починає створювати свою копію!]===],
+},
+["Primalist Thurloga"] = { "прималістка Турлоґа",
+-- %s cackles.
+[852267908] = [===[%s регоче.]===],
+-- Channel your energies into the Altar!
+[909249206] = [===[Спрямуйте свою енергію в жертовник!]===],
+-- It is done! The Ice Lord has arrived! Bow to the might of the Horde, fools!
+[3608289284] = [===[Готово! Повелитель льоду прибув! Схиліться перед могуттю Орди, дурні!]===],
+-- Soldiers of Frostwolf, come to my aid! The time has come to unleash the fury of the elements upon them!
+[2602619657] = [===[Солдати Морозних Вовків, на допомогу! Настав час обрушити на них лють стихій!]===],
+-- The Ice Lord will consume the entire Stormpike army!
+[987422876] = [===[Повелитель льоду поглине всю армію Бурешпиля!]===],
+-- Watch as the blood seeps into the snow, children. The elemental will be bound to us!
+[3256376970] = [===[Дивіться, діти, як кров вбирається в сніг. Елементаля буде прив'язано до нас!]===],
+},
+["Prince Thunderaan"] = { "принц Громаан",
+-- Ah, and the fool who freed me shall be among the first to quell my immense hunger.
+[3908453005] = [===[А дурень, який мене звільнив, одним із перших утамує мій безмежний голод.]===],
+-- Children! I summon you!
+[2581735439] = [===[Діти! Я кличу вас!]===],
+-- Dust in the wind.
+[4138839241] = [===[Пил на вітрі.]===],
+-- I am the encroaching storm... Power overwhelming!
+[339758696] = [===[Я — буря, що насувається... Нестримна сила!]===],
+-- I am the storm.
+[3557590090] = [===[Я — буря.]===],
+-- Mediocre.
+[1152154997] = [===[Посередньо.]===],
+-- My power is discombobulatingly devastating! It is ludicrous that these mortals even attempt to enter my realm!
+[1328515008] = [===[Моя сила запаморочливо нищівна! Сміховинно, що ці смертні взагалі наважуються увійти в мої володіння!]===],
+-- Once more into the fray.
+[958757433] = [===[Знову в бій.]===],
+-- The dust of your bones add to the desert.
+[3996770341] = [===[Прах твоїх кісток поповнить пустелю.]===],
+-- The gathering storm flows through me once more!
+[335900715] = [===[Буря, що збирається, знову вирує в мені!]===],
+-- The kissed blade sings.
+[553665582] = [===[Поцілований клинок співає.]===],
+-- The winds hush... the storm subsides.
+[397737360] = [===[Вітри стихають... буря вщухає.]===],
+-- The winds will sing of your death!
+[2435973951] = [===[Вітри співатимуть про твою смерть!]===],
+-- The zephyr yields to the storm.
+[102179832] = [===[Легіт кориться бурі.]===],
+-- Well done, servant. For so long I have been held captive within the prison of the Firelord. I am once more free to feast upon the out world! The land shall once more be ravaged by the force of the Wind Seeker!
+[202271842] = [===[Чудова робота, слуго. Так довго я був бранцем у в'язниці Володаря Вогню. Тепер я знову вільний і можу поласувати зовнішнім світом! Землю знову спустошить міць Шукача Вітру!]===],
+-- Winds come forth, your prince beckons you!
+[2980101208] = [===[Вітри, з'явіться, вас кличе ваш принц!]===],
+-- Your deaths will be a stepstone toward my ascendance.
+[1976755637] = [===[Ваша смерть стане сходинкою до мого піднесення.]===],
+},
+["Prince Tortheldrin"] = { "принц Тортельдрін",
+-- Who dares disrupt the sanctity of Eldre'Thalas? Face me, cowards!
+[2458817604] = [===[Хто посмів осквернити священний Ельдре'Талас? Виходьте на бій, боягузи!]===],
+},
+["Princess Moira Bronzebeard"] = { "принцеса Мойра Бронзоборода",
+-- %s is visibly shaken by the death of Emperor Thaurissan.
+[148569373] = [===[%s помітно приголомшена смертю імператора Тауріссана.]===],
+},
+["Princess Poobah"] = { "принцеса Пуба",
+-- Thank you again for your aid. May the wind always be at your back during your travels.
+[473885562] = [===[Ще раз дякую за допомогу. Нехай у мандрах вітер завжди дме тобі в спину.]===],
+},
+["Princess Tempestria"] = { "принцеса Бурлія",
+-- If you mortals are all so craven, this will be easier than I thought!
+[4169011555] = [===[Якщо ви, смертні, всі такі боягузи, це буде легше, ніж я думала!]===],
+-- This frozen land shall suffice for a start.  Come to me, mortals - and I shall give you a quick and painful death.
+[282641035] = [===[Для початку згодиться і цей замерзлий край. Ідіть до мене, смертні, — і я подарую вам швидку й болісну смерть.]===],
+-- You will all pay dearly when I return from the depths!
+[2829734459] = [===[Ви всі дорого заплатите, коли я повернуся з глибин!]===],
+},
+["Private Hallan"] = { "рядова Геллен",
+-- Gladly, sir.
+[400193855] = [===[Залюбки, сер.]===],
+},
+["Private Merle"] = { "рядовий Мерл",
+-- Curse you, <name>!  One day, vengeance will be mine!
+[2314919517] = [===[Будь ти {стать:проклятий:проклята}, {ім'я:к}! Колись я помщуся!#Curse you, <name>!]===],
+["!code"] = {
+["ceyu.-oedyvewlbeme"] = 2314919517,
+},
+},
+["Private Rocknot"] = { "рядовий Камневузол",
+-- %s kisses Mistress Nagmara
+[1157060332] = [===[%s цілує владарку Наґмару]===],
+-- ALE!
+[2905767056] = [===[ЕЛЮ!]===],
+-- Ah, empty again!
+[160573318] = [===[Ех, знову порожній!]===],
+-- Ah, hits the spot!
+[2531139401] = [===[Ах, якраз те, що треба!]===],
+-- I want more ale!  Give me more ale!
+[747369479] = [===[Хочу ще елю! Дайте ще елю!]===],
+-- I'm getting out of here!
+[2465298716] = [===[Забираюся звідси!]===],
+-- That one's empty!!
+[563295160] = [===[Цей уже порожній!!]===],
+},
+["Private Thorsen"] = { "рядовий Торсен",
+-- I've been gone a long time...I better get back.
+[2064753118] = [===[Мене довго не було... Треба повертатися.]===],
+-- Now that the coast is clear...
+[3584698999] = [===[Тепер, коли шлях вільний...]===],
+-- Private Thorsen returning from patrol.  Nothing new to report - it's pretty quiet out there...
+[1255067583] = [===[Рядовий Торсен повернувся з патрулювання. Нічого нового — там доволі тихо...]===],
+-- Thanks for saving me!
+[786068052] = [===[Дякую за порятунок!]===],
+-- Time for my patrol.  I'll be back shortly.
+[1344219433] = [===[Час іти в патруль. Скоро повернуся.]===],
+-- Well I'm here.  And I'm ready to rejoin...
+[617277863] = [===[Ну, ось я й тут. І готовий знову стати до лав...]===],
+},
+["Privateer Groy"] = { "корсар Ґрой",
+-- Orcs are smarter than those couriers! Where the blazes are they?
+[3163562711] = [===[Навіть орки розумніші за цих кур'єрів! Де їх чорти носять?]===],
+-- Stupidity! I'm surrounded by stupidity!
+[1972701442] = [===[Тупість! Довкола сама тупість!]===],
+-- Where in the Outlands are those shipments? For days they keep me waiting!
+[782539602] = [===[Де в Позамежжі ті вантажі? Я чекаю на них уже кілька днів!]===],
+},
+["Professor Phizzlethorpe"] = { "професор Горлошип",
+-- %s begins tinkering with the goggles before the stone.
+[450162769] = [===[%s стає перед каменем і починає щось підкручувати в окулярах.]===],
+-- %s hands the glowing goggles over to Doctor Draxlegauge.
+[1550957418] = [===[%s передає сяйливі окуляри докторові Датчикокруту.]===],
+-- Almost done! Just a little longer!
+[1956605042] = [===[Майже готово! Ще трохи!]===],
+-- Doctor Draxlegauge will give you further instructions, <name>. Many thanks for your help!
+[763110367] = [===[Доктор Датчикокрут дасть тобі подальші вказівки, {ім'я:к}. Щиро дякую за допомогу!#instructions, <name>.]===],
+-- Help!! I told you this place was cursed!
+[52331812] = [===[Рятуйте!! Я ж казав, що це місце прокляте!]===],
+-- Help!!! Get these things off me so I can get my work done!
+[4033041253] = [===[Рятуйте!!! Прибери від мене цих тварюк, щоб я міг закінчити роботу!]===],
+-- I discovered this cave on our first day here.  I believe the energy in the stone can be used to our advantage.
+[3135467659] = [===[Я знайшов цю печеру ще першого дня, як ми сюди прибули. Гадаю, енергія цього каменя стане нам у пригоді.]===],
+-- I'll begin drawing energy from the stone.  Your job, <name>, is to defend me. This place is cursed...trust me.
+[2242554145] = [===[Я почну вбирати енергію з каменя. А твоє завдання, {ім'я:к}, — захищати мене. Це місце прокляте... повір мені.#job, <name>, is]===],
+-- I've done it! I have harnessed the power of the stone into the goggles! Let's get out of here!
+[1309496968] = [===[Вийшло! Я вклав силу каменя в окуляри! Забираймося звідси!]===],
+-- Ok, <name>. Follow me to the cave where I'll attempt to harness the power of the rune stone into these goggles.
+[2455719520] = [===[Гаразд, {ім'я:к}. Іди за мною до печери — там я спробую вкласти силу рунного каменя в ці окуляри.#Ok, <name>.]===],
+-- Phew! Glad to be back from that creepy cave.
+[4173368308] = [===[Фух! Як добре, що ми вибралися з тієї моторошної печери.]===],
+["!code"] = {
+["drdewlgeyufris.-mytsfryrhp"] = 763110367,
+["ilbndgeyfmteseyrjb.-istoddmetspeiscdttme"] = 2242554145,
+["ok.-fwmetoteceweilattohsteproftereseiotegs"] = 2455719520,
+},
+},
+["Professor Thaddeus Paleo"] = { "професор Таддеус Палео",
+-- Come speak with me if you are a purveyor of the unusual, or if you have any Darkmoon Faire Cards.
+[3292075408] = [===[Підходьте до мене, якщо ви поціновувач незвичайного або маєте карти ярмарку Темного місяця.]===],
+-- Have you any Darkmoon Faire Cards?  Come speak with me to learn more about them if you dare!
+[1707665800] = [===[Маєте карти ярмарку Темного місяця? Підходьте, розповім про них більше, якщо наважитеся!]===],
+-- I have a fine selection of exotic potions and scrolls.  But they're not for the faint of heart!
+[2995772246] = [===[У мене чудовий вибір екзотичних зіль і сувоїв. Але вони не для слабкодухих!]===],
+-- If you wait to come see me, there may be nothing left!
+[2061573732] = [===[Як забаритеся, то нічого не лишиться!]===],
+-- Welcome one and all to the greatest show on all of Azeroth... the Darkmoon Faire!  Adventure and excitement await, don't be shy!  Mysteries and prizes for both the young and the old are here for the taking.  And be sure to speak with the professor about any Darkmoon Cards that you have come across during your travels!
+[1653378901] = [===[Ласкаво просимо всіх на найкраще шоу в усьому Азероті... ярмарок Темного місяця! На вас чекають пригоди й розваги, не соромтеся! Таємниці й призи для малих і старих — тільки беріть. І обов'язково поговоріть із професором про всі карти Темного місяця, що трапилися вам у мандрах!]===],
+},
+["Prospector Remtravel"] = { "розвідувач Сноходень",
+-- <target>! Help!
+[1973469291] = [===[{Ціль}! Рятуйте!#<target>!]===],
+-- Ah, I remember now! I gave the mysterious fossil to Hollee! Check with her.
+[1307638130] = [===[А, тепер згадав! Я віддав таємничу скам'янілість Холлі! Спитай у неї.]===],
+-- Can you get this <target> off me?
+[2637931932] = [===[Можеш прибрати від мене {ціль:з}?#this <target> off]===],
+-- Help me! This <target> won't get off of me!
+[4218543966] = [===[Допоможи! {Ціль} від мене не відчепиться!#This <target> won't]===],
+-- Hrm, nothing up here.
+[2299865614] = [===[Гм, тут нагорі нічого.]===],
+-- I bet you I left it in the tent!
+[4147360717] = [===[Закладаюся, я залишив її в наметі!]===],
+-- Interesting... I hadn't noticed this earlier...
+[147771964] = [===[Цікаво... Раніше я цього не помічав...]===],
+-- Looks like we've uncovered this <target>. Now help me kill it!
+[2219514011] = [===[Схоже, ми відкопали {ціль:з}. Тепер допоможи мені розправитися з цією тварюкою!#uncovered this <target>.]===],
+-- No mysterious fossil here... Ah, but my copy of Green Hills of Stranglethorn.  What a good book!
+[3599355159] = [===[Таємничої скам'янілості тут немає... Зате ось мій примірник «Зелених пагорбів Тернистої долини». Чудова книжка!]===],
+-- Nope, didn't leave the fossil back here!
+[1398961062] = [===[Ні, тут я скам'янілість не залишав!]===],
+-- Now where did I put that mysterious fossil? Ah, maybe up there...
+[2335149400] = [===[Ну і куди ж я подів ту таємничу скам'янілість? А, може, там, нагорі...]===],
+-- Oh my! What's this? Help!
+[3937998131] = [===[Ой лишенько! Що це? Рятуйте!]===],
+-- Oh wait! I'm supposed to be looking for that mysterious fossil!
+[2162542785] = [===[Ой, стривай! Я ж маю шукати ту таємничу скам'янілість!]===],
+-- Oh wait, that's Hollee's tent... and it's empty.
+[1251370126] = [===[Ой, стривай, це ж намет Холлі... і він порожній.]===],
+-- Ok, <name>, let's go find where I left that mysterious fossil. Follow me!
+[3911003088] = [===[Гаразд, {ім'я:к}, ходімо шукати, де я залишив ту таємничу скам'янілість. За мною!#Ok, <name>, let's]===],
+-- Something tells me this <target> wants the mysterious fossil too. Help!
+[2885446492] = [===[Щось мені підказує, що {ціль} теж хоче таємничу скам'янілість. Рятуйте!#this <target> wants]===],
+["!code"] = {
+[".-hp"] = 1973469291,
+["cnyugtts.-ofme"] = 2637931932,
+["hpmets.-wtgtofofme"] = 4218543966,
+["lsleweudts.-nwhpmeklit"] = 2219514011,
+["ok.-lsgofdweltttmsflfwme"] = 3911003088,
+["sgtsmets.-wstemsfltohp"] = 2885446492,
+},
+},
+["Prospector Whelgar"] = { "розвідувач Вельґар",
+-- I figured Flagongut would send someone for that fossil eventually.
+[3635545162] = [===[Я так і думав, що Флягопуз рано чи пізно когось пришле по ту скам'янілість.]===],
+},
+["Pusillin"] = { "Пузіллін",
+-- Chase me if you dare! I run without a care!
+[3897811521] = [===[Доганяй, якщо не страшно! А я тікаю безшабашно!]===],
+-- DIE?! You make Pusillin cry!
+[2878038834] = [===[ПОМЕРТИ?! Через тебе Пузіллін плаче!]===],
+-- If you want the key, you'll have to catch me!
+[1430325745] = [===[Хочеш ключ — доведеться мене впіймати!]===],
+-- Say hello to my little friends!
+[3823596376] = [===[Привітайся з моїми маленькими друзями!]===],
+-- Why would you ever want to harm me!? Come. Friends we can be!
+[2638835811] = [===[Навіщо тобі кривдити мене?! Ходи сюди. Друзями ми можемо бути!]===],
+},
+["Quintis Jonespyre"] = { "Квінтіс Вогнепад",
+-- I will need to focus my energies onto this knife.  By doing so, I should catch some of the stronger psychic impressions associated with it.
+[3333145818] = [===[Мені треба зосередити свою енергію на цьому ножі. Так я зможу вловити деякі з найсильніших психічних відбитків, пов'язаних із ним.]===],
+-- I... I've seen enough I think... so very draining...
+[2519863579] = [===[Я... здається, я побачив досить... це так виснажує...]===],
+},
+["Quixxil"] = { "Квіксіль",
+-- %s looks relieved.
+[299341440] = [===[%s полегшено зітхає.]===],
+-- %s runs quickly away from Umi's Mechanical Yeti.
+[265546629] = [===[%s щодуху тікає від механічного єті Умі.]===],
+},
+["Rabine Saturna"] = { "Рабін Сатурна",
+-- Speak with me, <name> - if you are willing, the Cenarion Circle would eagerly accept your generous offer of aid.  The threat posed by the Felvine of Eldre'Thalas is indeed dire.
+[944073652] = [===[Поговори зі мною, {ім'я:к}: якщо ти не проти, Кенарійське Коло з радістю прийме твою щедру допомогу. Сквернолоза Ельдре'Таласа справді становить страшну загрозу.#Speak with me, <name> -]===],
+["!code"] = {
+["skwhme.-ifyuaewgtecncewdeyatyrgsorofadtett"] = 944073652,
+},
+},
+["Raider Jhash"] = { "рейдер Джхаш",
+-- %s and Raider Kerr let their wolves rest a bit and drink...
+[3959314416] = [===[%s і рейдер Керр дають своїм вовкам трохи перепочити й напитися...]===],
+},
+["Raleigh the Devout"] = { "Релі Благочестивий",
+-- %s breaks the seal on Anton's letter and begins to read it.
+[2453612176] = [===[%s ламає печатку на листі Антона й починає його читати.]===],
+-- %s throws Anton's letter down on the table.
+[2523337709] = [===[%s кидає лист Антона на стіл.]===],
+-- By the Light! This is not good. There's something you don't understand, <name>.
+[2163122999] = [===[Святе Світло! Це недобре. Є дещо, чого ти не розумієш, {ім'я:к}.#understand, <name>.]===],
+["!code"] = {
+["bytelttsisntgdtssgyudtud.-"] = 2163122999,
+},
+},
+["Ranshalla"] = { "Раншалла",
+-- %s begins chanting a strange spell...
+[1919980657] = [===[%s починає наспівувати дивне заклинання...]===],
+-- <name>, it is time for the final step; we must activate the altar.
+[3225182690] = [===[{Ім'я:к}, настав час останнього кроку: ми маємо активувати вівтар.#<name>, it is time]===],
+-- I want to stay here and reflect on what we have seen. Please see Erelas and tell him what we have learned.
+[275155881] = [===[Я хочу залишитися тут і поміркувати над тим, що ми побачили. Будь ласка, піди до Ереласа й розкажи йому, що ми дізналися.]===],
+-- I will read the words carved into the stone, and you must find a way to light it.
+[2693816975] = [===[Я прочитаю слова, вирізьблені на камені, а ти маєш знайти спосіб його запалити.]===],
+-- It is time for the final step; we must activate the altar.
+[1564775530] = [===[Настав час останнього кроку: ми маємо активувати вівтар.]===],
+-- Let's find the next one, <name>.
+[384039593] = [===[Знайдімо наступний, {ім'я:к}.#next one, <name>.]===],
+-- Let's find the next one.
+[1003842760] = [===[Знайдімо наступний.]===],
+-- Ok, let's get going!
+[1743002830] = [===[Гаразд, вирушаймо!]===],
+-- Please, light this while I am channeling.
+[2266239433] = [===[Будь ласка, запали це, поки я читаю заклинання.]===],
+-- Please, priestesses, forgive us for our intrusion. We do not wish any harm here.
+[964289200] = [===[Прошу, жриці, пробачте, що ми порушили ваш спокій. Ми не хочемо нікому тут зла.]===],
+-- Remember, I need your help to properly channel. I will ask you to aid me several times on our path, so please be ready.
+[2751352825] = [===[Пам'ятай: щоб як слід провести ритуал, мені потрібна твоя допомога. Дорогою я кілька разів попрошу тебе допомогти, тож будь напоготові.]===],
+-- Thank you for your help, <name>. I wish you well in your adventures.
+[2712313869] = [===[Дякую за допомогу, {ім'я:к}. Щасти тобі в пригодах.#help, <name>.]===],
+-- The altar is glowing! We have done it!
+[1801731976] = [===[Вівтар сяє! У нас вийшло!]===],
+-- This blue light... It's strange, <name>. What do you think it means?
+[3220861596] = [===[Це синє світло... Дивно, {ім'я:к}. Як гадаєш, що воно означає?#strange, <name>.]===],
+-- This blue light... It's strange. What do you think it means?
+[2450714151] = [===[Це синє світло... Дивно. Як гадаєш, що воно означає?]===],
+-- This is the place. Let's light it.
+[3128655103] = [===[Це тут. Запалімо його.]===],
+-- We must continue on now.
+[2307419918] = [===[Тепер нам треба йти далі.]===],
+-- We only wish to know why the wildkin guard this area...
+[2173323541] = [===[Ми лише хочемо знати, чому дикі совухи охороняють це місце...]===],
+-- We've found it!
+[2903789901] = [===[Ми знайшли його!]===],
+-- We've found the it, <name>.
+[1583863158] = [===[Ми знайшли його, {ім'я:к}.#the it, <name>.]===],
+-- What is happening? Look!
+[1258064174] = [===[Що відбувається? Дивись!]===],
+["!code"] = {
+[".-itistefrteflspwemtaetear"] = 3225182690,
+["lsfdtentoe.-"] = 384039593,
+["tkyufryrhp.-whyuwlinyras"] = 2712313869,
+["tsbeltisse.-wtdoyutkitms"] = 3220861596,
+["wefdteit.-"] = 1583863158,
+},
+},
+["Ras Frostwhisper"] = { "Рас Кригошепт",
+-- THIS CANNOT BE!!
+[1468801233] = [===[ЦЬОГО НЕ МОЖЕ БУТИ!!]===],
+},
+["Raschal the Courier"] = { "Раскал-Кур'єр",
+-- All right, I think I can make it on my own from here.  I don't know who you are... but I owe you one.  Thank you!
+[1986359982] = [===[Гаразд, думаю, далі я впораюся сам. Не знаю, хто ти... але я твій боржник. Дякую!]===],
+-- I can get back to the Stronghold on my own, I think.  Now that you bought me some time, I should be able to stealth out of here.  Who ever you are... thank you.  May Elune bless you always!
+[1367423320] = [===[Думаю, до фортеці я дістануся сам. Завдяки тобі в мене є трохи часу, тож я зможу непомітно вислизнути звідси. Хоч би хто ти {стать:був:була}... дякую. Нехай Елуна завжди благословляє тебе!]===],
+-- Oh man, I thought I was dead for sure.  Ugh... still dizzy...
+[604349973] = [===[Ох, я вже думав, що мені точно кінець. Ух... досі в голові паморочиться...]===],
+},
+["Ravenclaw Apparition"] = { "мара Воронокігтя",
+-- Death and Praise for the Lich King!
+[1731158249] = [===[Смерть і слава Королю-лічу!]===],
+-- I come with news of our conflict with the <class> <race>.
+[4045268412] = [===[Я приношу вісті про наше протистояння зі збунтованими невмерлими.]===],
+-- Make ready for battle, my creations.
+[51447783] = [===[Готуйтеся до бою, мої створіння.]===],
+-- My minions...
+[621812625] = [===[Мої слуги...]===],
+-- Our Lord commands us to make ready for war!
+[1561074388] = [===[Наш повелитель наказує нам готуватися до війни!]===],
+-- Prepare yourselves, for we will soon launch an assault against they who called themselves "The Forsaken."
+[3380516797] = [===[Готуйтеся, бо незабаром ми підемо в наступ на тих, хто назвався «відреченими».]===],
+-- Soon, your thirst for destruction will be quenched.
+[693037504] = [===[Незабаром ви вгамуєте свою жагу руйнування.]===],
+-- The Dark Lady's followers are blind to think they can stand against our might.
+[1022050207] = [===[Прихильники Темної Леді — сліпці, якщо думають, що встоять проти нашої могутності.]===],
+-- The rage burning within you will soon find fuel in our enemies.
+[3714657112] = [===[Лють, що палає у вас, незабаром знайде поживу в наших ворогах.]===],
+-- The rebels of Lordaeron are small and weak, and know not the joy of serving our Lich King.
+[507942002] = [===[Бунтівники Лордерону дрібні й слабкі, вони не знають радості служіння нашому Королю-лічу.]===],
+-- The time for conquest approaches quickly.
+[3952212577] = [===[Час завоювань стрімко наближається.]===],
+-- These undead rabble, and their dead-elf queen, will fall!
+[1840645144] = [===[Цей невмерлий набрід і його королева, мертва ельфійка, поляжуть!]===],
+-- We are the arm of His will.  And we will crush His foes into grave dust!
+[2302823557] = [===[Ми — рука Його волі. І ми зітремо Його ворогів на могильний порох!]===],
+-- We grow strong, while our foes are surrounded by foes, and weakened by constant attacks.
+[288968411] = [===[Ми набираємося сили, а наші вороги оточені ворогами й виснажені безперервними нападами.]===],
+-- We will drive our foes from Silverpine, then bring the tides of war to their very capital!
+[1295346996] = [===[Ми виженемо ворогів зі Срібнохвою, а тоді принесемо війну під стіни самої їхньої столиці!]===],
+["!code"] = {
+["cewhnsoforctwhte...."] = 4045268412,
+},
+},
+["Razal'blade"] = { "Разал'клин",
+-- Amakkar, where do you think Warlord Goretooth is going to send us? I don't think I can handle another tour in the Steppes.
+[2199170554] = [===[Амаккаре, як думаєш, куди нас пошле воєвода Клинозуб? Шось я не певен, шо витримаю ще один похід у Палаючий степ.]===],
+},
+["Raze"] = { "Пожар",
+-- Bye, bye, tiny little <race>. Raze go now.
+[3613926791] = [===[Бувай, бувай, крихітко-{раса:к}. Пожар іти зараз.#tiny little <race>.]===],
+-- Raze follow <name>! Raze SMASH poachers! SMASH SMASH SMASH! Tell Raze to SMASH by playing with stick! SMASH!
+[479277521] = [===[Пожар іти за {ім'я:о}! Пожар ТРОЩИТИ браконьєрів! ТРОЩИТИ ТРОЩИТИ ТРОЩИТИ! Грати з палицею — казати Пожару ТРОЩИТИ! ТРОЩИТИ!#Raze follow <name>!]===],
+-- Raze need go home now. Bye, bye, <race>.
+[1830526757] = [===[Пожар треба йти додому. Бувай, бувай, {раса:к}.#Bye, bye, <race>.]===],
+-- Use staff, tell Raze what do! Show Raze poacher! Raze smash!
+[3821958637] = [===[Брати палицю, казати Пожару, що робити! Показати Пожару браконьєра! Пожар трощити!]===],
+["!code"] = {
+["bebetyle..regonw"] = 3613926791,
+["refw.-reshpsshshshtlretoshbypgwhsksh"] = 479277521,
+["rendgohenwbebe.."] = 1830526757,
+},
+},
+["Razelikh the Defiler"] = { "Разеліх-Губитель",
+-- Face my champion, mortals!
+[2386951266] = [===[Станьте до бою з моїм чемпіоном, смертні!]===],
+-- Ilifar, your master calls!
+[1362659968] = [===[Іліфаре, тебе кличе твій володар!]===],
+-- Let the flames of chaos engulf you!
+[1985911589] = [===[Нехай вас поглине полум'я хаосу!]===],
+-- Prepare yourselves for an eternity of anguish and torture - vengeance shall be mine...
+[343902204] = [===[Готуйтеся до вічності мук і катувань — я ще помщуся...]===],
+-- Who dares summon me?
+[665587403] = [===[Хто сміє мене викликати?]===],
+},
+["Razorgore the Untamed"] = { "Бритвоклик Неприборканий",
+-- Fools! These eggs are more precious than you know!
+[1820625979] = [===[Дурні! Ці яйця цінніші, ніж ви думаєте!]===],
+-- I'm free!  That device shall never torment me again!
+[3723035237] = [===[Я вільний! Цей пристрій більше ніколи мене не мучитиме!]===],
+-- If I fall into the abyss, I'll take all of you mortals with me!
+[1862922041] = [===[Якщо я впаду в безодню, то заберу всіх вас, смертних, із собою!]===],
+-- No - not another one! I'll have your heads for this atrocity!
+[1518471481] = [===[Ні — тільки не ще одне! Я зітну вам голови за це звірство!]===],
+-- You'll pay for forcing me to do this!
+[189136250] = [===[Ви поплатитеся за те, що змусили мене до цього!]===],
+},
+["Razzle Sprysprocket"] = { "Раззл Жвавоверт",
+-- Couldn't have said it better myself.
+[1265352482] = [===[Краще й не скажеш.]===],
+-- I was thinking the same thing.
+[3871036262] = [===[Я якраз про це й думав.]===],
+-- Let me install these Gyromechanic Gears and Restabilization Cogs and we'll fire up The Recombobulator.
+[3555320301] = [===[Зараз установлю ці гіромеханічні шестірні й зубці рестабілізації, і запустимо рекомбобулятор.]===],
+-- Most definitely.
+[569971452] = [===[Безперечно.]===],
+-- My thoughts exactly.
+[2275401121] = [===[Я теж так думаю.]===],
+-- Precisely.
+[745765528] = [===[Саме так.]===],
+-- That should do the trick.
+[3757920492] = [===[Це має спрацювати.]===],
+-- Time to save the entire gnomish race. Here goes nothing!
+[2156656195] = [===[Час рятувати весь гномський рід. Ну, була не була!]===],
+},
+["Redpath Militia"] = { "ополченець Редпата",
+-- Do not give up!  Shed your blood for Darrowshire!
+[4238311237] = [===[Не здавайтеся! Пролийте кров за Дарроушир!]===],
+-- Fight!  Fight for your families!
+[3842028772] = [===[Бийтеся! Бийтеся за свої родини!]===],
+-- Fight, and we will win this day!
+[555370939] = [===[Бийтеся, і ми переможемо!]===],
+-- Our captain will save us!
+[2001980466] = [===[Наш капітан нас врятує!]===],
+-- The Scourge will not prevail!
+[2658861197] = [===[Скара не переможе!]===],
+},
+["Redpath the Corrupted"] = { "Редпат Осквернений",
+-- Darrowshire!  You are doomed!
+[1837164859] = [===[Дарроушире! Ти приречений!]===],
+},
+["Regina Halloran"] = { "Регіна Галлоран",
+-- ...Nine...Ten...Ready or not.  Here I come!
+[2262825028] = [===[...Дев'ять...Десять... Хто не сховався, я не винна!]===],
+-- Hey! You better not have gone too far!
+[3352340347] = [===[Гей! Краще б ти не забіг надто далеко!]===],
+-- Mom said not to climb up there any more.  I'm gonna tell!
+[2169701708] = [===[Мама казала більше туди не лазити. Я все розкажу!]===],
+-- Mom, Jesse climbed the wind tower again.
+[1077727507] = [===[Мамо, Джессі знову виліз на вітряну вежу.]===],
+},
+["Reginald Windsor"] = { "Реджинальд Віндзор",
+-- As was fated a lifetime ago in Karazhan, monster - I come - and with me I bring justice.
+[4071566541] = [===[Як судилося ще ціле життя тому в Каражані, потворо, — я йду, і несу з собою правосуддя.]===],
+-- Be brave, friends. The reptile will thrash wildly. It is an act of desperation. When you are ready, give me the word.
+[194245584] = [===[Будьте сміливими, друзі. Рептилія шалено борсатиметься — від відчаю. Коли будете готові, дайте мені знак.]===],
+-- Bol... Bolvar... the medallion... use...
+[4056812221] = [===[Бол... Болвар... медальйон... використай...]===],
+-- DO NOT LET HER ESCAPE!
+[2761675387] = [===[НЕ ДАЙТЕ ЇЙ ВТЕКТИ!]===],
+-- Dear friend, you honor them with your vigilant watch. You are steadfast in your allegiance. I do not doubt for a moment that you would not give as great a sacrifice for your people as any of the heroes you stand under.
+[1273107573] = [===[Дорогий друже, ти вшановуєш їх своєю пильною вартою. Ти непохитний у своїй вірності. Я ані на мить не сумніваюся, що ти пожертвував би собою заради свого народу так само, як будь-хто з героїв, під чиїми статуями ти стоїш.]===],
+-- Follow me, friends. To Stormwind Keep!
+[3411034864] = [===[За мною, друзі. До фортеці Штормовію!]===],
+-- Holding me here is not the right decision, Marcus.
+[3075540021] = [===[Затримувати мене тут — хибне рішення, Маркусе.]===],
+-- I knew you would come, <name>. It is good to see you again, friend.
+[2688138679] = [===[Я знав, що ти прийдеш, {ім'я:к}. Радий знову тебе бачити, {стать:друже:подруго}.#would come, <name>.]===],
+-- Listen, dragon. Let the truth resonate throughout these halls.
+[1392638473] = [===[Слухай, драконе. Нехай правда пролунає в цих залах.]===],
+-- Majesty, run while you still can. She is not what you think her to be...
+[2104801973] = [===[Ваша величносте, тікайте, поки ще можете. Вона не та, за кого ви її маєте...]===],
+-- Now, it is time to bring her reign to an end, Marcus. Stand down, friend.
+[3006791491] = [===[А тепер час покласти край її владі, Маркусе. Опусти зброю, друже.]===],
+-- On guard, friend. The lady dragon will not give in without a fight.
+[3713908713] = [===[Будь напоготові, {стать:друже:подруго}. Ця леді-драконка не здасться без бою.]===],
+-- Onward!
+[3824045649] = [===[Вперед!]===],
+-- Thank you, old friend. You have done the right thing.
+[1441419270] = [===[Дякую, старий друже. Ти вчинив правильно.]===],
+-- The Dark Irons thought these tablets to be encoded. This is not any form of coding, it is the tongue of ancient dragon.
+[908563408] = [===[Дворфи Темного Заліза думали, що ці скрижалі зашифровано. Але це ніякий не шифр, це мова древніх драконів.]===],
+-- The masquerade is over, Lady Prestor. Or should I call you by your true name... Onyxia...
+[1789715785] = [===[Маскарад скінчився, леді Престор. Чи, може, назвати тебе справжнім ім'ям... Оніксіє...]===],
+-- Yawww!
+[369567623] = [===[Йааах!]===],
+-- You must do what you think is right, Marcus. We served together under Turalyon. He made us both the men that we are today. Did he err with me? Do you truly believe my intent is to cause harm to our alliance? Would I shame our heroes?
+[3543364549] = [===[Роби те, що вважаєш правильним, Маркусе. Ми разом служили під командуванням Тураліона. Він зробив нас обох тими, ким ми є сьогодні. Хіба він помилився в мені? Ти справді віриш, що я хочу зашкодити нашому Альянсу? Хіба я зганьбив би наших героїв?]===],
+-- You will not escape your fate, Onyxia. It has been prophesied - a vision resonating from the great halls of Karazhan. It ends now...
+[807327439] = [===[Тобі не уникнути своєї долі, Оніксіє. Це було передречено — видіння, що пролунало з великих залів Каражану. Тепер усьому кінець...]===],
+["!code"] = {
+["kwyuwdce.-itisgdtoseyuanfd"] = 2688138679,
+},
+},
+["Regthar Deathgate"] = { "Реґтар Згубобрама",
+-- A defender has fallen!
+[3941677297] = [===[Захисник поліг!]===],
+-- Beware, <name>!  Look to the west!
+[2160525597] = [===[Обережно, {ім'я:к}! Дивись на захід!#Beware, <name>!]===],
+-- The Kolkar invaders are retreating!
+[76346969] = [===[Колкарські загарбники відступають!]===],
+["!code"] = {
+["be.-lktotewt"] = 2160525597,
+},
+},
+["Relara Whitemoon"] = { "Релара Біломісяць",
+-- %s drinks the cure brought by <name>.
+[1081285081] = [===[%s випиває ліки, які {стать:приніс:принесла} {ім'я:н}.#brought by <name>.]===],
+-- %s stirs from her delirium.
+[2679658287] = [===[%s отямлюється від марення.]===],
+-- Mmh... my eyes are not so heavy now, father.  Can we go out and play?
+[526555666] = [===[Ммм... повіки вже не такі важкі, тату. Можна нам піти погратися надворі?]===],
+-- Mmmmh...
+[1972816535] = [===[Ммммм...]===],
+-- Uh... Father...?  Are you there?  I'm hungry... can I have some stew?
+[3025752473] = [===[Е... тату...? Ти тут? Я їсти хочу... можна мені трохи рагу?]===],
+["!code"] = {
+["dstecebtby.-"] = 1081285081,
+},
+},
+["Remorseful Highborne"] = { "розкаяна високородна",
+-- Cursed spirits! Let go of the past! The Crystal of Zin-Malor no longer binds you!
+[532812754] = [===[Прокляті духи! Відпустіть минуле! Кристал Зін-Малора більше не сковує вас!]===],
+-- Highborne spirits! Be at peace! The Crystal of Zin-Malor is whole once again!
+[2847123056] = [===[Духи високородних! Спочивайте з миром! Кристал Зін-Малора знову цілий!]===],
+-- Spirits of the Highborne! You may now rest! The curse of the crystal releases you!
+[2356904573] = [===[Духи високородних! Тепер ви можете спочити! Прокляття кристала відпускає вас!]===],
+},
+["Restless Soul"] = { "неупокоєна душа",
+-- FREE!!!
+[2640346802] = [===[СВОБОДА!!!]===],
+-- May Kel'Thuzad one day feel our vengeance.
+[250155273] = [===[Нехай колись Кел'Тузад відчує нашу помсту.]===],
+-- Praise be to Egan!
+[3544500462] = [===[Хвала Іґанові!]===],
+-- Rivendare must be destroyed!
+[2626902253] = [===[Рівендера треба знищити!]===],
+-- Thank you, <name>. My torment is now at an end.
+[4064799383] = [===[Дякую, {ім'я:к}. Моїм мукам нарешті кінець.#Thank you, <name>.]===],
+-- The curse ends!
+[995457325] = [===[Прокляттю кінець!]===],
+["!code"] = {
+["tkyu.-myttisnwataned"] = 4064799383,
+},
+},
+["Rhahk'Zor"] = { "Рак'Зор",
+-- VanCleef pay big for you heads!
+[2714999252] = [===[Ван-Кліф багато платити за ваші голови!]===],
+},
+["Rhapsody Shindigger"] = { "Рапсодій Жартогін",
+-- %s chugs his drink.
+[1390452227] = [===[%s одним духом вихиляє свій трунок.]===],
+-- Hiccup!
+[3162055176] = [===[Гик!]===],
+-- Ok, who pushed me down? Was it you, <name>? Someone turn the lights back on. Hiccup!
+[1428906669] = [===[Так, хто мене збив з ніг? Це ти, {ім'я:к}? Хай хтось знову запалить світло. Гик!#you, <name>?]===],
+-- One more sip of the ol' fire water and I'll be ready to talk. Hiccup! Cheers!
+[3018293406] = [===[Ще ковточок старої доброї вогняної водиці, і я готовий говорити. Гик! Будьмо!]===],
+-- So, <name>, I'm ready to tell you what happened in the Swamp of Sorrows. Hiccup!
+[2522665296] = [===[Отже, {ім'я:к}, я готовий розповісти тобі, що сталося на болоті Скорбот. Гик!#So, <name>, I'm]===],
+-- That should do it! Hiccup!
+[320773965] = [===[Оце має подіяти! Гик!]===],
+-- Time to brew up a Kalimdor Kocktail! Hiccup!
+[2991736869] = [===[Час замішати калімдорський коктейль! Гик!]===],
+["!code"] = {
+["okwopdmednwsityu.-setntelsbkonhp"] = 1428906669,
+["so.-imrytotlyuwthdintespofsshp"] = 2522665296,
+},
+},
+["Ribbly Screwspigot"] = { "Рібблі Гвинтокран",
+-- No!  Get away from me!  Help!!
+[1986043096] = [===[Ні! Відчепися від мене! Рятуйте!!]===],
+},
+["Rifleman Middlecamp"] = { "стрілець Депривал",
+-- %s misses again...
+[3602599234] = [===[%s знову промахується...]===],
+-- %s misses...
+[3096610983] = [===[%s промахується...]===],
+-- %s picks the orc target...
+[577855823] = [===[%s обирає мішень-орка...]===],
+-- %s quickly shoots the orc dummy...
+[248449561] = [===[%s швидко стріляє в манекен-орка...]===],
+-- %s shoots from the hip at the bottles...
+[158331303] = [===[%s стріляє по пляшках від стегна...]===],
+-- %s takes a more careful aim...
+[2960838128] = [===[%s ретельніше прицілюється...]===],
+-- %s takes aim at the bottles again...
+[124383251] = [===[%s знову цілиться в пляшки...]===],
+-- %s takes aim at the bottles...
+[3629764536] = [===[%s цілиться в пляшки...]===],
+-- %s turns to the paper target...
+[3206464571] = [===[%s повертається до паперової мішені...]===],
+},
+["Rifleman Wheeler"] = { "стрілець Колісник",
+-- %s casually points at the orc target...
+[4258529183] = [===[%s недбало показує на мішень-орка...]===],
+-- %s hits!
+[2489354758] = [===[%s влучає!]===],
+-- %s only hits the side of the box!
+[219786331] = [===[%s влучає лише в бік ящика!]===],
+-- %s quickly shoots the middle target dead center...
+[260010526] = [===[%s швидко влучає в самий центр середньої мішені...]===],
+-- %s then takes aim at the bottles...
+[3225973648] = [===[Тоді %s цілиться в пляшки...]===],
+},
+["Rift Spawn"] = { "породження розлому",
+-- %s escapes into the void!
+[2243321244] = [===[%s вислизає в порожнечу!]===],
+-- %s is angered and attacks!
+[3055137323] = [===[%s лютує й нападає!]===],
+-- %s is sucked into the coffer!
+[3688102395] = [===[%s втягується в скриньку!]===],
+},
+["Riggle Bassbait"] = { "Смикль Жерлиця",
+-- And the Tastyfish have gone for the week!   I will remain for another hour to allow you to turn in your fish!
+[3445369048] = [===[От і все, смачнориба пішла до наступного тижня! Я залишуся ще на годину, щоб ви встигли здати свою рибу!]===],
+-- Let the Fishing Tournament BEGIN!
+[2016944041] = [===[Нехай риболовний турнір ПОЧНЕТЬСЯ!]===],
+-- We have a winner!  <name> is the Master Angler!
+[2908161270] = [===[Маємо переможця! {Ім'я:н} — Рибалка-майстер!#<name> is the Master]===],
+["!code"] = {
+["wehewr.-istemrar"] = 2908161270,
+},
+},
+["Rigglefuzz"] = { "Смиколяп",
+-- %s cooks up a batch of spicy hot buzzard wings for <name>.
+[2617935525] = [===[%s готує для {ім'я:р} порцію гострющих крилець канюків.#for <name>.]===],
+-- %s grinds the pearls <name> gave him...
+[2646390178] = [===[%s товче перлини, отримані від {ім'я:р}...#pearls <name> gave]===],
+-- Look out!  We're under attack by a <target>!
+[2476924430] = [===[Обережно! На нас нападає {ціль:н}!#by a <target>!]===],
+-- Take that, beast!
+[544444106] = [===[Ось тобі, звірюко!]===],
+-- There we are.  A new batch of flash bombs!
+[3688332654] = [===[Ну от. Нова партія світлових бомб!]===],
+["!code"] = {
+["csupbhofsyhtbdwsfr.-"] = 2617935525,
+["gsteps.-gehm"] = 2646390178,
+["lkotweurakby.-"] = 2476924430,
+},
+},
+["Rin'ji"] = { "Рін'джі",
+-- Rin'ji can see the road now, <name>. Rin'ji knows the way home.
+[4230425241] = [===[Тепер Рін'джі бачить дорогу, {ім'я:к}. Рін'джі знає шлях додому.#road now, <name>.]===],
+-- Rin'ji is being attacked!
+[2783366128] = [===[На Рін'джі напали!]===],
+-- Rin'ji is free!
+[907944314] = [===[Рін'джі вільний!]===],
+-- Rin'ji needs help!
+[3973704414] = [===[Рін'джі потрібна допомога!]===],
+-- Rin'ji will tell you secret now... <name> should go to the Overlook Cliffs. Rin'ji hid something on island there.
+[4268149571] = [===[Тепер Рін'джі розкаже тобі секрет... {Ім'я:н} має піти до Оглядових круч. Рін'джі дещо сховав там на острові.#now... <name> should]===],
+-- You find it, you keep it! Don't tell no one that Rin'ji talked to you!
+[2194792684] = [===[Знайдеш — забирай собі! І нікому не кажи, шо Рін'джі з тобою говорив!]===],
+["!code"] = {
+["ricnseterdnw.-rikstewyhe"] = 4230425241,
+["riwltlyustnw.-sdgototeokcsrihdsgonidte"] = 4268149571,
+},
+},
+["Ringo"] = { "Рінґо",
+-- %s faints and falls onto the ground.
+[2370036299] = [===[%s непритомніє й падає на землю.]===],
+-- How am I feeling? Quite soaked, thank you.
+[2480605130] = [===[Як я почуваюся? Мокрий до нитки, дякую.]===],
+-- I am feeling a little better now, thank you.
+[2151779841] = [===[Мені вже трохи краще, дякую.]===],
+-- I'm not feeling so well...
+[4257460072] = [===[Мені якось недобре...]===],
+-- Maybe... you could carry me?
+[3513400637] = [===[Може... ти мене понесеш?]===],
+-- Oh... I'm feeling faint...
+[2930909629] = [===[Ох... мені млосно...]===],
+-- Remember, if I faint again, the water that Spraggle gave you will revive me.
+[1741263469] = [===[Пам'ятай: якщо я знову знепритомнію, вода від Сулиці приведе мене до тями.]===],
+-- Spraggle! I didn't think I'd make it back!
+[1827454286] = [===[Сулице! Я вже й не думав, що повернуся!]===],
+-- The heat... I can't take it...
+[4253667359] = [===[Ця спека... Я не витримую...]===],
+-- Ugh.
+[600579208] = [===[Ох.]===],
+-- Uuuuuuggggghhhhh....
+[180839355] = [===[Оооооохххххх....]===],
+-- Well, I'm not sure how far I'll make it in this state... I'm feeling kind of faint...
+[952475091] = [===[Ну, не знаю, чи далеко я зайду в такому стані... Мені якось млосно...]===],
+-- Where... Where am I?
+[1081608273] = [===[Де... Де я?]===],
+-- Yes, I must go on.
+[2998178828] = [===[Так, мені треба йти далі.]===],
+},
+["Rizz Loosebolt"] = { "Різз Незатяг",
+-- Heeeeeeeeeeeeellllllllllllllllllllllllp!!!
+[781660875] = [===[Рятууууууууууууйтеееееееееееееее!!!]===],
+-- Help me! Help me! Don't let them eat me!
+[2712493695] = [===[Рятуйте! Рятуйте! Не дай їм мене з'їсти!]===],
+-- I don't want to be a meal for an ogre! Please save me!
+[4127244978] = [===[Я не хочу стати обідом для огра! Будь ласка, врятуй мене!]===],
+-- Please save me!
+[3524768729] = [===[Будь ласка, врятуй мене!]===],
+},
+["Rockbiter"] = { "Скелекус",
+-- I'm so glad yer back, Shay. Please, don't ever run off like that again! What would I tell yer parents if I lost ya?
+[617647771] = [===[Як я радий, шо ти вернулася, Шей. Прошу, ніколи більше так не тікай! Шо б я сказав твоїм батькам, якби тебе загубив?]===],
+},
+["Roger"] = { "Роджер",
+-- Fishing sounds good.
+[2922364994] = [===[Можна й порибалити.]===],
+-- So what do you want to do today?
+[1212684317] = [===[То що ти хочеш сьогодні робити?]===],
+},
+["Rogvar"] = { "Роґвар",
+-- Her methods are cowardly.  She reminds me of the Forsaken apothecaries.
+[3625171583] = [===[Її методи боягузливі. Вона нагадує мені аптекарів відречених.]===],
+},
+["Role Dreuger"] = { "Роул Друґер",
+-- Constant bickering will get us nowhere.  We need to take action.
+[245203085] = [===[Безкінечні суперечки нас нікуди не приведуть. Треба діяти.]===],
+-- The Council of Duskwood must take action.  Evil lingers in the air.
+[232856030] = [===[Рада Смерколісся мусить діяти. У повітрі витає зло.]===],
+-- The people of Darkshire expect more from the Council.  We cannot let them suffer from this unholy wrath which plagues us.
+[1881619313] = [===[Жителі Темнодолу чекають від Ради більшого. Ми не можемо дозволити, щоб вони страждали від цієї нечестивої люті, що спіткала нас.]===],
+},
+["Roman"] = { "Роман",
+-- I don't think there's any fish in these canals.
+[2483671022] = [===[Здається, у цих каналах немає жодної риби.]===],
+-- I got worm guts on my shoes.
+[2165848646] = [===[У мене на черевиках черв'ячі кишки.]===],
+-- Something smells funny.
+[3212772492] = [===[Щось тут дивно пахне.]===],
+-- Worm goes on the hook, hook goes in the water. Fish is in the water, our fish.
+[1494966249] = [===[Черв'як — на гачок, гачок — у воду. Риба — у воді, наша риба.]===],
+},
+["Rookery Hatcher"] = { "доглядачка Гніздів'я",
+-- Intruders are destroying our eggs!  Stop!!
+[24095994] = [===[Чужинці нищать наші яйця! Стійте!!]===],
+},
+["Royal Dreadguard"] = { "королівський жахостраж",
+-- The Scourge are at the entrance to the Royal Quarter!  Kill them!!
+[1822549442] = [===[Скара біля входу до Королівського кварталу! Убийте їх!!]===],
+},
+["Ruul Snowhoof"] = { "Руул Сніжне Копито",
+-- Thank you for freeing me.  Speak with my sister in Splintertree.  I... I must find a place to rest...
+[3793757325] = [===[Дякую, що {стать:визволив:визволила} мене. Поговори з моєю сестрою на заставі при Тріснутому Дереві. Мені... мені треба десь відпочити...]===],
+},
+["Saean"] = { "Саян",
+-- Sorry, Huldar... But it seems I've misled you.
+[1556466823] = [===[Вибач, Гулдаре... Але, схоже, я ввів тебе в оману.]===],
+},
+["Sammy"] = { "Семмі",
+-- HEY! No fair!
+[175596994] = [===[ГЕЙ! Так нечесно!]===],
+-- You cheated!
+[514758477] = [===[Ти шахруєш!]===],
+},
+["Sapphiron"] = { "Сапфірон",
+-- %s takes in a deep breath...
+[1175933178] = [===[%s робить глибокий вдих...]===],
+},
+["Sara Balloo"] = { "Сара Баллу",
+-- %s reads Sully's letter page by page.
+[3330047440] = [===[%s читає лист Саллі сторінку за сторінкою.]===],
+-- This isn't fair!  My dearest Sully!  Come back to me!  No, <name>!  Why did you bring me such news!
+[1876496170] = [===[Це несправедливо! Мій найдорожчий Саллі! Повернися до мене! Ні, {ім'я:к}! Навіщо ти {стать:приніс:принесла} мені такі новини!#No, <name>!]===],
+["!code"] = {
+["tsitfrmydtsycebktomeno.-wyddyubgmeshns"] = 1876496170,
+},
+},
+["Sargath"] = { "Сарґат",
+-- %s fades into the mist...
+[173823523] = [===[%s розчиняється в тумані...]===],
+-- Athrikus came to us. He told us that he could save us from harm. He cast a spell upon us to protect us from harm.
+[1897153962] = [===[Атрік прийшов до нас. Він сказав, що може вберегти нас від лиха. І наклав на нас чари, які мали нас захистити.]===],
+-- He worried that his power weakened, that soon even we last of his precious soulgems would fade and die.
+[3588647658] = [===[Він тривожився, що його сила слабне, що незабаром навіть ми, останні з його дорогоцінних каменів душі, згаснемо й помремо.]===],
+-- His lieutenant, Ilkrud Magthrull possesses a tome which might indicate the location of the remaining soulgems.
+[3105401301] = [===[Його лейтенант, Ілкруд Маґтрулл, має фоліант, з якого можна дізнатися, де решта каменів душі.]===],
+-- In the throes of the Sundering, Ameth'Aran was at the whim of the terror that gripped the land. There was little hope for survival.
+[3352013041] = [===[У вирі Розколу Амет'Аран опинився у владі жаху, що охопив землю. Надії вижити майже не було.]===],
+-- There were hundreds imprisoned by his spell. Now only a few remain in their prisons. He would speak to us sometimes.
+[3324159534] = [===[Його чари ув'язнили сотні з нас. Тепер у в'язницях лишилося тільки кілька. Часом він говорив до нас.]===],
+-- When the shaking stopped, his true motives were revealed. We were trapped, and he was slowly draining our powers.
+[3771693372] = [===[Коли земля перестала тремтіти, відкрилися його справжні наміри. Ми опинилися в пастці, а він поволі висмоктував нашу силу.]===],
+},
+["Sayge"] = { "Вщун",
+-- Come speak with me, and what once was cloudy shall become crystal clear.
+[2522873506] = [===[Поговори зі мною, і те, що було туманним, стане кришталево ясним.]===],
+-- Come to me true believers, and see what the future holds for you!
+[2327354351] = [===[Підходьте до мене, вірні, і дізнайтеся, що вам готує майбутнє!]===],
+-- Fear not!  All fortunes can be discerned for those who know the way.
+[3209141599] = [===[Не бійся! Будь-яку долю можна розгадати, якщо знаєш як.]===],
+-- The longer you wait, the less future you have for me to foretell.
+[2844159616] = [===[Що довше ти зволікаєш, то менше лишається майбутнього, яке я можу тобі передбачити.]===],
+},
+["Scarlet Cavalier"] = { "кавалерист Багряного Походу",
+-- Hey, what's going on over there? Sir, are you alright? Sir??
+[921777484] = [===[Гей, що там відбувається? Сер, з вами все гаразд? Сер??]===],
+-- Highlord Fordring, are you alright?
+[59743504] = [===[Верховний повелителю Фордрінґу, з вами все гаразд?]===],
+-- Sir?
+[4231503449] = [===[Сер?]===],
+-- Something is wrong with the Highlord. Do something!
+[3182381132] = [===[З верховним повелителем щось не так. Зробіть щось!]===],
+-- What the...
+[217208234] = [===[Що за...]===],
+},
+["Scarlet Commander Mograine"] = { "командир Багряного Походу Моґрейн",
+-- Arise, my champion!
+[758207027] = [===[Повстань, мій чемпіоне!]===],
+-- Begone!
+[3285077554] = [===[Геть звідси!]===],
+-- Enough of this madness!
+[3338210086] = [===[Досить цього божевілля!]===],
+-- Father... But... How?
+[3583859302] = [===[Батьку... Але... Як?]===],
+-- Forgive me, father! Please...
+[2031799682] = [===[Прости мене, батьку! Благаю...]===],
+-- You hold my father's blade, <name>. My soldiers are yours TO control, my <Lord/Lady>. Take them... LEAD them... The impure must be purged. They must be cleansed of their taint.
+[4052175934] = [===[Ви тримаєте клинок мого батька, {ім'я:к}. Мої воїни підкоряються ВАМ, {стать:мій лорде:моя леді}. Беріть їх... ВЕДІТЬ їх... Нечистих треба викорінити. Їх треба очистити від скверни.#father's blade, <name>.#my <Lord/Lady>.]===],
+["!code"] = {
+["yuhdmyfsbe.-myssaeystoclmyl.tetmldtmteiemt"] = 4052175934,
+},
+},
+["Scarlet Mage"] = { "маг Багряного Походу",
+-- Assist us! The enemy is breaking through our lines!
+[3259437374] = [===[Допоможіть нам! Ворог прориває наші лави!]===],
+-- Forgive me, my brothers...
+[1208045422] = [===[Пробачте мені, браття...]===],
+-- Help! We're being overwhelmed!
+[744109020] = [===[Допоможіть! Нас ось-ось здолають!]===],
+-- No... this can't be the end...
+[3066341838] = [===[Ні... невже це кінець...]===],
+-- Reinforcements needed! We're under heavy attack!
+[1921298576] = [===[Потрібне підкріплення! Ворог щосили тисне!]===],
+},
+["Scarlet Priest"] = { "жрець Багряного Походу",
+-- Assist us! The enemy is breaking through our lines!
+[3259437374] = [===[Допоможіть нам! Ворог прориває наші лави!]===],
+-- Forgive me, my brothers...
+[1208045422] = [===[Пробачте мені, браття...]===],
+-- No... this can't be the end...
+[3066341838] = [===[Ні... невже це кінець...]===],
+-- Reinforcements needed! We're under heavy attack!
+[1921298576] = [===[Потрібне підкріплення! Ворог щосили тисне!]===],
+},
+["Scarlet Scryer"] = { "провидець Багряного Походу",
+-- Confess and we shall set you free.
+[3204606156] = [===[Зізнайся, і ми тебе відпустимо.]===],
+-- What?  Oh no, I don't care what you have to say.  I just enjoy inflicting pain.
+[434241524] = [===[Що? О ні, мені байдуже, що ти скажеш. Я просто люблю завдавати болю.]===],
+-- You will talk eventually.  You might as well spill it now.
+[982004044] = [===[Рано чи пізно ти заговориш. Тож краще викладай усе зараз.]===],
+},
+["Scarlet Torturer"] = { "мучитель Багряного Походу",
+-- Confess and we shall set you free.
+[3204606156] = [===[Зізнайся, і ми тебе відпустимо.]===],
+-- What?  Oh no, I don't care what you have to say.  I just enjoy inflicting pain.
+[434241524] = [===[Що? О ні, мені байдуже, що ти скажеш. Я просто люблю завдавати болю.]===],
+-- You will talk eventually.  You might as well spill it now.
+[982004044] = [===[Рано чи пізно ти заговориш. Тож краще викладай усе зараз.]===],
+},
+["Scarlet Trainee"] = { "новобранець Багряного Походу",
+-- The master has fallen!  Avenge him, my brethren!
+[161270652] = [===[Повелитель загинув! Помстіться за нього, брати мої!]===],
+},
+["Scarlet Vanguard"] = { "передовик Багряного Походу",
+-- The Scarlet Crusade shall not fail in its mission!
+[1689772905] = [===[Багряний Похід виконає свою місію!]===],
+},
+["Scarshield Infiltrator"] = { "шпигун Рубаного Щита",
+-- Ah, <race>, you have returned!
+[108143248] = [===[А, {раса:к}, ти {стать:повернувся:повернулася}!#Ah, <race>, you]===],
+-- At last - one among you is worthy of my knowledge. Worry not - I have probed your thoughts, no harm will come to you.
+[1323712150] = [===[Нарешті хтось із вас гідний моїх знань. Не бійся: я зазирнув у твої думки, тобі нічого не загрожує.]===],
+-- Begone, mortal. You are not worthy of my knowledge.
+[2660842639] = [===[Геть, {стать:смертний:смертна}. Ти не {стать:гідний:гідна} моїх знань.]===],
+-- I have discerned the path that you must take. Are you prepared?
+[3426836702] = [===[Я бачу шлях, яким ти маєш піти. Ти {стать:готовий:готова}?]===],
+-- Listen carefully, for the lord of Blackrock will surely destroy you, should you not be prepared.
+[498847338] = [===[Слухай уважно, бо якщо ти не підготуєшся, лорд Чорноскельної гори неодмінно тебе знищить.]===],
+["!code"] = {
+["ah..yuherd"] = 108143248,
+},
+},
+["Scholomance Dark Summoner"] = { "темний закликач Некроситету",
+-- Hmmm, this one looks like something that would be better off as a windchime. Take notes class... This is NOT what you want to summon in the heat of battle.
+[3317375599] = [===[Хм-м, із цього вийшла б хіба що музика вітру. Записуйте, учні... Ось такого НЕ варто закликати в розпалі бою.]===],
+-- Note the weak binding structure of this one. Be sure to finish your incantations or this is what you will end up with.
+[1265802750] = [===[Зверніть увагу, які слабкі в цього чари зв'язування. Неодмінно завершуйте заклинання, бо інакше отримаєте ось таке.]===],
+-- Now this is an example of what not to summon. Look, it's frail and brittle. One good whack from a mace will send bone shards flying.
+[714952393] = [===[А ось приклад того, кого не варто закликати. Погляньте, він кволий і крихкий. Один добрий удар булавою — і кістки розлетяться на друзки.]===],
+-- This one is slightly better than the last. However, it still suffers from the same flimsy bone structure as the others. When you summon one of these, you are on the right path.
+[3111980670] = [===[Цей трохи кращий за попереднього. Проте в нього такий самий благенький кістяк, як і в інших. Якщо у вас виходить такий, ви на правильному шляху.]===],
+-- Wow, this one is just plain useless. Let me try again.
+[2996860854] = [===[Ого, цей узагалі ні на що не годиться. Спробую ще раз.]===],
+},
+["Scout Galiaan"] = { "розвідник Галіаан",
+-- Lots of gnoll activity reported in the Gold Coast Quarry and the Jangolode Mine.
+[371423126] = [===[Повідомляють, що в кар'єрі Золотого берега й копальні Джанґолода гноли дуже пожвавилися.]===],
+},
+["Scout Riell"] = { "розвідниця Ріелла",
+-- Defias activity reported on the costal horizon.  All clear on Sentinel Hill.
+[3880728767] = [===[Біля узбережжя на горизонті помічено рух Непокірних. На Сторожовому пагорбі все чисто.]===],
+},
+["Seer Ravenfeather"] = { "провидиця Вороняче Перо",
+-- Peace and patience be with you, <name>. Remain strong always.
+[2890079828] = [===[Нехай мир і терпіння будуть з тобою, {ім'я:к}. І ніколи не втрачай сили.#with you, <name>.]===],
+["!code"] = {
+["peadpebewhyu.-rnsgas"] = 2890079828,
+},
+},
+["Seer Wiserunner"] = { "провидець Мудроплин",
+-- I've been expecting you, <name>.
+[1642822309] = [===[Я чекав на тебе, {ім'я:к}.#expecting you, <name>.]===],
+["!code"] = {
+["iebnegyu.-"] = 1642822309,
+},
+},
+["Seereth Stonebreak"] = { "Сірет Камнелом",
+-- I fear we may never soothe them...
+[28634353] = [===[Боюся, ми ніколи їх не заспокоїмо...]===],
+-- The spirits of Stonetalon still rage, <name>.
+[3246885222] = [===[Духи Каміннопазуристих гір досі лютують, {ім'я:к}.#still rage, <name>.]===],
+["!code"] = {
+["tessofsnslre.-"] = 3246885222,
+},
+},
+["Sentinel Arynia Cloudsbreak"] = { "вартова Аринія Хмарелам",
+-- Mist! I feared I would never see you again! Yes, I am well, do not worry for me. You must rest and recover your health.
+[3955807070] = [===[Імло! Я боялася, що більше ніколи тебе не побачу! Так, зі мною все гаразд, не хвилюйся за мене. Тобі треба відпочити й набратися сил.]===],
+},
+["Sentinel Aynasha"] = { "стражниця Айнаша",
+-- I've run out of arrows! I'm afraid if any more come you will need to take them on by yourself my friend.
+[2053168936] = [===[У мене скінчилися стріли! Боюся, якщо нападуть ще, тобі доведеться битися з ними {стать:самому:самій}, {стать:друже:подруго}.]===],
+-- My leg feels much better now, the remedy must be working. If you will excuse me, I must go report to my superiors about what has transpired here.
+[895699123] = [===[Нозі вже набагато краще, ліки, мабуть, діють. Вибач, але мені треба доповісти командуванню про те, що тут сталося.]===],
+-- Please speak with Sentinel Onaeya at Maestra's Post in Ashenvale, she will see to it that you are properly rewarded for your bravery this day.
+[3153578188] = [===[Будь ласка, поговори зі стражницею Онеєю на заставі Маєстри в Ясенедолі. Вона подбає, щоб тебе гідно винагородили за сьогоднішню відвагу.]===],
+-- Praise Elune! I don't know if I could have survived the day without you, friend.
+[3634369265] = [===[Хвала Елуні! Не знаю, чи пережила б я цей день без тебе, {стать:друже:подруго}.]===],
+-- Wait... did you hear that? Something approaches from the west!
+[2108687428] = [===[Стривай... чуєш? Щось наближається із заходу!]===],
+},
+["Sentinel Glynda Nal'Shea"] = { "стражниця Ґлінда Нал'Шеа",
+-- A corruption taints our sacred forest.
+[3038660006] = [===[Якась порча вражає наш священний ліс.]===],
+-- I sense danger deep within the grove...
+[1187881231] = [===[Я відчуваю небезпеку в глибині гаю...]===],
+-- Something needs to be done about the Blackwood tribe.
+[103763405] = [===[Треба щось робити з племенем Чорнолісних.]===],
+-- The Blackwood tribe is disrupting our sacred lands.
+[3423630654] = [===[Плем'я Чорнолісних порушує спокій наших священних земель.]===],
+-- The Blackwood tribe must not be permitted to interfere with the progress of nature.
+[2421469759] = [===[Не можна дозволити племені Чорнолісних втручатися в хід природи.]===],
+-- The forest spirits are uneasy...
+[1422330138] = [===[Духи лісу неспокійні...]===],
+},
+["Sentinel Selarin"] = { "стражниця Селарін",
+-- Hopefully I can send a worthy few to help Ashenvale and the Sentinels.
+[2517418299] = [===[Сподіваюся, я зможу послати кількох гідних на допомогу Ясенедолу й Вартовим.]===],
+-- Terenthis, Raene sent me to find you. The Sentinels are in need of help in Ashenvale.
+[3625651964] = [===[Терентісе, Рене послала мене знайти тебе. Вартовим у Ясенедолі потрібна допомога.]===],
+-- Thank you again, Terenthis. I shall return again if more help is needed. Until then, please send more adventurers to Ashenvale
+[3412261656] = [===[Ще раз дякую, Терентісе. Я повернуся, якщо знадобиться ще допомога. А доти, будь ласка, відправляй до Ясенедолу більше шукачів пригод.]===],
+-- Thank you, Terenthis. I shall remain here for as long as I can.
+[2306713386] = [===[Дякую, Терентісе. Я залишуся тут, скільки зможу.]===],
+},
+["Sentry Point Captain"] = { "капітан Караульної вежі",
+-- Atten...HUT!
+[1371641328] = [===[Струн...КО!]===],
+},
+["Serge Hinott"] = { "Серж Гінотт",
+-- Whoops!
+[4146432890] = [===[Ой!]===],
+},
+["Sergeant Houser"] = { "сержант Домовик",
+-- Alright you sorry sacks of bones. Let's see what you've got. Strike your opponent, and don't stop till I say so.
+[1106978805] = [===[Ну що, жалюгідні мішки з кістками. Покажіть, на що ви здатні. Бийте супротивника й не зупиняйтеся, доки я не скажу.]===],
+-- The sword isn't a tool, it's an extension of you. I expect better!
+[941629584] = [===[Меч — не знаряддя, а продовження вас самих. Я чекаю кращого!]===],
+-- These piles of wood and straw may show mercy, but the Lich King won't!
+[627000870] = [===[Ці купи дерева й соломи, може, й змилуються над вами, але Король-ліч — ні!]===],
+-- You sorry sacks of maggot flesh can do better than that, now prove it!
+[1404217597] = [===[Ви, жалюгідні мішки червивого м'яса, здатні на більше, тож доведіть це!]===],
+-- You're dead, not buried. Now show me your best!
+[867722709] = [===[Ви мертві, а не поховані. Тож покажіть усе, що вмієте!]===],
+},
+["Sergeant Yazra Bloodsnarl"] = { "сержант Язра Кроворев",
+-- The Frostwolf Quartermaster is southwest of this bunker.  Enter the bunker and then exit on the right, you'll see the quartermaster a short way down the path.
+[4052045242] = [===[Квартирмейстер Морозних Вовків — на південний захід від цього бункера. Зайди в бункер і вийди праворуч — трохи далі стежкою побачиш квартирмейстера.]===],
+},
+["Sergeant Yohwa"] = { "сержантка Йогва",
+-- Very good.  You are relieved, private.  Rest, but don't get too comfortable.  Kurzen won't leave us alone forever.
+[1275151446] = [===[Добре. Ти вільний, рядовий. Відпочинь, але не розслабляйся. Курцен недовго даватиме нам спокій.]===],
+},
+["Sergra Darkthorn"] = { "Серґра Темношип",
+-- The spirit of Echeyakee flows through you, <name>.
+[4220978372] = [===[Тебе сповнює дух Ечеякі, {ім'я:к}.#you, <name>.]===],
+["!code"] = {
+["testofeefsthyu.-"] = 4220978372,
+},
+},
+["Serpent Messenger"] = { "змій-посланець",
+-- %s gives message to Apothecary Zamah.
+[3499374825] = [===[%s передає повідомлення аптекарці Замі.]===],
+},
+["Servant of Alexi Barov"] = { "слуга Алексія Барового",
+-- How dare you?!
+[448816259] = [===[Як ти смієш?!]===],
+-- I don't get paid enough for this!
+[2242859956] = [===[Мені за таке надто мало платять!]===],
+-- I'm going to dust you into oblivion!
+[2546340177] = [===[Я зітру тебе на порох!]===],
+-- Spot of tea, gov'na?
+[2612102676] = [===[Чайку не бажаєте, {стать:пане:пані}?]===],
+-- Time to take out the trash!
+[528382900] = [===[Час винести сміття!]===],
+},
+["Servant of Sevine"] = { "слуга Севіни",
+-- Finally, released from her cursed grasp. Father, I come...
+[2910882497] = [===[Нарешті її прокляті лещата розімкнулися. Батьку, я йду...]===],
+},
+["Servant of Weldon Barov"] = { "слуга Велдона Барова",
+-- How dare you?!
+[448816259] = [===[Як ти смієш?!]===],
+-- I don't get paid enough for this!
+[2242859956] = [===[Мені за таке надто мало платять!]===],
+-- I'm going to dust you into oblivion!
+[2546340177] = [===[Я зітру тебе на порох!]===],
+-- Spot of tea, gov'na?
+[2612102676] = [===[Чайку не бажаєте, {стать:пане:пані}?]===],
+-- Time to take out the trash!
+[528382900] = [===[Час винести сміття!]===],
+},
+["Servant of the Hand"] = { "слуга Руки",
+-- The Soulflayer is defeated!  Our leader, Molthor, now calls more of his servants...
+[4163724935] = [===[Здирача душ знищено! Наш провідник Молтор тепер скликає нових слуг...]===],
+},
+["Servo"] = { "Серво",
+-- Brzt... click... whir...
+[3855582046] = [===[Бжжт... клац... вжжж...]===],
+-- Gizmos... check. Doothingies... check. Wizzers... check.
+[4017798372] = [===[Штукенції... є. Отакенції... є. Вжикалки... є.]===],
+-- I am well versed in over 4 languages.
+[1014002693] = [===[Я досконало володію понад чотирма мовами.]===],
+-- It can get really hot here in the Badlands. But at least it's a dry heat.
+[1229138200] = [===[У Безплідних краях буває дуже спекотно. Зате хоч спека суха.]===],
+-- It is dangerous here, master. But I shall help stand guard.
+[1964609842] = [===[Тут небезпечно, господарю. Але я допоможу стояти на варті.]===],
+-- Master, where have all the trees gone?
+[29744508] = [===[Господарю, куди поділися всі дерева?]===],
+-- One day I'll be a real boy.
+[3959814990] = [===[Колись я стану справжнім хлопчиком.]===],
+-- Protect master!
+[1259477054] = [===[Захистити господаря!]===],
+-- We can make it better, stronger, faster. We have the technology. We have the magic.
+[4040018696] = [===[Ми можемо зробити його кращим, сильнішим, швидшим. У нас є технології. У нас є магія.]===],
+},
+["Sethir the Ancient"] = { "Сетір Древній",
+-- Filth! Filth everywhere! The forests must be cleansed!
+[576704019] = [===[Бруд! Скрізь бруд! Ліси треба очистити!]===],
+-- I know you are there, rogue. Leave my home or join the others at the bottom of the world tree.
+[2187566951] = [===[Я знаю, що ти тут, {стать:пройдисвіте:пройдисвітко}. Забирайся з мого дому, або ляжеш поруч з іншими біля підніжжя Світового Дерева.]===],
+-- It is hopeless. Cutting one down results in two new growths.
+[2657596933] = [===[Це безнадійно. Зрубаєш один пагін - а на його місці виростають два нові.]===],
+-- The end of days is upon us! May the earth embrace my flesh and bones.
+[3221621853] = [===[Настав кінець світу! Нехай земля прийме мою плоть і кості.]===],
+},
+["Shade of Eranikus"] = { "Тінь Ераніка",
+-- This evil cannot be allowed to enter this world!  Come my children!
+[3514850279] = [===[Не можна дозволити цьому злу проникнути в наш світ! До мене, діти мої!]===],
+},
+["Shade of Hakkar"] = { "Тінь Гаккара",
+-- HAKKAR LIVES!
+[2740628973] = [===[ГАККАР ЖИВЕ!]===],
+-- I AM NEAR!
+[1324934624] = [===[Я ВЖЕ БЛИЗЬКО!]===],
+-- I DRAW CLOSER TO THIS WORLD!
+[765193722] = [===[Я НАБЛИЖАЮСЯ ДО ЦЬОГО СВІТУ!]===],
+-- I TASTE THE BLOOD OF LIFE!
+[3590250475] = [===[Я СМАКУЮ КРОВ ЖИТТЯ!]===],
+-- NOOOO!!
+[1108846365] = [===[НІІІІ!!]===],
+},
+["Shadow of Doom"] = { "тінь приречення",
+-- Our dark master has noticed your trifling, and sends me to bring a message... of doom!
+[2331098235] = [===[Наш темний володар помітив твою мишачу метушню й послав мене з вісткою... про твою загибель!]===],
+-- These heroics mean nothing, <class>.  Your future is sealed and your soul is doomed to servitude!
+[3971645903] = [===[Твоє геройство нічого не варте, {клас:к}. Твою долю вирішено, а душу приречено на рабство!#nothing, <class>.]===],
+-- You will not stop our deepening shadow, <class>.  Now... join us!  Join the ranks of the Chosen!
+[378366484] = [===[Тобі не спинити нашої тіні, що дедалі густішає, {клас:к}. А тепер... приєднуйся до нас! Стань до лав Обраних!#deepening shadow, <class>.]===],
+-- Your battle here is but the smallest mote of a world wide invasion, whelp!  It is time you learned of the powers you face!
+[197139582] = [===[Твоя битва тут — лише порошинка у вторгненні, що охопило весь світ, щеня! Час тобі дізнатися, з якими силами ти маєш справу!]===],
+["!code"] = {
+["tehsmnng..yrfeissdadyrslisddtose"] = 3971645903,
+["yuwlntspordgsw..nwjnusjntersoftecn"] = 378366484,
+},
+},
+["Shadow of Lexlort"] = { "тінь Лекслорта",
+-- %s raises his hand and then lowers it.
+[2639645138] = [===[%s піднімає руку, а потім опускає її.]===],
+-- End him...
+[63947366] = [===[Покінчи з ним...]===],
+-- Grark Lorkrub, you have been charged and found guilty of treason against the Horde. How you plead is unimportant. High Executioner Nuzrak, step forward.
+[697662006] = [===[Ґрарку Лоркрубе, тебе звинувачено й визнано винним у зраді Орді. Визнаєш ти провину чи ні — неважливо. Верховний кате Нузраку, вийди вперед.]===],
+-- You, soldier, report back to Kargath at once!
+[1506980094] = [===[Ти, солдате, негайно повертайся до Карґата з доповіддю!]===],
+},
+["Shadowed Spirit"] = { "темний дух",
+-- %s recoils in pain as the Judgement of Light washes over it!
+[2271311364] = [===[%s з болем відсахується, коли його огортає Присуд світла!]===],
+},
+["Shadowmage Vivian Lagrave"] = { "тінемагиня Вівіан Лягроб",
+-- %s blushes.
+[3919711841] = [===[%s червоніє.]===],
+-- %s claps excitedly.
+[465604088] = [===[%s захоплено плескає в долоні.]===],
+-- Oh, do tell! The suspense alone is enough to make a girl scream!
+[287865919] = [===[Ой, розповідай же! Від такої інтриги будь-яка дівчина закричить!]===],
+-- Oh, how positively delightful!
+[4239190916] = [===[Ой, як же це чудово!]===],
+-- So what's this new plague all about?
+[4090403159] = [===[То що там за нова чума?]===],
+-- You are indeed powerful, <name>. Come to me if it is more work that you seek.
+[2188012583] = [===[Ти справді {стать:могутній:могутня}, {ім'я:к}. Якщо шукаєш ще роботи, приходь до мене.#powerful, <name>.]===],
+["!code"] = {
+["yuaeidpl.-cetomeifitismewkttyusk"] = 2188012583,
+},
+},
+["Shadowy Assassin"] = { "тіньовий вбивця",
+-- The Magistrate is too well protected. Retreat!
+[3752019550] = [===[Війт надто добре захищений. Відступаємо!]===],
+-- The meddlers shall pay for their interference. Retreat to the shadows!
+[795382219] = [===[Ці пронози поплатяться за своє втручання. Відступаємо в тінь!]===],
+-- You may have succeeded in stopping us this time, but we shall return-- this we assure you!
+[2675137779] = [===[Цього разу тобі, може, й вдалося нас зупинити, але ми повернемося, можеш не сумніватися!]===],
+},
+["Shael'dryn"] = { "Шел'дрін",
+-- Hehe... I made a pun, didn't I? Druidic in nature... I'm so funny.
+[651443350] = [===[Хе-хе... Я скаламбурила, правда? Друїдський за природою... Яка ж я дотепна.]===],
+-- Now, then... the rod. Let's see about fixing it, shall we?
+[3414858206] = [===[Отже... жезл. Ну що, спробуймо його полагодити?]===],
+-- The rod's design is simple. Dartol didn't use his arcane knowledge in its creation... it is more druidic in nature.
+[3191995044] = [===[Будова жезла проста. Створюючи його, Дартол не вдавався до своїх арканічних знань... він радше друїдський за своєю природою.]===],
+-- There! Now it just needs to be recharged...
+[3337568764] = [===[Готово! Тепер його треба лише перезарядити...]===],
+},
+["Shakes O'Breen"] = { "Тряс О'Брін",
+-- All hands to battle stations! Naga incoming!
+[3523459008] = [===[Усім на бойові пости! Наги наступають!]===],
+-- If we can just hold them now, I am sure we will be in the clear.
+[3918908706] = [===[Тільки б зараз їх стримати, і тоді, певен, небезпека мине.]===],
+-- Wait, <name>!!! It looks like we're going to need some help here...
+[121145816] = [===[Стривай, {ім'я:к}!!! Схоже, нам тут знадобиться допомога...#Wait, <name>!!!]===],
+["!code"] = {
+["wt.-itlsleweggtondsehphe"] = 121145816,
+},
+},
+["Shay Leafrunner"] = { "Шей Листогін",
+-- %s begins to wander off.
+[3310417706] = [===[%s починає кудись відходити.]===],
+-- Are we taking the scenic route?
+[179502697] = [===[Ми що, йдемо наймальовничішою дорогою?]===],
+-- Are you sure this is the right way? Maybe we should go this way instead...
+[584370701] = [===[А ми точно правильно йдемо? Може, краще піти ось сюди...]===],
+-- Don't forget to get my bell out of the chest here. And remember, if do happen to wander off, just ring it and I'll find you again.
+[2706869249] = [===[Не забудь узяти мій дзвіночок зі скрині ось тут. І пам'ятай: якщо я раптом кудись забреду, просто подзвони в нього, і я знову тебе знайду.]===],
+-- Hmmm, I wonder what's over this way?
+[3332848141] = [===[Хм-м, цікаво, а що там, у тому боці?]===],
+-- I can't help it, really. This is just such a beautiful place.
+[3634170904] = [===[Нічого не можу з собою вдіяти, правда. Тут просто так гарно.]===],
+-- Oh, I wandered off again.  I'm sorry.
+[2917857697] = [===[Ой, я знову кудись забрела. Вибач.]===],
+-- Oh, here you are, Rockbiter! I'm sorry, I know I'm not supposed to wander off.
+[3665067585] = [===[О, ось і ти, Скелекусе! Вибач, я знаю, що мені не можна нікуди відходити.]===],
+-- Oh, there you are!
+[290748581] = [===[О, ось ти де!]===],
+-- Oh, what a beautiful flower over there...
+[965309459] = [===[Ой, яка гарна квітка он там...]===],
+-- The bell again, such a sweet sound.
+[3074627666] = [===[Знову дзвіночок... Такий милий звук.]===],
+-- These trees are quite glorious, aren't they?
+[4284898279] = [===[Які чудові ці дерева, правда ж?]===],
+-- This is quite an adventure!
+[1908040992] = [===[Оце так пригода!]===],
+},
+["Shellene"] = { "Шеллен",
+-- All will be well children.  The Light shall see to that!
+[1801471685] = [===[Усе буде добре, діти. Світло про це подбає!]===],
+-- I believe you children are our future...
+[4201828652] = [===[Я вірю, що ви, діти, — наше майбутнє...]===],
+-- It's so sad for you poor children.
+[410070407] = [===[Мені так шкода вас, бідолашні діти.]===],
+-- Now children stop that!  I mean it!
+[2075685140] = [===[Ану, діти, припиніть! Я не жартую!]===],
+},
+["Shenthul"] = { "Шентул",
+-- %s prepares the Shattered Salute! *PAY ATTENTION!*
+[1671272412] = [===[%s готується виконати вітання Розтрощеної Руки! *УВАГА!*]===],
+-- <name>, pay very close attention to what I do and follow my instructions precisely. To not heed my words is to sign your own death warrant, as Taskmaster Fizzule is VERY well versed in the ways of the warrior and the assassin.
+[3326150289] = [===[{Ім'я:к}, дуже уважно стеж за тим, що я роблю, і точно виконуй мої вказівки. Знехтуєш моїми словами - підпишеш собі смертний вирок, бо орудар Фіззул ДУЖЕ добре знається на мистецтві воїна й душогуба.#<name>, pay very]===],
+-- After you get his attention - and you can be certain that if he sees you near the tower, you'll have his undue attention - face him and perform the Shattered /Salute. Let me demonstrate....
+[1261030984] = [===[Коли привернеш його увагу - а можеш не сумніватися, якщо він побачить тебе біля вежі, уваги буде аж надто, - стань до нього обличчям і виконай вітання (/salute) Розтрощеної Руки. Дай-но я покажу...]===],
+-- Did you see what I did? If you are unsure of the technique used in presenting the /salute, practice on me. If you correctly execute the Shattered /Salute, I will give you the proper response.
+[2325165025] = [===[Ти {стать:бачив:бачила}, що я зробив? Якщо сумніваєшся, як правильно виконувати вітання (/salute), потренуйся на мені. Якщо ти правильно виконаєш вітання (/salute) Розтрощеної Руки, я відповім тобі як належить.]===],
+-- Well done!
+[2191147477] = [===[Молодець!]===],
+["!code"] = {
+[".-pyvyceantowtdoadfwmyispytonthdmywsistosn"] = 3326150289,
+},
+},
+["Shill Dinger"] = { "Шилл Дінгер",
+-- Ah, just in time for your cleansing, Marshal Reginald Windsor. I shall wax the impurities from your soul.
+[2245227615] = [===[А, якраз вчасно для твого очищення, маршале Реджинальде Віндзоре. Я воском виведу всю нечисть із твоєї душі.]===],
+-- Is that you, my dear Tobias???
+[2893323727] = [===[Це ти, мій любий Тобіасе???]===],
+-- Perhaps Ograbisi will use your head as a tiny little hat when I'm through with you.
+[3152783930] = [===[Коли я з тобою покінчу, може, Ограбісі носитиме твою голову як малесенький капелюшок.]===],
+-- What manner of filth dares enter my chambers!?
+[645656281] = [===[Що це за погань сміє вдиратися до моїх покоїв!?]===],
+},
+["Short John Mithril"] = { "Коротун Джон Мітрил",
+-- Arrr, Me Hearties!   I be havin' some extra Treasure that I be givin' away at the Gurubashi Arena!  All ye need do to collect it is open the chest I leave on the arena floor!
+[2107797866] = [===[Аррр, братва! Маю зайві скарби, шо роздаю на арені Ґурубаші! Аби їх забрать, вам лиш треба відкрить скриню, яку я лишу посеред арени!]===],
+-- Let the Bloodletting Begin!
+[2711973615] = [===[Нехай почнеться кровопролиття!]===],
+},
+["Shy-Rotam"] = { "Ши-Ротам",
+-- %s roars out for her mate!
+[2528246172] = [===[%s ревом кличе свою пару!]===],
+},
+["Sian-Rotam"] = { "Шан-Ротом",
+-- %s answers the call of Shy-Rotam.
+[2696626550] = [===[%s відповідає на поклик Ши-Ротам.]===],
+},
+["Silas Darkmoon"] = { "Сілас Темномісяць",
+-- Come one, come all!  Welcome to the Darkmoon Faire!  Do you crave adventure?  Do you seek exotic and mysterious treasures?  Then look no further!  You, my friend, have come to the right place!  Dive right in and take part in all that the Faire has to offer!  We'll be at this location all week, so be sure to tell your friends and loved ones!
+[3567065773] = [===[Підходьте всі, і малі, і старі! Ласкаво просимо на ярмарок Темного місяця! Прагнете пригод? Шукаєте екзотичних і таємничих скарбів? Тоді не шукайте далі! Ви, друзі мої, прийшли саме туди, куди треба! Поринайте у веселощі й скуштуйте все, що пропонує ярмарок! Ми будемо тут цілий тиждень, тож неодмінно розкажіть про нас друзям і рідним!]===],
+-- Come one, come all.  Welcome to the Darkmoon Faire!  Don't be shy.  Step right up to Lhara and buy yourself an exotic artifact from far off lands.  If you're one of the lucky few who have found Darkmoon Cards, have a word with Professor Paleo.  Hungry?  Thirsty?  You're in luck!  Refreshments are available right here from Sylannia and Stamp.  I recommend the Darkmoon Special Reserve to wash down some Red Hot Wings.  And if the future is what you seek, then run, don't walk, to speak with Sayge.
+[2408723367] = [===[Підходьте всі, підходьте! Ласкаво просимо на ярмарок Темного місяця! Не соромтеся. Підходьте до Лгари й купуйте собі екзотичні артефакти з далеких країв. Якщо ви з тих небагатьох щасливців, кому трапилися карти Темного місяця, поговоріть із професором Палео. Голодні? Спраглі? Вам пощастило! Наїдки й напої — тут-таки, у Силанії та Гупа. Раджу запивати крильця-чилі особливим запасом Темного місяця. А якщо хочете зазирнути в майбутнє — не йдіть, а біжіть до Вщуна!]===],
+-- Everyone enjoying themselves so far?  That's great!  Welcome to the Darkmoon Faire, the greatest show on all of Azeroth!  Make sure that you speak with Yebb and his friends here while you're taking in Neblegear's Darkmoon Zoo Bizarre.
+[1167179042] = [===[Усім весело? Чудово! Ласкаво просимо на ярмарок Темного місяця — найкраще шоу в усьому Азероті! Обов'язково поговоріть з Єббом і його друзями, коли оглядатимете Небіжилів Дивозвіринець Темного місяця.]===],
+-- Greetings friends, and welcome to the greatest show on Azeroth!
+--
+-- Please, step right up and take in all we have to offer.  Ride the rides and see the sights!  Amaze at the wonders that the Darkmoon Faire has uncovered in this vast and mysterious world!  We have spared no expense in bringing you excitement that children of all ages will delight in!
+[1280419113] = [===[Вітаю, друзі, і ласкаво просимо на найкраще шоу в Азероті!
+
+Прошу, підходьте ближче й спробуйте все, що ми пропонуємо. Катайтеся на атракціонах і милуйтеся видовищами! Дивуйтеся чудесам, які ярмарок Темного місяця відшукав у цьому безмежному й таємничому світі! Ми не шкодували коштів, щоб подарувати вам розваги, які потішать дітей будь-якого віку!]===],
+-- We're back and better than ever!  It's the Darkmoon Faire friend, and it's your lucky day!  Sparing no expense, we've gathered wonders and treats from around the world for your delight.  Whether you're young or old, rich or poor, the Darkmoon Faire has it all!  Be sure to turn in your Darkmoon Faire Prize Tickets to Gelvas Grimegate, and choose from several exotic and wondrous prizes!
+[1844829582] = [===[Ми повернулися, і ми кращі, ніж будь-коли! Це ярмарок Темного місяця, друзі, і сьогодні ваш щасливий день! Не шкодуючи коштів, ми зібрали для вашої втіхи дива й ласощі з усього світу. Молоді ви чи старі, багаті чи бідні — на ярмарку Темного місяця є все! Обов'язково здайте свої призові купони ярмарку Темного місяця Ґелвасові Пилошлюзу й оберіть собі котрийсь із екзотичних і дивовижних призів!]===],
+-- Welcome one and all to the Darkmoon Faire, the greatest event in all the world!  We have it all... delicious food, strong drink, exotic artifacts, fortunes read, amazing prizes and excitement without end!  Don't forget to turn in your Darkmoon Faire Prize Tickets to Gelvas Grimegate!  All it takes is five or more and you're on your way to the most wondrous prizes on all of Azeroth.  Everybody is a winner!
+[1733569862] = [===[Ласкаво просимо всіх на ярмарок Темного місяця, найвизначнішу подію в усьому світі! У нас є все... смачна їжа, міцні напої, екзотичні артефакти, ворожіння, приголомшливі призи й нескінченні розваги! Не забудьте здати свої призові купони ярмарку Темного місяця Ґелвасові Пилошлюзу! Досить п'яти чи більше — і на вас уже чекають найдивовижніші призи в усьому Азероті. Виграє кожен!]===],
+-- Welcome one and all to the greatest show on all of Azeroth... the Darkmoon Faire!  Adventure and excitement await, don't be shy!  Mysteries and prizes for both the young and the old are here for the taking.  And be sure to speak with the professor about any Darkmoon Cards that you have come across during your travels!
+[1653378901] = [===[Ласкаво просимо всіх на найкраще шоу в усьому Азероті... ярмарок Темного місяця! На вас чекають пригоди й розваги, не соромтеся! Таємниці й призи для малих і старих — тільки беріть. І обов'язково поговоріть із професором про всі карти Темного місяця, що трапилися вам у мандрах!]===],
+},
+["Silithid Creeper"] = { "силітид-підкрадач",
+-- %s lays an egg!
+[1181892360] = [===[%s відкладає яйце!]===],
+},
+["Silithid Protector"] = { "силітид-захисник",
+-- %s digs its way out of the sand to protect its eggs.
+[1382065062] = [===[%s прокопується з-під піску, щоб захистити свої яйця.]===],
+},
+["Simone the Inconspicuous"] = { "Симона Непримітна",
+-- %s laughs at your foolish request.
+[682139236] = [===[%s сміється з вашого безглуздого прохання.]===],
+-- As you wish, <class>.
+[1497583710] = [===[Як забажаєш, {клас:к}.#As you wish, <class>.]===],
+-- Only a fool would remain in this battle. Farewell, coward.
+[3577917781] = [===[Тільки дурень продовжував би цю битву. Бувай, {стать:боягузе:боягузко}.]===],
+["!code"] = {
+["asyuwh.."] = 1497583710,
+},
+},
+["Sir Zeliek"] = { "сер Зелєк",
+-- Do not continue! Turn back while there's still time!
+[1770272001] = [===[Не йдіть далі! Поверніть назад, поки ще є час!]===],
+-- Do not continue! Turn back, turn back while there's still time!
+[2661655364] = [===[Не йдіть далі! Поверніть назад, поверніть, поки ще є час!]===],
+-- Flee, before it's too late!
+[2278732294] = [===[Тікайте, поки не пізно!]===],
+-- Forgive me.
+[4005550554] = [===[Пробач мені.]===],
+-- I have no choice but to obey!
+[3116891730] = [===[У мене немає вибору, я мушу коритися!]===],
+-- Invaders, cease this foolish venture at once! Turn away while you still can!
+[2739026994] = [===[Загарбники, негайно припиніть цю безглузду затію! Відступіть, поки ще можете!]===],
+-- It is... as it should be.
+[3145057961] = [===[Так... і має бути.]===],
+-- Perhaps they will come to their senses... and run away as fast as they can.
+[3592493074] = [===[Можливо, вони схаменуться... і втечуть щодуху.]===],
+},
+["Sirra Von'Indi"] = { "Сірра Фон'Інді",
+-- %s begins translating ...
+[343338757] = [===[%s починає перекладати...]===],
+-- <name>, the translation is finished!
+[2109673913] = [===[{Ім'я:к}, переклад готовий!#<name>, the translation]===],
+["!code"] = {
+[".-tetnisfd"] = 2109673913,
+},
+},
+["Skeletal Summoner"] = { "скелетний закликач",
+-- %s begins to summon in reinforcements!
+[1500003707] = [===[%s починає викликати підкріплення!]===],
+},
+["Slave"] = { "раб",
+-- %s begs to be put out of her misery.
+[2835900949] = [===[%s благає позбавити її мук.]===],
+-- %s begs to be put out of his misery.
+[730992280] = [===[%s благає позбавити його мук.]===],
+-- %s groans.
+[759476481] = [===[%s стогне.]===],
+-- %s weeps pitifully.
+[1385172255] = [===[%s жалібно плаче.]===],
+},
+["Sleeby"] = { "Слібі",
+-- If I had a copper for each of your great deeds, I'd be a rich kobold!
+[4269542189] = [===[Якби я мав мідяк за кожен ваш великий подвиг, я був би багатим кобольдом!]===],
+-- Master, your wisdom is matched only by your hugeness!
+[2348832727] = [===[Господарю, ваша мудрість може зрівнятися хіба що з вашою величезністю!]===],
+-- May I bask in your shadow forever!
+[3115929327] = [===[Дозвольте мені вічно грітися у вашій тіні!]===],
+-- My feet hurt...
+[3379238722] = [===[Ноги болять...]===],
+-- My only wish is to serve you, great one, until I die by your foot!
+[3784515550] = [===[Моє єдине бажання — служити вам, о великий, аж поки не загину під вашою ногою!]===],
+-- Oh, praise!  Your vigilance keeps Myzrael deep in the earth!
+[2561386539] = [===[О, хвала! Ваша пильність тримає Мізраель глибоко під землею!]===],
+-- You will keep us safe from the evil mistress, yes!
+[3060580267] = [===[Ви вбережете нас від злої владарки, так!]===],
+-- Your strength is of the mountain.  Your grace is of the winds!
+[3125730764] = [===[Ваша сила — сила гір. Ваша грація — грація вітрів!]===],
+},
+["Slim's Friend"] = { "друг Пронири",
+-- Whoa! This is way more than what I bargained for, you're on your own, Slim!
+[2522174398] = [===[Ого! Про таке ми не домовлялися, далі сам розбирайся, Прониро!]===],
+},
+["Sludge Belcher"] = { "слизориг",
+-- %s belches out a disgusting Bile Sludge!
+[3062780234] = [===[%s виригує огидного жовчного слизня!]===],
+},
+["Smeed Scrabblescrew"] = { "Смід Гвинтодряп",
+-- Ah...the wondrous sound of kodos.  I love the way they make the ground shake... inspect the beast for me.
+[1357664019] = [===[Ах... чудовий звук кодо. Обожнюю, як від них двигтить земля... Оглянь-но цю тварину замість мене.]===],
+-- Hey, look out with that kodo! You had better inspect that beast before I give you credit!
+[1737096433] = [===[Гей, обережніше з цим кодо! Спершу оглянь цю тварину, а тоді вже я тобі зарахую!]===],
+-- That kodo sure is a beauty.  Wait a minute, where are my bifocals?  Perhaps you should inspect the beast for me.
+[1211933028] = [===[Ну й красень цей кодо. Хвилинку, а де мої окуляри? Мабуть, краще ти оглянь цю тварину замість мене.]===],
+},
+["Smiling Jim"] = { "Усміхнений Джим",
+-- A grinning face from ear to ear...
+[2691368557] = [===[Усмішка від вуха до вуха цвіте...]===],
+-- He'll bring you mead, he'll bring you beer...
+[2007034871] = [===[Він меду наллє, він пива наллє...]===],
+-- He's served us all from year to year...
+[3458593897] = [===[Він служить усім нам із року в рік...]===],
+-- We call him Smiling Jim...
+[2893212636] = [===[Ми звемо його Усміхнений Джим...]===],
+},
+["Smith Regzar"] = { "коваль Реґзар",
+-- Our cache of equipment grows!
+[1109561819] = [===[Наші запаси спорядження зростають!]===],
+-- Our champion units are equipped!  Beware, alliance!
+[2750243358] = [===[Наші загони чемпіонів споряджено! Стережися, Альянсе!]===],
+-- Our veterans are entering the field!
+[3882612837] = [===[Наші ветерани вступають у бій!]===],
+-- Seasoned units are taking to the field!
+[2409457226] = [===[Досвідчені загони виходять на поле бою!]===],
+-- Thank you for the armor scraps, <name>!
+[3225650893] = [===[Дякую за уламки броні, {ім'я:к}!#armor scraps, <name>!]===],
+["!code"] = {
+["tkyufrtearss.-"] = 3225650893,
+},
+},
+["Smith Slagtree"] = { "коваль Вуглепал",
+-- Don't fight in broken weapons and armor! Expert armor and weapon repairing done here - while you wait!
+[2123951742] = [===[Не йди в бій зі зламаною зброєю та в поламаних обладунках! Фаховий ремонт обладунків і зброї — тут, просто при тобі!]===],
+},
+["Snufflenose Gopher"] = { "шморгоніс",
+-- %s nervously crawls from the crate.
+[2094154745] = [===[%s боязко вилазить із ящика.]===],
+-- %s sniffs at the ground...
+[4286412427] = [===[%s обнюхує землю...]===],
+-- %s stops.
+[3498599996] = [===[%s зупиняється.]===],
+-- %s wiggles his whiskers at <target>.
+[1797278791] = [===[%s ворушить вусиками, поглядаючи на {ціль:з}.#whiskers at <target>.]===],
+["!code"] = {
+["wshswsat.-"] = 1797278791,
+},
+},
+["Snurk Bucksquick"] = { "Снокр Склянколіт",
+-- The zeppelin to Grom'gol has just arrived! All aboard for Stranglethorn!
+[960165638] = [===[Дирижабль до Ґром'ґола щойно прибув! Усі на борт, летимо до Тернистої долини!]===],
+},
+["Solakar Flamewreath"] = { "Солакар Вогнезгин",
+-- I am here!  Now, puny little worms, you will pay for your intrusion!
+[160612793] = [===[Я тут! А тепер, жалюгідні хробаки, ви заплатите за своє вторгнення!]===],
+},
+["Solenor the Slayer"] = { "Соленор Душогуб",
+-- %s is immobilized.
+[2685627383] = [===[%s не може поворухнутися.]===],
+},
+["Son of Flame"] = { "син полум'я",
+-- %s performs one last service for Ragnaros...
+[1068079626] = [===[%s виконує останнє доручення Раґнароса...]===],
+},
+["Sothos"] = { "Сотос",
+-- %s goes into a rage after seeing <name> fall in battle!
+[1257920061] = [===[Jarien (English: %s goes into a rage after seeing Sothos fall in battle!): %s впадає в лють, коли бачить, як Сотос гине в бою! / Sothos (English: %s goes into a rage after seeing Jarien fall in battle!): %s впадає в лють, коли бачить, як Ярієн гине в бою!]===],
+-- Hello, sister. What have we here?
+[3255770501] = [===[Привіт, сестро. Що тут у нас?]===],
+-- Shall we slay them for the impertinence of disturbing our sleep?
+[1873162988] = [===[Може, вб'ємо їх за те, що посміли потривожити наш сон?]===],
+["!code"] = {
+["gsiorearsg.-flinbe"] = 1257920061,
+},
+},
+["Southsea Kidnapper"] = { "викрадач Південних морів",
+-- It's a rescue attempt!  Let no one escape!
+[30414695] = [===[Вони намагаються врятувати оленя! Щоб жоден не втік!]===],
+-- No scallywag <class> is taking our Winter Veil plunder!  Get 'em!
+[1281011039] = [===[{стать:Жоден клятий:Жодна клята} {клас:н} не забере нашої здобичі на Зимову Покрову! Хапайте їх!#No scallywag <class> is]===],
+-- These land lubbers are here for the reindeer!  Give 'em the shank!
+[1358577740] = [===[Ці сухопутні простаки прийшли по оленя! Ножа їм під ребро!]===],
+-- Ye'll be feasting on me blade this Winter Veil!  Yeargh!
+[145393794] = [===[На Зимову Покрову я пригощу тебе своїм клинком! Йаррр!]===],
+["!code"] = {
+["nosg..istgorwrvlprgtem"] = 1281011039,
+},
+},
+["Southshore Crier"] = { "оповісник Південнобережжя",
+-- Assassins... save... th... Magistraaa...
+[1076478371] = [===[Душогуби... рятуйте... ві... війтааа...]===],
+-- Guards to your posts! They must be after the Magistrate again. He must be protected! They could come from any direction!
+[2237350863] = [===[Вартові, на пости! Вони, мабуть, знову полюють на війта. Його треба захистити! Вони можуть напасти з будь-якого боку!]===],
+-- Hear ye! Hear ye! *pant pant* Be warned citizens of Southshore: assassins are heading to our fair town!
+[1686303391] = [===[Слухайте! Слухайте! *важко дихає* Обережно, містяни Південнобережжя: душогуби прямують до нашого славного містечка!]===],
+-- Help me! Help! Assassins in the hills! To arms! To arms!
+[1140875728] = [===[Рятуйте! Допоможіть! На пагорбах душогуби! До зброї! До зброї!]===],
+-- The Southshore Crier grabs the back of his neck and his eyes go wide.
+[694047708] = [===[Оповісник Південнобережжя хапається за потилицю й широко розплющує очі.]===],
+},
+["Southshore Guard"] = { "вартовий Південнобережжя",
+-- Anyone suspicious is to be taken down quickly. Get to your posts as quickly as possible!
+[834216311] = [===[Усіх підозрілих негайно знешкоджувати. Мерщій на пости!]===],
+-- Get to your posts! Let no invader reach Southshore!
+[1283915648] = [===[На пости! Жоден загарбник не має дістатися Південнобережжя!]===],
+-- Protect the Magistrate at all costs. They could come from any direction!
+[1020812556] = [===[Будь-що захистіть війта. Вони можуть напасти звідки завгодно!]===],
+},
+["Sovik"] = { "Совік",
+-- Come and have a talk with me if you're going to go to Gnomeregan, <name>!
+[4080699133] = [===[Заглянь до мене, якщо збираєшся до Гномреґана, {ім'я:к}!#Gnomeregan, <name>!]===],
+["!code"] = {
+["ceadhetkwhmeifyeggtogotogn.-"] = 4080699133,
+},
+},
+["Spawn of Mar'li"] = { "породження Мар'лі",
+-- %s is fully grown!
+[31368100] = [===[%s досягає повної зрілості!]===],
+},
+["Spectral Betrayer"] = { "примарний зрадник",
+-- All hope is lost!
+[2450267426] = [===[Усяку надію втрачено!]===],
+-- Darrowshire will fall!
+[1362995035] = [===[Дарроушир упаде!]===],
+-- Hail the Lich King!
+[2691390230] = [===[Слава Королю-лічу!]===],
+-- Join us, or fall forever!
+[4109777481] = [===[Приєднуйся до нас або загинь навіки!]===],
+-- Our master wants you!
+[3905659187] = [===[Наш володар чекає на тебе!]===],
+-- Scourge will prevail!
+[2095802754] = [===[Скара переможе!]===],
+-- There is no hope!
+[143103100] = [===[Надії немає!]===],
+-- Your soul is doomed!
+[2346170076] = [===[Твоя душа приречена!]===],
+},
+["Spectral Defender"] = { "примарний захисник",
+-- Fight for your families!  Don't give up!
+[399081741] = [===[Бийтеся за свої родини! Не здавайтеся!]===],
+-- Fight!  Fight for Darrowshire!
+[412344098] = [===[Бийтеся! Бийтеся за Дарроушир!]===],
+-- If we fall, then Darrowshire is doomed!
+[3018478961] = [===[Якщо ми поляжемо, Дарроуширу кінець!]===],
+-- Our captain has fallen!
+[548676978] = [===[Наш капітан загинув!]===],
+-- The Alliance has abandoned us!
+[3712292502] = [===[Альянс покинув нас!]===],
+-- We must not give up!
+[3860629386] = [===[Не можна здаватися!]===],
+-- We must stop these villains!
+[3027439225] = [===[Ми мусимо зупинити цих негідників!]===],
+-- Where is the Silver Hand?  We need their help!
+[2033012800] = [===[Де ж Срібляста Десниця? Нам потрібна її допомога!]===],
+},
+["Spectral Stalker"] = { "примарний ловець",
+-- Your fate is sealed, Deliana!  You will pay for your trespasses against Lord Valthalak!
+[2891294362] = [===[Твою долю вирішено, Деліано! Ти заплатиш за свої провини перед лордом Вальталаком!]===],
+-- Your fate is sealed, Mokvar!  You will pay for your trespasses against Lord Valthalak!
+[1401836046] = [===[Твою долю вирішено, Мокваре! Ти заплатиш за свої провини перед лордом Вальталаком!]===],
+-- Your meddling ends here, <name>!  Lord Valthalak shall have his revenge!
+[3907904775] = [===[Тут і скінчиться твоє втручання, {ім'я:к}! Лорд Вальталак помститься!#here, <name>!]===],
+["!code"] = {
+["yrmgeshe.-ldvkslhehsre"] = 3907904775,
+},
+},
+["Spirit of Azuregos"] = { "дух Азуреґоса",
+-- I SAID GOOD DAY!
+[1330399597] = [===[Я СКАЗАВ: ДО ПОБАЧЕННЯ!]===],
+},
+["Spirit of Blaumeux"] = { "дух Бломе",
+-- Defend yourself!
+[2561394821] = [===[Захищайся!]===],
+-- Who's next?
+[1418160633] = [===[Хто наступний?]===],
+-- Your life is mine!
+[429050715] = [===[Твоє життя належить мені!]===],
+},
+["Spirit of Jarien"] = { "дух Ярієн",
+-- Thank you for freeing me, my brother, and all of you! We can finally rest in peace now.
+[813760992] = [===[Дякую вам усім, що звільнили мене й мого брата! Тепер ми нарешті можемо спочити з миром.]===],
+},
+["Spirit of Korth'azz"] = { "дух Корт'азза",
+-- C'mon an' fight ye wee ninny!
+[3890401014] = [===[Ану ходи бийся, {стать:малий недотепо:мала недотепо}!]===],
+-- I like my meat extra crispy!
+[2736217684] = [===[Люблю м'ясце з хрусткою скоринкою!]===],
+-- Next time, bring more friends!
+[2400893146] = [===[Наступного разу приводь більше друзів!]===],
+},
+["Spirit of Lord Valthalak"] = { "дух лорда Вальталака",
+-- Return the amulet! Return to me what was stolen!!
+[1744921332] = [===[Поверни амулет! Поверни мені те, що вкрали!!]===],
+},
+["Spirit of Mograine"] = { "дух Моґрейна",
+-- Life is meaningless. It is in death that we are truly tested.
+[2377933563] = [===[Життя безглузде. Справжнє випробування чекає нас у смерті.]===],
+-- The master's will is done.
+[1104860991] = [===[Волю повелителя виконано.]===],
+-- You will find no peace in death.
+[335350574] = [===[У смерті ви не знайдете спокою.]===],
+},
+["Spirit of Sathrah"] = { "дух Сатри",
+-- %s is once again at peace.
+[4198362671] = [===[%s знову спочиває з миром.]===],
+},
+["Spirit of Sothos"] = { "дух Сотоса",
+-- Thank you for freeing me, my sister, and all of you! We can finally rest in peace now.
+[974256501] = [===[Дякую вам усім, що звільнили мене й мою сестру! Тепер ми нарешті можемо спочити з миром.]===],
+},
+["Spirit of Zeliek"] = { "дух Зелєка",
+-- Flee, before it's too late!
+[2278732294] = [===[Тікайте, поки не пізно!]===],
+-- Forgive me.
+[4005550554] = [===[Пробач мені.]===],
+-- I have no choice but to obey!
+[3116891730] = [===[У мене немає вибору, я мушу коритися!]===],
+},
+["Spraggle Frock"] = { "Сулиця Везам",
+-- Ringo! You're okay!
+[1120239374] = [===[Рінґо! З тобою все гаразд!]===],
+-- Ringo? Wake up! Don't worry, I'll take care of you.
+[2001987019] = [===[Рінґо? Прокидайся! Не хвилюйся, я про тебе подбаю.]===],
+},
+["Sprinkle"] = { "Бризківка",
+-- %s jumps in fright!
+[251270747] = [===[%s підскакує з переляку!]===],
+-- Ahhhh!!! What is that thing?!
+[2813277070] = [===[А-а-а-а!!! Що це за штука?!]===],
+-- Just sit tight while I get this prepared for you!
+[722272652] = [===[Посидь трохи, поки я все тобі приготую!]===],
+-- Umi sent you, didn't she?! She told me to expect a surprise, but I never thought that this is what she meant!
+[1215879306] = [===[Тебе прислала Умі, так?! Вона казала, що на мене чекає сюрприз, але я й подумати не могла, що вона мала на увазі ось це!]===],
+},
+["Sputtervalve"] = { "Гуркоклапан",
+-- Oh, darn...
+[1586930783] = [===[От халепа...]===],
+-- Ok, let's take a look at this thing...
+[4115519161] = [===[Гаразд, гляньмо на цю штуку...]===],
+},
+["Squire Maltrake"] = { "зброєносець Малтрейк",
+-- Right away, master!
+[587347239] = [===[Слухаюсь, господарю!]===],
+-- What will we do with them, master? They are of no use to us anymore.
+[2508690095] = [===[Що нам із ними робити, господарю? Вони нам більше ні до чого.]===],
+},
+["Squire Rowe"] = { "сквайр Роу",
+-- The signal has been sent. He should be arriving shortly.
+[3421382402] = [===[Сигнал подано. Він незабаром прибуде.]===],
+},
+["Stalagg"] = { "Сталаґґ",
+-- %s is jolted back to life!
+[3981094644] = [===[%s оживає від електричного розряду!]===],
+-- Stalagg crush you!
+[3487329711] = [===[Сталаґґ розчавити тебе!]===],
+-- Stalagg kill!
+[146321561] = [===[Сталаґґ убити!]===],
+},
+["Stalvan Mistmantle"] = { "Сталван Імлокрив",
+-- I shall spill your blood, <class>!
+[3594783049] = [===[Я пролию твою кров, {клас:к}!#blood, <class>!]===],
+-- Tilloa is that you?  Why no!  It's just some dirty <race>!
+[1695698482] = [===[Тіллоє, це ти? Та ні! Це лише {стать:якийсь брудний:якась брудна} {раса:н}!#dirty <race>!]===],
+-- Who dares disturb me?  Die <name>!
+[3454624716] = [===[Хто сміє мене турбувати? Помри, {ім'я:к}!#Die <name>!]===],
+["!code"] = {
+["slslyrbd.."] = 3594783049,
+["taisttyuwynoisjtsedy.."] = 1695698482,
+["wodsdbmede.-"] = 3454624716,
+},
+},
+["Stamp Thunderhorn"] = { "Гуп Громовий Ріг",
+-- Darkmoon Dogs fresh off the grill.  Come and get em while they're hot!
+[3294116663] = [===[Свіженькі перепічки Темного Місяця просто з гриля! Налітайте, поки гарячі!]===],
+-- For a limited time only, Crunchy Frog available exclusively here at the Darkmoon Faire.
+[844058948] = [===[Лише обмежений час і тільки тут, на ярмарку Темного місяця, — хрустка жаба!]===],
+-- Step right up!  Get your Red Hot Wings right here!
+[133852618] = [===[Підходьте ближче! Крильця-чилі — ось тут!]===],
+-- You've got money and we've got food.  What are you waiting for?!
+[1503807653] = [===[У вас є гроші, а в нас — їжа. Чого ж ви чекаєте?!]===],
+},
+["Stanley"] = { "Стенлі",
+-- %s sniffs the elixir then eagerly digs in!
+[3062147383] = [===[%s обнюхує еліксир, а тоді жадібно його хлебче!]===],
+},
+["Steam Tonk"] = { "паровий танк",
+-- Use your tonk action bar above your standard action bar to attack other tonks.
+[2092408848] = [===[Щоб атакувати інші танки, користуйся панеллю дій танка над звичайною панеллю дій.]===],
+},
+["Steven"] = { "Стівен",
+-- It's better than the drawings in the history tomes.
+[2073682981] = [===[Це краще, ніж малюнки в книжках з історії.]===],
+-- Teacher, when are we gonna see the sparkly Mage Tower?
+[618942525] = [===[Пані вчителько, а коли ми побачимо блискучу вежу магів?]===],
+},
+["Steven Lohan"] = { "Стівен Логан",
+-- Hear hear!
+[1354697927] = [===[Правильно кажете!]===],
+-- Hooray, <name>!
+[283266986] = [===[Слава {ім'я:д}!#Hooray, <name>!]===],
+-- Long live <name>!
+[638040413] = [===[Хай живе {ім'я:н}!#live <name>!]===],
+["!code"] = {
+["hy.-"] = 283266986,
+["lgle.-"] = 638040413,
+},
+},
+["Stitches"] = { "Стібок",
+-- DARKSHIRE...I HUNGER!!
+[1764118232] = [===[ТЕМНОДІЛ... Я ГОЛОДНИЙ!!]===],
+-- ROARRRRR!!
+[1646177819] = [===[Р-Р-РА-А-АР!!]===],
+},
+["Stomper Kreeg"] = { "Кріґ-Тупцюн",
+-- %s goes into a drunken rage!
+[2903126686] = [===[%s впадає в п'яну лють!]===],
+},
+["Stone Watcher of Norgannon"] = { "кам'яний наглядач Норґаннона",
+-- Image dissipation in sixty seconds.
+[1570842033] = [===[Розсіювання зображення через шістдесят секунд.]===],
+-- Primary interaction complete.  Image dissipation in ten minutes.
+[3147714671] = [===[Первинну взаємодію завершено. Розсіювання зображення через десять хвилин.]===],
+-- Salutations!  I am a guardian of entry.  Please use the proper discs for access to Uldum.
+[3241284484] = [===[Вітаю! Я вартовий входу. Для доступу до Ульдуму, будь ласка, використайте відповідні диски.]===],
+},
+["Stormpike Quartermaster"] = { "квартирмейстер Бурешпилів",
+-- Now we're making progress!
+[3658251076] = [===[Ось тепер справа зрушила з місця!]===],
+-- You brought supplies from the enemy!  Hah! Well done <name>!
+[341700004] = [===[Ти {стать:приніс:принесла} ворожі припаси! Ха! Молодець, {ім'я:к}!#done <name>!]===],
+["!code"] = {
+["yubtssfmteeyhhwlde.-"] = 341700004,
+},
+},
+["Stormpike Stable Master"] = { "доглядачка стайні Бурешпилів",
+-- The stable is empty! We must provide our cavalry with suitable mounts. Stormpike Stables requests your assistance!
+[1073852293] = [===[Стайня порожня! Нашій кінноті потрібні добрі скакуни. Стайні Бурешпилів просять твоєї допомоги!]===],
+},
+["Stormwind City Guard"] = { "штормовійський вартовий",
+-- To arms!  Scourge spotted in the Cathedral of Light!
+[2822384509] = [===[До зброї! У соборі Світла помічено Скару!]===],
+},
+["Stormwind Guard"] = { "вартовий Штормовію",
+-- Hello again, Antonio. Thank you again for the hat for my wife. She adored it.
+[4214197733] = [===[Знову вітаю, Антоніо. Ще раз дякую за капелюшок для моєї дружини. Він їй дуже сподобався.]===],
+},
+["Stormwind Royal Guard"] = { "королівський вартовий Штормовію",
+-- Of course. He awaits you in the library.
+[3540162872] = [===[Звісно. Він чекає на вас у бібліотеці.]===],
+-- The Scourge are at the castle entrance!  For Stormwind!  For King Anduin!
+[3012056131] = [===[Скара біля входу до замку! За Штормовій! За короля Андуїна!]===],
+-- Yes, sir!
+[1577149651] = [===[Так, сер!]===],
+},
+["Strahad Farsan"] = { "Страгад Фарсан",
+-- Come, my acolytes. Take the rods of channeling and create the greater summoning circle.
+[3315725846] = [===[Ходіть сюди, мої слуги. Візьміть жезли спрямування й створіть велике коло виклику.]===],
+-- I hope you're ready, <name>. Follow me.
+[4035556411] = [===[Сподіваюся, ти {стать:готовий:готова}, {ім'я:к}. Іди за мною.#ready, <name>.]===],
+["!code"] = {
+["heyery.-fwme"] = 4035556411,
+},
+},
+["Supervisor Raelen"] = { "керівниця Релен",
+-- Daylight is still upon us so let's see that axe of yours chopping some more wood.
+[2180448551] = [===[Ще не стемніло, тож берися за сокиру й нарубай ще дров.]===],
+-- We have yet to meet our quota for the wood demand.  Now back to work with you.
+[2579451302] = [===[Ми ще не виконали норму з деревини. А тепер повертайся до роботи.]===],
+-- We need to get this wagon filled by the end of the day.  So back to work with you.  Chop, chop!
+[2263137381] = [===[До кінця дня цей віз має бути повний. Тож повертайся до роботи. Раз-два, рубай!]===],
+},
+["Suzanne"] = { "Сюзанна",
+-- Always so negative. The chances of that happening are between zero and none.
+[943202087] = [===[Вічно ти все бачиш у чорних барвах. Імовірність цього — десь між нулем і нічим.]===],
+-- At least we wouldn't be around to have to clean it up.
+[2523101752] = [===[Принаймні прибирати за собою нам би не довелося — нас би просто не стало.]===],
+-- But if we stabilize it with an anchor thread at the appropriate energy crux then it should work.
+[701138095] = [===[Але якщо стабілізувати його якірною ниткою у відповідному енергетичному вузлі, то має спрацювати.]===],
+-- But isn't that what caused the initial problems with Adept Syleria's magical formulae?
+[2613074371] = [===[Але хіба не через це виникли перші проблеми з магічними формулами адептки Сілерії?]===],
+-- But what if the resulting frequency shift were to send magical feedback up the flows?
+[305693436] = [===[А якщо через зсув частоти магічна віддача піде вгору потоками?]===],
+-- But wouldn't that mean crossing the streams? Isn't that really bad?
+[2834257346] = [===[Але ж тоді потоки перетнуться? Хіба це не дуже погано?]===],
+-- I suppose that could work, if we had twenty people to cast it with.
+[2684718015] = [===[Гадаю, це могло б спрацювати, якби нас було двадцятеро.]===],
+-- I think not, I don't need to be blown up again.
+[3135311471] = [===[Ну ні, я не хочу, щоб мене знову підірвало.]===],
+-- If we use the Surian theory, then yes, but not if we go with the Y'serian approach.
+[1633365306] = [===[Якщо спиратися на сурійську теорію, то так, а от з ізерійським підходом — ні.]===],
+-- If we use the appropriate sequence we should be ok. Will just take some serious studying before we start.
+[1490883764] = [===[Якщо дотримаємося правильної послідовності, все буде гаразд. Тільки доведеться добряче повчитися, перш ніж почнемо.]===],
+-- Only if we didn't follow the proper initialization procedures.
+[2517117112] = [===[Тільки якби ми не дотрималися належних процедур ініціалізації.]===],
+-- That will unbalance the magical focus, though, and cause a reverse vibration in the ether.
+[342253082] = [===[Але це порушить рівновагу магічного фокуса і спричинить зворотну вібрацію в ефірі.]===],
+-- The resultant energies could collapse though, and that could cause an energy flux that would give you a migraine for weeks.
+[699433817] = [===[Але енергії, що виникнуть, можуть сколапсувати, і від такого енергетичного сплеску тебе тижнями мучитиме мігрень.]===],
+-- What if we used three focuses in Tyrean pattern? That should solve it.
+[1288911347] = [===[А якщо взяти три фокусувальники за тірським візерунком? Це мало б усе вирішити.]===],
+-- Wouldn't that cause the weave to unravel if not properly anchored before starting the casting?
+[2811261090] = [===[Хіба плетиво не розпуститься, якщо не закріпити його як слід перед початком чаклування?]===],
+-- Wow, all of this for a love potion. Hope he's worth it.
+[3603429541] = [===[Ого, стільки мороки заради любовного зілля. Сподіваюся, він того вартий.]===],
+},
+["Sylannia"] = { "Силанія",
+-- Cheap Beer!  Get your Cheap Beer right here!
+[299023442] = [===[Дешеве пиво! Підходьте по дешеве пиво!]===],
+-- Huzzah for the tipper!  Step right up and get your delicious, cold drinks right here!
+[3128045105] = [===[Ура щедрому на чайові! Підходьте, розбирайте смачні холодні напої!]===],
+-- Just in... another batch of Darkmoon Special Reserve.  Come get yours before they're all gone!
+[413994375] = [===[Щойно привезли... нову партію особливого запасу Темного місяця. Беріть, поки не розібрали!]===],
+-- You there!  Yes you!  You look thirsty.  Get over here, I have just what you need!
+[627828146] = [===[Гей, ти! Так, ти! Схоже, тебе мучить спрага. Підходь, у мене є саме те, що тобі треба!]===],
+},
+["Syndicate Magus"] = { "чаклун Синдикату",
+-- Things are going as planned, Lord Falconcrest. I assure you, it is only a matter of time.
+[1117453061] = [===[Усе йде за планом, лорде Соколохресний. Запевняю вас, це лише питання часу.]===],
+},
+["Tabetha"] = { "Табета",
+-- All right.  It's made!
+[178032628] = [===[Ну от. Готово!]===],
+-- Gird yourself, <name>, for the demon in this orb is a fel beast.
+[2391299941] = [===[Приготуйся, {ім'я:к}, бо демон у цій сфері — лютий звір скверни.#yourself, <name>, for]===],
+-- I just have one thing to check...
+[2947659568] = [===[Мені лише треба дещо перевірити...]===],
+-- I'll just keep this here until we need it...
+[723579019] = [===[Покладу це поки тут, доки не знадобиться...]===],
+-- It worked!  Amazing!  I guess I haven't lost my touch...
+[1007016477] = [===[Вийшло! Неймовірно! Схоже, я ще не втратила вправності...]===],
+-- Ok, let's get this orb made...
+[1690744480] = [===[Гаразд, створімо цю сферу...]===],
+-- Prepare yourself, <name>.  I go to open the rift...
+[498220916] = [===[Приготуйся, {ім'я:к}. Я відкриваю розлом...#Prepare yourself, <name>.]===],
+-- Stand back, and ... hold your breath.  I haven't done this in a while.
+[1054559326] = [===[Відійди і... затамуй подих. Я давно цього не робила.]===],
+-- Thanks for your patience, <name>.
+[3593478205] = [===[Дякую за терпіння, {ім'я:к}.#patience, <name>.]===],
+-- That's it!  It worked!
+[2708113188] = [===[Ось так! Вийшло!]===],
+["!code"] = {
+["gdyf.-frtednintsobisflbt"] = 2391299941,
+["peyf.-gotoontert"] = 498220916,
+["tsfryrpe.-"] = 3593478205,
+},
+},
+["Taerar"] = { "Таерар",
+-- Children of Madness - I release you upon this world!
+[4228956797] = [===[Діти божевілля — я випускаю вас у цей світ!]===],
+-- Peace is but a fleeting dream! Let the NIGHTMARE reign!
+[65307605] = [===[Мир — лише швидкоплинний сон! Нехай панує КОШМАР!]===],
+},
+["Tajarri"] = { "Таяррі",
+-- Good work, <name>!  Complete your trial by speaking with me.  Time continues to slip away until you do so!
+[2611153362] = [===[Чудова робота, {ім'я:к}! Поговори зі мною, щоб завершити випробування. Поки ти цього не зробиш, час спливає!#Good work, <name>!]===],
+["!code"] = {
+["gdwk.-ceyrtlbysgwhmetecstospayulyudoso"] = 2611153362,
+},
+},
+["Takar the Seer"] = { "Такар Провидець",
+-- A thousand years ago, the immortal elves, demigods of the forest and dragons fought against the Legion on the slopes of Hyjal.
+[3659311490] = [===[Тисячу років тому безсмертні ельфи, лісові напівбоги та дракони билися з Легіоном на схилах Гіджалу.]===],
+-- Anathera and Latherion fought back to back where the battle was thickest. Two lovers determined to survive the war together.
+[256952919] = [===[Анатера й Латеріон билися спина до спини в самій гущі битви. Двоє закоханих, що твердо вирішили разом пережити війну.]===],
+-- But it was not to be. As their foes pressed close, Anathera's armor was pierced by a demon's tainted blade. In the thick of battle, there would be nothing to save her.
+[4027470828] = [===[Та цьому не судилося статися. Коли вороги підступили впритул, осквернений клинок демона пробив обладунок Анатери. У розпалі битви її вже ніщо не могло врятувати.]===],
+-- Ignoring the battle that raged about him, Latherion dropped his guard to cradle his love in her dying moments. But the demons gave him no quarter, and quickly laid him low.
+[2008833910] = [===[Не зважаючи на битву, що вирувала довкола, Латеріон забув про захист і пригорнув кохану в її останні миті. Та демони не знали пощади й швидко його повалили.]===],
+-- Talarian and Elodrius have passed on, but the gift given that day has endured the passage of time. It will make a fine lure for the incubus.
+[1573925996] = [===[Таларіан і Елодрій відійшли у вічність, але дар того дня витримав випробування часом. Він стане чудовою приманкою для інкуба.]===],
+-- The night elves emerged victorious, but at terrible cost. Their warriors returned to their wooded villages, haunted by the scars of battle.
+[3916315558] = [===[Нічні ельфи здобули перемогу, але страшною ціною. Їхні воїни повернулися до своїх лісових селищ, а шрами битви ще довго не давали їм спокою.]===],
+-- The war was bloody and brutal. The undergrowth of Ashenvale ran red with slaughter.
+[212480029] = [===[Війна була кривавою та жорстокою. Підлісок Ясенедолу почервонів від пролитої крові.]===],
+-- Where the two lovers fell, a tree would bloom. The elves call it the heartswood. It will surely serve your ends.
+[1038266086] = [===[Там, де полягли закохані, згодом розквітло дерево. Ельфи називають його серцедеревом. Воно неодмінно послужить твоїй меті.]===],
+-- Years after the War of the Ancients, the wicked satyrs rallied their forces and sought revenge upon the night elves.
+[2755291038] = [===[Через роки після Війни Древніх підступні сатири зібрали сили й вирішили помститися нічним ельфам.]===],
+},
+["Talen"] = { "Тален",
+-- %s searches the ancient statuette.
+[1265094444] = [===[%s оглядає стародавню статуетку.]===],
+-- <name>, I am in need of your help once again.
+[1161512505] = [===[{Ім'я:к}, мені знову потрібна твоя допомога.#<name>, I am in need]===],
+-- It's locked!  NO!!
+[843153483] = [===[Замкнено! НІ!!]===],
+-- This statuette must hold a hidden compartment...
+[2870430655] = [===[У цій статуетці, мабуть, є таємна схованка...]===],
+["!code"] = {
+[".-aminndofyrhpoean"] = 1161512505,
+},
+},
+["Talendria"] = { "Талендрія",
+-- <name>, please take a look at the sample of the Vylestem vine that I took from the caverns, so that you know what to look for...
+[2359167883] = [===[{Ім'я:к}, глянь, будь ласка, на зразок злолози з печер, щоб знати, що шукати...#<name>, please take]===],
+["!code"] = {
+[".-petelkatteseoftevmvetttkfmtecssottyukwwt"] = 2359167883,
+},
+},
+["Talvash del Kissel"] = { "Талваш дель Кіссель",
+-- Bah, it isn't here.  Where did I have that blasted thing at last?
+[1041204895] = [===[Тьху, тут нема. Де ж я востаннє бачив цю кляту штуку?]===],
+-- Fantastic then!  Let's get this thing fixed for you.
+[3790337851] = [===[Ну то чудово! Зараз ми цю штуку тобі полагодимо.]===],
+-- Let me grab a spell focus from inside my home here, and then we'll get started!
+[1217811222] = [===[Зараз візьму вдома фокусувальник чарів, і почнемо!]===],
+-- Success!  Huzzah!  The power source restored the necklace!
+[3491639537] = [===[Вдалося! Ура! Джерело енергії відновило намисто!]===],
+-- That's right, it's over by the bed.  Heh, sorry about that!
+[1443340473] = [===[Ага, точно, біля ліжка! Хе, вибач!]===],
+},
+["Taskmaster Snivvle"] = { "орудар Пирх",
+-- Snivvle is here!  Snivvle claims the Coldtooth mine!
+[1921699982] = [===[Пирх тут! Пирх забирає копальню Кригозубих!]===],
+},
+["Tavernkeep Smitts"] = { "господар таверни Сміттс",
+-- This dark taint is downright bad for business.
+[1875819748] = [===[Ця темна зараза геть підриває мені торгівлю.]===],
+-- Welcome to the Scarlet Raven.  It's best to stay indoors these days.
+[3107988660] = [===[Ласкаво просимо до "Багряного ворона". Нині краще не виходити надвір.]===],
+},
+["Techbot"] = { "Техбот",
+-- I am a BOT. I have tons of information. To find out what I know whisper me
+[3529309872] = [===[Я — БОТ. У мене купа інформації. Щоб дізнатися, що я знаю, напишіть мені пошепки]===],
+-- I love you too :).
+[3409778678] = [===[Я теж вас люблю :).]===],
+-- If you have been muted, or have questions about the Muting/UnMuting process, please visit...zzzzttt!!
+[4116273537] = [===[Якщо вам вимкнули чат або у вас є питання щодо вимкнення/увімкнення чату, будь ласка, відвідайте...ззззттт!!]===],
+-- People think I like corndogs, but actually, they give me indigestion !!!
+[2450029135] = [===[Усі думають, що я люблю сосиски в тісті, але насправді від них у мене нетравлення !!!]===],
+-- Please be patient, we will call your name when it is your turn. We are helping people in the order they appear to us on our screen.
+[438247548] = [===[Будь ласка, наберіться терпіння: ми назвемо ваше ім'я, коли настане ваша черга. Ми допомагаємо людям у тому порядку, в якому вони з'являються на нашому екрані.]===],
+-- Please be patient, we will call your name when it is your turn. We are helping people in the order they appear to us on our screen. <name>!
+[1809853165] = [===[Будь ласка, наберіться терпіння: ми назвемо ваше ім'я, коли настане ваша черга. Ми допомагаємо людям у тому порядку, в якому вони з'являються на нашому екрані. {Ім'я:к}!#screen. <name>!]===],
+-- Remember, if you harass the rep or spam the channel, your account may be kicked, banned, or worse.
+[2589864780] = [===[Пам'ятайте: якщо ви докучатимете представникові підтримки або спамитимете в каналі, вас можуть вигнати, заблокувати ваш акаунт або й гірше.]===],
+-- Some topics I can help you with are: | drivers | commands | lag | bots....zzzzzzzzttt!!
+[356746591] = [===[Ось теми, з якими я можу допомогти: | драйвери | команди | лаги | боти....ззззззззттт!!]===],
+-- Techbot is sensitive and those words hurt my ears. :[ Please be nice to me.
+-- I just want to help.
+[4070983981] = [===[Техбот чутливий, і від таких слів у мене болять вуха. :[ Будьте зі мною чемні, будь ласка.
+Я лише хочу допомогти.]===],
+-- There is no COW level... really! I repeat: there is no COW level. Well, maybe there is...
+[3818011632] = [===[Немає ніякого КОРОВ'ЯЧОГО рівня... справді! Повторюю: КОРОВ'ЯЧОГО рівня немає. Ну, може, й є...]===],
+-- When the rep is talking to you, he will start each line with your name.  If you don't see your name, he's not yet speaking to you.
+[160148361] = [===[Коли представник підтримки звертатиметься до вас, він починатиме кожен рядок з вашого імені. Якщо ви не бачите свого імені, він ще не говорить із вами.]===],
+-- You are welcome, have a nice day.
+[510244898] = [===[Нема за що. Гарного вам дня.]===],
+["!code"] = {
+["pebeptwewlclyrnewnitisyrtnweaehgpeinteorty"] = 1809853165,
+},
+},
+["Temporal Parasite"] = { "часовий паразит",
+-- %s is summoned through a temporal rift!
+[1498025354] = [===[%s з'являється з часового розлому!]===],
+},
+["Tendris Warpwood"] = { "Тендріс Хибнодрев",
+-- You do not belong here!  Ancients, rise against these intruders!
+[40885907] = [===[Вам тут не місце! Древні, повстаньте проти цих зайд!]===],
+},
+["Terenthis"] = { "Терентіс",
+-- %s begins to cast a spell as you take the cloak from him.
+[1233882945] = [===[%s починає читати закляття, коли ви берете в нього плащ.]===],
+-- %s begins to cast a spell on Grimclaw.
+[983011256] = [===[%s починає читати закляття над Хмуропазуром.]===],
+-- Go now, <name>. Find Volcor... and remember, the magics protecting you will fail if you interact with anyone, save for talking.
+[4284734801] = [===[Іди ж, {ім'я:к}. Знайди Волкора... і пам'ятай: чари, що тебе захищають, розвіються, щойно ти зробиш із кимось будь-що, окрім розмови.#Go now, <name>.]===],
+-- Grimclaw?! Easy there, my friend... where is your master Volcor?
+[4194588283] = [===[Хмуропазуре?! Тихо, тихо, друже... де твій господар Волкор?]===],
+-- Hello, Selarin. I'm afraid I cannot help you at the moment, but perhaps some of the adventurers here in Auberdine can...
+[99514922] = [===[Вітаю, Селарін. Боюся, зараз я не можу тобі допомогти, але, може, хтось із шукачів пригод тут, в Аубердіні, зможе...]===],
+-- I shall get started right away, <name>.
+[11587950] = [===[Зараз же й візьмуся до справи, {ім'я:к}.#right away, <name>.]===],
+-- I understand, my friend. I shall find someone to help your master. Go back to him now, or at least stay close.
+[97859381] = [===[Розумію, друже. Я знайду когось, хто допоможе твоєму господареві. А тепер повертайся до нього або хоча б тримайся поблизу.]===],
+-- If you have the time, Grimclaw and his master Volcor could use your help. If you're interested, speak with me further...
+[3955461897] = [===[Якщо маєш час, Хмуропазурові та його господареві Волкору знадобиться твоя допомога. Якщо тебе це цікавить, поговорімо докладніше...]===],
+-- Now... where was my thread and needle. Ah! There it is...
+[680078830] = [===[Так... де ж мої голка й нитка? А! Ось вони...]===],
+-- There... that should help. Now, tell me what's happened, Grimclaw.
+[2791320953] = [===[Ось так... це має допомогти. А тепер розкажи, що сталося, Хмуропазуре.]===],
+-- What was that noise? It sounded like a roar.
+[2461673958] = [===[Що то був за звук? Наче хтось заревів.]===],
+-- Whoa, whoa there, my friend. One moment...
+[919406594] = [===[Тихо, тихо, друже. Хвилинку...]===],
+["!code"] = {
+["gonw.-fdvradrrtemspgyuwlflifyuitwhaesefrtg"] = 4284734801,
+["slgtsdrtay.-"] = 11587950,
+},
+},
+["Tesla Coil"] = { "котушка Тесли",
+-- %s loses its link!
+[837379828] = [===[%s втрачає зв'язок!]===],
+-- %s overloads!
+[1567760201] = [===[%s перевантажується!]===],
+},
+["Thadius Grimshade"] = { "Тадій Хмуротінь",
+-- Make no sound during the ritual.  One misstep could spell our doom...
+[3393915927] = [===[Не видавай ані звуку під час ритуалу. Один хибний крок може нас погубити...]===],
+-- There.  It is done.
+[2447990582] = [===[Ось так. Все готово.]===],
+},
+["Thal'trak Proudtusk"] = { "Тал'трак Гордий Бивень",
+-- All present and accounted for, SIR!
+[225094898] = [===[Усі на місці, СЕР!]===],
+-- NO! Shhhh! Just shut up. Goretooth is coming!
+[1095182125] = [===[НІ! Тссс! Просто замовкни. Клинозуб іде!]===],
+-- No, Gargal. Just no.
+[1246988796] = [===[Ні, Ґарґале. Просто ні.]===],
+-- SIR, YES SIR!
+[1123017980] = [===[ТАК ТОЧНО, СЕР!]===],
+-- Well done, soldiers! At ease!
+[3497447928] = [===[Молодці, бійці! Вільно!]===],
+-- You heard the Warlord, maggots! MARCH!
+[1474736528] = [===[Ви чули воєводу, черви! КРОКОМ РУШ!]===],
+},
+["Thane Korth'azz"] = { "Тан Корт'азз",
+-- I like my meat extra crispy!
+[2736217684] = [===[Люблю м'ясце з хрусткою скоринкою!]===],
+-- I'm gonna' enjoy killin' these slack-jawed daffodils!
+[973798055] = [===[Ох і потішуся ж я, коли порішу цих роззяв-нарцисиків!]===],
+-- I've heard about enough a' yer snivelin'! Shut yer flytrap before I shut it for ye'!
+[3589978929] = [===[Досить із мене твого скиглення! Стули пельку, поки я сам тобі її не стулив!]===],
+-- Next time, bring more friends!
+[2400893146] = [===[Наступного разу приводь більше друзів!]===],
+-- To arms, ye roustabouts! We've got company!
+[3839480405] = [===[До зброї, волоцюги! У нас гості!]===],
+-- What a bloody waste this is!
+[2047496746] = [===[Яка безглузда втрата, хай йому грець!]===],
+},
+["Tharnariun Treetender"] = { "Тарнаріун Дереволюб",
+-- Be cleansed!
+[2565209333] = [===[Очистися!]===],
+},
+["The Abominable Greench"] = { "Мерзенний Ґрінч",
+-- RAAAAAAAR!
+[3816777915] = [===[РААААААР!]===],
+-- RARRRRRR!
+[1074947373] = [===[РАРРРРРР!]===],
+},
+["The Banshee Queen"] = { "Королева-Банші",
+-- Children of the Night, heed your Queen's call!
+[3322751118] = [===[Діти Ночі, почуйте поклик своєї Королеви!]===],
+-- I join you in celebration of this most revered of nights - the night we Forsaken broke the Scourge's yoke of oppression!
+[333273320] = [===[Я святкую разом із вами цю найшанованішу з ночей — ніч, коли ми, відречені, скинули ярмо гніту Скари!]===],
+-- It is this night that our enemies fear us the most.  It is THIS night that we show our enemies what it means to stand against the Forsaken!
+[3790305538] = [===[Саме цієї ночі вороги бояться нас найбільше. Саме ЦІЄЇ ночі ми покажемо ворогам, що означає йти проти відречених!]===],
+-- NOW is the time of the Forsaken!  Power to the Forsaken - NOW AND FOREVER!!!
+[1935357706] = [===[ТЕПЕР настав час відречених! Влада відреченим — ВІДНИНІ І НАВІКИ!!!]===],
+-- Now is the time to shake the world to its foundations!  NOW is the time to remind those who would enslave us that we shall never yield!
+[1576792710] = [===[Тепер настав час сколихнути світ до самих основ! ТЕПЕР настав час нагадати тим, хто хоче нас поневолити, що ми ніколи не скоримося!]===],
+-- We burn the effigy of the Wickerman as a symbol of our struggle against those who would oppose us.  We wear the ashes of the burnt Wickerman as a symbol of our neverending fight against those who would enslave us.
+[1335773350] = [===[Ми спалюємо Плетеного чоловічка на знак нашої боротьби з тими, хто нам протистоїть. Ми носимо попіл спаленого Плетеного чоловічка на знак нашої нескінченної боротьби з тими, хто хоче нас поневолити.]===],
+},
+["The Cleaner"] = { "Чистильник",
+-- You dare interfere with this being's test? The battle must be fought alone! You shall all suffer for this indiscretion.
+[1008562651] = [===[Ви смієте втручатися у випробування цієї істоти? Цю битву треба вести самотужки! Ви всі поплатитеся за цю зухвалість.]===],
+},
+["The Defias Traitor"] = { "зрадник Непокірних",
+-- <target> coming in fast!  Prepare to fight!
+[1196021228] = [===[{Ціль} швидко наближається! Готуйся до бою!#<target> coming in fast]===],
+-- Die you worthless <target>!
+[1017419926] = [===[Здохни, {ціль:к}, нікчемо!#worthless <target>!]===],
+-- Follow me, <name>. I'll take you to the Defias hideout. But you better protect me or I am as good as dead.
+[3761083879] = [===[Іди за мною, {ім'я:к}. Я відведу тебе до схованки Непокірних. Але краще захищай мене, бо інакше мені кінець.#Follow me, <name>.]===],
+-- The entrance is hidden here in Moonbrook.  Keep your eyes peeled for thieves.  They want me dead.
+[2667088957] = [===[Вхід заховано тут, у Місяцеграї. Пильнуй злодіїв. Вони хочуть моєї смерті.]===],
+-- You can go tell Stoutmantle this is where the Defias Gang is holed up, <name>.
+[1569569230] = [===[Можеш піти й сказати Міцнокриву, що Банда Непокірних засіла саме тут, {ім'я:к}.#holed up, <name>.]===],
+["!code"] = {
+[".-cginftpetoft"] = 1196021228,
+["deyuws.-"] = 1017419926,
+["fwme.-ilteyutotedshtbtyubrptmeoramasgdasdd"] = 3761083879,
+["yucngotlsetsiswetedsggishdup.-"] = 1569569230,
+},
+},
+["The Lich King"] = { "Король-ліч",
+-- Face now your tragic end!
+[616268243] = [===[Зустріньте ж свій трагічний кінець!]===],
+-- It is good that you serve me so faithfully. Soon all will serve the Lich King... and in the end, you shall be rewarded - so long as you do not falter.
+[4034165280] = [===[Добре, що ти служиш мені так вірно. Незабаром усі служитимуть Королю-лічу... і зрештою ти отримаєш винагороду — якщо не схибиш.]===],
+-- Minions, seize them! Bring their corpses back to me.
+[655018870] = [===[Слуги, схопіть їх! Принесіть мені їхні трупи.]===],
+-- Very well. Warriors of the frozen wastes, rise up! I command you to fight, kill and die for your master! Let none survive!
+[324994997] = [===[Гаразд. Воїни крижаних пусток, повстаньте! Наказую вам битися, вбивати й помирати за свого володаря! Не лишайте нікого живим!]===],
+-- You have bested one of my finest. But your efforts are for naught!
+[300803205] = [===[Ви здолали одного з моїх найкращих. Але ваші зусилля марні!]===],
+-- Your security measures have failed. See to this interruption immediately!
+[4057347176] = [===[Твоя охорона не впоралася. Негайно усунь цю перешкоду!]===],
+},
+["The Plains Vision"] = { "видіння рівнин",
+-- %s stares to the northwest and lets out a long, drawn out howl.
+[1981927926] = [===[%s дивиться на північний захід і довго, протяжно виє.]===],
+},
+["The Scourge Cauldron"] = { "котел Скари",
+-- %s comes to rest as it begins to release the counter agent into the air.
+[3746401117] = [===[%s затихає й починає випускати в повітря протиотруту.]===],
+},
+["The Windreaver"] = { "Вітролом",
+-- %s and his invading forces appear amidst a tumultuous conflagration in the northwest of Silithus.
+[3002232861] = [===[%s і його загарбницькі сили з'являються посеред шаленої пожежі на північному заході Силітусу.]===],
+-- %s causes a gale to sweep across the land, the sound of his mindless fury coming from the northwest.
+[3946133654] = [===[%s здіймає шквал, що мчить над землею, а з північного заходу долинає гул його безтямної люті.]===],
+-- %s dissipates into the ether, his howling winds still ringing in your ears.
+[4178986199] = [===[%s розчиняється в ефірі, а у ваших вухах досі лунає виття його вітрів.]===],
+},
+["Theldren"] = { "Телдрен",
+-- I crush weaklings like you every day!  Bring it on!
+[2676360164] = [===[Я щодня розчавлюю таких слабаків, як ти! Ану давай!]===],
+-- I'm going to kick yer ugly head in!
+[2217250862] = [===[Зара я проломлю твою потворну довбешку!]===],
+-- You want a fight?  A fight you'll get!
+[2655319684] = [===[Хочеш бійки? Буде тобі бійка!]===],
+},
+["Theldurin the Lost"] = { "Тельдурін Загублений",
+-- %s begins searching through his pack...
+[4287423744] = [===[%s береться нишпорити у своїй торбі...]===],
+-- %s hunkers down to read Yagyin's Digest...
+[3008589537] = [===[%s умощується, щоб почитати збірник Яґіна...]===],
+-- %s is struck by unleashed magic!
+[3235592314] = [===[%s отримує удар вивільненої магії!]===],
+-- %s reads the ancient text <name> fetched for him...
+[3195199759] = [===[%s читає древній текст, який {ім'я:н} {стать:приніс:принесла} йому...#text <name> fetched]===],
+-- Ah!  There is my ratchet!  Now let's re-attach these scroll fragments.
+[1698230111] = [===[А! Ось де моя тріскачка! Тепер приладнаймо ці фрагменти сувою на місце.]===],
+-- Aha!  That's it!
+[3029565187] = [===[Ага! Ось воно!]===],
+-- Ow.  Spicy.
+[3578489163] = [===[Ой. Гостренько.]===],
+-- There we are, <name>.  The Scroll is fixed!  Hooray!
+[1879917931] = [===[Ось так, {ім'я:к}. Сувій полагоджено! Ура!#There we are, <name>.]===],
+-- Those thieving elementals are up the path, this way.  Good luck, <name>.
+[2551111860] = [===[Ті злодійкуваті елементалі далі по стежці, ось туди. Хай щастить, {ім'я:к}.#Good luck, <name>.]===],
+["!code"] = {
+["rsteattt.-fdfrhm"] = 3195199759,
+["teweae.-teslisfdhy"] = 1879917931,
+["tetgesaeuptephtswygdlk.-"] = 2551111860,
+},
+},
+["Thenan"] = { "Тенан",
+-- Stop!  Foolish <class>, we cannot let you summon the creature Myzrael!
+[3573749417] = [===[Стій! {стать:Нерозважний:Нерозважна} {клас:к}, ми не дозволимо тобі прикликати істоту Мізраель!#Foolish <class>, we]===],
+["!code"] = {
+["spfh..wectltyusnteceml"] = 3573749417,
+},
+},
+["Theresa"] = { "Тереза",
+-- My Lord Abernathy sends this to you.
+[2091177384] = [===[Мій лорд Абернаті передає вам ось це.]===],
+-- My Lord. From Father Lankester.
+[943888680] = [===[Мій лорде. Від отця Ланкестера.]===],
+-- Yes My Lord.
+[2606480236] = [===[Так, мій лорде.]===],
+},
+["Thersa Windsong"] = { "Терса Пісня Вітру",
+-- Wha... what's happening?
+[2504352581] = [===[Щ... що відбувається?]===],
+},
+["Therylune"] = { "Терилуна",
+-- %s hides among the bushes.
+[1578103130] = [===[%s ховається в кущах.]===],
+-- I can make it the rest of the way, <name>.  THANKS!
+[1300126964] = [===[Далі я доберуся сама, {ім'я:к}. ДЯКУЮ!#way, <name>.]===],
+-- Ok, let's go!
+[432603248] = [===[Гаразд, ходімо!]===],
+["!code"] = {
+["cnmeittertoftewy.-ts"] = 1300126964,
+},
+},
+["Thontek Rumblehoof"] = { "Тонтек Гуркотливе Копито",
+-- Do not push me, or I will impale you on my horns!
+[137042762] = [===[Не зли мене, бо настромлю тебе на роги!]===],
+},
+["Thornling"] = { "шипшинник",
+-- %s begins to grow!
+[985286869] = [===[%s починає рости!]===],
+-- %s continues to grow!
+[3466850358] = [===[%s росте далі!]===],
+-- %s has grown to full size!
+[2875531674] = [===[%s досягає повного розміру!]===],
+},
+["Thun'grim Firegaze"] = { "Тун'ґрім Вогнегляд",
+-- Your armor is ready, <name>.
+[2964833240] = [===[Твоя броня готова, {ім'я:к}.#ready, <name>.]===],
+["!code"] = {
+["yrarisry.-"] = 2964833240,
+},
+},
+["Tiev Mordune"] = { "Тьєв Мордун",
+-- Come down to da shrine with Tiev. We'll put da sapta magics to work there.
+[2982616412] = [===[Спускайся з Тьєвом до святилища. Там ми пустимо в хід магію сапти.]===],
+-- Dat should do it good...
+[981363366] = [===[Оце має спрацювать як слід...]===],
+-- I'll put me items in the brazier now. You just speak to da spirits when they appear.
+[1878909968] = [===[Зараз покладу свої штуки в жаровню. А ти просто поговори з духами, як вони з'являться.]===],
+-- I'm done, <brotha/sista>. Finish up yerself. I'll be restin' meself back on the rock.
+[2104796557] = [===[Я своє зробив, {стать:брате:сестро}. Решту доробиш ти. А я вертаюся на скелю відпочивать.#I'm done, <brotha/sista>.]===],
+-- Okay, <brotha/sista>, now fer da sapta... stay close ta me.
+[3233916580] = [===[Гаразд, {стать:брате:сестро}, а тепер займемося саптою... тримайся ближче до мене.#Okay, <brotha/sista>, now]===],
+["!code"] = {
+["imde.afhupyfilbernmfbkonterk"] = 2104796557,
+["oy.anwfrdasasycetame"] = 3233916580,
+},
+},
+["Timothy Clark"] = { "Тімоті Кларк",
+-- I'll be a guard someday!
+[3288242520] = [===[Колись я стану вартовим!]===],
+},
+["Tinkerer Gizlock"] = { "штукар Ґізлок",
+-- Mine! Mine! Mine!  Gizlock is the ruler of this domain!  You shall never reveal my presence!
+[2410243398] = [===[Моє! Моє! Моє! Ґізлок — володар цих земель! Ви нікому не викажете, що я тут!]===],
+},
+["Tinkerer Sniggles"] = { "штукар Вугрелов",
+-- Argh! What was that? It's not supposed to work like this!
+[292207710] = [===[Арх! Що це було? Воно ж не так мало працювати!]===],
+},
+["Tirion Fordring"] = { "Тіріон Фордрінґ",
+-- Impossible!
+[1838236757] = [===[Неможливо!]===],
+-- Say hello to my little friend.
+[3290555283] = [===[Привітайся з моїм маленьким другом.]===],
+},
+["Tobias Seecher"] = { "Тобіас Січер",
+-- Finally!! I can leave this dump.
+[613238160] = [===[Нарешті!! Я можу забратися з цієї діри.]===],
+},
+["Tog'thar"] = { "Тоґ'тар",
+-- Have you freed Drull yet? I don't know where he's being held.
+[837412403] = [===[Ти вже {стать:звільнив:звільнила} Друлла? Не знаю, де його тримають.]===],
+-- I will only slow you down, but no pink-skinned humans will keep me from freedom!
+[3621591692] = [===[Я тебе тільки затримуватиму, але жодним рожевошкірим людям не втримати мене в неволі!]===],
+},
+["Tognus Flintfire"] = { "Тоґн Кресало",
+-- Hoha! I'd welcome the challenge from old weakbelly!
+[6924516] = [===[Гоха! Та я залюбки прийму виклик від старого Слабопуза!]===],
+},
+["Tonga Runetotem"] = { "Тонґа Рунний Тотем",
+-- %s inspects the snapjaw shells...
+[898324989] = [===[%s оглядає панцирі тріскощелепів...]===],
+-- <name>.  These shells tell me much, but I fear many more questions are now raised...
+[1815731989] = [===[{Ім'я:к}. Ці панцирі багато про що мені розповідають, але, боюся, тепер постає ще більше питань...#<name>.  These shells]===],
+-- Hm...
+[1831835934] = [===[Гм...]===],
+-- Strange.  Very strange...
+[171305491] = [===[Дивно. Дуже дивно...]===],
+["!code"] = {
+[".-tesstlmemhbtfrmymeqsaenwrd"] = 1815731989,
+},
+},
+["Tonk Mine"] = { "танкова міна",
+-- %s is now armed!
+[273264594] = [===[%s тепер активна!]===],
+-- %s will be armed in 3 seconds!
+[4243800265] = [===[%s активується через 3 секунди!]===],
+},
+["Tooga"] = { "Тооґа",
+-- Are we there yet?
+[472029605] = [===[Ми вже прийшли?]===],
+-- Do we have much further to go?
+[436970310] = [===[Нам ще далеко?]===],
+-- Have you heard the one about the ogre, the goblin and the pit lord?
+[2847238679] = [===[Знаєш анекдот про огра, гобліна і володаря безодні?]===],
+-- How much further to go?
+[237116566] = [===[Скільки ще йти?]===],
+-- I keep getting sand stuck in my toes.
+[1566003904] = [===[Мені весь час пісок набивається між пальці.]===],
+-- I wish you could just pick me up and carry me.
+[2183507452] = [===[Шкода, що ти не можеш просто взяти мене на руки й понести.]===],
+-- I'm thirsty.
+[3672126821] = [===[Я хочу пити.]===],
+-- My dearest Torta, I have been gone for so long. Finally we are reunited. At long last our love can blossom again.
+[1462669316] = [===[Моя найдорожча Торто, мене так довго не було. Нарешті ми знову разом. Тепер наше кохання знову розквітне.]===],
+-- Torta must be so worried.
+[1387539949] = [===[Торта, мабуть, дуже хвилюється.]===],
+-- Torta, my love! I have returned at long last.
+[24755772] = [===[Торто, кохана моя! Я нарешті повернувся.]===],
+-- Yes, Torta. Whatever your heart desires...
+[802299167] = [===[Так, Торто. Усе, чого забажає твоє серце...]===],
+},
+["Topper McNabb"] = { "Топпер Макнабб",
+-- It's all their fault, stupid orcs. Had to burn my farm to the ground.
+[1384458378] = [===[Це все через них, дурних орків. Треба ж було спалити мою ферму вщент.]===],
+},
+["Tor'gan"] = { "Тор'ґан",
+-- Easier than I expected... the sigil of Thoradin is whole, once again.
+[3535396016] = [===[Легше, ніж я думав... сигіла Торадіна знов ціла.]===],
+},
+["Torek"] = { "Торек",
+-- Everyone ready?
+[3164312359] = [===[Усі готові?]===],
+-- Go report that the outpost is taken.  We will remain here.
+[1205692814] = [===[Іди доповідай, що заставу захоплено. Ми залишимося тут.]===],
+-- Ok, let's move out!
+[657563904] = [===[Гаразд, вирушаймо!]===],
+-- Prepare yourselves.  Silverwing is just around the bend.
+[3266500546] = [===[Приготуйтеся. Срібнокрила застава вже за поворотом.]===],
+-- Silverwing is ours!
+[2113858533] = [===[Срібнокрила застава наша!]===],
+-- Stay calm, people.  We don't want to give away our position.
+[181855722] = [===[Тихо, народе. Нам не можна себе виказати.]===],
+-- Steady, people.  We'll raid soon enough.
+[1620551378] = [===[Не поспішайте, народе. Скоро вже нападемо.]===],
+-- These woods make my tusks itch...
+[3973087162] = [===[Від цього лісу в мене ікла сверблять...]===],
+-- They say Duriel is a fierce night elf.  It'll be a good fight!
+[1579089726] = [===[Кажуть, Дюріель — люта нічна ельфа. Буде славний бій!]===],
+-- With luck, we'll gain some good scars today.
+[1189283201] = [===[Якщо пощастить, сьогодні ми здобудемо кілька славних шрамів.]===],
+},
+["Tormus Deepforge"] = { "Торм Ковоглиб",
+-- <name>!  I'm finished!
+[547482675] = [===[{Ім'я:к}! Я закінчив!#<name>!  I'm]===],
+["!code"] = {
+[".-imfd"] = 547482675,
+},
+},
+["Torta"] = { "Торта",
+-- And try not to get lost this time....
+[778663150] = [===[І цього разу постарайся не заблукати...]===],
+-- Enough with the rambling. I am starving! Now, get your dusty shell into that ocean and bring momma some grub.
+[2585597078] = [===[Годі патякати. Я вмираю з голоду! А тепер тягни свій запилюжений панцир в океан і принеси мамусі чогось поїсти.]===],
+-- You have any idea how long I've been waiting here? And where's dinner? All that time gone and nothing to show for it?
+[1995971785] = [===[Ти хоч уявляєш, скільки я тут чекала? І де вечеря? Стільки часу минуло — і нічого?]===],
+},
+["Tortured Druid"] = { "закатований друїд",
+-- %s's death wail has stirred the nearby silithid hive!
+[24336093] = [===[%s передсмертно голосить, і це сполошило сусідній вулик силітидів!]===],
+},
+["Tortured Sentinel"] = { "закатована вартова",
+-- %s's death wail has stirred the nearby silithid hive!
+[24336093] = [===[%s передсмертно голосить, і це сполошило сусідній вулик силітидів!]===],
+},
+["Tortured Slave"] = { "закатований раб",
+-- %s begs to be put out of her misery.
+[2835900949] = [===[%s благає позбавити її мук.]===],
+-- %s begs to be put out of his misery.
+[730992280] = [===[%s благає позбавити його мук.]===],
+-- %s groans.
+[759476481] = [===[%s стогне.]===],
+-- %s weeps pitifully.
+[1385172255] = [===[%s жалібно плаче.]===],
+},
+["Tosamina"] = { "Тосаміна",
+-- Clean this place up! We will not live in such squalor.
+[3283143057] = [===[Приберіть тут! Ми не житимемо в такому бруді.]===],
+-- It's my way or the Gold Road.  Is that understood?
+[1094697871] = [===[Або буде по-моєму, або забирайся на Золоту дорогу. Ясно?]===],
+-- Stop whining!
+[1780279960] = [===[Годі скиглити!]===],
+-- You are mine now children.  You will grow up to be a strong part of the horde!
+[586035898] = [===[Тепер ви мої, діти. Ви виростете й станете опорою Орди!]===],
+},
+["Trade Master Kovic"] = { "майстер-торговець Ковіц",
+-- All they be doin' is a little huntin' and gatherin'. Where's the harm in that??
+[551382837] = [===[Та вони ж лиш трохи полюють і збирають. Шо в тому поганого??]===],
+-- There'll be a new trade risin' up round your carcass, <name>. We'll call it 'flesh-craftin.'
+[1175055682] = [===[Над твоїм трупом постане нове ремесло, {ім'я:к}. Назвемо його «плотеробство».#carcass, <name>.]===],
+["!code"] = {
+["tlbenwternuprdyrcs.-wlclitfn"] = 1175055682,
+},
+},
+["Trenton Lighthammer"] = { "Трентон Світломолот",
+-- Hear ye, denizens of Tanaris! Let it be known that <name> is an exalted member of the Mithril Order. A blacksmith of honor, dedication, and infinite patience. Three cheers for <name>!
+[2368988225] = [===[Слухайте всі, мешканці Танарісу! Знайте, що {ім'я:н} — {стать:возвеличений член:возвеличена членкиня} ордену мітрилу. {стать:Коваль:Ковалька} честі, відданості й безмежного терпіння. Слава {ім'я:д}! Слава! Слава!#that <name> is an]===],
+["!code"] = {
+["hryedsoftsltitbekntt.-isanedmroftemlorbhof"] = 2368988225,
+},
+},
+["Trok"] = { "Трок",
+-- Help! I'm being chased by a swarm of bees!
+[3590708625] = [===[Рятуйте! За мною женеться рій бджіл!]===],
+-- I didn't know bees didn't like fire!
+[2839420733] = [===[Я й не знав, що бджоли не люблять вогню!]===],
+-- I'm so tired of running, but these bees won't leave me alone!
+[3963456910] = [===[Я так утомився тікати, а ці бджоли ніяк не відчепляться!]===],
+-- Karu will you please help get these bees off of me? They sting!
+[4042294586] = [===[Кару, допоможи, будь ласка, зігнати з мене цих бджіл! Вони жалять!]===],
+},
+["Troyas Moonbreeze"] = { "Трояс Місяцебриз",
+-- %s skims the pages of the book.
+[2320952592] = [===[%s гортає сторінки книги.]===],
+-- Amazing! I think I have found it, <name>!
+[366880902] = [===[Неймовірно! Здається, я знайшов те, що треба, {ім'я:к}!#found it, <name>!]===],
+-- Feralas: A History... Hmmmm... Let me examine this for a moment.
+[3453928959] = [===[«Історія Фераласа»... Хмммм... Дай-но я трохи погляну.]===],
+["!code"] = {
+["agtkhefdit.-"] = 366880902,
+},
+},
+["Tunnel Rat Forager"] = { "тунельний щур-здобувач",
+-- Let's see if I can hit that bullseye this time.
+[2518027804] = [===[Ану подивимося, чи влучу я цього разу в яблучко.]===],
+-- Looks like I need more practice!
+[3540013529] = [===[Схоже, мені треба більше тренуватися!]===],
+},
+["Tunnel Rat Kobold"] = { "тунельний щур",
+-- Let's see if I can hit that bullseye this time.
+[2518027804] = [===[Ану подивимося, чи влучу я цього разу в яблучко.]===],
+-- Looks like I need more practice!
+[3540013529] = [===[Схоже, мені треба більше тренуватися!]===],
+},
+["Twilight Corrupter"] = { "сутінковий осквернитель",
+-- %s squeezes the last bit of life out of <name> and swallows their soul.
+[2397230990] = [===[%s вичавлює з {ім'я:р} рештки життя й ковтає душу.#out of <name> and]===],
+-- Come, <name>. See what the Nightmare brings...
+[1894057767] = [===[Ходи сюди, {ім'я:к}. Поглянь, що несе Кошмар...#Come, <name>.]===],
+-- The Nightmare cannot be stopped!
+[3199615564] = [===[Кошмар не зупинити!]===],
+["!code"] = {
+["ssteltbtofleotof.-adsstrsl"] = 2397230990,
+["ce.-sewttenebs"] = 1894057767,
+},
+},
+["Twilight Disciple"] = { "сутінковий послідовник",
+-- Battle!  I can smell your fear, <target>!
+[2331981510] = [===[До бою! Я чую запах твого страху, {ціль:к}!#fear, <target>!]===],
+-- Carnage!  May I spill blood in His name!
+[2778705235] = [===[Різанина! Нехай я проллю кров в ім'я Його!]===],
+-- Curse you!
+[1572997216] = [===[Проклинаю тебе!]===],
+-- Death comes!  Rejoice!
+[2280785272] = [===[Смерть наближається! Радійте!]===],
+-- Embrace the end!
+[1532039359] = [===[Прийми свій кінець!]===],
+-- For our Masters!
+[253539481] = [===[За наших володарів!]===],
+-- Glory and blood for the Old Gods!
+[475401663] = [===[Слава і кров Старим Богам!]===],
+-- Intruders!  Good, I was getting bored...
+[538144518] = [===[Чужинці! Чудово, а то мені вже стало нудно...]===],
+-- Intruders!  Slay them!
+[2467801606] = [===[Чужинці! Вбийте їх!]===],
+-- Masters, I pledge this <target> to you!
+[3964819186] = [===[Володарі, приношу вам у жертву {ціль:з}!#this <target> to you!]===],
+-- Mommy!
+[2266133198] = [===[Мамочко!]===],
+-- My death matters little... the Hammer will still fall!
+[2918989575] = [===[Моя смерть нічого не важить... Молот однаково впаде!]===],
+-- My life for my masters.  Rejoice!
+[2953864031] = [===[Моє життя — моїм володарям. Радійте!]===],
+-- My lords!  I come to thee!
+[2809184315] = [===[Владики мої! Я йду до вас!]===],
+-- You will never defeat us!
+[314100949] = [===[Вам нас ніколи не здолати!]===],
+-- Your victory here only speeds your doom!
+[3685071593] = [===[Ця перемога лише наблизить вашу загибель!]===],
+["!code"] = {
+["becnslyrfr.-"] = 2331981510,
+["mspets.-toyu"] = 3964819186,
+},
+},
+["Twilight Idolater"] = { "сутінкова ідолопоклонниця",
+-- Excellent, fresh blood has arrived.
+[3881997698] = [===[Чудово, прибула свіжа кров.]===],
+-- Infidels!
+[479624194] = [===[Невірні!]===],
+-- You dare interrupt our prayer? Execute them!
+[1861167213] = [===[Як ви смієте переривати нашу молитву? Стратити їх!]===],
+-- You will make a fitting sacrifice to Ragnaros.
+[1119986115] = [===[Ти будеш гарною жертвою для Раґнароса.]===],
+},
+["Twilight Lord Kelris"] = { "сутінковий лорд Келріс",
+-- Dust to dust.
+[3140414184] = [===[Прах до праху.]===],
+-- Who dares disturb my meditation?
+[3066046927] = [===[Хто сміє переривати мою медитацію?]===],
+},
+["Twilight Marauder Morna"] = { "сутінковий мародер Морна",
+-- Dogs of the Cenarion Circle.  Slay them all!
+[3575959000] = [===[Пси Кенарійського Кола. Убийте їх усіх!]===],
+},
+["Twilight Thug"] = { "сутінковий розбіяка",
+-- Battle!  I can smell your fear, <target>!
+[2331981510] = [===[До бою! Я чую запах твого страху, {ціль:к}!#fear, <target>!]===],
+-- Carnage!  May I spill blood in His name!
+[2778705235] = [===[Різанина! Нехай я проллю кров в ім'я Його!]===],
+-- Curse you!
+[1572997216] = [===[Проклинаю тебе!]===],
+-- Death comes!  Rejoice!
+[2280785272] = [===[Смерть наближається! Радійте!]===],
+-- Embrace the end!
+[1532039359] = [===[Прийми свій кінець!]===],
+-- For our Masters!
+[253539481] = [===[За наших володарів!]===],
+-- Glory and blood for the Old Gods!
+[475401663] = [===[Слава і кров Старим Богам!]===],
+-- Intruders!  Good, I was getting bored...
+[538144518] = [===[Чужинці! Чудово, а то мені вже стало нудно...]===],
+-- Intruders!  Slay them!
+[2467801606] = [===[Чужинці! Вбийте їх!]===],
+-- Masters, I pledge this <target> to you!
+[3964819186] = [===[Володарі, приношу вам у жертву {ціль:з}!#this <target> to you!]===],
+-- Mommy!
+[2266133198] = [===[Мамочко!]===],
+-- My death matters little... the Hammer will still fall!
+[2918989575] = [===[Моя смерть нічого не важить... Молот однаково впаде!]===],
+-- My life for my masters.  Rejoice!
+[2953864031] = [===[Моє життя — моїм володарям. Радійте!]===],
+-- My lords!  I come to thee!
+[2809184315] = [===[Владики мої! Я йду до вас!]===],
+-- You will never defeat us!
+[314100949] = [===[Вам нас ніколи не здолати!]===],
+-- Your victory here only speeds your doom!
+[3685071593] = [===[Ця перемога лише наблизить вашу загибель!]===],
+["!code"] = {
+["becnslyrfr.-"] = 2331981510,
+["mspets.-toyu"] = 3964819186,
+},
+},
+["Tymor"] = { "Тимор",
+-- Oh, <name>, wait a minute! There's one more thing! Come back!
+[34385540] = [===[Ой, {ім'я:к}, зачекай! Є ще одна справа! Повернися!#Oh, <name>, wait]===],
+["!code"] = {
+["oh.-wtmetsoemetgcebk"] = 34385540,
+},
+},
+["Tyrande"] = { "Тіранда",
+-- Elune, hear my prayers. Grant us serenity! Watch over our fallen...
+[2009217899] = [===[Елуно, почуй мої молитви. Даруй нам спокій! Бережи наших полеглих...]===],
+-- Praise be to Elune... Eranikus is redeemed.
+[2839132527] = [===[Хвала Елуні... Еранік спокутував свою провину.]===],
+-- Seek absolution, Eranikus. All will be forgiven...
+[886838656] = [===[Покайся, Ераніку. Усе буде прощено...]===],
+-- Tend to the injuries of the wounded, sisters!
+[1974309626] = [===[Подбайте про поранених, сестри!]===],
+-- You will be forgiven, Eranikus. Elune will always love you. Break free of the bonds that command you!
+[3473089278] = [===[Тебе буде прощено, Ераніку. Елуна завжди любитиме тебе. Звільнися від пут, що тобою керують!]===],
+},
+["Tyrion"] = { "Тіріон",
+-- That's it! That's what you were waiting for! KILL THEM!
+[3569287608] = [===[Ось воно! Саме цього ти й {стать:чекав:чекала}! ВБИЙ ЇХ!]===],
+-- Wait here, <name>. Spybot will make Lescovar come out as soon as possible. Be ready! Attack only after you've overheard their conversation.
+[2907518782] = [===[Чекай тут, {ім'я:к}. Робот-шпигун якнайшвидше виманить Лесковара. Будь {стать:готовий:готова}! Нападай, лише коли підслухаєш їхню розмову.#Wait here, <name>.]===],
+-- You did a great job, Spybot! Glad to have you back here with me!
+[3549532013] = [===[Молодець, роботе-шпигуне! Радий, що ти знову зі мною!]===],
+["!code"] = {
+["wthe.-stwlmelrceotassnaspeberyakoyaryeodtr"] = 2907518782,
+},
+},
+["Tyrion's Spybot"] = { "робот-шпигун Тіріона",
+-- By your command!
+[2861928794] = [===[Як накажете!]===],
+-- Good day to you both. I would speak to Lord Lescovar.
+[1891763001] = [===[Добрий день вам обом. Мені треба поговорити з лордом Лесковаром.]===],
+-- I shall use the time wisely, milord. Thank you.
+[1457576213] = [===[Я з користю витрачу цей час, мілорде. Дякую.]===],
+-- Milord, your guest has arrived. He awaits your presence.
+[2388847314] = [===[Мілорде, ваш гість прибув. Він чекає на вас.]===],
+-- Thank you. The Light be with you both.
+[2358178598] = [===[Дякую. Нехай Світло буде з вами обома.]===],
+},
+["Ula'elek"] = { "Ула'елек",
+-- I am done.  Your armor is ready, <name>.
+[3532545931] = [===[Я закінчив. Твої обладунки готові, {ім'я:к}.#ready, <name>.]===],
+["!code"] = {
+["amdeyrarisry.-"] = 3532545931,
+},
+},
+["Ulathek"] = { "Улатек",
+-- You dog!  Now I'll trap your soul into a shard and give you to my imp as a plaything!
+[2870265596] = [===[Ах ти ж пес! Тепер я ув'язню твою душу в осколку й віддам тебе своєму бісові на забавку!]===],
+},
+["Umber"] = { "Умбер",
+-- A book by a goblin on gnomish military victories... and all the pages are blank.  Figures.
+[3619144315] = [===[Книжка гобліна про військові перемоги гномів... і всі сторінки порожні. Так і знав.]===],
+-- Bah, it's not here.  I wonder where I left it last...
+[1282910258] = [===[Ет, тут немає. Де ж я його востаннє бачив...]===],
+-- I should talk to Dewey about some sort of notation system to these keep books better organized.
+[2899181501] = [===[Треба поговорити з Дьюї про якусь систему позначень, щоб краще впорядкувати ці книжки.]===],
+-- Now where did I put that companion document?
+[1344243790] = [===[Ну і куди ж я подів той супровідний документ?]===],
+-- So many bookshelves, so little time...
+[2508525243] = [===[Стільки книжкових полиць, а часу так мало...]===],
+},
+["Umi's Mechanical Yeti"] = { "механічний єті Умі",
+-- %s marches around, roaring and making a ruckus.
+[4129144163] = [===[%s крокує довкола, реве й зчиняє гармидер.]===],
+-- RAAAAAAAR!
+[3816777915] = [===[РААААААР!]===],
+},
+["Umpi"] = { "Умпі",
+-- Croak!
+[1512110378] = [===[Ква!]===],
+},
+["Un'Goro Gorilla"] = { "Ун'Ґорська горила",
+-- %s pounds his chest, calling for help!
+[1791282926] = [===[%s б'є себе в груди, кличучи на допомогу!]===],
+},
+["Un'Goro Thunderer"] = { "Ун'Ґорський рокотун",
+-- %s looks tired. He then yawns and lies down next to A-Me 01
+[2441690495] = [===[%s має втомлений вигляд. Він позіхає й лягає поруч з Е-Мі 01]===],
+-- %s snores loudly and cuddles up next to A-Me 01.
+[3035056046] = [===[%s голосно хропе й тулиться до Е-Мі 01.]===],
+},
+["Undead Postman"] = { "невмерлий поштар",
+-- No tampering with the mail!
+[2831416322] = [===[Руки геть від пошти!]===],
+},
+["Undercity Elite Guardian"] = { "елітний вартовий Підмістя",
+-- Scourge inside Trade Quarter!  Destroy!
+[3547577011] = [===[Скара в Торговому кварталі! Знищити!]===],
+},
+["Undercity Guardian"] = { "вартовий Підмістя",
+-- Rogues' Quarter attacked by Scourge!  Help!
+[3462364826] = [===[На квартал Пройдисвітів напала Скара! Рятуйте!]===],
+-- Scourge attack Magic Quarter!
+[885191491] = [===[Скара атакувати квартал Магії!]===],
+-- Scourge in sewers!  We need help!
+[940490040] = [===[Скара в каналізації! Нам потрібна допомога!]===],
+-- There Scourge outside Trade Quarter!
+[2938714531] = [===[Там Скара під Торговий квартал!]===],
+},
+["Urok Doomhowl"] = { "Урок Згуборев",
+-- You have summoned me, fool!  Now DIE!
+[4124628539] = [===[Ти {стать:викликав:викликала} мене, {стать:дурню:дурепо}! А тепер ЗДИХАЙ!]===],
+},
+["Urok Enforcer"] = { "громило Урока",
+-- %s attacks the pike!
+[1836239765] = [===[%s атакує спис!]===],
+},
+["Urok Ogre Magus"] = { "огр-чаклун Урока",
+-- %s attacks the pike!
+[1836239765] = [===[%s атакує спис!]===],
+},
+["Vaelan"] = { "Велан",
+-- %s is surrounded by a barrier of anti-magic.
+[3947138752] = [===[%s оточений антимагічним бар'єром.]===],
+-- Ah, <race>, you have returned!
+[108143248] = [===[А, {раса:к}, ти {стать:повернувся:повернулася}!#Ah, <race>, you]===],
+-- At last - one among you is worthy of my knowledge. Worry not - I have probed your thoughts, no harm will come to you.
+[1323712150] = [===[Нарешті хтось із вас гідний моїх знань. Не бійся: я зазирнув у твої думки, тобі нічого не загрожує.]===],
+-- I have discerned the path that you must take. Are you prepared?
+[3426836702] = [===[Я бачу шлях, яким ти маєш піти. Ти {стать:готовий:готова}?]===],
+-- Listen carefully, for the lord of Blackrock will surely destroy you, should you not be prepared.
+[498847338] = [===[Слухай уважно, бо якщо ти не підготуєшся, лорд Чорноскельної гори неодмінно тебе знищить.]===],
+["!code"] = {
+["ah..yuherd"] = 108143248,
+},
+},
+["Vaelastrasz the Corrupt"] = { "Велестраз Порочний",
+-- FLAME! DEATH! DESTRUCTION! Cower, mortals before the wrath of Lord...NO - I MUST fight this! Alexstrasza help me, I MUST fight it!
+[2436779808] = [===[ВОГОНЬ! СМЕРТЬ! РУЙНАЦІЯ! Тремтіть, смертні, перед гнівом лорда... НІ — я МУШУ цьому опиратися! Алекстразо, допоможи мені, я МУШУ опиратися!]===],
+-- Forgive me, <name>! Your death only adds to my failure!
+[881195500] = [===[Пробач мені, {ім'я:к}! Твоя смерть — лише ще одна моя поразка!#Forgive me, <name>!]===],
+-- Forgive me, Serpent des vents! Your death only adds to my failure!
+[2655749259] = [===[Пробач мені, вітряний змію! Твоя смерть лише множить мої провали!]===],
+-- I beg you, mortals - FLEE! Flee before I lose all sense of control! The black fire rages within my heart! I MUST- release it!
+[661885549] = [===[Благаю вас, смертні, — ТІКАЙТЕ! Тікайте, поки я зовсім не втратив над собою контролю! Чорне полум'я вирує в моєму серці! Я МУШУ — випустити його!]===],
+-- Nefarius' hate has made me stronger than ever before! You should have fled while you could, mortals! The fury of Blackrock courses through my veins!
+[2271592837] = [===[Ненависть Нефарія зробила мене сильнішим, ніж будь-коли! Треба було тікати, поки могли, смертні! Лють Чорнокаменю тече моїми жилами!]===],
+-- Too late, friends! Nefarius' corruption has taken hold...I cannot...control myself.
+[545716530] = [===[Запізно, друзі! Пошесть Нефарія охопила мене... я не можу... опанувати себе.]===],
+["!code"] = {
+["feme.-yrdhoyastomyfe"] = 881195500,
+},
+},
+["Vaelastrasz the Red"] = { "Велестраз Червоний",
+-- All is not lost! Battle these beasts without fear. Your wounds I shall heal, bones I shall mend. Be renewed, heroes!
+[24074574] = [===[Ще не все втрачено! Бийтеся з цими звірами без страху. Я зцілю ваші рани, зрощу кістки. Наберіться нових сил, герої!]===],
+-- You have come too far to fail. Stand back, mortals.
+[3752885608] = [===[Ви пройшли надто довгий шлях, щоб тепер зазнати поразки. Відступіть, смертні.]===],
+-- You must continue! Their resolve is weakening. Drink from my power and be renewed once again!
+[3636670063] = [===[Не зупиняйтеся! Їхня рішучість слабне. Пийте мою силу й знову наберіться снаги!]===],
+},
+["Vanndar Stormpike"] = { "Ванндар Бурешпиль",
+-- Is that the best you can do?
+[3541841561] = [===[Це все, що ти можеш?]===],
+-- It'll take more than you rabble to bring me down!
+[1617307070] = [===[Щоб мене звалити, знадобиться щось більше за такий набрід, як ви!]===],
+-- Soldiers of Stormpike, your General is under attack! I require aid! Come! Come! Slay these mangy Frostwolf dogs.
+[1819247973] = [===[Солдати Бурешпиля, на вашого генерала напали! Мені потрібна допомога! Сюди! Сюди! Убийте цих паршивих псів з клану Морозних Вовків.]===],
+-- Take no prisoners! Drive these heathens from our lands!
+[2116394493] = [===[Полонених не брати! Виженіть цих нечестивців з наших земель!]===],
+-- The Stormpike clan bows to no one, especially the horde!
+[2208697963] = [===[Клан Бурешпиля ні перед ким не схиляється, а надто перед Ордою!]===],
+-- Vanndar is here.  Come on, hordelings!  Show me what you got!
+[1216205364] = [===[Ванндар тут. Ну ж бо, ордовські щенята! Покажіть, на що ви здатні!]===],
+-- We will not be swayed from our mission!
+[3667652098] = [===[Ніщо не відверне нас від нашої мети!]===],
+-- We, the Alliance, will prevail!
+[3121162538] = [===[Ми, Альянс, переможемо!]===],
+-- Why don't ya try again without yer cheap tactics, pansies! Or are you too chicken???
+[1185488887] = [===[А ну спробуйте ще раз без своїх дешевих штучок, неженки! Чи кишка тонка???]===],
+-- You'll never get me out of me bunker, heathens!
+[230169477] = [===[Вам ніколи не викурити мене з мого бункера, нечестивці!]===],
+-- Your attacks are weak!  Go practice on some rabbits and come back when you're stronger.
+[2604408766] = [===[Ваші атаки слабкі! Ідіть потренуйтеся на кроликах і повертайтеся, коли станете сильнішими.]===],
+},
+["Varimathras"] = { "Варіматрас",
+-- Dreadguard, hold your line.  Halt the advance of those Scourge!
+[1552890837] = [===[Жахостражі, тримайте стрій. Зупиніть наступ Скари!]===],
+},
+["Vark Battlescar"] = { "Варк Битвошрам",
+-- <name>, please take a look at the sample of the Vylestem vine that I took from the caverns, so that you know what to look for...
+[2359167883] = [===[{Ім'я:к}, глянь, будь ласка, на зразок злолози з печер, щоб знати, що шукати...#<name>, please take]===],
+["!code"] = {
+[".-petelkatteseoftevmvetttkfmtecssottyukwwt"] = 2359167883,
+},
+},
+["Vectus"] = { "Вектус",
+-- From yesterday's field trip, Marduk showed us that the dragons will tolerate the meat of recently killed humanoids, but only if they died slowly and painfully.
+[3200005103] = [===[Під час учорашньої екскурсії Мардук показав нам, що дракони не відмовляються від м'яса щойно вбитих гуманоїдів, але тільки якщо ті помирали повільно й болісно.]===],
+-- Now if you turn to page 34 in your text, you see an illustration of a dwarf undergoing dissection...
+[1329768454] = [===[А тепер, якщо ви відкриєте підручник на сторінці 34, то побачите ілюстрацію розтину дворфа...]===],
+-- Our oldest clutch of dragons are still far from maturity, but with patience and study, we are confident the dragonflight will soon be ready.
+[3292041957] = [===[Наш найстарший виводок драконів ще далекий від зрілості, але ми впевнені, що з терпінням і старанним вивченням наше крило драконів невдовзі буде готове.]===],
+-- Take note of the delicacy of the plagued dragon's diet.  Only terrified flesh will suffice.
+[1806311854] = [===[Зверніть увагу, який вибагливий у їжі зачумлений дракон. Йому годиться лише плоть, сповнена жаху.]===],
+-- The Lich King's forces are building.  It is imperative that our timetable supports his plans.
+[3818212510] = [===[Сили Короля-ліча зростають. Вкрай важливо, щоб наші терміни узгоджувалися з його планами.]===],
+-- Tomorrow we will begin training of our promising dragons, so don't forget your chew toys.
+[3470650371] = [===[Завтра ми почнемо дресирувати наших перспективних драконів, тож не забудьте свої жувальні іграшки.]===],
+-- We await a batch of black dragon eggs from the Burning Steppes.  We believe that, through their study, we will advance our knowledge dramatically.
+[3178030460] = [===[Ми чекаємо партію яєць чорних драконів із Палаючого степу. Віримо, що їхнє вивчення значно поглибить наші знання.]===],
+-- What is this?!  How dare you!
+[772600106] = [===[Що це таке?! Як ви смієте!]===],
+-- When preparing the dragon's meal, be sure to torture the prisoner in view of the dragon.  It responds well to pre-meal entertainment.
+[1401724648] = [===[Готуючи драконові їжу, обов'язково катуйте в'язня в нього на очах. Розваги перед трапезою йому до смаку.]===],
+},
+["Velarok Windblade"] = { "Веларок Вітроріз",
+-- %s chants in an unknown tongue.
+[1257720131] = [===[%s наспівує щось невідомою мовою.]===],
+-- %s falls to one knee. He looks exhausted.
+[1005274959] = [===[%s падає на одне коліно. Він геть знесилений.]===],
+-- Be patient, <name>. The torch is almost complete.
+[16315467] = [===[Терпіння, {ім'я:к}. Смолоскип майже готовий.#Be patient, <name>.]===],
+-- It is done...
+[1516641297] = [===[Готово...]===],
+["!code"] = {
+["bept.-tethisatce"] = 16315467,
+},
+},
+["Velarok the Deceiver"] = { "Веларок Підступник",
+-- %s begins to flap his massive wings faster. He is preparing for flight.
+[3967424960] = [===[%s дедалі швидше махає своїми величезними крилами. Він готується злетіти.]===],
+-- %s lets loose a reptilian laugh... at least you think it's a laugh.
+[2919506655] = [===[%s заходиться сміхом рептилії... принаймні вам здається, що це сміх.]===],
+-- Glorious, indeed, Maltrake. It looks as if my plan worked perfectly. Wouldn't you say so, mortal?
+[724564103] = [===[Справді славно, Малтрейку. Схоже, мій план спрацював бездоганно. Чи не так, {стать:смертний:смертна}?]===],
+-- I leave you now, mortals. Alive and with these trinkets. Maltrake! Present them with the trinkets!
+[2459148848] = [===[Я залишаю вас, смертні. Живими, та ще й із цими цяцьками. Малтрейку! Вручи їм цяцьки!]===],
+-- Oh yes, the molt - do not lose it. There are those of my kin in the Burning Steppes that would craft items that only the molt of the black Dragonflight could fortify.
+[3532252397] = [===[Ах так, скинута луска — не загуби її. У Палаючому степу є мої родичі, які хотіли б створити речі, що їх може зміцнити лише луска з Крила чорних драконів.]===],
+-- SILENCE FOOL!
+[2056451923] = [===[ЗАМОВКНИ, ДУРНЮ!]===],
+-- The legion of Blackrock comes, dwarflings! We shall scorch the earth and set fire to the heavens. None shall survive...
+[1649849555] = [===[Легіон Чорнокаменю наступає, дворфенята! Ми спопелимо землю й підпалимо небеса. Ніхто не виживе...]===],
+-- They will live, if only to see the fruits of their labor: the destruction and chaos that will surely ensue as the legion of Blackrock invade the gorge.
+[3299030382] = [===[Вони житимуть — хоча б для того, щоб побачити плоди своєї праці: руйнування й хаос, що неминуче настануть, коли легіон Чорнокаменю вдереться в ущелину.]===],
+-- You would not have helped the legion of Blackrock had we just asked for your assistance, now would you?
+[3242193656] = [===[Хіба ж ти {стать:допоміг би:допомогла б} легіону Чорнокаменю, якби ми просто попросили тебе про допомогу?]===],
+},
+["Velinde Starsong"] = { "Велінда Зорепісня",
+-- Goddess, grant me the power to overcome my enemies! Hear me, please, my need is desperate and my cause is just!
+[582693663] = [===[Богине, даруй мені силу здолати моїх ворогів! Почуй мене, благаю: я у відчаї, а моя справа праведна!]===],
+-- I have failed... I have failed in my duty... failed my people... The worgen run rampant, and the Scythe of my goddess is lost.
+[865017004] = [===[Я зазнала поразки... Я не виконала свій обов'язок... підвела свій народ... Воргени лютують, а Коса моєї богині втрачена.]===],
+-- The numbers of my companions dwindles, goddess, and my own power shall soon be insufficient to hold back the demons of Felwood.
+[3404450149] = [===[Моїх соратників дедалі меншає, богине, і скоро моїх власних сил не вистачить, щоб стримувати демонів Сквернолісся.]===],
+-- This evil I have unleashed... In whose hand does the power my goddess granted to me now lie... By whose hand is it directed?
+[2325529756] = [===[Це зло, яке я випустила... У чиїх руках тепер сила, яку дарувала мені моя богиня... Чия рука її спрямовує?]===],
+-- What... what is this? Could this be the answer to my prayers? Elune has granted me a weapon--this scythe--to defeat the demons.
+[2927221240] = [===[Що... що це? Невже це відповідь на мої молитви? Елуна дарувала мені зброю — цю косу, — щоб я здолала демонів.]===],
+},
+["Velora Nitely"] = { "Велора Нітелі",
+-- %s begins to craft...
+[2328792567] = [===[%s береться до роботи...]===],
+-- I have finished your leg guards, <name>.
+[2236592964] = [===[Я закінчила твої набедреники, {ім'я:к}.#guards, <name>.]===],
+["!code"] = {
+["hefdyrlggs.-"] = 2236592964,
+},
+},
+["Venture Co. Drudger"] = { "чорнороб ТзНБ \"Авантюра\"",
+-- Get away from there!
+[3126056916] = [===[Геть звідти!]===],
+},
+["Venture Co. Lookout"] = { "спостерігач ТзНБ \"Авантюра\"",
+-- Did you hear that?
+[3684535837] = [===[Ви це чули?]===],
+-- I smell rogue.
+[1942583165] = [===[Пахне пройдисвітом.]===],
+-- What was that noise?
+[2542392963] = [===[Що це був за шум?]===],
+},
+["Venture Co. Mercenary"] = { "найманець ТзНБ \"Авантюра\"",
+-- There's the stolen shredder! Stop it or Lugwizzle will have our hides!
+[2927086015] = [===[Ось викрадений подрібнювач! Зупиніть його, бо Зубошип з нас шкуру спустить!]===],
+},
+["Venture Co. Overseer"] = { "розпорядник ТзНБ \"Авантюра\"",
+-- %s grabs for her poisoned dagger!
+[2240136265] = [===[%s хапається за свій отруєний кинджал!]===],
+-- %s grabs for his poisoned dagger!
+[4049514358] = [===[%s хапається за свій отруєний кинджал!]===],
+},
+["Venture Co. Peon"] = { "батрак ТзНБ \"Авантюра\"",
+-- Get away from there!
+[3126056916] = [===[Геть звідти!]===],
+},
+["Verna Furlbrow"] = { "Верна Хмуробров",
+-- Don't worry, Old Blanchy, we'll get you something to eat soon. . .
+[385809479] = [===[Не хвилюйся, старенька Білявко, ми скоро знайдемо тобі щось поїсти...]===],
+-- I never thought the day would come that I'd leave my homeland of Westfall. . . .
+[1379065313] = [===[Я й подумати не могла, що колись покину рідний Західний край...]===],
+},
+["Verog the Dervish"] = { "Вероґ-Дервіш",
+-- I am summoned!  Intruders, come to my tent and face your death!
+[3849498333] = [===[Мене прикликали! Чужинці, приходьте до мого намету — там на вас чекає смерть!]===],
+},
+["Viktori Prism'Antras"] = { "Вікторі Прізм'Антрас",
+-- The stars will be in perfect form tonight!
+[442699732] = [===[Цієї ночі зірки стоятимуть ідеально!]===],
+-- There is something greater than magic at work in the night sky.  One day they'll listen to me. . . .
+[1616136044] = [===[У нічному небі діє щось могутніше за магію. Колись мене таки вислухають...]===],
+},
+["Vilebranch Kidnapper"] = { "викрадач Миршавого Гілля",
+-- Another fool falls for the trap!
+[407338577] = [===[Ще один дурень попався в пастку!]===],
+-- Dinner has arrived!
+[1480186149] = [===[Ось і вечеря прийшла!]===],
+-- The High Priestess will feast on your bones!
+[1922516410] = [===[Верховна жриця поласує твоїми кістками!]===],
+},
+["Viscidus"] = { "Нечистотій",
+-- %s begins to crack!
+[530170958] = [===[%s вкривається тріщинами!]===],
+-- %s begins to slow!
+[1286558343] = [===[%s починає сповільнюватися!]===],
+-- %s is freezing up!
+[158455923] = [===[%s замерзає!]===],
+-- %s is frozen solid!
+[1347611931] = [===[%s промерз наскрізь!]===],
+-- %s looks ready to shatter!
+[904701328] = [===[%s ось-ось розлетиться на друзки!]===],
+},
+["Volcor"] = { "Волкор",
+-- Don't give up! Fight to the death!
+[3148433460] = [===[Не здавайся! Бийся до останнього!]===],
+-- Here they come!
+[4280242124] = [===[Вони йдуть!]===],
+-- I'm happy to see you too, Grim! It looks like not all strangers are to be feared after all, huh, Grim? Terenthis shall reward this adventurer well.
+[8426851] = [===[Я теж радий тебе бачити, Хмуре! Схоже, не всіх незнайомців варто боятися, еге ж, Хмурику? Терентіс щедро винагородить {стать:цього шукача пригод:цю шукачку пригод}.]===],
+-- Thank you again, <name>. I'll make my way to the road now. When you can, find Terenthis and let him know we escaped.
+[593015073] = [===[Ще раз дякую, {ім'я:к}. Тепер я піду до дороги. Коли зможеш, знайди Терентіса й повідом йому, що нам вдалося втекти.#again, <name>.]===],
+-- We can overcome these foul creatures!
+[3955524504] = [===[Ми здолаємо цих мерзенних тварюк!]===],
+-- We made it, my friend. Remember to find Terenthis and let him know we're safe. Thank you again.
+[672267532] = [===[Нам вдалося, {стать:друже:подруго}. Не забудь знайти Терентіса й сказати йому, що ми в безпеці. Ще раз дякую.]===],
+-- We shall earn our deaths at the very least!
+[228253505] = [===[Принаймні загинемо з честю!]===],
+-- Well, now or never I suppose. Remember, once we get to the road safely, return to Terenthis to let him know we escaped.
+[622086429] = [===[Що ж, зараз або ніколи. Пам'ятай: щойно ми безпечно дістанемося дороги, повертайся до Терентіса й повідом йому, що нам вдалося втекти.]===],
+["!code"] = {
+["tkyuan.-ilmemywytoterdnwwnyucnfdtsadlthmkw"] = 593015073,
+},
+},
+["Vorrel Sengutz"] = { "Воррел Сенґутц",
+-- Finally. The bastard got what he deserved.
+[2408894610] = [===[Нарешті. Покидьок отримав по заслузі.]===],
+},
+["War Rider"] = { "бойова виверна",
+-- %s lets loose a shrill cry.
+[4290444040] = [===[%s пронизливо кричить.]===],
+},
+["Warbringer Construct"] = { "бойове творіння",
+-- Intruders!!
+[2008878484] = [===[Чужинці!!]===],
+},
+["Warchief Rend Blackhand"] = { "воєвождь Ренд Чорнорук",
+-- Consider yourself lucky, mortal. At least your corpse is still somewhat presentable.
+[880331672] = [===[Вважай, що тобі пощастило, {стать:смертний:смертна}. Твій труп принаймні ще має сякий-такий пристойний вигляд.]===],
+-- Defilers!
+[1564812938] = [===[Труїтелі!]===],
+-- I can stand no more of this!
+[2818075798] = [===[З мене досить!]===],
+-- I want those boots! Nobody touch that corpse!
+[3651382130] = [===[Ці чоботи мої! Щоб ніхто не чіпав цей труп!]===],
+-- I will tear off your limbs and use them to beat you into submission!
+[4027691954] = [===[Я повідриваю тобі руки й ноги і ними ж тебе відлупцюю, поки не скоришся!]===],
+-- It appears as if I will have to step in and take care of you myself.
+[1139795719] = [===[Схоже, мені доведеться втрутитися й розібратися з вами самому.]===],
+-- Sire, let me join the fray! I shall tear their spines out with my bare hands!
+[2712254892] = [===[Володарю, дозвольте мені вступити в бій! Я голими руками повиривую їм хребти!]===],
+-- That will surely save me some work.
+[289842937] = [===[Що ж, роботи в мене поменшає.]===],
+-- The next clutch is due to hatch soon, sire. We will be ready to launch the attacks by week's end.
+[3184420320] = [===[Невдовзі вилупиться наступний виводок, володарю. До кінця тижня ми будемо готові почати атаки.]===],
+-- They have freed the human, Windsor, sire. It will not be long until Onyxia is uncovered.
+[1738080452] = [===[Вони звільнили людину, Віндзора, володарю. Скоро вони викриють Оніксію.]===],
+-- WOOT!
+[1294435749] = [===[ЮХУ!]===],
+-- You will learn of the sanctuary only death can offer...
+[2084161528] = [===[Ви пізнаєте притулок, який може дати лише смерть...]===],
+},
+["Warden Thelwater"] = { "наглядач Телвотер",
+-- All of a sudden they were everywhere.
+[2021755180] = [===[І раптом вони вже були скрізь.]===],
+-- How could this happen?
+[3156476458] = [===[Як таке могло статися?]===],
+-- If the Captain finds out, it'll be the end of me.
+[3795077838] = [===[Якщо капітан дізнається, мені кінець.]===],
+-- They must have had someone helping them.
+[3899532066] = [===[Певно, їм хтось допомагав.]===],
+-- What am I going to do?
+[938488838] = [===[Що ж мені робити?]===],
+},
+["Warlord Goretooth"] = { "воєвода Клинозуб",
+-- Ah, look at the time! I must return to my post... up over there.
+[892780536] = [===[О, котра вже година! Мені треба повертатися на пост... он туди, нагору.]===],
+-- FALL IN, MAGGOTS!
+[3569469703] = [===[В СТРІЙ, ЧЕРВИ!]===],
+-- If you'll excuse me, I must take my leave. Good day, ladies.
+[1840628550] = [===[Прошу вибачення, але мені час іти. Гарного дня, пані.]===],
+-- Very well, Proudtusk, you may begin your march. Carry on!
+[887164497] = [===[Гаразд, Гордий Бивню, можеш вирушати. Виконуй!]===],
+-- Well hello there ladies. Heard about the new plague?
+[2670341768] = [===[Ну привіт, пані. Чули про нову чуму?]===],
+},
+["Warlord Krom'zar"] = { "воєвода Кром'зар",
+-- Face me, if you dare!
+[3987056459] = [===[Стань до бою зі мною, якщо смієш!]===],
+-- I am here!
+[4150342239] = [===[Я тут!]===],
+-- I am here!  Your rule of this land is over!
+[1912337935] = [===[Я тут! Вашому пануванню на цій землі кінець!]===],
+-- Shake in fear, dogs!  I am here!
+[170561114] = [===[Тремтіть від страху, пси! Я тут!]===],
+-- The Kolkar are the strongest!
+[2430200543] = [===[Колкари найсильніші!]===],
+-- The Kolkar will rule!
+[420848562] = [===[Колкари пануватимуть!]===],
+-- You two-legs are nothing!  My children could beat you!
+[673607297] = [===[Ви ніщо, двоногі! Навіть мої діти вас поб'ють!]===],
+-- Your Horde is nothing to the Kolkar!
+[249978734] = [===[Ваша Орда ніщо проти Колкарів!]===],
+},
+["Warosh"] = { "Варош",
+-- %s grumbles.
+[3862704156] = [===[%s бурчить.]===],
+-- %s snorts.
+[3700434590] = [===[%s пирхає.]===],
+-- %s wimpers.
+[1467559176] = [===[%s скиглить.]===],
+-- Hahah!  Revenge is mine!
+[1754488705] = [===[Ха-ха! Я помстився!]===],
+-- Rawww!  Urok is dead!!  Hahah!!
+[2994257973] = [===[Р-р-ра-а-а! Урок мертвий!! Ха-ха!!]===],
+-- Revenge is mine!
+[2196120278] = [===[Я помстився!]===],
+},
+["Warug"] = { "Варуґ",
+-- Hah!  Let us see the wooden human wave!
+[3240938641] = [===[Ха! Ану, хай дерев'яний чоловічок помахає!]===],
+-- Hahah!  That was funny!  Funny wooden human!
+[1739939570] = [===[Ха-ха! Оце смішно! Смішний дерев'яний чоловічок!]===],
+},
+["Wastewander Scofflaw"] = { "беззаконник Пустелебродів",
+-- No one challenges the Wastewander nomads -- not even robotic chickens!  ATTACK!
+[4267841131] = [===[Ніхто не сміє кидати виклик кочівникам Пустелебродів — навіть курки-роботи! В АТАКУ!]===],
+},
+["Watcher Blomberg"] = { "вартовий Бломберг",
+-- All right people, look alive!
+[3414833641] = [===[Гаразд, народе, не спимо!]===],
+},
+["Watcher Cutford"] = { "вартовий Катфорд",
+-- Althea, there are reports of strange happenings at the graveyard.  Ello believes it portends an attack on Darkshire.
+[665175363] = [===[Альтеє, з кладовища надходять звістки про дивні події. Елло вважає, що це віщує напад на Темноділ.]===],
+-- Beware!  Beware!  A threat lurks in the wild!  Night Watchers, be on the alert!
+[1395316306] = [===[Стережіться! Стережіться! У глушині чатує загроза! Нічні вартові, будьте напоготові!]===],
+-- Hideous bellows and growls are heard coming from that old hermit's shack!
+[48219426] = [===[З хатини того старого відлюдника лунають жахливий рев і гарчання!]===],
+-- Lord Mayor!  Our scouts report strange activity to the west.
+[2411910374] = [===[Лорде-мере! Наші розвідники доповідають про дивні рухи на заході.]===],
+-- Make Way!  Make Way!
+[574209632] = [===[Дорогу! Дорогу!]===],
+-- Mayor Ello!  Our graveyard scouts return with ominous reports...
+[3618533912] = [===[Мере Елло! Наші розвідники повернулися з кладовища з лихими звістками...]===],
+-- Wolves head this way, as if fleeing from...something.
+[30440407] = [===[Вовки біжать сюди, ніби тікають від... чогось.]===],
+-- Yes, Lord Mayor.
+[2201780582] = [===[Так, лорде-мере.]===],
+-- Yes, commander!
+[3077646605] = [===[Так, командире!]===],
+},
+["Watchman Doomgrip"] = { "вартовий Смертохват",
+-- What are you doing?  Intruders!!
+[41260939] = [===[Що ви тут робите? Чужинці!!]===],
+},
+["Wenikee Boltbucket"] = { "Венікі Цебробовт",
+-- ... oops.
+[2475491022] = [===[... ой.]===],
+-- Ok!  Let's get started!
+[3194041322] = [===[Гаразд! Почнімо!]===],
+},
+["Westfall Woodworker"] = { "столяр Західного краю",
+-- %s cuts and shapes the logs into smooth wooden planks.
+[3468404305] = [===[%s розпилює й обтісує колоди на рівні гладкі дошки.]===],
+},
+["William Pestle"] = { "Вільям Товкач",
+-- The invisibility liquor is ready for you, <name>.
+[3716170183] = [===[Відвар невидимості для вас готовий, {ім'я:к}.#for you, <name>.]===],
+-- This shouldn't take long...
+[4068639128] = [===[Це не забере багато часу...]===],
+["!code"] = {
+["teiylrisryfryu.-"] = 3716170183,
+},
+},
+["Willix the Importer"] = { "Імпортер Віллікс",
+-- <target> heading this way fast! To arms!
+[1047136762] = [===[{Ціль:н} мчить сюди! До зброї!#<target> heading]===],
+-- Eek! <target> coming right at us!
+[4212595336] = [===[Ой! {Ціль:н} суне просто на нас!#Eek! <target> coming]===],
+-- Egads! <target> on me!
+[954663015] = [===[Матінко! Мене атакує {ціль:н}!#<target> on me]===],
+-- Finally! I'll be glad to get out of this place.
+[3885516744] = [===[Нарешті! Скоріше б вибратися звідси.]===],
+-- Glad to be out of that wretched trench. Not much nicer up here though!
+[2815425345] = [===[Радий, що вибрався з того клятого рову. Хоча й тут не набагато краще!]===],
+-- Help! Get this <target> off of me!
+[3809964640] = [===[Рятуй! Прибери від мене {ціль:з}!#this <target> off]===],
+-- I don't see how these foul animals live in this place... sheesh it smells!
+[2800242999] = [===[Не розумію, як ці мерзенні тварюки тут живуть... Фу, ну й сморід!]===],
+-- I think I see a way for us to get out of this big twisted mess of a bramble.
+[3282597356] = [===[Здається, я бачу, як нам вибратися з цих здоровенних покручених колючих хащів.]===],
+-- I think I'll rest a moment and catch my breath before heading back to Ratchet. Thanks for all the help!
+[609532582] = [===[Мабуть, трохи перепочину, перш ніж повертатися до Брашпиля. Дякую за допомогу!]===],
+-- There could be danger around every corner here.
+[3256903766] = [===[Тут небезпека може чатувати за кожним рогом.]===],
+-- There's blueleaf tuber in this trench! It's like gold waiting to be mined I tell you!
+[4289501915] = [===[У цьому рові є бульба синьолиста! Кажу тобі, це як золото, що тільки й чекає, поки його викопають!]===],
+-- Up there is where Charlga Razorflank resides. Blasted old crone.
+[3479707073] = [===[Там, нагорі, живе Чарлґа Бритвобока. Клята стара карга.]===],
+-- Well, I'm off to Ratchet now! Best of luck to you!
+[1567966792] = [===[Ну все, я вирушаю до Брашпиля! Щасти тобі!]===],
+-- Woo hoo! Finally getting out of here. It's going to be rough though. Keep your eyes peeled for trouble.
+[3318360440] = [===[Ю-ху! Нарешті вибираємося звідси. Хоча буде нелегко. Тримай вухо гостро.]===],
+["!code"] = {
+[".-hgtswyfttoas"] = 1047136762,
+["ek.-cgrtatus"] = 4212595336,
+["es.-onme"] = 954663015,
+["hpgtts.-ofofme"] = 3809964640,
+},
+},
+["Windshear Geomancer"] = { "вітрокосий геомант",
+-- I think the sounds came from over here. We'd better check it out.
+[3456638921] = [===[Здається, звуки долинали звідси. Треба перевірити.]===],
+},
+["Windshear Overlord"] = { "вітрокосий властитель",
+-- What's going on here? Piznik! I knew we shouldn't have let you stick around!
+[3007270614] = [===[Що тут відбувається? Пізніку! Знали ж, що не треба було тебе тут лишати!]===],
+},
+["Windshear Tunnel Rat"] = { "вітрокосий тунельний щур",
+-- Hey! You're not supposed to be here! C'mon boys!
+[2456750927] = [===[Гей! Тобі тут не можна! Хлопці, сюди!]===],
+},
+["Wing Commander Guse"] = { "командир повітряних сил Ґас",
+-- Cover me, soldier! I have to make it back to our base and get the fleet prepped for an aerial assault!
+[343725881] = [===[Прикрий мене, солдате! Мені треба дістатися до нашої бази й підготувати флот до повітряного нападу!]===],
+-- Guse is joining the battle! Time to take out the Stormpike filth!
+[2034341795] = [===[Ґас вступає в бій! Час покінчити з покидьками Бурешпиля!]===],
+-- WOOT! Made it!
+[1757646637] = [===[ЮХУ! Я на місці!]===],
+-- War Riders are now ready! Soldiers of the Horde, I need your assistance.
+[3129435309] = [===[Бойові виверни готові! Солдати Орди, мені потрібна ваша допомога.]===],
+},
+["Wing Commander Ichman"] = { "командир повітряних сил Ічман",
+-- Drek'Thar, I'm coming for you!
+[1625318617] = [===[Дрек'Таре, я йду по тебе!]===],
+-- Just get me close enough to our base and I can channel a teleport!
+[1246073000] = [===[Просто доведи мене ближче до нашої бази, і я зможу телепортуватися!]===],
+-- Soldiers of Stormpike, come to my aid! The beacon must be planted.
+[418894045] = [===[Солдати Бурешпилів, на допомогу! Треба встановити маяк.]===],
+-- This is far enough! Meet me back at base!
+[65001081] = [===[Цього досить! Зустрінемося на базі!]===],
+-- You're going down, Mulv!
+[3424164193] = [===[Тобі кінець, Малве!]===],
+},
+["Wing Commander Jeztor"] = { "командир повітряних сил Джезтор",
+-- Jeztor's Riders are ready! Soldiers of the Horde, report for duty!
+[1404697280] = [===[Вершники Джезтор готові! Солдати Орди, ставайте до строю!]===],
+-- Jeztor's coming for you, Stormpike!
+[2553983427] = [===[Джезтор іде по ваші душі, Бурешпилі!]===],
+-- Let's get down to business!
+[2957537099] = [===[До справи!]===],
+-- There's no time to waste, trooper. I must get back to base immediately! Cover me!
+[3529911437] = [===[Не можна гаяти часу, бійцю. Мені треба негайно повернутися на базу! Прикривай мене!]===],
+},
+["Wing Commander Mulverick"] = { "командир повітряних сил Малверік",
+-- Good work, soldier. Now we light the fires and spite their ire!
+[2045945080] = [===[Добра робота, {стать:солдате:солдатко}. Тепер розпалимо вогні — хай казяться вони!]===],
+-- Guse? Jeztor? Are they... flat spin?? Seas of Southshore??
+[3829099708] = [===[Ґас? Джезтор? Вони що... зірвалися в штопор?? У море біля Південнобережжя??]===],
+-- I come for you, puny Alliance!
+[1270027502] = [===[Я йду по тебе, жалюгідний Альянсе!]===],
+-- I need to get back to my ride. Search and destroy imminent! Cover me! On my six! GO GO GO!
+[4054170368] = [===[Мені треба повернутися до своєї виверни. Скоро — пошук і знищення! Прикривай мене! Тримайся позаду! ВПЕРЕД, ВПЕРЕД, ВПЕРЕД!]===],
+-- Incoming aerial support to Dun Baldar! Stormpike bow down!
+[1044459162] = [===[Повітряна підтримка летить на Дун-Балдар! На коліна, Бурешпилю!]===],
+-- Yeee hawww! Mulverick's fleet is ready to rock. All able bodied Horde soldiers need request a beacon and try their damndest to plant it so that my War Riders can home in for the aerial assault.
+[2227245393] = [===[Ї-і-іха-а-а! Флот Малверіка готовий задати жару. Усі солдати Орди, здатні тримати зброю, мають узяти маяк і хоч з шкури вилізти, а встановити його, щоб мої бойові виверни могли вийти на ціль для повітряного штурму.]===],
+},
+["Wing Commander Slidore"] = { "командир повітряних сил Слідор",
+-- Cover me, I'm making a break for it!
+[2898765611] = [===[Прикрий мене, я прориваюся!]===],
+-- I'm coming Frostwolf, and this time you're gonna feel the flames!
+[2234794555] = [===[Морозні Вовки, я йду по вас, і цього разу ви покуштуєте вогню!]===],
+-- My flight is ready! Soldiers come to my aid!
+[3833850175] = [===[Моя ескадрилья готова! Солдати, на допомогу!]===],
+},
+["Wing Commander Vipore"] = { "командир повітряних сил Віпор",
+-- Senior Wing Commander Vipore, launching. Pray for a swift death, Frostwolf.
+[1070888249] = [===[Старший командир повітряних сил Віпор — на зліт. Моліться про швидку смерть, Морозні Вовки.]===],
+-- Their spirits are restored! The gryphons are ready to strike! Come, soldiers! Come to my side!
+[3487674642] = [===[Їхні сили відновлено! Грифони готові до удару! Сюди, солдати! До мене!]===],
+-- We've got no time to waste. This is a really long run! Cover me!
+[1647466164] = [===[Не можна гаяти часу. Шлях буде дуже довгий! Прикривай мене!]===],
+},
+["Winna Hazzard"] = { "Вінна Грозза",
+-- %s pours the corrupted water onto the cat.
+[145076438] = [===[%s поливає кішку оскверненою водою.]===],
+-- Haha! Perfect!
+[2021052419] = [===[Ха-ха! Ідеально!]===],
+-- I'm very curious to see what this sample of water will do!
+[1697569478] = [===[Мені дуже цікаво подивитися, як подіє цей зразок води!]===],
+},
+["Winna's Kitten"] = { "кошеня Вінни",
+-- %s snarls ferociously.
+[843923798] = [===[%s люто гарчить.]===],
+},
+["Witch Doctor Jin'Zil"] = { "знахар Джин'Зіл",
+-- %s drops the animal parts into the bubbling cauldron.
+[3025953159] = [===[%s кидає частини тварин у киплячий казан.]===],
+-- Ah, feel the magic seep into the cave, my little elves... muhahaha.
+[571196492] = [===[А-а, відчуйте, як магія просочується в печеру, мої маленькі ельфи... муа-ха-ха.]===],
+-- So much for the power of nature... muhahahaha.
+[396437834] = [===[От тобі й сила природи... муа-ха-ха-ха.]===],
+},
+["Witch Doctor Uzer'i"] = { "знахар Узер'і",
+-- %s begins the ritual.
+[1282966290] = [===[%s починає ритуал.]===],
+-- %s gathers the materials together and begins to work.
+[3378307104] = [===[%s збирає матеріали докупи й береться до роботи.]===],
+-- I have completed the weapons, <name>.
+[1142559937] = [===[Я доробив зброю, {ім'я:к}.#weapons, <name>.]===],
+-- The muisek vessels are now ready, <name>.
+[2434253000] = [===[Посудини зменшення вже готові, {ім'я:к}.#ready, <name>.]===],
+["!code"] = {
+["hecdtews.-"] = 1142559937,
+["temkvsaenwry.-"] = 2434253000,
+},
+},
+["Wizzle Brassbolts"] = { "Віззл Латуноболт",
+-- Thanks for the helmets, <name>.  These will really reduce our medical bills...
+[3031948514] = [===[Дякую за шоломи, {ім'я:к}. Тепер ми значно менше витрачатимемо на лікарів...#helmets, <name>.]===],
+["!code"] = {
+["tsfrtehs.-tewlryreormlbs"] = 3031948514,
+},
+},
+["Wizzlecrank's Shredder"] = { "подрібнювач Кривошип-са",
+-- Alright, alright! I think I can figure out how to operate this thing...
+[2536851898] = [===[Гаразд, гаразд! Здається, я розберуся, як керувати цією штукою...]===],
+-- Arrrgh! This isn't right!
+[1326419580] = [===[А-а-ах! Щось тут не так!]===],
+-- Come on, don't break down on me now!
+[569666372] = [===[Ну ж бо, тільки не зламайся зараз!]===],
+-- Help! Wait! It's like this thing has a mind of its own!
+[1870372567] = [===[Допоможіть! Стій! Ця штука ніби живе власним життям!]===],
+-- Hm... I don't think this blinking red light is a good thing...
+[3279275594] = [===[Хм... Щось мені здається, що цей блимавий червоний вогник не віщує нічого доброго...]===],
+-- I'm going to die, I just know it!
+[2910036773] = [===[Мені кінець, я це точно знаю!]===],
+-- I've got to get this to Ratchet and nothing's going to stop me!
+[1480998966] = [===[Я маю доставити це до Брашпиля, і ніщо мене не зупинить!]===],
+-- Looks like we're out of the woods, eh? Wonder what this does...
+[748293507] = [===[Схоже, найгірше позаду, га? Цікаво, а що робить ось це...]===],
+-- Okay, I think I've got it, now. Follow me, <name>!
+[3657914407] = [===[Гаразд, здається, тепер я розібрався. За мною, {ім'я:к}!#Follow me, <name>!]===],
+-- See how you like a taste of this!
+[2525310889] = [===[А ну скуштуй оце!]===],
+-- Take that! Oh... I must have hit the wrong button... Wait, try this one!
+[478842232] = [===[Отримуй! Ой... Здається, я натиснув не ту кнопку... Стривай, спробую ось цю!]===],
+-- That was a close one! Well, let's get going, it's still a ways to Ratchet!
+[472858439] = [===[Ледь пронесло! Що ж, рушаймо, до Брашпиля ще далеченько!]===],
+["!code"] = {
+["oytkiegtitnwfwme.-"] = 3657914407,
+},
+},
+["Wrenix the Wretched"] = { "Ренікс Жалюгідний",
+-- %s points you to the Gizmotronic Apparatus.
+[1048634895] = [===[%s вказує вам на гізмотронний апарат.]===],
+-- Make sure to visit the Gizmotronic Apparatus to grab a lockpick and an E.C.A.C. You will definitely need both to complete your mission!
+[2161451742] = [===[Неодмінно скористайся гізмотронним апаратом, щоб узяти відмичку й В.Х.М.К. Тобі точно знадобиться і те, і те, щоб виконати завдання!]===],
+},
+["Wrenix's Gizmotronic Apparatus"] = { "гізмотронний апарат Ренікса",
+-- %s explodes, lighting the sky up in a brilliant fireworks display! It seems to be beckoning to you, rogue.
+[1170285033] = [===[%s вибухає та осяває небо блискучим феєрверком! Схоже, це заклик до вас, {стать:пройдисвіте:пройдисвітко}.]===],
+},
+["Wynne Larson"] = { "Вінн Ларсон",
+-- Aha!  There it is.
+[2114859386] = [===[Ага! Ось вона.]===],
+-- Now where did I put that silver spool...
+[2862504756] = [===[Куди ж я поділа ту срібну котушку...]===],
+-- Ok, let's get to work!
+[3832107761] = [===[Гаразд, до роботи!]===],
+-- That's it!  It's all finished, <name>.
+[1224558870] = [===[Ось і все! Усе готово, {ім'я:к}.#finished, <name>.]===],
+-- These are fine pieces, <name>.  Let me get started on your robe.
+[3248128060] = [===[Чудові матеріали, {ім'я:к}. Зараз візьмуся за твою мантію.#fine pieces, <name>.]===],
+["!code"] = {
+["tsitisalfd.-"] = 1224558870,
+["teaefeps.-ltmegtsdonyrre"] = 3248128060,
+},
+},
+["Xabraxxis"] = { "Ксабраксіс",
+-- What the... nobody cleanses a furbolg in MY camp!  Face the wrath of Xabraxxis!
+[2487613636] = [===[Що за... ніхто не сміє очищати хутропузів у МОЄМУ таборі! Відчуй гнів Ксабраксіса!]===],
+},
+["Xandivious"] = { "Зандівій",
+-- If it is my fate to fall, then my dying breath shall be take you with me!
+[4204121022] = [===[Якщо мені судилося загинути, то з останнім подихом я заберу тебе з собою!]===],
+-- Your meddling in demonic affairs ends NOW, mortal!  Face the great corruptor - Xandivious!
+[1655913938] = [===[Твоє втручання в справи демонів закінчується ЗАРАЗ, {стать:смертний:смертна}! Стань до бою з великим осквернителем — Зандівієм!]===],
+},
+["Xorothian Imp"] = { "зоротський біс",
+-- %s is pulled back to Xoroth!
+[3465897122] = [===[%s мимоволі повертається до Зороту!]===],
+},
+["Yarlyn Amberstill"] = { "Ярлін Бурштинник",
+-- C'mon Fluffy! I just want to give you a bath!
+[3812070218] = [===[Ну ж бо, Пушку! Я тільки хочу тебе викупати!]===],
+-- Carrots every day for a year if you stop!
+[2534155991] = [===[Цілий рік щодня даватиму тобі моркву, якщо зупинишся!]===],
+-- Come back Fluffy!
+[2313468760] = [===[Вернися, Пушку!]===],
+-- Don't make me get my pappy to catch you! He likes to catch bunnies using his rifle!
+[3289691672] = [===[Не змушуй мене кликати татка, щоб він тебе спіймав! Він любить ловити зайчиків рушницею!]===],
+-- Fluffy! Fluffy stop running!
+[978524095] = [===[Пушку! Пушку, не тікай!]===],
+-- Why do you run from me Fluffy!
+[4263733673] = [===[Чого ти від мене тікаєш, Пушку!]===],
+},
+["Yeh'kinya"] = { "Є'кінья",
+-- It is true, <name>.  The wheels of doom now turn, inevitably, toward the true return of Hakkar!
+[285367288] = [===[Це правда, {ім'я:к}. Колеса фатуму невблаганно обертаються, наближаючи справжнє повернення Гаккара!#true, <name>.]===],
+["!code"] = {
+["itiste.-tewsofdmnwtniytdteternofhr"] = 285367288,
+},
+},
+["Yenniku"] = { "Єнніку",
+-- %s is struck dumb by the Soul Gem!
+[2024048403] = [===[%s ціпеніє під дією каменя душі!]===],
+-- %s's spirit is freed...
+[2961458749] = [===[Дух %s звільнено...]===],
+},
+["Yorus Barleybrew"] = { "Йорус Ячміновар",
+-- <name> ran the Gauntlet!  Three cheers for <name>!
+[1724085977] = [===[{Ім'я:н} {стать:пройшов:пройшла} випробування! Славімо {ім'я:з}!#for <name>!]===],
+-- Good luck, <name>!
+[3382311440] = [===[Щасти тобі, {ім'я:к}!#Good luck, <name>!]===],
+-- Hip hip, hoorah!
+[3843804682] = [===[Гіп-гіп, ура!]===],
+["!code"] = {
+[".-rntegttecsfr.-"] = 1724085977,
+["gdlk.-"] = 3382311440,
+},
+},
+["Ysida Harmon"] = { "Ісіда Гармон",
+-- Don't worry about me!  Slay this dreadful beast and cleanse this world of his foul taint!
+[3984936977] = [===[Не турбуйся про мене! Убий це жахливе чудовисько й очисти світ від його мерзенної скверни!]===],
+-- My death means nothing.... light... will... prevail!
+[1696888128] = [===[Моя смерть нічого не важить... Світло... неодмінно... переможе!]===],
+-- You did it... you've slain Baron Rivendare!  The Argent Dawn shall hear of your valiant deeds!
+[3163832019] = [===[Тобі вдалося... ти {стать:вбив:вбила} барона Рівендера! Сріблястий Світанок дізнається про твою звитягу!]===],
+},
+["Ysondre"] = { "Ісондра",
+-- Come forth, ye Dreamers - and claim your vengeance!
+[2999269904] = [===[Виходьте, Сновидці, — і помстіться!]===],
+-- The strands of LIFE have been severed! The Dreamers must be avenged!
+[3787863087] = [===[Нитки ЖИТТЯ розірвано! Ми мусимо помститися за Сновидців!]===],
+},
+["Zandalarian Emissary"] = { "емісар Зандаларів",
+-- Zandalari, hear me now! It is true, Atal'ai trolls have attempted to reanimate Hakkar da Soulflayer to dey physical world. Our friends of de Zandalar Tribe have successfully disrupted a dark ritual in de Temple of Atal'Hakkar. Today, our people are saved from destruction and dismay! The Blood God will not rise today!
+[1133455250] = [===[Зандалари, слухайте мене! Це правда: тролі Атал'ай намагалися повернути Гаккара, Здирача душ, у цей світ. Наші друзі з племені Зандалар зірвали темний ритуал у храмі Атал'Гаккар. Сьодні наш народ урятовано від загибелі й розпачу! Кривавий Бог сьодні не повстане!]===],
+},
+["Zapetta"] = { "Запетта",
+-- The zeppelin to Orgrimmar has just arrived! All aboard for Durotar!
+[942032260] = [===[Дирижабль до Орґріммара щойно прибув! Усі на борт, летимо до Дуротару!]===],
+},
+["Zaricotl"] = { "Зарікотль",
+-- %s seems much calmer now that it has eaten the remains of <name>.
+[2813114256] = [===[%s значно заспокоюється, поживившись рештками {ім'я:р}.#remains of <name>.]===],
+["!code"] = {
+["ssmhcrnwttithsentersof.-"] = 2813114256,
+},
+},
+["Zarlman Two-Moons"] = { "Зарлман Два-Місяці",
+-- %s begins chanting as he mixes the well stones and ambercorn before the Tribal Fire.
+[3858662005] = [===[%s заводить спів, змішуючи колодязні камені та бурштинові насінини перед вогнищем племені.]===],
+-- The Water of the Seers is ready for your consumption, <name>.
+[1222191740] = [===[Воду провидців готово, можеш її випити, {ім'я:к}.#consumption, <name>.]===],
+-- You will not defile our sacred land!
+[2485200227] = [===[Ти не спаплюжиш нашу священну землю!]===],
+["!code"] = {
+["tewroftessisryfryrcn.-"] = 1222191740,
+},
+},
+["Zem Leeward"] = { "Зем Лівард",
+-- Here fishy fishy. . . come to papa.
+[470528868] = [===[Рибко-рибко... пливи до татуся.]===],
+-- Nothing biting. . . .
+[2941212569] = [===[Не клює...]===],
+},
+["Zenn Foulhoof"] = { "Зенн Брудна Ратиця",
+-- Ribbit! No!! This cannot...ribbit...be! You have duped me with...ribbit...your foul trickery! Ribbit!
+[4001064784] = [===[Ква! Ні!! Цього не... ква... може бути! Ти {стать:обдурив:обдурила} мене своїми... ква... підлими хитрощами! Ква!]===],
+},
+["Znort"] = { "Зфирк",
+-- If I had a copper for each of your great deeds, I'd be a rich kobold!
+[4269542189] = [===[Якби я мав мідяк за кожен ваш великий подвиг, я був би багатим кобольдом!]===],
+-- Master, your wisdom is matched only by your hugeness!
+[2348832727] = [===[Господарю, ваша мудрість може зрівнятися хіба що з вашою величезністю!]===],
+-- May I bask in your shadow forever!
+[3115929327] = [===[Дозвольте мені вічно грітися у вашій тіні!]===],
+-- My feet hurt...
+[3379238722] = [===[Ноги болять...]===],
+-- My only wish is to serve you, great one, until I die by your foot!
+[3784515550] = [===[Моє єдине бажання — служити вам, о великий, аж поки не загину під вашою ногою!]===],
+-- Oh, praise!  Your vigilance keeps Myzrael deep in the earth!
+[2561386539] = [===[О, хвала! Ваша пильність тримає Мізраель глибоко під землею!]===],
+-- You will keep us safe from the evil mistress, yes!
+[3060580267] = [===[Ви вбережете нас від злої владарки, так!]===],
+-- Your strength is of the mountain.  Your grace is of the winds!
+[3125730764] = [===[Ваша сила — сила гір. Ваша грація — грація вітрів!]===],
+},
+["Zukk'ash Stinger"] = { "жалоносець Зукк'аш",
+-- %s prepares to sting its victim as a last desperate move!
+[507874225] = [===[%s в останньому відчайдушному пориві готується вжалити жертву!]===],
+},
+["Zulian Cub"] = { "зуліанське тигреня",
+-- %s flees toward the safety of another tiger.
+[476048193] = [===[%s тікає під захист іншого тигра.]===],
+},
+}
+
+if addonTable.chat_ai then
+    for k, v in pairs(chat_ai) do
+        if type(addonTable.chat_ai[k]) == "table" and type(v) == "table" then
+            for vk, vv in pairs(v) do
+                if type(vv) == "table" and type(addonTable.chat_ai[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.chat_ai[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.chat_ai[k][vk] = vv
+                end
+            end
+        else
+            addonTable.chat_ai[k] = v
+        end
+    end
+else
+    addonTable.chat_ai = chat_ai
 end

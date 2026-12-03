@@ -11,7 +11,14 @@ if addonTable.gossip then
     for k, v in pairs(gossip) do
         if type(addonTable.gossip[k]) == "table" and type(v) == "table" then
             for vk, vv in pairs(v) do
-                addonTable.gossip[k][vk] = vv
+                if type(vv) == "table" and type(addonTable.gossip[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip[k][vk] = vv
+                end
             end
         else
             addonTable.gossip[k] = v
@@ -19,4 +26,28 @@ if addonTable.gossip then
     end
 else
     addonTable.gossip = gossip
+end
+
+local gossip_ai = { -- the same for the texts AI has translated, not approved yet, an object's own under ["o<id>"]
+}
+
+if addonTable.gossip_ai then
+    for k, v in pairs(gossip_ai) do
+        if type(addonTable.gossip_ai[k]) == "table" and type(v) == "table" then
+            for vk, vv in pairs(v) do
+                if type(vv) == "table" and type(addonTable.gossip_ai[k][vk]) == "table" then
+                    -- a block's "!code" adds to the earlier expansion's codes, not replaces them
+                    for ck, cv in pairs(vv) do
+                        addonTable.gossip_ai[k][vk][ck] = cv
+                    end
+                else
+                    addonTable.gossip_ai[k][vk] = vv
+                end
+            end
+        else
+            addonTable.gossip_ai[k] = v
+        end
+    end
+else
+    addonTable.gossip_ai = gossip_ai
 end
