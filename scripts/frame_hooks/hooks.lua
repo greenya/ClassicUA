@@ -13,8 +13,10 @@ local options      = addon_table.use("options") ---@class options_class
 local switcher     = addon_table.use("switcher") ---@class switcher_class
 local utils        = addon_table.use("utils") ---@class utils_class
 
+local string_find   = _G.string.find
 local string_format = _G.string.format
 local string_gmatch = _G.string.gmatch
+local string_match  = _G.string.match
 
 local hooked_labels = {
     { frame=CurrentQuestsText }, -- "Current Quests"
@@ -158,6 +160,16 @@ local function translate_hooked_data_text(data_type, data_key, text)
     end
 end
 
+-- frame made by addon, by the file it was made in
+local function is_addon_frame(frame)
+    local location = frame.GetSourceLocation and frame:GetSourceLocation()
+    if type(location) ~= "string" or utils.is_secret(location) then
+        return false
+    end
+    local folder = string_match(location, "AddOns[/\\]([^/\\]+)")
+    return folder ~= nil and not string_find(folder, "^Blizzard_")
+end
+
 local function update_lang_switcher_translation_for_frame(self, hd_type, hd_key, depth)
     depth = depth or 1
     if depth > 6 then
@@ -187,7 +199,7 @@ local function update_lang_switcher_translation_for_frame(self, hd_type, hd_key,
     end
 
     for _, child in ipairs({ self:GetChildren() }) do
-        if child:IsShown() then
+        if child:IsShown() and not is_addon_frame(child) then
             update_lang_switcher_translation_for_frame(child, hd_type, hd_key, depth + 1)
         end
     end
