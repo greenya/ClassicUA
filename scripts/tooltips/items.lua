@@ -11,6 +11,7 @@ local utils         = addon_table.use("utils") ---@class utils_class
 local C_Item               = _G.C_Item
 local C_Spell              = _G.C_Spell
 local RETRIEVING_ITEM_INFO = _G.RETRIEVING_ITEM_INFO
+local string_find          = _G.string.find
 
 -- -----------------------------
 -- [ the addition style: items ]
@@ -167,13 +168,28 @@ local function get_toy_effect(item_id)
     end
 end
 
--- The entry lists an item's effects in the game's order, so the n-th "Equip:" line gets the n-th equip text.
--- When entry runs out of texts of a kind, next lines take fallback_effects.
+-- Next text of an effect that fits the line, with numbers from it. One made from english ("…#Restores {1} mana") fits only a line with that english.
+-- Returns whether one did, and the text (false when its spell has no text)
+local function take_effect_text(found, line)
+    for index = found.count + 1, #found.contents do
+        local text_uk = tooltip_core.get_entry_texts({ line }, found.contents[index], true, found.entry_id)[1]
+        if not (text_uk and string_find(text_uk, "{%d+}")) then
+            found.count = index
+            return true, text_uk
+        end
+    end
+    return false
+end
+
+-- Item entry lists its effects in the game's order, so a line takes the next text of its kind that fits it.
+-- A line none fits tries fallback_effects; one still unfit is left to the game's phrases.
 -- Returns entry's effects with count of texts taken.
 local function add_effect_texts(texts, entry, entry_id, lines_en, first, last, fallback_effects)
     local effects = {}
     for _, effect in ipairs(tooltip_core.item_effects) do
-        effects[effect] = { texts = tooltip_core.get_entry_texts(lines_en, entry[effect.field], true, entry_id), count = 0 }
+        local content = entry[effect.field]
+        local contents = type(content) == "table" and content or { content }
+        effects[effect] = { contents = contents, count = 0, entry_id = entry_id }
     end
     local flavor = tooltip_core.get_entry_texts(lines_en, entry.flavor)[1]
     local toy_effect
@@ -187,14 +203,14 @@ local function add_effect_texts(texts, entry, entry_id, lines_en, first, last, f
             for _, effect in ipairs(tooltip_core.item_effects) do
                 local is_toy_use = is_toy_effect and effect.field == "use"
                 if is_toy_use or text:sub(1, #effect.prefix) == effect.prefix then
-                    local found = effects[effect]
-                    if fallback_effects and found.count == #found.texts then
-                        found = fallback_effects[effect]
+                    local is_found, text_uk = take_effect_text(effects[effect], text)
+                    if not is_found and fallback_effects then
+                        is_found, text_uk = take_effect_text(fallback_effects[effect], text)
                     end
-                    found.count = found.count + 1
-                    local text_uk = found.texts[found.count]
-                    local template = is_toy_use and "TEXT" or effect.template
-                    texts[i] = text_uk and tooltip_core.fill_template(template, text_uk) .. get_cooldown_text(text)
+                    if is_found then
+                        local template = is_toy_use and "TEXT" or effect.template
+                        texts[i] = text_uk and tooltip_core.fill_template(template, text_uk) .. get_cooldown_text(text)
+                    end
                 end
             end
         end
