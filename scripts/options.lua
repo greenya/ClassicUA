@@ -11,6 +11,8 @@ local default_account = { ---@class account_options_class
 
     disable_all_translation = false,
     translate_quest = true,
+    translate_quest_log = true,
+    translate_quest_tracker = true,
     translate_book = true,
     translate_gossip = true,
     translate_chat = true,

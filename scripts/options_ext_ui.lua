@@ -128,8 +128,26 @@ local option_rows = {
         key         = "quest",
         option_key  = "translate_quest",
         name        = "Завдання",
-        tooltip     = "Тексти завдань, а також журнал і відстежувач завдань."
+        tooltip     = "Тексти завдань, а також журнал і трекер завдань."
             .. "\n\nПеремикач у вікні завдання має аналогічний ефект."
+    },
+    {
+        key         = "quest_log",
+        option_key  = "translate_quest_log",
+        parent_key  = "quest",
+        sub         = true,
+        name        = "Список завдань",
+        reload      = true,
+        tooltip     = "Список завдань у журналі й на мапі."
+    },
+    {
+        key         = "quest_tracker",
+        option_key  = "translate_quest_tracker",
+        parent_key  = "quest",
+        sub         = true,
+        name        = "Трекер",
+        reload      = true,
+        tooltip     = "Назви й цілі завдань у трекері."
     },
     {
         key         = "item_text",
