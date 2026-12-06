@@ -18,6 +18,9 @@ local COMPLETE              = _G.COMPLETE
 local GetQuestID            = _G.GetQuestID
 local GetQuestLogSelectedID = _G.GetQuestLogSelectedID
 
+-- the quest log's list and the tracker each have an option, read at login: one off sets none of its hooks
+local is_quest_log_hooked, is_quest_tracker_hooked = false, false
+
 frame_quests.update_quest_npc_name = function ()
     local name = frame_core.npc_name_in_preferred_lang("questnpc")
         or frame_core.object_name_in_preferred_lang("questnpc", "translate_quest")
@@ -214,6 +217,10 @@ end
 
 -- the language switchers swap the tracker texts in place, and the module takes the height that changed
 frame_quests.switch_forever_quest_tracker = function ()
+    if not is_quest_tracker_hooked then
+        return
+    end
+
     local added_height = forever_quest_tracker_added_height
 
     for _, block in pairs(forever_quest_tracker_blocks()) do
@@ -530,6 +537,10 @@ local function update_quest_log_row(button)
 end
 
 frame_quests.switch_quest_log_rows = function ()
+    if not is_quest_log_hooked then
+        return
+    end
+
     if utils.is_classic or utils.is_tbc then
         for i = 1, QUESTS_DISPLAYED do
             local row = _G["QuestLogTitle" .. i]
@@ -551,6 +562,10 @@ end
 
 -- Era and TBC: each line is already as wide as the wider of its texts; Wrath+ sizes its lines again
 frame_quests.switch_quest_tracker_lines = function ()
+    if not is_quest_tracker_hooked then
+        return
+    end
+
     if utils.is_classic or utils.is_tbc then
         for i = 1, MAX_QUESTWATCH_LINES do
             local line = _G["QuestWatchLine" .. i]
@@ -834,29 +849,9 @@ local function update_quest_greeting()
     end
 end
 
-frame_quests.prepare_quest_texts = function ()
-    -- quest window; QUEST_ITEM_UPDATE redraws the rewards by QuestInfo_ShowRewards alone
-    hooksecurefunc("QuestFrameProgressItems_Update", frame_quests.update_quest_required_item_names)
-    hooksecurefunc("QuestFrameProgressItems_Update", update_quest_progress_texts)
-    hooksecurefunc("QuestFrame_SetPortrait", frame_quests.update_quest_npc_name)
-    hooksecurefunc("QuestInfo_Display", frame_quests.update_quest_reward_names)
-    hooksecurefunc("QuestInfo_Display", update_quest_info_texts)
-    hooksecurefunc("QuestInfo_ShowRewards", frame_quests.update_quest_reward_names)
-    hooksecurefunc("QuestInfo_ShowRewards", update_quest_reward_labels)
-    -- rewards in classic clients' quest log
-    if not utils.is_forever then
-        hooksecurefunc("QuestFrameItems_Update", frame_quests.update_quest_frame_item_names)
-    end
-
+-- quest lists: the quest log's rows, the map's list (the selected quest's texts go with the quest window's)
+local function hook_quest_log()
     if utils.is_classic or utils.is_tbc then
-        -- quest log texts
-        hook_quest_text(QuestLogQuestTitle,         entries.get_quest_title)
-        hook_quest_text(QuestLogQuestDescription,   entries.get_quest_description)
-        hook_quest_text(QuestLogObjectivesText,     entries.get_quest_objective)
-        for i = 1, MAX_OBJECTIVES do
-            hook_quest_text(_G["QuestLogObjective" .. i], get_quest_log_objective)
-        end
-
         -- numbered quest log rows
         for i = 1, QUESTS_DISPLAYED do
             local row = _G["QuestLogTitle" .. i]
@@ -869,23 +864,8 @@ frame_quests.prepare_quest_texts = function ()
             end
         end
         hooksecurefunc(QuestLogDummyText, "SetText", on_quest_log_dummy_text)
-
-        -- numbered tracker lines
-        for i = 1, MAX_QUESTWATCH_LINES do
-            local line = _G["QuestWatchLine" .. i]
-            if line then
-                hooksecurefunc(line, "SetText", on_quest_watch_line_text)
-            end
-        end
     elseif not utils.is_forever then -- Wrath+
-        -- quest log (its quest is shown in the quest window's texts)
         hooksecurefunc("QuestLogTitleButton_Resize", update_quest_log_row)
-        hooksecurefunc("QuestLog_UpdateQuestDetails", update_quest_log_title)
-
-        -- quest tracker
-        hooksecurefunc("WatchFrame_SetLine", on_watch_frame_set_line)
-        frame_core.modify_menu("MENU_WATCH_FRAME_LINK", modify_watch_frame_link_menu)
-        hooksecurefunc("WatchFrame_Update", update_auto_quest_popups)
 
         -- quest list on the map: last call before the game lays it out
         hooksecurefunc("QuestPOI_HideUnusedButtons", function (parent)
@@ -894,11 +874,65 @@ frame_quests.prepare_quest_texts = function ()
             end
         end)
     else -- Forever
-        hooksecurefunc("QuestInfo_OnHyperlinkEnter", on_quest_info_hyperlink_enter)
         -- last call before QuestLogQuests_Update() lays the list out; our Layout() call would taint the map
         hooksecurefunc(QuestScrollFrame, "UpdateBackground", update_quest_log_list)
+    end
+end
+
+local function hook_quest_tracker()
+    if utils.is_classic or utils.is_tbc then
+        -- numbered tracker lines
+        for i = 1, MAX_QUESTWATCH_LINES do
+            local line = _G["QuestWatchLine" .. i]
+            if line then
+                hooksecurefunc(line, "SetText", on_quest_watch_line_text)
+            end
+        end
+    elseif not utils.is_forever then -- Wrath+
+        hooksecurefunc("WatchFrame_SetLine", on_watch_frame_set_line)
+        frame_core.modify_menu("MENU_WATCH_FRAME_LINK", modify_watch_frame_link_menu)
+        hooksecurefunc("WatchFrame_Update", update_auto_quest_popups)
+    else -- Forever
         hooksecurefunc(QuestObjectiveTracker, "LayoutContents", update_forever_quest_tracker)
         hooksecurefunc(QuestObjectiveTracker, "UpdateHeight", update_forever_quest_tracker_height)
+    end
+end
+
+frame_quests.prepare_quest_texts = function ()
+    -- quest window; QUEST_ITEM_UPDATE redraws the rewards by QuestInfo_ShowRewards alone
+    hooksecurefunc("QuestFrameProgressItems_Update", frame_quests.update_quest_required_item_names)
+    hooksecurefunc("QuestFrameProgressItems_Update", update_quest_progress_texts)
+    hooksecurefunc("QuestFrame_SetPortrait", frame_quests.update_quest_npc_name)
+    hooksecurefunc("QuestInfo_Display", frame_quests.update_quest_reward_names)
+    hooksecurefunc("QuestInfo_Display", update_quest_info_texts)
+    hooksecurefunc("QuestInfo_ShowRewards", frame_quests.update_quest_reward_names)
+    hooksecurefunc("QuestInfo_ShowRewards", update_quest_reward_labels)
+    if not utils.is_forever then
+        -- rewards in classic clients' quest log
+        hooksecurefunc("QuestFrameItems_Update", frame_quests.update_quest_frame_item_names)
+    else
+        hooksecurefunc("QuestInfo_OnHyperlinkEnter", on_quest_info_hyperlink_enter)
+    end
+    if utils.is_classic or utils.is_tbc then
+        -- quest log texts
+        hook_quest_text(QuestLogQuestTitle,         entries.get_quest_title)
+        hook_quest_text(QuestLogQuestDescription,   entries.get_quest_description)
+        hook_quest_text(QuestLogObjectivesText,     entries.get_quest_objective)
+        for i = 1, MAX_OBJECTIVES do
+            hook_quest_text(_G["QuestLogObjective" .. i], get_quest_log_objective)
+        end
+    elseif not utils.is_forever then -- Wrath+
+        -- quest log (its quest is shown in the quest window's texts)
+        hooksecurefunc("QuestLog_UpdateQuestDetails", update_quest_log_title)
+    end
+
+    is_quest_log_hooked = options.account.translate_quest_log
+    if is_quest_log_hooked then
+        hook_quest_log()
+    end
+    is_quest_tracker_hooked = options.account.translate_quest_tracker
+    if is_quest_tracker_hooked then
+        hook_quest_tracker()
     end
 
     -- the greeting panel runs QuestFrameGreetingPanel_OnShow() as its OnShow (bound in xml, so hooked as a script) and
