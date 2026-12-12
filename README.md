@@ -43,3 +43,34 @@
 * [Проект на CurseForge](https://www.curseforge.com/wow/addons/classicua)
 * [Проект на Crowdin](https://crowdin.com/project/classicua)
 * [Проект на GitHub](https://github.com/greenya/ClassicUA)
+
+## Для розробників аддонів
+
+Аддон, що показує тексти гри у власних вікнах, може взяти переклад ClassicUA через глобальну таблицю `ClassicUA_API`. Вона лише читає: нічого не змінює і ніколи не видає помилку. Коли перекладу немає, він вимкнений в налаштуваннях або гравець ще не увійшов у гру, функція повертає `nil`, тож лишайте англійський текст.
+
+Питайте переклад тоді, коли показуєте текст, а не під час входу в гру: ClassicUA готує переклади у своєму обробнику `PLAYER_LOGIN`, і обробник іншого аддона може спрацювати раніше.
+
+```lua
+local api = ClassicUA_API
+local quest = api and api.GetQuest(GetQuestID())
+
+QuestInfoTitleHeader:SetText(quest and quest.title or GetTitleText())
+QuestInfoDescriptionText:SetText(quest and quest.description or GetQuestText())
+QuestInfoObjectivesText:SetText(quest and quest.objective or GetObjectiveText())
+
+local text = C_GossipInfo.GetText()
+print(api and api.GetGossipText(text) or text)
+```
+
+* `IsReady()` — `true`, коли переклади готові (після входу в гру)
+* `GetQuest(questID)` — таблиця `{ title, description, objective, progress, completion, isAI }`; поле без перекладу — `nil`. Назва завдання проста: без рівня перед нею і без значка ШІ, про переклад ШІ каже `isAI`
+* `GetQuestObjective(questID, text [, isCountFirst])` — рядок цілі: "Kobold Vermin slain: 3/8" або "3/8 Kobold Vermin slain"
+* `GetGossipText(text [, unit])` — текст персонажа у вікні розмови; другим значенням `isAI`; `unit` типово `"npc"`
+* `GetGossipOption(text [, unit])` — варіант відповіді гравця; другим значенням `isAI`
+* `GetNpcName(npcID [, unit [, nameEN]])` — ім'я персонажа і його звання; `unit` дає жіночу форму імені
+* `GetItemName(itemID [, nameEN])`, `GetSpellName(spellID [, nameEN])` — назва предмета, закляття. Англійська назва з гри заповнює числа в назві, як ранг гримуара ("Grimoire of Firebolt (Rank 2)"), і додає суфікс предмета ("of the Bear"); без неї така назва дає `nil`
+* `GetZoneName(text)` — назва зони чи місцевості
+* `GetText(text)` — будь-яка назва зі словника аддона. Словник тримає назви всіх видів разом, тож її вимикає лише «Вимкнути переклад», а не налаштування окремого виду (імена персонажів, зони тощо)
+* `version` — номер версії API (зараз `1`)
+
+Тексти завдань і розмов (`GetQuest`, `GetQuestObjective`, `GetGossipText`, `GetGossipOption`) слідують перемикачу мови у вікнах ClassicUA: поки гравець дивиться оригінал, вони повертають `nil`.
