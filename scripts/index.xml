@@ -3,6 +3,7 @@
     <Script file="init.lua"/>
 
     <!-- these scripts can go in any order and alphabetical order is cute -->
+    <Script file="api.lua"/>
     <Script file="assets.lua"/>
     <Script file="chats.lua"/>
     <Script file="dev_log.lua"/>

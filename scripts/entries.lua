@@ -810,26 +810,28 @@ local function log_ai_layout(npc_id, gossip_text, text_uk, is_reply)
 end
 
 -- translation of npc text, and whether it is AI's
-entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text)
+-- with is_unlogged we skip logging for another addon texts (api.lua)
+entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text, is_unlogged)
     if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
     end
 
     local text_uk, gossip_code, is_ai = get_gossip_text(npc_id, gossip_text)
     if text_uk then
-        if is_ai then
+        if is_ai and not is_unlogged then
             log_ai_layout(npc_id, gossip_text, text_uk, false)
         end
         return text_uk, is_ai
     end
 
-    if options.account.dev_mode and gossip_code then
+    if options.account.dev_mode and gossip_code and not is_unlogged then
         dev_log.missing_gossip(npc_id, gossip_code, gossip_text, false)
     end
 end
 
 -- translation of player's reply, and whether it is AI's
-entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
+-- with is_unlogged we skip logging for another addon texts (api.lua)
+entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text, is_unlogged)
     if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
     end
@@ -839,7 +841,7 @@ entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
     for i, text_en in ipairs(match_list) do
         local text_uk, _, is_ai = get_gossip_text(npc_id, text_en, i % 2 == 0)
         if text_uk then
-            if is_ai then
+            if is_ai and not is_unlogged then
                 log_ai_layout(npc_id, gossip_text, text_uk, true)
             end
             return text_uk, is_ai
@@ -852,7 +854,7 @@ entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text)
         return found_text
     end
 
-    if options.account.dev_mode then
+    if options.account.dev_mode and not is_unlogged then
         local gossip_code = utils.get_text_code(gossip_text)
         if gossip_code then
             dev_log.missing_gossip(npc_id, gossip_code, gossip_text, true)
