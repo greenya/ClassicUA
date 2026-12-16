@@ -1,5 +1,6 @@
 local _, addon_table = ...
 
+local api       = addon_table.use("api") ---@class api_class
 local dev_log   = addon_table.use("dev_log") ---@class dev_log_class
 local entries   = addon_table.use("entries") ---@class entries_class
 local options   = addon_table.use("options") ---@class options_class
@@ -183,6 +184,9 @@ entries.prepare = function ()
     prepare_ai()
     prepare_codes(name, options.character.name_cases, race, class, is_male)
     prepare_glossary()
+
+    -- other addons can read our texts from now on (ClassicUA_API)
+    api.prepare()
 end
 
 -- the text of an inline code: a prepared one, e.g. "{клас:о}", or a form of the sex one, "{стать:знайшов:знайшла}";
@@ -810,28 +814,28 @@ local function log_ai_layout(npc_id, gossip_text, text_uk, is_reply)
 end
 
 -- translation of npc text, and whether it is AI's
--- with is_unlogged we skip logging for another addon texts (api.lua)
-entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text, is_unlogged)
+-- with skip_log we skip logging for another addon texts (api.lua)
+entries.get_gossip_text_for_npc_talk = function (npc_id, gossip_text, skip_log)
     if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
     end
 
     local text_uk, gossip_code, is_ai = get_gossip_text(npc_id, gossip_text)
     if text_uk then
-        if is_ai and not is_unlogged then
+        if is_ai and not skip_log then
             log_ai_layout(npc_id, gossip_text, text_uk, false)
         end
         return text_uk, is_ai
     end
 
-    if options.account.dev_mode and gossip_code and not is_unlogged then
+    if options.account.dev_mode and gossip_code and not skip_log then
         dev_log.missing_gossip(npc_id, gossip_code, gossip_text, false)
     end
 end
 
 -- translation of player's reply, and whether it is AI's
--- with is_unlogged we skip logging for another addon texts (api.lua)
-entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text, is_unlogged)
+-- with skip_log we skip logging for another addon texts (api.lua)
+entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text, skip_log)
     if utils.is_secret(gossip_text) or type(gossip_text) ~= "string" then
         return
     end
@@ -841,7 +845,7 @@ entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text, is_unl
     for i, text_en in ipairs(match_list) do
         local text_uk, _, is_ai = get_gossip_text(npc_id, text_en, i % 2 == 0)
         if text_uk then
-            if is_ai and not is_unlogged then
+            if is_ai and not skip_log then
                 log_ai_layout(npc_id, gossip_text, text_uk, true)
             end
             return text_uk, is_ai
@@ -854,7 +858,7 @@ entries.get_gossip_text_for_player_reply = function (npc_id, gossip_text, is_unl
         return found_text
     end
 
-    if options.account.dev_mode and not is_unlogged then
+    if options.account.dev_mode and not skip_log then
         local gossip_code = utils.get_text_code(gossip_text)
         if gossip_code then
             dev_log.missing_gossip(npc_id, gossip_code, gossip_text, true)
